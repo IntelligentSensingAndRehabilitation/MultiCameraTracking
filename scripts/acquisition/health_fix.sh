@@ -61,7 +61,7 @@ print_header "Host Remediation"
 print_info "Interface: $NETWORK_INTERFACE   Mode: $DEPLOYMENT_MODE"
 
 # MTU: jumbo frames are required for GigE camera throughput.
-print_step "1/4" "MTU"
+print_step "1/5" "MTU"
 if ip link show "$NETWORK_INTERFACE" &>/dev/null; then
     mtu=$(ip link show "$NETWORK_INTERFACE" | grep -oP 'mtu \K\d+')
     if [ "$mtu" = "9000" ]; then
@@ -78,7 +78,7 @@ else
 fi
 
 # rmem_max: large socket receive buffers prevent dropped frames under load.
-print_step "2/4" "Network buffers (rmem_max)"
+print_step "2/5" "Network buffers (rmem_max)"
 rmem_max=$(sysctl -n net.core.rmem_max 2>/dev/null)
 if [ -n "$rmem_max" ] && [ "$rmem_max" -ge 10000000 ]; then
     print_success "rmem_max already $rmem_max"
@@ -92,7 +92,7 @@ fi
 
 # DHCP: laptop mode is the camera network's only DHCP server. In network mode
 # DHCP is upstream and there is nothing local to start.
-print_step "3/4" "DHCP server"
+print_step "3/5" "DHCP server"
 if [ "$DEPLOYMENT_MODE" != "laptop" ]; then
     print_info "Network mode — DHCP is upstream, nothing to remediate"
 elif systemctl is-active --quiet isc-dhcp-server 2>/dev/null; then
@@ -108,7 +108,7 @@ else
 fi
 
 # lldpd: switch discovery (LLDP) requires this service.
-print_step "4/4" "lldpd (switch discovery)"
+print_step "4/5" "lldpd (switch discovery)"
 if ! command -v lldpcli &>/dev/null; then
     print_warning "lldpd not installed — switch discovery unavailable"
     print_info "Install with: sudo apt install lldpd"
@@ -120,6 +120,15 @@ elif sudo -n systemctl start lldpd >/dev/null 2>&1 \
 else
     print_error "Could not start lldpd (passwordless sudo unavailable?)"
     print_info "Start manually: sudo systemctl start lldpd"
+fi
+
+# snmp: PoE port control requires snmpget/snmpset from net-snmp.
+print_step "5/5" "snmp (PoE control)"
+if command -v snmpget &>/dev/null; then
+    print_success "snmp tools installed"
+else
+    print_warning "snmp not installed — PoE port control unavailable"
+    print_info "Install with: sudo apt install snmp"
 fi
 
 print_header "Health Report (post-remediation)"
