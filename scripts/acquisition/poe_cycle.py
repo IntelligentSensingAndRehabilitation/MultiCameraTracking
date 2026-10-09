@@ -34,10 +34,26 @@ import sys
 import time
 from pathlib import Path
 
+_SCRIPT_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = _SCRIPT_DIR.parent.parent
 POE_ADMIN_OID = "1.3.6.1.2.1.105.1.1.1.3"
 POE_PORTS = range(1, 9)
 DEFAULT_DELAY = 5
 DEFAULT_LEASE_FILE = Path("/var/lib/dhcp/dhcpd.leases")
+
+
+def _load_dotenv():
+    """Load .env from the repo root into os.environ (no dependencies)."""
+    env_file = _REPO_ROOT / ".env"
+    if not env_file.is_file():
+        return
+    for line in env_file.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, _, value = line.partition("=")
+        if key and _ and key not in os.environ:
+            os.environ[key] = value
 
 
 def die(msg):
@@ -288,6 +304,7 @@ def resolve_switches(args):
 
 
 def main():
+    _load_dotenv()
     parser = argparse.ArgumentParser(
         description="Power cycle PoE ports on NETGEAR switches via SNMP.",
     )

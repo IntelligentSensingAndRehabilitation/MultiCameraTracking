@@ -25,7 +25,23 @@ import subprocess
 import sys
 from pathlib import Path
 
+_SCRIPT_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = _SCRIPT_DIR.parent.parent
 DEFAULT_LEASE_FILE = Path("/var/lib/dhcp/dhcpd.leases")
+
+
+def _load_dotenv():
+    """Load .env from the repo root into os.environ (no dependencies)."""
+    env_file = _REPO_ROOT / ".env"
+    if not env_file.is_file():
+        return
+    for line in env_file.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, _, value = line.partition("=")
+        if key and _ and key not in os.environ:
+            os.environ[key] = value
 
 
 SWITCH_VENDOR_CLASSES = {"MS510TXPP", "MS510TXUP", "Switch"}
@@ -208,6 +224,7 @@ def discover_switches(interface=None, lease_file=DEFAULT_LEASE_FILE):
 
 
 def main():
+    _load_dotenv()
     interface = (
         sys.argv[1]
         if len(sys.argv) > 1
