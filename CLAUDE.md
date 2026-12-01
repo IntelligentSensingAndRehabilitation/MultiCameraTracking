@@ -76,6 +76,7 @@ EasyMocap integration lives in `multi_camera/datajoint/easymocap.py` with `Easym
 **DataJoint gotchas:**
 - `camera_config_hash` (varchar) is part of primary keys — handles multiple camera setups.
 - `SkippedRecording` has NO foreign keys intentionally, so it can be inserted even when FK tables lack matching entries.
+- A `SkippedRecording` row stays when the recording is tracked later, so count or list tracking failures with `failed_tracking()` (`SkippedRecording - EasymocapTracking.proj()`), not `SkippedRecording` itself.
 - `EasymocapTracking.key_source` uses `.proj()` on the `SkippedRecording` subtraction to avoid attribute conflicts from overlapping secondary attributes (`video_project`, `video_base_filename`).
 - `import_session()` wraps all inserts in explicit transactions (`dj.conn().start_transaction()`).
 - Use `thorough_delete_recording()` / `thorough_delete_calibration()` from `datajoint/utils/recording_delete.py` for safe cascading deletes — required because of inverted FK dependencies with PosePipeline tables.

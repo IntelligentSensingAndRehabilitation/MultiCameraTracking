@@ -411,6 +411,16 @@ class EasymocapTracking(dj.Computed):
             PersonBbox.populate(vid_key)
 
 
+def failed_tracking():
+    """Recordings whose tracking failed and never succeeded: SkippedRecording rows with no EasymocapTracking result.
+
+    A SkippedRecording row is not removed when the recording is tracked later (EasymocapTracking.key_source excludes
+    skipped recordings, so that happens only through a populate with explicit keys or a manual run). The row keeps the
+    failure history (skip_reason, configs_tried), so count or list tracking failures with this, not SkippedRecording.
+    """
+    return SkippedRecording - EasymocapTracking.proj()
+
+
 @schema
 class EasymocapSmpl(dj.Computed):
     definition = """
