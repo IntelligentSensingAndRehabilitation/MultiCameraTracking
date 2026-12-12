@@ -98,6 +98,7 @@ use crate::capacity::LaneAssignment;
 use crate::csc::ChromaLayout;
 use crate::session_pool::SessionPool;
 use crate::sink::{Codec, EncoderSetting, EncoderSink, LaneSpec, SinkError, SinkFactory};
+use crate::vaapi::VaapiSettings;
 use crate::x265_cpu::{CpuEncoderSettings, EncoderPlan};
 
 /// MKV tag: the frame rate as `num/den`, for example `727/25`.
@@ -469,6 +470,8 @@ pub struct LibavSinkConfig {
     pub cpu: CpuEncoderSettings,
     /// NVENC quality.
     pub nvenc: NvencSettings,
+    /// VAAPI device and quality.
+    pub vaapi: VaapiSettings,
 }
 
 /// Opens libav lane sinks (plan §6.4 "Session lifetime"): one encoder
@@ -558,7 +561,7 @@ impl LibavSinkFactory {
 }
 
 #[cfg(feature = "ffmpeg-nvenc")]
-pub use libav::{probe_session, LibavSink, RoutingStats};
+pub use libav::{probe_session, probe_vaapi, LibavSink, RoutingStats};
 
 #[cfg(feature = "ffmpeg-nvenc")]
 mod libav {
@@ -571,11 +574,12 @@ mod libav {
     use crate::csc::FrameConverter;
     use crate::cuda::upload::{PacedUploader, UploadSettings, UploadStats};
     use crate::ffi::enc::{Encoder, EncoderParams, Received, VideoFrame};
-    use crate::ffi::hw::{CudaFrames, DeviceFrame, StagingLayout};
+    use crate::ffi::hw::{CudaFrames, DeviceFrame, HwFrames, StagingLayout, VaapiFrames};
     use crate::ffi::mux::{MkvMuxer, MuxError};
     use crate::ffi::AvError;
     use crate::session_pool::SessionPermit;
     use crate::sink::{LaneSummary, RawFrame, SegTag, SegmentRef, TrialEnd};
+    use crate::vaapi::vaapi_encoder_plan;
     use crate::x265_cpu::{at_nice, cpu_encoder_plan, encoder_params, fps_rational};
 
     /// Open and close one NVENC context of `codec` on GPU `gpu` (the startup
@@ -597,6 +601,34 @@ mod libav {
         crate::ffi::with_quiet_log(|| Encoder::open(&params).map(drop).map_err(|e| e.to_string()))
     }
 
+    /// Encode one black frame with the VAAPI encoder of `codec` (the startup
+    /// probe). Opening is not enough: FFmpeg 4.4's `hevc_vaapi` opens on an
+    /// Arrow Lake GPU and fails at the first frame (see [`crate::vaapi`]).
+    pub fn probe_vaapi(codec: Codec, settings: &VaapiSettings) -> Result<(), String> {
+        settings.validate()?;
+        let plan = vaapi_encoder_plan(codec, settings)
+            .ok_or_else(|| format!("codec {} has no VAAPI encoder", codec.as_str()))?;
+        let (width, height) = (640, 480);
+        let pixel_format = crate::sink::RawPixelFormat::BayerRG8;
+        let spec = LaneSpec { serial: "probe".to_owned(), width, height, pixel_format, fps: 30.0 };
+        let params = encoder_params(&plan, &spec, (30, 1), crate::csc::COLOR_RANGE);
+        let encode = || -> Result<(), AvError> {
+            let mut frame = VideoFrame::new(width, height, plan.layout)?;
+            let converter = FrameConverter::new(pixel_format, width as usize, height as usize);
+            if let Ok(converter) = converter {
+                // Cannot fail for a frame of the converter's own geometry.
+                let _ = converter.fill_black(&mut frame.planes_mut()?);
+            }
+            let frames = VaapiFrames::new(&settings.device, width, height)?;
+            let mut encoder = Encoder::open_with(&params, Some(HwFrames::Vaapi(&frames)))?;
+            encoder.send_device(&mut frames.upload(&frame)?, 0, true)?;
+            encoder.send_eof()?;
+            while encoder.receive()? != Received::Eof {}
+            Ok(())
+        };
+        crate::ffi::with_quiet_log(encode).map_err(|e| format!("{} on {}: {e}", plan.name, settings.device))
+    }
+
     impl LibavSinkFactory {
         pub(super) fn open_lane_impl(
             &self,
@@ -616,6 +648,7 @@ mod libav {
             };
             let sink = match assignment.encoder {
                 LaneEncoder::Cpu => cpu()?,
+                LaneEncoder::Vaapi => self.open_vaapi(spec, codec)?,
                 // A bad preset is a configuration error on every lane: it
                 // fails the configure instead of moving all lanes to the CPU
                 // under `encoder: auto`.
@@ -641,6 +674,18 @@ mod libav {
             Ok(Box::new(sink))
         }
 
+        fn open_vaapi(&self, spec: &LaneSpec, codec: Codec) -> Result<LibavSink, SinkError> {
+            let settings = &self.config.vaapi;
+            settings
+                .validate()
+                .map_err(|message| SinkError::Protocol { serial: spec.serial.clone(), message })?;
+            let plan = vaapi_encoder_plan(codec, settings).ok_or_else(|| SinkError::Unavailable {
+                message: format!("codec {} has no VAAPI encoder", codec.as_str()),
+            })?;
+            let hw = Some(HwInput::Vaapi(&settings.device));
+            LibavSink::open_with_hw(spec, codec, plan, None, None, Arc::clone(&self.faults), hw)
+        }
+
         fn open_nvenc(&self, spec: &LaneSpec, codec: Codec, gpu: u32) -> Result<LibavSink, SinkError> {
             let unavailable = |message: String| SinkError::Unavailable { message };
             let plan = nvenc_encoder_plan(codec, gpu, &self.config.nvenc)
@@ -648,8 +693,8 @@ mod libav {
             // The permit comes first: the process never opens a session
             // beyond its budget, even if the driver would allow it.
             let permit = self.pool.acquire(gpu).map_err(|e| unavailable(e.to_string()))?;
-            let upload = self.config.nvenc.upload().map(|settings| (gpu, settings));
-            LibavSink::open_with_upload(spec, codec, plan, None, Some(permit), Arc::clone(&self.faults), upload).map_err(
+            let upload = self.config.nvenc.upload().map(|settings| HwInput::Cuda(gpu, settings));
+            LibavSink::open_with_hw(spec, codec, plan, None, Some(permit), Arc::clone(&self.faults), upload).map_err(
                 |error| match error {
                     SinkError::Encoder { message, .. } => unavailable(message),
                     other => other,
@@ -733,6 +778,25 @@ mod libav {
         },
         /// CUDA device frames filled by the lane's paced uploader (NVENC).
         Cuda(Box<CudaInput>),
+        /// VAAPI surfaces: each frame is converted into `frame` and copied to
+        /// a new surface.
+        Vaapi {
+            frame: VideoFrame,
+            /// The uploaded frame, until the encoder took it.
+            surface: Option<DeviceFrame>,
+            /// The placeholder frame, uploaded once at open.
+            black: DeviceFrame,
+            frames: VaapiFrames,
+        },
+    }
+
+    /// The device frames [`LibavSink::open_with_hw`] feeds the encoder.
+    #[derive(Clone, Copy)]
+    pub(super) enum HwInput<'a> {
+        /// NVENC on this GPU through the paced uploader.
+        Cuda(u32, UploadSettings),
+        /// VAAPI on this render node.
+        Vaapi(&'a str),
     }
 
     /// The paced-upload input of an NVENC lane: frame N is converted into a
@@ -833,21 +897,21 @@ mod libav {
             permit: Option<SessionPermit>,
             faults: Arc<dyn IoFaults>,
         ) -> Result<Self, SinkError> {
-            Self::open_with_upload(spec, codec, plan, worker_nice, permit, faults, None)
+            Self::open_with_hw(spec, codec, plan, worker_nice, permit, faults, None)
         }
 
-        /// [`LibavSink::open`]; with `upload = Some((gpu, settings))` (NVENC)
-        /// the encoder is fed CUDA device frames on `gpu` through the paced
-        /// uploader. If the CUDA input cannot be set up, the lane falls back
-        /// to software frames with a warning.
-        pub(super) fn open_with_upload(
+        /// [`LibavSink::open`]; with `hw` the encoder is fed device frames.
+        /// If the CUDA input cannot be set up, the lane falls back
+        /// to software frames with a warning; VAAPI encoders accept nothing but
+        /// surfaces, so there the open fails.
+        pub(super) fn open_with_hw(
             spec: &LaneSpec,
             codec: Codec,
             plan: EncoderPlan,
             worker_nice: Option<i32>,
             permit: Option<SessionPermit>,
             faults: Arc<dyn IoFaults>,
-            upload: Option<(u32, UploadSettings)>,
+            hw: Option<HwInput<'_>>,
         ) -> Result<Self, SinkError> {
             let serial = spec.serial.clone();
             let protocol = |message: String| SinkError::Protocol { serial: serial.clone(), message };
@@ -859,8 +923,8 @@ mod libav {
                 FrameConverter::new(spec.pixel_format, spec.width as usize, spec.height as usize)
                     .map_err(|e| protocol(e.to_string()))?;
             let params = encoder_params(&plan, spec, fps, converter.color_range());
-            let cuda = match upload {
-                Some((gpu, settings)) if plan.layout == ChromaLayout::Nv12 => {
+            let cuda = match hw {
+                Some(HwInput::Cuda(gpu, settings)) if plan.layout == ChromaLayout::Nv12 => {
                     match CudaInput::new(gpu, spec, &converter, settings) {
                         Ok(input) => Some(Box::new(input)),
                         Err(error) => {
@@ -883,7 +947,15 @@ mod libav {
                     converter
                         .fill_black(&mut black.planes_mut().map_err(encoder_error)?)
                         .map_err(|e| protocol(e.to_string()))?;
-                    Input::Software { frame, black }
+                    match hw {
+                        Some(HwInput::Vaapi(device)) => {
+                            let frames =
+                                VaapiFrames::new(device, spec.width, spec.height).map_err(encoder_error)?;
+                            let black = frames.upload(&black).map_err(encoder_error)?;
+                            Input::Vaapi { frame, surface: None, black, frames }
+                        }
+                        _ => Input::Software { frame, black },
+                    }
                 }
             };
             let tags = vec![
@@ -915,7 +987,7 @@ mod libav {
                     let s = cuda.uploader.settings();
                     format!(", paced upload {} B chunks over {:.0} % of the frame period", s.chunk_bytes, s.pace_fraction * 100.0)
                 }
-                Input::Software { .. } => String::new(),
+                Input::Software { .. } | Input::Vaapi { .. } => String::new(),
             };
             tracing::info!(
                 "lane {}: {} {}x{} at {}/{} fps{}{upload}",
@@ -936,11 +1008,11 @@ mod libav {
             matches!(self.input, Input::Cuda(_))
         }
 
-        /// Counters of the paced uploader (`None` for software input).
+        /// Counters of the paced uploader (`None` for other inputs).
         pub fn upload_stats(&self) -> Option<UploadStats> {
             match &self.input {
                 Input::Cuda(cuda) => Some(cuda.uploader.stats()),
-                Input::Software { .. } => None,
+                Input::Software { .. } | Input::Vaapi { .. } => None,
             }
         }
 
@@ -966,7 +1038,8 @@ mod libav {
         fn open_encoder(&self) -> Result<Encoder, AvError> {
             let params = &self.params;
             let frames = match &self.input {
-                Input::Cuda(cuda) => Some(&cuda.frames),
+                Input::Cuda(cuda) => Some(HwFrames::Cuda(&cuda.frames)),
+                Input::Vaapi { frames, .. } => Some(HwFrames::Vaapi(frames)),
                 Input::Software { .. } => None,
             };
             match self.worker_nice {
@@ -1138,7 +1211,7 @@ mod libav {
         fn encode_software_frame(&mut self, segment: SegmentRef<'_>, frame: RawFrame<'_>) -> Result<(), SinkError> {
             let first = self.enter_segment(segment)?;
             {
-                let Input::Software { frame: out, .. } = &mut self.input else {
+                let (Input::Software { frame: out, .. } | Input::Vaapi { frame: out, .. }) = &mut self.input else {
                     return Err(self.contract_error("the lane has no software input frame".to_owned()));
                 };
                 let serial = &self.spec.serial;
@@ -1150,6 +1223,13 @@ mod libav {
                     SinkError::Protocol { serial: serial.clone(), message: e.to_string() }
                 })?;
             }
+            let uploaded = match &mut self.input {
+                Input::Vaapi { frame, surface, frames, .. } => {
+                    frames.upload(frame).map(|uploaded| *surface = Some(uploaded))
+                }
+                _ => Ok(()),
+            };
+            uploaded.map_err(|error| self.encoder_error(error))?;
             self.submit(Source::Frame, first)
         }
 
@@ -1203,6 +1283,10 @@ mod libav {
                 let sent = match (&mut self.input, source) {
                     (Input::Software { frame, .. }, Source::Frame) => encoder.send(frame, pts, force_idr),
                     (Input::Software { black, .. }, Source::Black) => encoder.send(black, pts, force_idr),
+                    (Input::Vaapi { surface: Some(surface), .. }, Source::Frame) => {
+                        encoder.send_device(surface, pts, force_idr)
+                    }
+                    (Input::Vaapi { black, .. }, Source::Black) => encoder.send_device(black, pts, force_idr),
                     (Input::Cuda(cuda), Source::Black) => encoder.send_device(&mut cuda.black, pts, force_idr),
                     (Input::Cuda(cuda), Source::Pending) => match cuda.pending.as_mut() {
                         Some(pending) => encoder.send_device(&mut pending.frame, pts, force_idr),
@@ -1651,7 +1735,7 @@ mod libav_tests {
     use serde_json::Value;
     use tempfile::TempDir;
 
-    use super::libav::LibavSink;
+    use super::libav::{HwInput, LibavSink};
     use super::*;
     use crate::capacity::LaneEncoder;
     use crate::ffi::mux::tags_crc_is_valid;
@@ -1718,8 +1802,8 @@ mod libav_tests {
     ) -> LibavSink {
         let plan = nvenc_encoder_plan(codec, gpu, settings).unwrap();
         let permit = pool.acquire(gpu).expect("a session permit");
-        let upload = settings.upload().map(|upload| (gpu, upload));
-        LibavSink::open_with_upload(spec, codec, plan, None, Some(permit), Arc::new(NoFaults), upload)
+        let upload = settings.upload().map(|upload| HwInput::Cuda(gpu, upload));
+        LibavSink::open_with_hw(spec, codec, plan, None, Some(permit), Arc::new(NoFaults), upload)
             .expect("the NVENC encoder opens")
     }
 
@@ -1815,11 +1899,15 @@ mod libav_tests {
         );
 
         // Frames: a keyframe first, only I and P pictures, CFR from 0.
+        // Intel encoders without P slices code them as B slices that reference
+        // only earlier frames (FFmpeg's "GPB"); nothing is reordered, which
+        // `has_b_frames` and the timestamps below check.
         let frames = probe["frames"].as_array().expect("frames");
         assert_eq!(frames.len(), contract.frames, "{where_}");
         for (index, frame) in frames.iter().enumerate() {
             let kind = text(frame, "pict_type");
-            assert!(kind == "I" || kind == "P", "{where_}: frame {index} is {kind}");
+            let low_delay_b = kind == "B" && contract.encoder == "hevc_vaapi";
+            assert!(kind == "I" || kind == "P" || low_delay_b, "{where_}: frame {index} is {kind}");
             if index == 0 {
                 assert_eq!(frame["key_frame"], 1, "{where_}: the file starts with a keyframe");
                 assert_eq!(kind, "I", "{where_}");
@@ -1915,44 +2003,48 @@ mod libav_tests {
     #[test]
     fn placeholders_are_black_frames() {
         for codec in Codec::ALL {
-            let dir = TempDir::new().unwrap();
-            let lane = small("21210003");
-            let mut sink = cpu_sink(&lane, codec);
-            let encoder = sink.encoder_name().to_owned();
-            let (base0, base1) = (dir.path().join("trial_0"), dir.path().join("trial_1"));
-            let seg0 = SegmentRef { tag: SegTag(0), base_filename: &base0 };
-            let seg1 = SegmentRef { tag: SegTag(1), base_filename: &base1 };
-            sink.begin_trial().unwrap();
-            push_ids(&mut sink, dir.path(), 0, 0..3);
-            sink.push_placeholders(seg0, 4).unwrap();
-            sink.push_placeholders(seg0, 0).unwrap();
-            push_ids(&mut sink, dir.path(), 0, 7..9);
-            // The lane splits a run at a rollover: the rest opens the next file.
-            sink.push_placeholders(seg1, 2).unwrap();
-            push_ids(&mut sink, dir.path(), 1, 11..12);
-            let summary = sink.end_trial(TrialEnd::Eos).unwrap();
-            assert_eq!((summary.frames_pushed, summary.frames_written), (12, 12), "{encoder}");
-            assert_eq!(summary.files.len(), 2);
-
-            let contract = |frames| Contract { spec: &lane, codec, encoder: &encoder, frames };
-            assert_contract(&summary.files[0], &contract(9));
-            assert_contract(&summary.files[1], &contract(3));
-            let first = decode_luma(&summary.files[0], W as usize, H as usize);
-            let second = decode_luma(&summary.files[1], W as usize, H as usize);
-            // Plan §6.5: placeholders decode with max pixel <= 3.
-            let black = |luma: &Vec<u8>| luma.iter().all(|&y| y <= crate::csc::BLACK_Y + 3);
-            // Real frames carry (serial, frame id); placeholders carry no code.
-            let ids = |frames: &[Vec<u8>]| {
-                frames.iter().map(|l| read_code(l, W as usize).map(|(_, id)| id)).collect::<Vec<_>>()
-            };
-            assert_eq!(ids(&first[..3]), [Some(0), Some(1), Some(2)], "{encoder}");
-            assert!(first[3..7].iter().all(black), "{encoder}: placeholders decode black");
-            assert_eq!(ids(&first[3..7]), [None; 4]);
-            assert_eq!(ids(&first[7..]), [Some(7), Some(8)], "{encoder}");
-            assert!(second[..2].iter().all(black), "{encoder}: placeholders decode black");
-            assert_eq!(ids(&second[2..]), [Some(11)], "{encoder}");
-            assert!(!black(&first[0]));
+            assert_placeholders_are_black(cpu_sink(&small("21210003"), codec));
         }
+    }
+
+    fn assert_placeholders_are_black(mut sink: LibavSink) {
+        let dir = TempDir::new().unwrap();
+        let lane = sink.lane().clone();
+        let codec = sink.codec();
+        let encoder = sink.encoder_name().to_owned();
+        let (base0, base1) = (dir.path().join("trial_0"), dir.path().join("trial_1"));
+        let seg0 = SegmentRef { tag: SegTag(0), base_filename: &base0 };
+        let seg1 = SegmentRef { tag: SegTag(1), base_filename: &base1 };
+        sink.begin_trial().unwrap();
+        push_ids(&mut sink, dir.path(), 0, 0..3);
+        sink.push_placeholders(seg0, 4).unwrap();
+        sink.push_placeholders(seg0, 0).unwrap();
+        push_ids(&mut sink, dir.path(), 0, 7..9);
+        // The lane splits a run at a rollover: the rest opens the next file.
+        sink.push_placeholders(seg1, 2).unwrap();
+        push_ids(&mut sink, dir.path(), 1, 11..12);
+        let summary = sink.end_trial(TrialEnd::Eos).unwrap();
+        assert_eq!((summary.frames_pushed, summary.frames_written), (12, 12), "{encoder}");
+        assert_eq!(summary.files.len(), 2);
+
+        let contract = |frames| Contract { spec: &lane, codec, encoder: &encoder, frames };
+        assert_contract(&summary.files[0], &contract(9));
+        assert_contract(&summary.files[1], &contract(3));
+        let first = decode_luma(&summary.files[0], W as usize, H as usize);
+        let second = decode_luma(&summary.files[1], W as usize, H as usize);
+        // Plan §6.5: placeholders decode with max pixel <= 3.
+        let black = |luma: &Vec<u8>| luma.iter().all(|&y| y <= crate::csc::BLACK_Y + 3);
+        // Real frames carry (serial, frame id); placeholders carry no code.
+        let ids = |frames: &[Vec<u8>]| {
+            frames.iter().map(|l| read_code(l, W as usize).map(|(_, id)| id)).collect::<Vec<_>>()
+        };
+        assert_eq!(ids(&first[..3]), [Some(0), Some(1), Some(2)], "{encoder}");
+        assert!(first[3..7].iter().all(black), "{encoder}: placeholders decode black");
+        assert_eq!(ids(&first[3..7]), [None; 4]);
+        assert_eq!(ids(&first[7..]), [Some(7), Some(8)], "{encoder}");
+        assert!(second[..2].iter().all(black), "{encoder}: placeholders decode black");
+        assert_eq!(ids(&second[2..]), [Some(11)], "{encoder}");
+        assert!(!black(&first[0]));
     }
 
     /// The frame-count model at its edges (plan §6.5): no frame, no file; one
@@ -2578,6 +2670,71 @@ mod libav_tests {
         assert!(pool.acquire(gpus[0]).is_err(), "budget 2 is used up");
         drop((sink, second));
         assert_eq!(pool.held(), 0);
+    }
+
+    /// The default VAAPI settings, or `None` (with a note) on a host whose
+    /// GPU or FFmpeg cannot encode `codec`. `MCT_REQUIRE_VAAPI=1` makes that a
+    /// failure.
+    fn vaapi_settings(codec: Codec) -> Option<VaapiSettings> {
+        let settings = VaapiSettings::default();
+        match super::probe_vaapi(codec, &settings) {
+            Ok(()) => Some(settings),
+            Err(reason) => {
+                assert!(
+                    std::env::var_os("MCT_REQUIRE_VAAPI").is_none(),
+                    "MCT_REQUIRE_VAAPI is set but VAAPI is unavailable: {reason}"
+                );
+                println!("VAAPI test not run: {reason}");
+                None
+            }
+        }
+    }
+
+    /// VAAPI lanes opened through the factory: the stream contract and every
+    /// frame in its own segment file, over rollovers and several trials.
+    #[test]
+    fn vaapi_rollover_meets_the_contract() {
+        for (codec, encoder) in [(Codec::H265, "hevc_vaapi"), (Codec::H264, "h264_vaapi")] {
+            let Some(vaapi) = vaapi_settings(codec) else { continue };
+            let lane = small("21210021");
+            let config = LibavSinkConfig { setting: EncoderSetting::Vaapi, vaapi, ..LibavSinkConfig::default() };
+            let factory = LibavSinkFactory::new(config, SessionPool::new(0));
+            let assignment = LaneAssignment { serial: lane.serial.clone(), encoder: LaneEncoder::Vaapi, codec };
+            let mut sink = factory.open_lane(&lane, &assignment).expect("the VAAPI encoder opens");
+            for (segment_len, total, expected) in
+                [(2u16, 7u16, vec![2usize, 2, 2, 1]), (40, 100, vec![40, 40, 20])]
+            {
+                let dir = TempDir::new().unwrap();
+                let summary = record_rollover(sink.as_mut(), dir.path(), segment_len, total);
+                assert_eq!(summary.frames_written, u64::from(total));
+                let mut ids = Vec::new();
+                for (path, frames) in summary.files.iter().zip(&expected) {
+                    assert_contract(path, &Contract { spec: &lane, codec, encoder, frames: *frames });
+                    ids.extend(decode_ids(path, &lane));
+                }
+                assert_eq!(ids, (0..total).collect::<Vec<u16>>(), "{encoder}, segment length {segment_len}");
+            }
+        }
+    }
+
+    #[test]
+    fn vaapi_placeholders_are_black_frames() {
+        for codec in [Codec::H265, Codec::H264] {
+            let Some(vaapi) = vaapi_settings(codec) else { continue };
+            let plan = crate::vaapi::vaapi_encoder_plan(codec, &vaapi).unwrap();
+            let hw = Some(HwInput::Vaapi(&vaapi.device));
+            let faults = Arc::new(NoFaults);
+            let sink = LibavSink::open_with_hw(&small("21210022"), codec, plan, None, None, faults, hw);
+            assert_placeholders_are_black(sink.expect("the VAAPI encoder opens"));
+        }
+    }
+
+    #[test]
+    fn vaapi_without_a_device_is_an_error() {
+        let vaapi = VaapiSettings { device: "/dev/dri/none".to_owned(), ..VaapiSettings::default() };
+        let error = super::probe_vaapi(Codec::H265, &vaapi).unwrap_err();
+        assert!(error.contains("/dev/dri/none"), "{error}");
+        assert!(super::probe_vaapi(Codec::Mp4v, &vaapi).unwrap_err().contains("no VAAPI encoder"));
     }
 
     /// One trial of 60 frame slots: frames 0..20 and 23..40 in segment 0 with

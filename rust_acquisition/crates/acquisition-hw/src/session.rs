@@ -106,6 +106,7 @@ pub fn null_host() -> Host {
         encoder: EncoderSetting::Cpu,
         codec: Codec::H265,
         nvenc: None,
+        vaapi_fps: None,
         cpu: CpuCapacity { h265: 1.0e9, h264: 1.0e9, mp4v: 1.0e9 },
         headroom: 1.0,
     }

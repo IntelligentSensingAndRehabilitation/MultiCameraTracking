@@ -238,7 +238,7 @@ type MkvEncoder = (Arc<dyn SinkFactory>, EncoderHost, Option<SessionsHeld>);
 fn mkv_encoder(cli: &Cli) -> Result<MkvEncoder, String> {
     use encoder::capacity::{resolve_host, EncoderConfig, PROVISIONAL_NVENC_SESSION_BUDGET};
     use encoder::gpu::NvencProbe;
-    use encoder::mkv_nvenc::{probe_session, LibavSinkConfig, LibavSinkFactory};
+    use encoder::mkv_nvenc::{probe_session, probe_vaapi, LibavSinkConfig, LibavSinkFactory};
     use encoder::session_pool::SessionPool;
     use encoder::sink::EncoderSetting;
 
@@ -250,7 +250,7 @@ fn mkv_encoder(cli: &Cli) -> Result<MkvEncoder, String> {
         nvenc_session_budget: budget,
         ..EncoderConfig::provisional_dev_host()
     };
-    let probe = if setting == EncoderSetting::Cpu || !cli.codec.nvenc_capable() {
+    let probe = if matches!(setting, EncoderSetting::Cpu | EncoderSetting::Vaapi) || !cli.codec.nvenc_capable() {
         NvencProbe::NotProbed
     } else {
         let mut reasons = Vec::new();
@@ -270,6 +270,16 @@ fn mkv_encoder(cli: &Cli) -> Result<MkvEncoder, String> {
         }
     };
     let host = resolve_host(&config, &probe).map_err(|e| e.to_string())?;
+    let mut vaapi = encoder::vaapi::VaapiSettings::default();
+    if let Some(device) = &cli.vaapi_device {
+        vaapi.device = device.clone();
+    }
+    if let Some(qp) = cli.vaapi_qp {
+        vaapi.qp = qp;
+    }
+    if setting == EncoderSetting::Vaapi {
+        probe_vaapi(cli.codec, &vaapi).map_err(|e| format!("encoder=vaapi but VAAPI is unavailable: {e}"))?;
+    }
     let pool = SessionPool::new(budget);
     let mut nvenc = encoder::mkv_nvenc::NvencSettings { preset: cli.nvenc_preset.clone(), ..Default::default() };
     if let Some(bytes) = cli.nvenc_upload_chunk {
@@ -298,7 +308,7 @@ fn mkv_encoder(cli: &Cli) -> Result<MkvEncoder, String> {
     if let Some(q) = cli.mpeg4_qscale {
         cpu.mpeg4_qscale = q;
     }
-    let sinks = LibavSinkFactory::new(LibavSinkConfig { setting, nvenc, cpu }, pool.clone());
+    let sinks = LibavSinkFactory::new(LibavSinkConfig { setting, nvenc, cpu, vaapi }, pool.clone());
     let held: SessionsHeld = Arc::new(move || pool.held());
     Ok((Arc::new(sinks), host, Some(held)))
 }

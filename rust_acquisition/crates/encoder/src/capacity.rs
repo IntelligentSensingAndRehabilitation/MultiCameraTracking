@@ -47,6 +47,7 @@ use std::fmt;
 
 use crate::gpu::NvencProbe;
 use crate::sink::{Codec, EncoderSetting};
+use crate::vaapi::vaapi_encoder_name;
 
 /// The resolution all capacities are expressed in (BFS-PGE-31S4C-C).
 pub const REFERENCE_PIXELS: f64 = 2048.0 * 1536.0;
@@ -131,6 +132,9 @@ pub struct Host {
     /// build without it).
     pub nvenc: Option<NvencCapacity>,
     pub cpu: CpuCapacity,
+    /// Aggregate 2048×1536-equivalent fps of the VAAPI GPU; `Some` only with
+    /// `encoder: vaapi`.
+    pub vaapi_fps: Option<f64>,
     /// `encoder.headroom`, default [`DEFAULT_HEADROOM`].
     pub headroom: f64,
 }
@@ -142,6 +146,8 @@ pub enum LaneEncoder {
     Nvenc { gpu: u32 },
     /// The CPU encoder of the selected codec.
     Cpu,
+    /// The host's VAAPI GPU.
+    Vaapi,
 }
 
 /// The encoder chosen for one camera.
@@ -174,6 +180,8 @@ pub enum CapacityError {
     Exceeded { message: String },
     /// `encoder: nvenc` on a host without usable NVENC, or with `codec: mp4v`.
     NvencUnavailable { reason: String },
+    /// `encoder: vaapi` that this host or codec cannot serve.
+    VaapiUnavailable { reason: String },
 }
 
 impl fmt::Display for CapacityError {
@@ -182,6 +190,9 @@ impl fmt::Display for CapacityError {
             Self::Exceeded { message } => f.write_str(message),
             Self::NvencUnavailable { reason } => {
                 write!(f, "encoder=nvenc but NVENC is unavailable: {reason}")
+            }
+            Self::VaapiUnavailable { reason } => {
+                write!(f, "encoder=vaapi but VAAPI is unavailable: {reason}")
             }
         }
     }
@@ -200,6 +211,11 @@ pub const PROVISIONAL_NVENC_FPS_PER_GPU: f64 = 250.0;
 /// the host: the consumer-driver cap of 8 with one session left for other
 /// users of the node. **Provisional.**
 pub const PROVISIONAL_NVENC_SESSION_BUDGET: u32 = 7;
+
+/// 2048x1536-equivalent fps the Arrow Lake iGPU of a Core Ultra 9 285 sustains
+/// over 8 or 12 lanes, H.265 and H.264 alike: measured 803-807 through the lane
+/// sinks (jc-tower04, 2026-12-12, iHD 25.2.4, FFmpeg 7.1.6, qp 23).
+pub const MEASURED_VAAPI_FPS: f64 = 800.0;
 
 /// Relative tolerance of the capacity comparison, so that binary rounding of
 /// `headroom * demand` never decides a case that is equal on paper.
@@ -223,6 +239,8 @@ pub struct EncoderConfig {
     pub nvenc_fps_per_gpu: f64,
     /// Aggregate sustained CPU encode rate per codec.
     pub cpu_capacity_fps: CpuCapacity,
+    /// 2048x1536-equivalent fps the VAAPI GPU sustains over all its lanes.
+    pub vaapi_fps: f64,
     /// Safety margin between demand and capacity, at least 1.
     pub headroom: f64,
 }
@@ -240,6 +258,7 @@ impl EncoderConfig {
             nvenc_session_budget: PROVISIONAL_NVENC_SESSION_BUDGET,
             nvenc_fps_per_gpu: PROVISIONAL_NVENC_FPS_PER_GPU,
             cpu_capacity_fps: CpuCapacity { h265: 238.0, h264: 472.0, mp4v: 1014.0 },
+            vaapi_fps: MEASURED_VAAPI_FPS,
             headroom: DEFAULT_HEADROOM,
         }
     }
@@ -252,6 +271,7 @@ impl EncoderConfig {
             ("encoder.cpu_capacity_fps.h265", self.cpu_capacity_fps.h265),
             ("encoder.cpu_capacity_fps.h264", self.cpu_capacity_fps.h264),
             ("encoder.cpu_capacity_fps.mp4v", self.cpu_capacity_fps.mp4v),
+            ("encoder.vaapi_fps", self.vaapi_fps),
         ];
         for (key, value) in capacities {
             if !value.is_finite() || value < 0.0 {
@@ -306,6 +326,7 @@ pub fn resolve_host(config: &EncoderConfig, probe: &NvencProbe) -> Result<Host, 
         codec: config.codec,
         nvenc,
         cpu: config.cpu_capacity_fps,
+        vaapi_fps: (config.encoder == EncoderSetting::Vaapi).then_some(config.vaapi_fps),
         headroom: config.headroom,
     };
     let nvenc_capacity = |gpus: &[u32]| NvencCapacity {
@@ -316,6 +337,11 @@ pub fn resolve_host(config: &EncoderConfig, probe: &NvencProbe) -> Result<Host, 
     };
     match config.encoder {
         EncoderSetting::Cpu => Ok(base(None)),
+        // Probed by the caller, which knows the render node (`probe_vaapi`).
+        EncoderSetting::Vaapi => match vaapi_encoder_name(config.codec) {
+            Some(_) => Ok(base(None)),
+            None => Err(vaapi_codec_error(config.codec)),
+        },
         EncoderSetting::Nvenc => {
             if !config.codec.nvenc_capable() {
                 return unavailable(format!(
@@ -356,6 +382,10 @@ pub fn resolve_host(config: &EncoderConfig, probe: &NvencProbe) -> Result<Host, 
     }
 }
 
+fn vaapi_codec_error(codec: Codec) -> CapacityError {
+    CapacityError::VaapiUnavailable { reason: format!("codec {} has no VAAPI encoder", codec.as_str()) }
+}
+
 /// NVENC sessions the process may still open: the budget minus the sessions
 /// lost to an earlier failure; 0 without NVENC.
 fn usable_sessions(host: &Host) -> u32 {
@@ -394,8 +424,11 @@ pub fn check(rig: &Rig, host: &Host) -> Result<Assignment, CapacityError> {
 fn assign(rig: &Rig, host: &Host) -> Result<Assignment, CapacityError> {
     let mut serials: Vec<&str> = rig.cameras.iter().map(|c| c.serial.as_str()).collect();
     serials.sort_unstable();
+    if host.encoder == EncoderSetting::Vaapi && vaapi_encoder_name(host.codec).is_none() {
+        return Err(vaapi_codec_error(host.codec));
+    }
     let nvenc_lanes = match host.encoder {
-        EncoderSetting::Cpu => 0,
+        EncoderSetting::Cpu | EncoderSetting::Vaapi => 0,
         EncoderSetting::Auto if !host.codec.nvenc_capable() => 0,
         EncoderSetting::Auto => serials.len().min(usable_sessions(host) as usize),
         EncoderSetting::Nvenc => {
@@ -414,6 +447,8 @@ fn assign(rig: &Rig, host: &Host) -> Result<Assignment, CapacityError> {
             serial: serial.to_owned(),
             encoder: if index < nvenc_lanes {
                 LaneEncoder::Nvenc { gpu: gpus[index % gpus.len()] }
+            } else if host.encoder == EncoderSetting::Vaapi {
+                LaneEncoder::Vaapi
             } else {
                 LaneEncoder::Cpu
             },
@@ -442,6 +477,7 @@ fn within_capacity(rig: &Rig, host: &Host, assignment: &Assignment) -> bool {
     let mut per_gpu: BTreeMap<u32, f64> = BTreeMap::new();
     let mut cpu_demand = 0.0;
     let mut cpu_lanes = 0usize;
+    let mut vaapi_demand = 0.0;
     let mut nvenc_lanes = 0usize;
     for camera in &rig.cameras {
         match assignment.lane(&camera.serial).map(|l| l.encoder) {
@@ -449,6 +485,7 @@ fn within_capacity(rig: &Rig, host: &Host, assignment: &Assignment) -> bool {
                 *per_gpu.entry(gpu).or_insert(0.0) += camera.demand_fps();
                 nvenc_lanes += 1;
             }
+            Some(LaneEncoder::Vaapi) => vaapi_demand += camera.demand_fps(),
             Some(LaneEncoder::Cpu) | None => {
                 cpu_demand += camera.demand_fps();
                 cpu_lanes += 1;
@@ -466,16 +503,27 @@ fn within_capacity(rig: &Rig, host: &Host, assignment: &Assignment) -> bool {
     let gpus_ok = per_gpu.iter().all(|(gpu, demand)| usable_gpu(gpu) && fits(*demand, fps_per_gpu));
     let cpu_ok = match host.encoder {
         // No silent spill to the CPU.
-        EncoderSetting::Nvenc => cpu_lanes == 0,
+        EncoderSetting::Nvenc | EncoderSetting::Vaapi => cpu_lanes == 0,
         EncoderSetting::Auto | EncoderSetting::Cpu => {
             fits(cpu_demand, host.cpu.for_codec(host.codec))
         }
     };
-    sessions_ok && gpus_ok && cpu_ok
+    let vaapi_ok = fits(vaapi_demand, host.vaapi_fps.unwrap_or(0.0));
+    sessions_ok && gpus_ok && cpu_ok && vaapi_ok
 }
 
 /// The operator-facing refusal text (plan §6.4).
 fn exceeded_message(rig: &Rig, host: &Host) -> String {
+    if host.encoder == EncoderSetting::Vaapi {
+        return format!(
+            "Encoder capacity exceeded: {} cameras need {:.0} fps of 2048x1536-equivalent encoding at \
+             {}x headroom; this host's VAAPI GPU provides {:.0}. Use fewer cameras.",
+            rig.cameras.len(),
+            rig.demand_fps(),
+            host.headroom,
+            host.vaapi_fps.unwrap_or(0.0)
+        );
+    }
     let sessions = usable_sessions(host);
     let nvenc_fps = host
         .nvenc
@@ -538,6 +586,7 @@ mod tests {
             encoder: EncoderSetting::Auto,
             codec,
             nvenc: None,
+            vaapi_fps: None,
             cpu: CpuCapacity { h265, h264: 472.0, mp4v: 1014.0 },
             headroom: DEFAULT_HEADROOM,
         }
@@ -553,6 +602,7 @@ mod tests {
                 leaked_sessions: 0,
                 fps_per_gpu: 250.0,
             }),
+            vaapi_fps: None,
             cpu: CpuCapacity { h265: 250.0, h264: 472.0, mp4v: 1014.0 },
             headroom: DEFAULT_HEADROOM,
         }
@@ -692,6 +742,30 @@ mod tests {
         assert!(message.contains("250 (NVENC, 7 sessions)"), "{message}");
         let a = check(&rig(6), &nvenc_host(EncoderSetting::Auto, 7, &[1])).unwrap();
         assert!(a.lanes.iter().all(|l| l.encoder == g(1)));
+    }
+
+    #[test]
+    fn vaapi_takes_every_lane_or_refuses() {
+        let config = EncoderConfig {
+            encoder: EncoderSetting::Vaapi,
+            vaapi_fps: 500.0,
+            ..EncoderConfig::provisional_dev_host()
+        };
+        let host = resolve_host(&config, &NvencProbe::NotProbed).unwrap();
+        let a = check(&rig(12), &host).expect("12 cameras need 468 of 500 fps");
+        assert!(a.lanes.iter().all(|l| l.encoder == LaneEncoder::Vaapi));
+        let message = refusal(check(&rig(13), &host));
+        assert!(message.contains("VAAPI GPU provides 500"), "{message}");
+        // A lane that is not on the GPU is refused: no spill to the CPU.
+        let mut spilled = a.clone();
+        spilled.lanes[0].encoder = LaneEncoder::Cpu;
+        assert!(verify(&rig(12), &host, &spilled).is_err());
+        // MPEG-4 Part 2 has no VAAPI encoder; other settings never use VAAPI.
+        let mp4v = EncoderConfig { codec: Codec::Mp4v, ..config.clone() };
+        let error = resolve_host(&mp4v, &NvencProbe::NotProbed).unwrap_err();
+        assert!(error.to_string().starts_with("encoder=vaapi but VAAPI is unavailable: "), "{error}");
+        let auto = EncoderConfig { encoder: EncoderSetting::Auto, ..config };
+        assert_eq!(resolve_host(&auto, &NvencProbe::NotProbed).unwrap().vaapi_fps, None);
     }
 
     #[test]

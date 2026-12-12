@@ -946,7 +946,9 @@ impl HostConfig {
                 let name = text(key, value, ENCODERS)?;
                 // Round 3 of the plan spelled the CPU backend `x265`.
                 let canonical = if name == "x265" { "cpu" } else { name };
-                self.encoder = EncoderSetting::parse(canonical).ok_or_else(|| {
+                // VAAPI is an `rs_engine` option; the server has no setting for it yet.
+                let setting = EncoderSetting::parse(canonical).filter(|s| *s != EncoderSetting::Vaapi);
+                self.encoder = setting.ok_or_else(|| {
                     invalid(key, format!("must be one of {ENCODERS}, not `{name}`"))
                 })?;
                 "encoder"
@@ -1127,6 +1129,7 @@ impl HostConfig {
             encoder: self.encoder,
             codec: self.codec,
             nvenc,
+            vaapi_fps: None,
             cpu: CpuCapacity {
                 h265: self.cpu_capacity_fps.h265.unwrap_or(0.0),
                 h264: self.cpu_capacity_fps.h264.unwrap_or(0.0),

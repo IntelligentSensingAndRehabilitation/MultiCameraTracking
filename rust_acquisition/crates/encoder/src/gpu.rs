@@ -127,7 +127,7 @@ pub fn probe(setting: EncoderSetting, codec: Codec) -> NvencProbe {
 
 /// [`probe`] against any backend.
 pub fn probe_with(setting: EncoderSetting, codec: Codec, backend: &dyn ProbeBackend) -> NvencProbe {
-    if setting == EncoderSetting::Cpu || !codec.nvenc_capable() {
+    if matches!(setting, EncoderSetting::Cpu | EncoderSetting::Vaapi) || !codec.nvenc_capable() {
         return NvencProbe::NotProbed;
     }
     if let Err(reason) = backend.load_library() {

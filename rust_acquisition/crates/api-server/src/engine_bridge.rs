@@ -1049,6 +1049,7 @@ mod tests {
             encoder: EncoderSetting::Cpu,
             codec: Codec::H265,
             nvenc: None,
+            vaapi_fps: None,
             cpu: CpuCapacity {
                 h265: 10_000.0,
                 h264: 10_000.0,

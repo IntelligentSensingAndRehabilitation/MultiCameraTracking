@@ -47,6 +47,7 @@ pub mod preview_h264;
 pub mod segment;
 pub mod session_pool;
 pub mod sri;
+pub mod vaapi;
 pub mod x265_cpu;
 
 pub use capacity::{Assignment, CapacityError, LaneAssignment, LaneEncoder};
@@ -62,12 +63,13 @@ pub const HAS_FFMPEG: bool = cfg!(feature = "ffmpeg-nvenc");
 #[cfg(all(test, feature = "ffmpeg-nvenc"))]
 mod ffmpeg_link_tests {
     /// WP00 acceptance: the pinned `ffmpeg-next` builds and links against the
-    /// system FFmpeg 4.4.2 (libavcodec 58.134.100). No encoder is opened.
+    /// system FFmpeg 4.4.2 (libavcodec 58.134.100), or FFmpeg 7.1 (libavcodec
+    /// 61) on an Intel VAAPI host. No encoder is opened.
     #[test]
-    fn links_against_system_ffmpeg_4_4() {
+    fn links_against_a_supported_ffmpeg() {
         ffmpeg_next::init().expect("ffmpeg init");
         let v = ffmpeg_next::codec::version();
-        assert_eq!(v >> 16, 58, "libavcodec major, got {v:#x}");
+        assert!(matches!(v >> 16, 58 | 61), "libavcodec major, got {v:#x}");
         assert!(ffmpeg_next::encoder::find_by_name("libx265").is_some(), "libx265 encoder");
     }
 }

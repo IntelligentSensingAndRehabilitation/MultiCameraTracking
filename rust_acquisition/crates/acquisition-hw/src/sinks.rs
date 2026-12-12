@@ -207,6 +207,7 @@ impl SinkFactory for RunSinks {
             assigned_encoder: match assignment.encoder {
                 LaneEncoder::Nvenc { gpu } => format!("nvenc:{gpu}"),
                 LaneEncoder::Cpu => "cpu".to_owned(),
+                LaneEncoder::Vaapi => "vaapi".to_owned(),
             },
             codec: assignment.codec.as_str().to_owned(),
             fps: spec.fps,

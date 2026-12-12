@@ -124,7 +124,25 @@ impl IoState {
     }
 }
 
-unsafe extern "C" fn write_cb(opaque: *mut c_void, buf: *mut u8, size: libc::c_int) -> libc::c_int {
+/// The buffer pointer of the avio write callback: `*mut u8` up to FFmpeg 6,
+/// `*const u8` since FFmpeg 7.
+trait WriteBuf {
+    fn into_const(self) -> *const u8;
+}
+
+impl WriteBuf for *mut u8 {
+    fn into_const(self) -> *const u8 {
+        self
+    }
+}
+
+impl WriteBuf for *const u8 {
+    fn into_const(self) -> *const u8 {
+        self
+    }
+}
+
+unsafe extern "C" fn write_cb<B: WriteBuf>(opaque: *mut c_void, buf: B, size: libc::c_int) -> libc::c_int {
     // SAFETY: `opaque` is the `IoState` the muxer owns, and libavformat only
     // calls back from inside a muxer method, which holds `&mut MkvMuxer`.
     let state = unsafe { &mut *opaque.cast::<IoState>() };
@@ -133,7 +151,7 @@ unsafe extern "C" fn write_cb(opaque: *mut c_void, buf: *mut u8, size: libc::c_i
     }
     let len = usize::try_from(size).unwrap_or(0);
     // SAFETY: libavformat passes `size` readable bytes at `buf`.
-    let data = unsafe { std::slice::from_raw_parts(buf.cast_const(), len) };
+    let data = unsafe { std::slice::from_raw_parts(buf.into_const(), len) };
     match state.out.write_all(data) {
         Ok(()) => {
             state.capture(data);

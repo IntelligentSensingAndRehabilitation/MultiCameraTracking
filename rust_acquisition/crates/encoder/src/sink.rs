@@ -45,6 +45,8 @@ pub enum EncoderSetting {
     Nvenc,
     /// CPU encoders only; no probe.
     Cpu,
+    /// VAAPI (Intel GPU) is required; never chosen by `Auto`, no spill.
+    Vaapi,
 }
 
 impl EncoderSetting {
@@ -54,12 +56,13 @@ impl EncoderSetting {
             Self::Auto => "auto",
             Self::Nvenc => "nvenc",
             Self::Cpu => "cpu",
+            Self::Vaapi => "vaapi",
         }
     }
 
     /// Parse the config spelling (exact, lower case).
     pub fn parse(text: &str) -> Option<Self> {
-        [Self::Auto, Self::Nvenc, Self::Cpu].into_iter().find(|s| s.as_str() == text)
+        [Self::Auto, Self::Nvenc, Self::Cpu, Self::Vaapi].into_iter().find(|s| s.as_str() == text)
     }
 }
 
@@ -341,7 +344,7 @@ mod tests {
 
     #[test]
     fn settings_parse_their_config_spelling() {
-        for s in [EncoderSetting::Auto, EncoderSetting::Nvenc, EncoderSetting::Cpu] {
+        for s in [EncoderSetting::Auto, EncoderSetting::Nvenc, EncoderSetting::Cpu, EncoderSetting::Vaapi] {
             assert_eq!(EncoderSetting::parse(s.as_str()), Some(s));
         }
         // Round 4 renamed `x265` to `cpu`; the old spelling is not accepted.

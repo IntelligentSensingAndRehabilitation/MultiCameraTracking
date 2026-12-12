@@ -968,7 +968,8 @@ fn demand_fps(settings: &AcquisitionSettings) -> f64 {
 /// An extra sentence for a refusal on a host whose CPU capacity was never
 /// measured: without it the plan's message reads as if the rig were too big.
 fn unmeasured_hint(host: &Host) -> Option<String> {
-    let unmeasured = host.encoder != EncoderSetting::Nvenc && host.cpu.for_codec(host.codec) <= 0.0;
+    let on_cpu = matches!(host.encoder, EncoderSetting::Auto | EncoderSetting::Cpu);
+    let unmeasured = on_cpu && host.cpu.for_codec(host.codec) <= 0.0;
     unmeasured.then(|| {
         format!(
             "This host has no measured CPU encode capacity for codec {codec}: set \
@@ -1179,7 +1180,7 @@ pub fn configure_cameras<S: SpinApi>(
             release_cameras(&mut rig.cams);
             let hint = match &error {
                 CapacityError::Exceeded { .. } => unmeasured_hint(ctx.encoder_host),
-                CapacityError::NvencUnavailable { .. } => None,
+                CapacityError::NvencUnavailable { .. } | CapacityError::VaapiUnavailable { .. } => None,
             };
             return Err(ConfigureError::Capacity { error, hint });
         }
@@ -1375,6 +1376,7 @@ mod tests {
             encoder: EncoderSetting::Cpu,
             codec: Codec::H265,
             nvenc: None,
+            vaapi_fps: None,
             cpu: CpuCapacity { h265: 10_000.0, h264: 10_000.0, mp4v: 10_000.0 },
             headroom: 1.3,
         }

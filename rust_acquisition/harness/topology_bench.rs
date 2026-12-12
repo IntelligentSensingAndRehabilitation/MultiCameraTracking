@@ -100,7 +100,7 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Barrier};
+use std::sync::{Arc, Barrier, OnceLock};
 use std::time::{Duration, Instant, SystemTime};
 
 use acquisition_core::buffers::ProcMemory;
@@ -126,6 +126,7 @@ use encoder::sink::{
     Codec, EncoderSetting, EncoderSink, LaneSpec, LaneSummary, RawFrame, RawPixelFormat, SegTag,
     SegmentRef, SinkError, SinkFactory, TrialEnd,
 };
+use encoder::vaapi::{vaapi_encoder_name, VaapiSettings};
 use encoder::x265_cpu::CpuEncoderSettings;
 use parking_lot::Mutex;
 use serde_json::{json, Value};
@@ -138,6 +139,26 @@ const BLOCK: usize = pixel_code::BLOCK;
 const BLACK_MAX: u8 = 20;
 
 type Res<T> = Result<T, String>;
+
+/// Set by `--vaapi-qp`: every lane uses the VAAPI GPU instead of the CPU
+/// encoder.
+static VAAPI: OnceLock<VaapiSettings> = OnceLock::new();
+
+/// The libavcodec encoder of every lane, for the reports.
+fn encoder_name(codec: Codec) -> &'static str {
+    VAAPI
+        .get()
+        .and_then(|_| vaapi_encoder_name(codec))
+        .unwrap_or(capacity::cpu_encoder_name(codec))
+}
+
+/// The encoder backend of every lane.
+fn backend() -> (EncoderSetting, LaneEncoder) {
+    match VAAPI.get() {
+        Some(_) => (EncoderSetting::Vaapi, LaneEncoder::Vaapi),
+        None => (EncoderSetting::Cpu, LaneEncoder::Cpu),
+    }
+}
 
 // ---------------------------------------------------------------------------
 // Arguments
@@ -227,7 +248,7 @@ fn settings_json(s: &CpuEncoderSettings) -> Value {
     json!({
         "x265_preset": s.x265_preset, "x265_crf": s.x265_crf, "x265_params": s.x265_params,
         "x264_preset": s.x264_preset, "x264_crf": s.x264_crf, "mpeg4_qscale": s.mpeg4_qscale,
-        "worker_nice": s.worker_nice,
+        "worker_nice": s.worker_nice, "vaapi_qp": VAAPI.get().map(|v| v.qp),
     })
 }
 
@@ -793,18 +814,19 @@ impl SinkFactory for MeterSinks {
 fn libav_factory(settings: &CpuEncoderSettings) -> LibavSinkFactory {
     LibavSinkFactory::new(
         LibavSinkConfig {
-            setting: EncoderSetting::Cpu,
+            setting: backend().0,
             cpu: settings.clone(),
+            vaapi: VAAPI.get().cloned().unwrap_or_default(),
             ..LibavSinkConfig::default()
         },
         SessionPool::new(0),
     )
 }
 
-fn cpu_assignment(serial: &str, codec: Codec) -> LaneAssignment {
+fn lane_assignment(serial: &str, codec: Codec) -> LaneAssignment {
     LaneAssignment {
         serial: serial.to_owned(),
-        encoder: LaneEncoder::Cpu,
+        encoder: backend().1,
         codec,
     }
 }
@@ -858,10 +880,11 @@ fn serial_of(index: usize) -> String {
 // ---------------------------------------------------------------------------
 
 /// The per-host encoder policy this bench checks rigs against: the committed
-/// development-host figures, CPU encoders only, with optional overrides.
+/// development-host figures, CPU encoders (or VAAPI) only, with optional
+/// overrides.
 fn encoder_host(args: &Args, codec: Codec) -> Res<Host> {
     let mut config = EncoderConfig {
-        encoder: EncoderSetting::Cpu,
+        encoder: backend().0,
         codec,
         ..EncoderConfig::provisional_dev_host()
     };
@@ -932,7 +955,7 @@ fn capacity_run(
             fps: DEFAULT_FRAME_RATE,
         };
         let sink = factory
-            .open_lane(&spec, &cpu_assignment(&spec.serial, codec))
+            .open_lane(&spec, &lane_assignment(&spec.serial, codec))
             .map_err(|e| e.to_string())?;
         sinks.push(sink);
     }
@@ -1791,7 +1814,7 @@ fn cmd_soak(args: &Args) -> Res<bool> {
     println!(
         "codec {}: capacity {} fps at headroom {}: the check accepts up to {accepted} cameras; running {cameras}",
         codec.as_str(),
-        host.cpu.for_codec(codec),
+        host.vaapi_fps.unwrap_or(host.cpu.for_codec(codec)),
         host.headroom
     );
     if cameras == 0 {
@@ -2296,7 +2319,7 @@ fn cmd_soak(args: &Args) -> Res<bool> {
         "tool": "topology_bench soak (S12)", "generated": utc_now(), "host": host_info(),
         "scope": "first pass (plan 14.3): no receive stand-ins, no cpusets, no SRI, no preview client; CPU encoders",
         "content": {"bank": bank.provenance().to_string(), "bank_sha256": bank.sha256(), "provisional": bank.provenance().is_provisional()},
-        "codec": codec.as_str(), "encoder": capacity::cpu_encoder_name(codec), "settings": settings_json(&settings),
+        "codec": codec.as_str(), "encoder": encoder_name(codec), "settings": settings_json(&settings),
         "cameras": cameras, "width": width, "height": height, "camera_fps": fps, "yaml_frame_rate": yaml_fps,
         "segment_len": segment_len, "buffer_mode": "production",
         "production_guard": guard.describe(),
@@ -2312,7 +2335,7 @@ fn cmd_soak(args: &Args) -> Res<bool> {
             "process_cores": round(run.self_cores), "foreign_cores": round(run.foreign_cores),
         })),
         "capacity_check": {
-            "configured_capacity_fps": host.cpu.for_codec(codec), "headroom": host.headroom,
+            "configured_capacity_fps": host.vaapi_fps.unwrap_or(host.cpu.for_codec(codec)), "headroom": host.headroom,
             "accepts_up_to_cameras": accepted, "refusal_for_one_more": refusal_above,
         },
         "duration": {"planned_s": minutes * 60.0, "recorded_s": round(recorded_s), "abort_reason": abort_reason,
@@ -2483,7 +2506,7 @@ fn cmd_encode(args: &Args) -> Res<bool> {
         fps,
     };
     let mut sink = libav_factory(&settings)
-        .open_lane(&spec, &cpu_assignment(&serial, codec))
+        .open_lane(&spec, &lane_assignment(&serial, codec))
         .map_err(|e| e.to_string())?;
     let begun = Instant::now();
     sink.begin_trial().map_err(|e| e.to_string())?;
@@ -2550,7 +2573,7 @@ fn cmd_encode(args: &Args) -> Res<bool> {
         json!({
             "files": done.files, "frames_pushed": done.frames_pushed, "frames_written": done.frames_written,
             "bytes": bytes, "seconds": round(seconds), "codec": codec.as_str(),
-            "encoder": capacity::cpu_encoder_name(codec), "settings": settings_json(&settings),
+            "encoder": encoder_name(codec), "settings": settings_json(&settings),
         })
     );
     Ok(done.frames_written == pushed)
@@ -2625,6 +2648,7 @@ Production guard (capacity and soak): --yield-iface enp6s0|none  --yield-mbps 20
   once when a stream starts: a full-CPU benchmark must not run next to a live acquisition.
 
 Quality options everywhere: --x265-preset --x265-crf --x265-params --x264-preset --x264-crf --mpeg4-q
+  --vaapi-qp N   every lane on the VAAPI GPU at this quantiser (h265, h264) instead of the CPU encoders
 Exit status: 0 pass, 1 fail or refused, 2 usage error, 3 yielded to a live acquisition.";
 
 fn main() -> ExitCode {
@@ -2648,6 +2672,19 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
+    if args.get("vaapi-qp").is_some() {
+        let vaapi = args.num("vaapi-qp", 0).and_then(|qp| {
+            let vaapi = VaapiSettings { qp, ..VaapiSettings::default() };
+            vaapi.validate().map(|()| vaapi)
+        });
+        match vaapi {
+            Ok(vaapi) => VAAPI.set(vaapi).expect("set once"),
+            Err(error) => {
+                eprintln!("topology_bench: --vaapi-qp: {error}");
+                return ExitCode::from(2);
+            }
+        }
+    }
     let result = match command {
         "capacity" => cmd_capacity(&args),
         "soak" => cmd_soak(&args),

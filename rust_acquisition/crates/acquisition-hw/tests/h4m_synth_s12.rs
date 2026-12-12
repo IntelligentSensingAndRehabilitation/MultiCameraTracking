@@ -22,7 +22,8 @@
 //!
 //! Environment: `MCT_H4M_REAL` (stand-in cameras, default 4), `MCT_H4M_SYNTH`
 //! (SynthSpin lanes, default 8), `MCT_H4M_FRAMES` (default 1000),
-//! `MCT_H4M_CODEC` (default h264), `MCT_H4M_REPORT` (copy `REPORT.json` there).
+//! `MCT_H4M_CODEC` (default h264), `MCT_H4M_ENCODER` (an `--encoder` value such
+//! as `vaapi`; default: the production topology), `MCT_H4M_REPORT` (copy `REPORT.json` there).
 //!
 //! `grab_service_ms` is host-load sensitive: it is dominated by the 3 MB
 //! copy into the slab (B-33, Python's `GetNDArray()`), which contends for
@@ -197,8 +198,12 @@ fn the_mixed_rig_holds_the_s12_thresholds() {
         synth: None, // the SynthSpin rig of `rs_engine`
     };
     let root = dir.path().to_str().unwrap().to_owned();
+    let encoder = match std::env::var("MCT_H4M_ENCODER") {
+        Ok(name) => format!("--encoder {name}"),
+        Err(_) => "--encoder-topology production".to_owned(),
+    };
     let mut line = format!(
-        "record --frames {frames} --trial h4m --codec {codec} --encoder-topology production --video mkv \
+        "record --frames {frames} --trial h4m --codec {codec} {encoder} --video mkv \
          --config {root}/h4m.yaml --root {root} --run-id r1"
     );
     if synth > 0 {

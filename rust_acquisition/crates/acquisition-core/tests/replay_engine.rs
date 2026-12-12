@@ -612,6 +612,7 @@ fn roomy_host() -> Host {
         encoder: EncoderSetting::Cpu,
         codec: Codec::H265,
         nvenc: None,
+        vaapi_fps: None,
         cpu: CpuCapacity { h265: 10_000.0, h264: 10_000.0, mp4v: 10_000.0 },
         headroom: 1.3,
     }

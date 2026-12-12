@@ -7,10 +7,14 @@
 //! `sw_pix_fmt = NV12`, `hw_frames_ctx`), so NVENC runs in the same CUDA
 //! context as the copies and reads its input from device memory; the host
 //! memory traffic is only what the paced upload issues.
+//!
+//! [`VaapiFrames`] is the same for the VAAPI encoders, without the paced
+//! upload: an integrated GPU shares the host's memory.
 
 use std::ffi::c_void;
 use std::ptr;
 
+use super::enc::VideoFrame;
 use super::{check, sys, AvError};
 use crate::csc::{chroma_dims, ChromaMut, Yuv420Mut};
 use crate::cuda::driver::{CuContext, CudaError, PinnedBuffer, Stream};
@@ -28,6 +32,111 @@ struct AvCudaDeviceContext {
 /// Frames in the pool before it grows. The pool is dynamic; this only avoids
 /// allocations during the first frames of a trial.
 const INITIAL_POOL: libc::c_int = 4;
+
+/// The device frames an encoder is opened on.
+#[derive(Clone, Copy)]
+pub enum HwFrames<'a> {
+    /// CUDA frames (NVENC).
+    Cuda(&'a CudaFrames),
+    /// VAAPI surfaces.
+    Vaapi(&'a VaapiFrames),
+}
+
+impl HwFrames<'_> {
+    pub(crate) fn pixel_format(self) -> sys::AVPixelFormat {
+        match self {
+            Self::Cuda(_) => sys::AVPixelFormat::AV_PIX_FMT_CUDA,
+            Self::Vaapi(_) => sys::AVPixelFormat::AV_PIX_FMT_VAAPI,
+        }
+    }
+
+    pub(crate) fn frames_ref(self) -> *mut sys::AVBufferRef {
+        match self {
+            Self::Cuda(frames) => frames.frames_ref(),
+            Self::Vaapi(frames) => frames.frames,
+        }
+    }
+}
+
+/// The VAAPI device and NV12 surface pool of one lane.
+pub struct VaapiFrames {
+    frames: *mut sys::AVBufferRef,
+    height: usize,
+}
+
+// SAFETY: the buffer reference is owned exclusively and libav reference
+// counting is thread-safe.
+unsafe impl Send for VaapiFrames {}
+// SAFETY: the pointer is immutable; libav's frame pool locks internally, and
+// libva calls on one display are thread-safe.
+unsafe impl Sync for VaapiFrames {}
+
+impl VaapiFrames {
+    /// Open the render node `device` and create an NV12 surface pool of
+    /// `width x height`.
+    pub fn new(device: &str, width: u32, height: u32) -> Result<Self, AvError> {
+        super::init();
+        let invalid = |what: String| AvError::new(sys::AVERROR(libc::EINVAL), what);
+        let (w, h) = (
+            libc::c_int::try_from(width).map_err(|_| invalid(format!("width {width}")))?,
+            libc::c_int::try_from(height).map_err(|_| invalid(format!("height {height}")))?,
+        );
+        let name = super::cstring(device, "av_hwdevice_ctx_create")?;
+        // SAFETY: libav allocation calls with checked results. The frames
+        // context takes its own device reference, so ours is dropped at once;
+        // `this` owns the frames reference before the fallible init.
+        unsafe {
+            let mut device_ref: *mut sys::AVBufferRef = ptr::null_mut();
+            check(
+                sys::av_hwdevice_ctx_create(
+                    &mut device_ref,
+                    sys::AVHWDeviceType::AV_HWDEVICE_TYPE_VAAPI,
+                    name.as_ptr(),
+                    ptr::null_mut(),
+                    0,
+                ),
+                &format!("av_hwdevice_ctx_create(vaapi, {device})"),
+            )?;
+            let this = Self { frames: sys::av_hwframe_ctx_alloc(device_ref), height: height as usize };
+            sys::av_buffer_unref(&mut device_ref);
+            if this.frames.is_null() {
+                return Err(AvError::new(sys::AVERROR(libc::ENOMEM), "av_hwframe_ctx_alloc"));
+            }
+            let frames_ctx = (*this.frames).data.cast::<sys::AVHWFramesContext>();
+            (*frames_ctx).format = sys::AVPixelFormat::AV_PIX_FMT_VAAPI;
+            (*frames_ctx).sw_format = sys::AVPixelFormat::AV_PIX_FMT_NV12;
+            (*frames_ctx).width = w;
+            (*frames_ctx).height = h;
+            // initial_pool_size stays 0: a VAAPI pool with an initial size is
+            // fixed, and the encoder may hold several surfaces.
+            check(sys::av_hwframe_ctx_init(this.frames), "av_hwframe_ctx_init(vaapi nv12)")?;
+            Ok(this)
+        }
+    }
+
+    /// Copy an NV12 software frame of the pool's geometry into a new surface.
+    pub fn upload(&self, frame: &VideoFrame) -> Result<DeviceFrame, AvError> {
+        // SAFETY: allocation; the frame is owned by `surface` before the
+        // fallible calls, so an error frees it. Both frames are valid.
+        unsafe {
+            let raw = sys::av_frame_alloc();
+            if raw.is_null() {
+                return Err(AvError::new(sys::AVERROR(libc::ENOMEM), "av_frame_alloc"));
+            }
+            let surface = DeviceFrame { frame: raw, height: self.height };
+            check(sys::av_hwframe_get_buffer(self.frames, raw, 0), "av_hwframe_get_buffer(vaapi)")?;
+            check(sys::av_hwframe_transfer_data(raw, frame.frame, 0), "av_hwframe_transfer_data(vaapi)")?;
+            Ok(surface)
+        }
+    }
+}
+
+impl Drop for VaapiFrames {
+    fn drop(&mut self) {
+        // SAFETY: drops the reference we own; null is accepted.
+        unsafe { sys::av_buffer_unref(&mut self.frames) };
+    }
+}
 
 /// The device and frames contexts of one lane.
 pub struct CudaFrames {

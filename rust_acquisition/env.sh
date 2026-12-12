@@ -14,6 +14,8 @@
 #                      the GCC built-in include directory. The wheel ships libclang
 #                      without clang's resource headers (stddef.h, stdarg.h, ...).
 #   PKG_CONFIG_PATH    where the FFmpeg 4.4 `.pc` files live (libavcodec 58.134.100).
+#                      With MCT_FFMPEG_PREFIX set (Intel VAAPI hosts, see the README),
+#                      the FFmpeg in that prefix instead; RUSTFLAGS then gets its rpath.
 #   RUSTC_WRAPPER      `sccache`, only if it is installed.
 #   CARGO_TARGET_DIR   /tmp/cargo-target/slot$MCT_CARGO_SLOT when the workflow driver
 #                      assigned a slot (1..4); otherwise an already exported
@@ -99,6 +101,19 @@ _mct_env_clang_args() {
 _mct_env_pkg_config() {
     # FFmpeg 4.4 development files (Ubuntu 22.04 multiarch layout first).
     local d
+    if [ -n "${MCT_FFMPEG_PREFIX:-}" ]; then
+        d="$MCT_FFMPEG_PREFIX/lib"
+        if [ ! -f "$d/pkgconfig/libavcodec.pc" ]; then
+            _mct_env_say "MCT_FFMPEG_PREFIX: no $d/pkgconfig/libavcodec.pc"
+            return 1
+        fi
+        export PKG_CONFIG_PATH="$d/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+        case "${RUSTFLAGS:-}" in
+            *"-rpath,$d"*) ;;
+            *) export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }-C link-arg=-Wl,-rpath,$d" ;;
+        esac
+        return 0
+    fi
     for d in /usr/lib/x86_64-linux-gnu/pkgconfig /usr/lib/pkgconfig /usr/local/lib/pkgconfig; do
         if [ -f "$d/libavcodec.pc" ]; then
             case ":${PKG_CONFIG_PATH:-}:" in

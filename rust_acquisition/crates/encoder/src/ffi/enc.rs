@@ -2,7 +2,7 @@
 
 use std::ptr;
 
-use super::hw::{CudaFrames, DeviceFrame};
+use super::hw::{DeviceFrame, HwFrames};
 use super::{check, cstring, init, sys, AvError, Dict};
 use crate::csc::{chroma_dims, ChromaLayout, ChromaMut, ColorRange, Yuv420Mut};
 
@@ -76,12 +76,12 @@ impl Encoder {
         Self::open_with(params, None)
     }
 
-    /// [`Encoder::open`] with CUDA device frames as input: the context gets
-    /// `pix_fmt = CUDA`, `sw_pix_fmt` from `params.layout` and its own
-    /// reference to `frames` as `hw_frames_ctx`, so NVENC runs in that frames
-    /// context's CUDA context. Frames are then sent with
+    /// [`Encoder::open`] with device frames as input: the context gets the
+    /// device's pixel format (`pix_fmt = CUDA` or `VAAPI`), `sw_pix_fmt` from `params.layout` and its own
+    /// reference to `frames` as `hw_frames_ctx`, so the encoder runs in that frames
+    /// context's device. Frames are then sent with
     /// [`Encoder::send_device`].
-    pub fn open_with(params: &EncoderParams, frames: Option<&CudaFrames>) -> Result<Self, AvError> {
+    pub fn open_with(params: &EncoderParams, frames: Option<HwFrames<'_>>) -> Result<Self, AvError> {
         init();
         let name = cstring(&params.name, "avcodec_find_encoder_by_name")?;
         let invalid = |what: String| AvError::new(sys::AVERROR(libc::EINVAL), what);
@@ -126,7 +126,7 @@ impl Encoder {
             (*ctx).pix_fmt = pixel_format(params.layout);
             if let Some(frames) = frames {
                 (*ctx).sw_pix_fmt = pixel_format(params.layout);
-                (*ctx).pix_fmt = sys::AVPixelFormat::AV_PIX_FMT_CUDA;
+                (*ctx).pix_fmt = frames.pixel_format();
                 (*ctx).hw_frames_ctx = sys::av_buffer_ref(frames.frames_ref());
                 if (*ctx).hw_frames_ctx.is_null() {
                     return Err(AvError::new(sys::AVERROR(libc::ENOMEM), "av_buffer_ref(hw_frames_ctx)"));
@@ -210,7 +210,7 @@ impl Encoder {
         self.send_raw(frame.frame, pts, force_idr)
     }
 
-    /// [`Encoder::send`] for an encoder opened with CUDA frames
+    /// [`Encoder::send`] for an encoder opened with device frames
     /// ([`Encoder::open_with`]). The encoder takes its own reference to the
     /// device frame; the caller must not write its memory again.
     pub fn send_device(&mut self, frame: &mut DeviceFrame, pts: i64, force_idr: bool) -> Result<bool, AvError> {
@@ -306,7 +306,7 @@ fn pixel_format(layout: ChromaLayout) -> sys::AVPixelFormat {
 
 /// One reference-counted 4:2:0 input frame (`AVFrame`).
 pub struct VideoFrame {
-    frame: *mut sys::AVFrame,
+    pub(super) frame: *mut sys::AVFrame,
     width: usize,
     height: usize,
     layout: ChromaLayout,

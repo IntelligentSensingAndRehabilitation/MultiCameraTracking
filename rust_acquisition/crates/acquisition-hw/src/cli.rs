@@ -242,6 +242,10 @@ pub struct Cli {
     pub x265_params: Option<String>,
     /// `--nvenc-cq N` (0..51): NVENC constant-quality level. `None`: the encoder default.
     pub nvenc_cq: Option<u32>,
+    /// `--vaapi-device`.
+    pub vaapi_device: Option<String>,
+    /// `--vaapi-qp`.
+    pub vaapi_qp: Option<u32>,
     /// `--x265-preset P` / `--x264-preset P`: CPU encoder presets. `None`: the encoder default.
     pub x265_preset: Option<String>,
     /// See `x265_preset`.
@@ -347,7 +351,7 @@ OPTIONS
                        --encoder
   --watch-interval-s S   period of the run watchdog (allocation window, host
                        netns, free space, production endpoints, rx_dropped), default 10
-  --encoder auto|nvenc|cpu     default cpu
+  --encoder auto|nvenc|cpu|vaapi   default cpu; vaapi (Intel GPU) is never chosen by auto
   --codec h265|h264|mp4v       default h265
   --nvenc-preset p1..p7        NVENC preset, default p3 (legacy names such as hq/ll are refused)
   --nvenc-session-budget N     NVENC sessions this run may hold, 0..16 (default 7)
@@ -357,6 +361,8 @@ OPTIONS
                                frame period, 0..1 (default 0.8; 0 = back to back)
   --x265-params P              extra libx265 parameters of CPU lanes, e.g. pools=4
   --nvenc-cq N                 NVENC constant quality 0..51 (default 23)
+  --vaapi-device PATH          DRM render node (default /dev/dri/renderD128)
+  --vaapi-qp N                 VAAPI constant quantiser 1..51 (default 23)
   --x265-preset P, --x265-crf X   libx265 preset and CRF (default ultrafast, 24)
   --x264-preset P, --x264-crf X   libx264 preset and CRF (default ultrafast, 28)
   --mpeg4-qscale N             mp4v fixed quantiser 1..31 (default 5)
@@ -462,6 +468,8 @@ impl Cli {
             nvenc_upload_pace: None,
             x265_params: None,
             nvenc_cq: None,
+            vaapi_device: None,
+            vaapi_qp: None,
             x265_preset: None,
             x264_preset: None,
             x265_crf: None,
@@ -605,7 +613,7 @@ impl Cli {
                 "--encoder" => {
                     let text = take(&mut args, flag)?;
                     cli.encoder = EncoderSetting::parse(text)
-                        .ok_or_else(|| format!("--encoder: {text:?} is not auto, nvenc or cpu"))?;
+                        .ok_or_else(|| format!("--encoder: {text:?} is not auto, nvenc, cpu or vaapi"))?;
                     encoder_given = true;
                 }
                 "--codec" => {
@@ -650,6 +658,13 @@ impl Cli {
                     let n: u32 = text.parse().ok().filter(|n| *n <= 51)
                         .ok_or_else(|| format!("--nvenc-cq: {text:?} is not 0..51"))?;
                     cli.nvenc_cq = Some(n);
+                }
+                "--vaapi-device" => cli.vaapi_device = Some(take(&mut args, flag)?.to_owned()),
+                "--vaapi-qp" => {
+                    let text = take(&mut args, flag)?;
+                    let n: u32 = text.parse().ok().filter(|n| (1..=51).contains(n))
+                        .ok_or_else(|| format!("--vaapi-qp: {text:?} is not 1..51"))?;
+                    cli.vaapi_qp = Some(n);
                 }
                 "--mpeg4-qscale" => {
                     let text = take(&mut args, flag)?;
@@ -867,6 +882,8 @@ impl Cli {
             "nvenc_upload_pace": self.nvenc_upload_pace,
             "x265_params": self.x265_params,
             "nvenc_cq": self.nvenc_cq,
+            "vaapi_device": self.vaapi_device,
+            "vaapi_qp": self.vaapi_qp,
             "x265_preset": self.x265_preset,
             "x265_crf": self.x265_crf,
             "x264_preset": self.x264_preset,
@@ -1010,6 +1027,17 @@ mod tests {
     }
 
     #[test]
+    fn vaapi_options() {
+        let cli = parse("record --config c.yaml --encoder vaapi --vaapi-qp 26 --vaapi-device /dev/dri/renderD129")
+            .unwrap()
+            .unwrap();
+        assert_eq!(cli.encoder_setting(), EncoderSetting::Vaapi);
+        assert_eq!((cli.vaapi_qp, cli.vaapi_device.as_deref()), (Some(26), Some("/dev/dri/renderD129")));
+        let plan = cli.plan("x", "lo");
+        assert_eq!((&plan["encoder"], &plan["vaapi_qp"]), (&json!("vaapi"), &json!(26)));
+    }
+
+    #[test]
     fn usage_errors_are_refused() {
         for (line, needle) in [
             ("", "no command"),
@@ -1021,7 +1049,8 @@ mod tests {
             ("record --config a.yaml --run-id ../x", "not a valid run id"),
             ("record --config a.yaml --name a/b", "plain base name"),
             ("record --config a.yaml --video avi", "not mkv or none"),
-            ("record --config a.yaml --encoder gpu", "not auto, nvenc or cpu"),
+            ("record --config a.yaml --encoder gpu", "not auto, nvenc, cpu or vaapi"),
+            ("record --config a.yaml --vaapi-qp 0", "not 1..51"),
             ("record --config a.yaml --nvenc-cq 52", "not 0..51"),
             ("record --config a.yaml --mpeg4-qscale 0", "not 1..31"),
             ("record --config a.yaml --x265-crf -1", "not 0..51"),

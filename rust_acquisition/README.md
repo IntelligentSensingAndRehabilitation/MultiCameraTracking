@@ -92,7 +92,7 @@ whichever codec is used. Two per-host settings choose how video is encoded:
 
 | Setting | Values | Meaning |
 |---------|--------|---------|
-| `encoder` | `auto` (default), `nvenc`, `cpu` | `auto` uses NVENC on the GPUs when it is available and the CPU otherwise. `nvenc` requires NVENC; `cpu` never uses it. |
+| `encoder` | `auto` (default), `nvenc`, `cpu`, `vaapi` | `auto` uses NVENC on the GPUs when it is available and the CPU otherwise. `nvenc` requires NVENC; `cpu` never uses it. `vaapi` puts every lane on an Intel GPU (`rs_engine --encoder vaapi` only; the server does not offer it yet; `auto` never picks it). |
 | `codec` | `h265` (default), `h264`, `mp4v` | `mp4v` is MPEG-4 Part 2, the codec the Python recorder writes today. It is CPU only, since NVENC has no MPEG-4 Part 2 encoder. |
 
 The server never changes the codec by itself, so every file from a rig is
@@ -289,6 +289,67 @@ host memory stalled the NIC's DMA.
 - NVENC lanes upload frames to the GPU in paced 64 KiB chunks
   (`--nvenc-upload-chunk`, `--nvenc-upload-pace`; on by default).
 
+### Intel VAAPI hosts (2026-12-12)
+
+`rs_engine --encoder vaapi` encodes every lane with `hevc_vaapi` or
+`h264_vaapi` (`--codec`), at a constant quantiser (`--vaapi-qp`, default 23) on
+`--vaapi-device` (default `/dev/dri/renderD128`). A probe frame is encoded at
+startup; there is no fallback to the CPU.
+
+**Setup on Ubuntu 22.04 with an Arrow Lake GPU** (in the container, which needs
+`/dev/dri/renderD128`):
+
+1. Driver: Ubuntu's `intel-media-va-driver-non-free` 22.3.1 does not know the
+   GPU ("init failed"). From Intel's repository (`deb [arch=amd64 signed-by=...]
+   https://repositories.intel.com/gpu/ubuntu jammy unified`) install
+   `intel-media-va-driver-non-free libva2 libva-drm2 libigdgmm12 vainfo`
+   (tested: iHD 25.2.4, libva 2.22, gmmlib 22.7.2).
+2. FFmpeg: `h264_vaapi` works with the system FFmpeg 4.4; `hevc_vaapi` does not
+   ("Failed to end picture encode issue: 24"), because 4.4 hard-codes a CTU size
+   and P slices this GPU refuses. Build 7.1 into its own prefix, next to the
+   system one (needs `nasm libva-dev libdrm-dev libx264-dev libx265-dev`):
+   `./configure --prefix=/opt/ffmpeg-7.1 --enable-shared --disable-static
+   --enable-gpl --enable-libx264 --enable-libx265 --enable-vaapi --enable-libdrm
+   --disable-doc && make -j install`
+3. Build against it:
+   `export MCT_FFMPEG_PREFIX=/opt/ffmpeg-7.1 CARGO_TARGET_DIR=$PWD/target/vaapi;
+   source env.sh; cargo build --release -p acquisition-hw --features
+   link-spinnaker,ffmpeg-nvenc`. `MCT_REQUIRE_VAAPI=1` makes the VAAPI tests fail
+   instead of skipping.
+
+`hevc_qsv` was not pursued: FFmpeg 4.4's Media SDK runtime does not support the
+GPU, and it drives the same hardware as VAAPI.
+
+This GPU has no HEVC P slices: predicted frames are B slices that reference only
+earlier frames. Nothing is reordered (`has_b_frames=0`).
+
+**Measured on `jc-tower04`** (Core Ultra 9 285, 24 cores, no discrete GPU),
+12 simultaneous streams of the 18 dB synthetic frames at the quality of OpenCV's
+mp4v on the same frames (luma SSIM 0.953, within 0.003), one FFmpeg 7.1.6
+process per stream, 25 s per run. *Unpaced* is the capacity per stream; cores
+and memory are the whole encode load at 30 fps. The quantisers are matched on
+synthetic frames and need one check on live ones.
+
+| Encoder | 1080p unpaced fps | 1080p cores / GB at 30 fps | 2048×1536 unpaced fps | 2048×1536 cores / GB at 30 fps | Mb/s per stream, 1080p / 2048×1536 |
+|---|---|---|---|---|---|
+| `hevc_vaapi` qp 23 | 101 | 1.2 / 2.2 | 67 | 1.6 / 3.0 | 4.4 / 6.5 |
+| libx264 `superfast` CRF 24 | 82 | 5.8 / 8.9 | 55 | 9.5 / 12.8 | 8.2 / 12.7 |
+| libx264 `veryfast` CRF 21.5 | 71 | 6.9 / 9.6 | 43 | 13.7 / 14.0 | 5.3 / 12.5 |
+| libx265 `ultrafast` CRF 16.5 | 23 | not real time | 15 | not real time | 6.5 / 9.6 |
+| libx265 `superfast` CRF 16.5 | 14 | not real time | 9.5 | not real time | 6.6 / 9.9 |
+
+Through the recorder's own lanes (`topology_bench capacity --vaapi-qp 23`:
+demosaic, colour conversion, encode, Matroska) the GPU sustains 803 fps of
+2048×1536 over 12 lanes with either codec, at 3.2 cores: 20 cameras with the
+1.3× margin. libx264 `veryfast` CRF 21.5 reaches 454 fps with all cores busy.
+
+A 10-minute run of the whole engine on 12 synthetic cameras at 29.08 fps
+(`topology_bench soak --cameras 12 --vaapi-qp 23`) passed every check: 209,496
+frames delivered, written, decoded and identified, none dropped, lane lag p99
+0.03 s, 3.7 cores, 11.9 GB (mostly the engine's frame buffers), memory flat,
+6.2 Mb/s per camera. There is no network receive load in that run; **real
+cameras have not been recorded on this host yet**, and `iommu=pt` is not set.
+
 ### Recommended codec per host
 
 For 12 cameras at the quality of today's Python recordings:
@@ -296,6 +357,7 @@ For 12 cameras at the quality of today's Python recordings:
 | Host | Codec and setting | Storage vs Python | CPU (of 24 cores) |
 |------|-------------------|-------------------|-------------------|
 | NVENC that keeps up (driver ≥ 610: 12 sessions) | `h265` on NVENC, p3, CQ 29 | 0.41× | ~8 |
+| Intel Arrow Lake iGPU (see above; synthetic frames only so far) | `h265` on VAAPI, qp 23 | ~0.5× | ~4 |
 | No usable GPU | `h264`, libx264 at Python quality: **open** — `veryfast` CRF 20 fell behind in a 30-minute 12-camera run; a faster preset still to be measured | ≥0.60× | 24 (saturated) |
 | Fallback (CPU too busy for H.264) | `mp4v` in Rust, qscale 3, or the Python recorder | 0.75× (Rust), 1.0× (Python) | ~14 |
 
@@ -361,7 +423,7 @@ does not need it.
 |----------|-------|
 | `LIBCLANG_PATH` | The `libclang` pip wheel, version 14.0.6, installed on first use with `pip install --target` into `~/.cache/mct-rust-acq/` (override with `MCT_TOOLCHAIN_DIR`). The system Python is not modified. `MCT_ENV_NO_BOOTSTRAP=1` forbids the download. |
 | `BINDGEN_EXTRA_CLANG_ARGS` | GCC's built-in include directory. The wheel ships no `stddef.h`. |
-| `PKG_CONFIG_PATH` | The directory holding `libavcodec.pc` for FFmpeg 4.4. |
+| `PKG_CONFIG_PATH` | The directory holding `libavcodec.pc` for FFmpeg 4.4, or of the FFmpeg in `MCT_FFMPEG_PREFIX` if set (its library path then goes into `RUSTFLAGS`). |
 | `RUSTC_WRAPPER` | `sccache`, if it is installed. It is not installed in the development container. |
 | `CARGO_TARGET_DIR` | `/tmp/cargo-target/slot$MCT_CARGO_SLOT` when `MCT_CARGO_SLOT` is 1 to 4; otherwise unchanged. |
 
