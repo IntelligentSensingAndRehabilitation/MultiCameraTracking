@@ -87,6 +87,10 @@ allocation until then.
 
 ## Video codecs
 
+**To choose an encoder, start with [docs/codecs.md](docs/codecs.md)**: options,
+requirements and recommended settings per machine. This section holds the
+measurements behind it.
+
 Each camera is written to `{base}.{serial}.mkv`. The JSON sidecar is the same
 whichever codec is used. Two per-host settings choose how video is encoded:
 
@@ -328,7 +332,8 @@ earlier frames. Nothing is reordered (`has_b_frames=0`).
 mp4v on the same frames (luma SSIM 0.953, within 0.003), one FFmpeg 7.1.6
 process per stream, 25 s per run. *Unpaced* is the capacity per stream; cores
 and memory are the whole encode load at 30 fps. The quantisers are matched on
-synthetic frames and need one check on live ones.
+synthetic frames, so qp 23 is provisional until it is swept on raw frames from
+real cameras (Python's mp4v has SSIM 0.967 there).
 
 | Encoder | 1080p unpaced fps | 1080p cores / GB at 30 fps | 2048×1536 unpaced fps | 2048×1536 cores / GB at 30 fps | Mb/s per stream, 1080p / 2048×1536 |
 |---|---|---|---|---|---|
