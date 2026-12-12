@@ -1,0 +1,56 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "k41-records",
+ "python_oracle": {
+  "outcome_kind": "hang",
+  "hang_site": "fra:2153",
+  "hang_function": "start_acquisition",
+  "blocked_threads": {
+   "ThreadPoolExecutor-2_0": {
+    "function": "get_camera_image",
+    "site": "fra:1972"
+   },
+   "ThreadPoolExecutor-3_0": {
+    "function": "process_synchronized_metadata",
+    "site": "fra:2145"
+   },
+   "system_monitor": {
+    "function": null,
+    "site": "threading.py:324 wait"
+   },
+   "write_image_24000001": {
+    "function": "write_image_queue",
+    "site": "O:532"
+   },
+   "write_metadata": {
+    "function": "write_metadata_queue",
+    "site": "fra:806"
+   }
+  },
+  "statuses": [
+   "Uninitialized",
+   "Configuring",
+   "Synchronized",
+   "Idle",
+   "Recording"
+  ]
+ },
+ "deviation": "DV23",
+ "quirks": [
+  "K41"
+ ],
+ "decision": "D6",
+ "decision_status": "provisional: council recommendation applied, owner sign-off pending",
+ "rust": {
+  "outcome": "return (when stopped)",
+  "hang": false,
+  "records": "kept in an unbounded Vec: 1100 two-frame segments complete; no byte change for runs under 1000 continuous segments",
+  "run": "continuous, video_segment_len = 2, 1100 segments, then stop: sidecars and records for every segment"
+ },
+ "notes": [
+  "The arena size C is computed from the memory budget, not from the segment length (Q32).",
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

@@ -1,0 +1,456 @@
+{
+ "comment": "JSON text of one string value per profile (UTF-8 on the wire; non-ASCII is not escaped). codepoints identifies the input unambiguously (lone surrogates included: they can enter through a JSON request body).",
+ "rows": [
+  {
+   "codepoints": [],
+   "ws": "\"\"",
+   "rest-jsonable": "\"\"",
+   "rest-pydantic": "\"\""
+  },
+  {
+   "codepoints": [
+    "U+0061",
+    "U+0062",
+    "U+0063"
+   ],
+   "ws": "\"abc\"",
+   "rest-jsonable": "\"abc\"",
+   "rest-pydantic": "\"abc\""
+  },
+  {
+   "codepoints": [
+    "U+005A",
+    "U+006F",
+    "U+00EB"
+   ],
+   "ws": "\"Zoë\"",
+   "rest-jsonable": "\"Zoë\"",
+   "rest-pydantic": "\"Zoë\""
+  },
+  {
+   "codepoints": [
+    "U+004A",
+    "U+006F",
+    "U+0073",
+    "U+00E9",
+    "U+0020",
+    "U+00C1",
+    "U+006C",
+    "U+0076",
+    "U+0061",
+    "U+0072",
+    "U+0065",
+    "U+007A"
+   ],
+   "ws": "\"José Álvarez\"",
+   "rest-jsonable": "\"José Álvarez\"",
+   "rest-pydantic": "\"José Álvarez\""
+  },
+  {
+   "codepoints": [
+    "U+65E5",
+    "U+672C",
+    "U+8A9E"
+   ],
+   "ws": "\"日本語\"",
+   "rest-jsonable": "\"日本語\"",
+   "rest-pydantic": "\"日本語\""
+  },
+  {
+   "codepoints": [
+    "U+1F600"
+   ],
+   "ws": "\"😀\"",
+   "rest-jsonable": "\"😀\"",
+   "rest-pydantic": "\"😀\""
+  },
+  {
+   "codepoints": [
+    "U+0061",
+    "U+1F600",
+    "U+0062"
+   ],
+   "ws": "\"a😀b\"",
+   "rest-jsonable": "\"a😀b\"",
+   "rest-pydantic": "\"a😀b\""
+  },
+  {
+   "codepoints": [
+    "U+00E9"
+   ],
+   "ws": "\"é\"",
+   "rest-jsonable": "\"é\"",
+   "rest-pydantic": "\"é\""
+  },
+  {
+   "codepoints": [
+    "U+0065",
+    "U+0301"
+   ],
+   "ws": "\"é\"",
+   "rest-jsonable": "\"é\"",
+   "rest-pydantic": "\"é\""
+  },
+  {
+   "codepoints": [
+    "U+0071",
+    "U+0075",
+    "U+006F",
+    "U+0074",
+    "U+0065",
+    "U+0022",
+    "U+0069",
+    "U+006E",
+    "U+0073",
+    "U+0069",
+    "U+0064",
+    "U+0065"
+   ],
+   "ws": "\"quote\\\"inside\"",
+   "rest-jsonable": "\"quote\\\"inside\"",
+   "rest-pydantic": "\"quote\\\"inside\""
+  },
+  {
+   "codepoints": [
+    "U+0062",
+    "U+0061",
+    "U+0063",
+    "U+006B",
+    "U+005C",
+    "U+0073",
+    "U+006C",
+    "U+0061",
+    "U+0073",
+    "U+0068"
+   ],
+   "ws": "\"back\\\\slash\"",
+   "rest-jsonable": "\"back\\\\slash\"",
+   "rest-pydantic": "\"back\\\\slash\""
+  },
+  {
+   "codepoints": [
+    "U+0073",
+    "U+006C",
+    "U+0061",
+    "U+0073",
+    "U+0068",
+    "U+002F",
+    "U+0066",
+    "U+006F",
+    "U+0072",
+    "U+0077",
+    "U+0061",
+    "U+0072",
+    "U+0064"
+   ],
+   "ws": "\"slash/forward\"",
+   "rest-jsonable": "\"slash/forward\"",
+   "rest-pydantic": "\"slash/forward\""
+  },
+  {
+   "codepoints": [
+    "U+0074",
+    "U+0061",
+    "U+0062",
+    "U+0009",
+    "U+0068",
+    "U+0065",
+    "U+0072",
+    "U+0065"
+   ],
+   "ws": "\"tab\\there\"",
+   "rest-jsonable": "\"tab\\there\"",
+   "rest-pydantic": "\"tab\\there\""
+  },
+  {
+   "codepoints": [
+    "U+006C",
+    "U+0069",
+    "U+006E",
+    "U+0065",
+    "U+000A",
+    "U+0062",
+    "U+0072",
+    "U+0065",
+    "U+0061",
+    "U+006B"
+   ],
+   "ws": "\"line\\nbreak\"",
+   "rest-jsonable": "\"line\\nbreak\"",
+   "rest-pydantic": "\"line\\nbreak\""
+  },
+  {
+   "codepoints": [
+    "U+0063",
+    "U+0072",
+    "U+000D",
+    "U+0068",
+    "U+0065",
+    "U+0072",
+    "U+0065"
+   ],
+   "ws": "\"cr\\rhere\"",
+   "rest-jsonable": "\"cr\\rhere\"",
+   "rest-pydantic": "\"cr\\rhere\""
+  },
+  {
+   "codepoints": [
+    "U+0000"
+   ],
+   "ws": "\"\\u0000\"",
+   "rest-jsonable": "\"\\u0000\"",
+   "rest-pydantic": "\"\\u0000\""
+  },
+  {
+   "codepoints": [
+    "U+0001",
+    "U+001F"
+   ],
+   "ws": "\"\\u0001\\u001f\"",
+   "rest-jsonable": "\"\\u0001\\u001f\"",
+   "rest-pydantic": "\"\\u0001\\u001f\""
+  },
+  {
+   "codepoints": [
+    "U+007F"
+   ],
+   "ws": "\"\"",
+   "rest-jsonable": "\"\"",
+   "rest-pydantic": "\"\""
+  },
+  {
+   "codepoints": [
+    "U+0080"
+   ],
+   "ws": "\"\"",
+   "rest-jsonable": "\"\"",
+   "rest-pydantic": "\"\""
+  },
+  {
+   "codepoints": [
+    "U+2028",
+    "U+2029"
+   ],
+   "ws": "\"  \"",
+   "rest-jsonable": "\"  \"",
+   "rest-pydantic": "\"  \""
+  },
+  {
+   "codepoints": [
+    "U+003C",
+    "U+0073",
+    "U+0063",
+    "U+0072",
+    "U+0069",
+    "U+0070",
+    "U+0074",
+    "U+003E",
+    "U+0026",
+    "U+0061",
+    "U+006D",
+    "U+0070",
+    "U+003B",
+    "U+003C",
+    "U+002F",
+    "U+0073",
+    "U+0063",
+    "U+0072",
+    "U+0069",
+    "U+0070",
+    "U+0074",
+    "U+003E"
+   ],
+   "ws": "\"<script>&amp;</script>\"",
+   "rest-jsonable": "\"<script>&amp;</script>\"",
+   "rest-pydantic": "\"<script>&amp;</script>\""
+  },
+  {
+   "codepoints": [
+    "U+004E",
+    "U+006F",
+    "U+0020",
+    "U+0063",
+    "U+0061",
+    "U+006D",
+    "U+0065",
+    "U+0072",
+    "U+0061",
+    "U+0073",
+    "U+0020",
+    "U+0063",
+    "U+006F",
+    "U+006E",
+    "U+0066",
+    "U+0069",
+    "U+0067",
+    "U+0075",
+    "U+0072",
+    "U+0065",
+    "U+0064",
+    "U+0020",
+    "U+2014",
+    "U+0020",
+    "U+0073",
+    "U+0065",
+    "U+006C",
+    "U+0065",
+    "U+0063",
+    "U+0074",
+    "U+0020",
+    "U+0061",
+    "U+0020",
+    "U+0063",
+    "U+006F",
+    "U+006E",
+    "U+0066",
+    "U+0069",
+    "U+0067",
+    "U+0020",
+    "U+0062",
+    "U+0065",
+    "U+0066",
+    "U+006F",
+    "U+0072",
+    "U+0065",
+    "U+0020",
+    "U+0073",
+    "U+0074",
+    "U+0061",
+    "U+0072",
+    "U+0074",
+    "U+0069",
+    "U+006E",
+    "U+0067",
+    "U+0020",
+    "U+0061",
+    "U+0020",
+    "U+0074",
+    "U+0072",
+    "U+0069",
+    "U+0061",
+    "U+006C",
+    "U+002E"
+   ],
+   "ws": "\"No cameras configured — select a config before starting a trial.\"",
+   "rest-jsonable": "\"No cameras configured — select a config before starting a trial.\"",
+   "rest-pydantic": "\"No cameras configured — select a config before starting a trial.\""
+  },
+  {
+   "codepoints": [
+    "U+0031",
+    "U+0034",
+    "U+003A",
+    "U+0030",
+    "U+0035",
+    "U+003A",
+    "U+0030",
+    "U+0030",
+    "U+0020",
+    "U+2192",
+    "U+0020",
+    "U+0031",
+    "U+0034",
+    "U+003A",
+    "U+0031",
+    "U+0035",
+    "U+003A",
+    "U+0030",
+    "U+0030"
+   ],
+   "ws": "\"14:05:00 → 14:15:00\"",
+   "rest-jsonable": "\"14:05:00 → 14:15:00\"",
+   "rest-pydantic": "\"14:05:00 → 14:15:00\""
+  },
+  {
+   "codepoints": [
+    "U+FEFF",
+    "U+0062",
+    "U+006F",
+    "U+006D"
+   ],
+   "ws": "\"﻿bom\"",
+   "rest-jsonable": "\"﻿bom\"",
+   "rest-pydantic": "\"﻿bom\""
+  },
+  {
+   "codepoints": [
+    "U+FFFD"
+   ],
+   "ws": "\"�\"",
+   "rest-jsonable": "\"�\"",
+   "rest-pydantic": "\"�\""
+  },
+  {
+   "codepoints": [
+    "U+D800"
+   ],
+   "ws": {
+    "error": "UnicodeEncodeError",
+    "note": "the frame cannot be encoded as UTF-8 text"
+   },
+   "rest-jsonable": {
+    "status": 500
+   },
+   "rest-pydantic": {
+    "status": 500
+   }
+  },
+  {
+   "codepoints": [
+    "U+0061",
+    "U+DFFF",
+    "U+0062"
+   ],
+   "ws": {
+    "error": "UnicodeEncodeError",
+    "note": "the frame cannot be encoded as UTF-8 text"
+   },
+   "rest-jsonable": {
+    "status": 500
+   },
+   "rest-pydantic": {
+    "status": 500
+   }
+  },
+  {
+   "codepoints": [
+    "U+0020",
+    "U+006C",
+    "U+0065",
+    "U+0061",
+    "U+0064",
+    "U+0069",
+    "U+006E",
+    "U+0067",
+    "U+0020",
+    "U+0061",
+    "U+006E",
+    "U+0064",
+    "U+0020",
+    "U+0074",
+    "U+0072",
+    "U+0061",
+    "U+0069",
+    "U+006C",
+    "U+0069",
+    "U+006E",
+    "U+0067",
+    "U+0020"
+   ],
+   "ws": "\" leading and trailing \"",
+   "rest-jsonable": "\" leading and trailing \"",
+   "rest-pydantic": "\" leading and trailing \""
+  },
+  {
+   "codepoints": [
+    "U+FF46",
+    "U+FF55",
+    "U+FF4C",
+    "U+FF4C"
+   ],
+   "ws": "\"ｆｕｌｌ\"",
+   "rest-jsonable": "\"ｆｕｌｌ\"",
+   "rest-pydantic": "\"ｆｕｌｌ\""
+  }
+ ]
+}

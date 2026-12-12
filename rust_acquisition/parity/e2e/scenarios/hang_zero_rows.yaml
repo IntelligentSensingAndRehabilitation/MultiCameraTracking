@@ -1,0 +1,24 @@
+schema: 1
+id: hang_zero_rows
+class: hang
+title: K37/DV1 - every stream aborts before its first frame; Python hangs in json_queue.join(), Rust returns with no sidecar and no row
+refs: ["WP48: hang-class zero-rows", "K37", "DV1", "B3 zero-rows"]
+engine_scenario: zero-rows
+expect:
+  golden: zero-rows
+  base: data/p1/20260307/walk
+
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: walk, comment: zero rows, max_frames: 12}}
+  - {hang_check: {deadline: 8, settle: 1.0}}
+  # From here on only the Rust server is driven (Python is hung, or its process cannot
+  # exit); every request must be answered.
+  - {http: "GET /api/v1/recording_status"}
+  - {http: "GET /api/v1/prior_recordings"}
+  - {http: "GET /api/v1/camera_status"}

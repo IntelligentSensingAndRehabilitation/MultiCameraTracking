@@ -1,0 +1,427 @@
+{
+ "generator": "rust_acquisition/oracle/corpus_to_trace.py --update-scope",
+ "scope_rule": "in scope = diagnostics_version == 2, key set within Appendix A.1 and in its order, every always-emitted key present, per-row lists consistent (classify())",
+ "phi_note": "Corpus files are PHI and are never committed. Entries are identified by the SHA-256 of the file bytes; paths, cases and re-emitted files stay under the tool's --out directory.",
+ "output_dir_default": "/data/rust-acq-test/corpus",
+ "as_of": "2026-12-09",
+ "sidecars_found": 39,
+ "in_scope_count": 34,
+ "in_scope_reproduced": 34,
+ "excluded_count": 5,
+ "db_spread": {
+  "equal": 32,
+  "differs": 0,
+  "no_unique_recording_row": 2,
+  "not_checked": 0
+ },
+ "library_versions": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "pyyaml": "6.0.3",
+  "json_c_speedups": true
+ },
+ "in_scope": [
+  {
+   "sha256": "038493da328ba85b7d59bfeecdf8470c5d903244e59ccccc43dce0a050b6d605",
+   "size": 34802,
+   "rows": 52,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "no unique recording row"
+  },
+  {
+   "sha256": "057c5a4f380e5139f8c83826eab92db683c0ae0c328242094618b70d232fdc2f",
+   "size": 250310,
+   "rows": 413,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "0868ad6ba9164e287e7f8ad050da0804b6d84c85da80cb84c841b906a53dc453",
+   "size": 41591,
+   "rows": 70,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "1cdc668a7d8c9b0a6b99dd0bdee9669c58c9b7a417ae9b87979a2fb77fe32b0c",
+   "size": 127537,
+   "rows": 212,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "25e772474e9d7a45f43c49da15ad5f19a767315856a00f3ae6ba0071e7592d7c",
+   "size": 24311,
+   "rows": 37,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "292f9cfacd70487c49aeb9a5a2affd3205cab69888536586616ee36da549e8fb",
+   "size": 231874,
+   "rows": 380,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "2a5a84fd043f640abca1018977b3e2568d0b1facb56d278598ec22fdddfa3c21",
+   "size": 349654,
+   "rows": 573,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "30bd8d30cbe4db539acc043bdc818b42c91dccd5334ef4e33d6a34830afa06aa",
+   "size": 145158,
+   "rows": 232,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "365b9ab860286f2ffe6beebe4cae99bf00429b989554cfc0a9c7e74df068cac7",
+   "size": 261812,
+   "rows": 434,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "36734ab1765b215be894f89b85d38371387359a0d38d7c3b06d4a3f339ef12e5",
+   "size": 51698,
+   "rows": 104,
+   "cameras": 9,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "3ff0f624803665130f3e55a47b39d33ab381506ea8523223d7f282fafba36ccf",
+   "size": 261084,
+   "rows": 427,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "451e648b9a49959d766838359af832a588e6a1d9c0203c106c7ad3be32dbf701",
+   "size": 136044,
+   "rows": 284,
+   "cameras": 9,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "4bb518f753ec07728e7558775dd89974090e83e22ea34b384a14730c70907531",
+   "size": 263971,
+   "rows": 439,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "no unique recording row"
+  },
+  {
+   "sha256": "4f45a52648b8da24632f429457b07712ef6942eee9a81ca7f187133604447f0a",
+   "size": 105942,
+   "rows": 169,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "778df4f2594199cf11c9e4736fef00f2457f7606084bf844aac380c33d328b7b",
+   "size": 9414,
+   "rows": 10,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "81818c6538255b98d76354c7483a198c019449bed066c12013a849238e26033c",
+   "size": 108674,
+   "rows": 172,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "8797055dc98e2f94fc1c1e371b37d2b7ab19e435c6a15162d9031235aa77a750",
+   "size": 126558,
+   "rows": 201,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "8a9019a57ce358abae95b026a571684dfb123c4bcf335a70077e313c448f479f",
+   "size": 54347,
+   "rows": 84,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "8cd77d76444879c8adce734d682deded2796b744482f7e41f5955f2af2caa7ac",
+   "size": 152553,
+   "rows": 245,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "8d78691bffca6ef9b5a6f540325ce3b3297410352f584c97044d4f4a776704c1",
+   "size": 72500,
+   "rows": 116,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "8f4a5dd137e08b76ef7e37187850348de5e8e18c5925afd97a69c81e180e95d9",
+   "size": 171584,
+   "rows": 284,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "912a1d5f893719fe10984d6e1246f60b2d62441ed00ed640706fea3a11f69061",
+   "size": 253775,
+   "rows": 423,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "9e78361fad4f36c86e8e8990b275e2ec8c2c30c4c5c2b5517d8a111b95aed934",
+   "size": 175311,
+   "rows": 297,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "a351e67af4701507194fdc12def66c5e7c6d3b567bd4fcd648e372b5b59b79c3",
+   "size": 27830,
+   "rows": 40,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "a608e596d2f7ee70559dbbc9e23d63fe9a79c207c76a650f88dfc57130a902b2",
+   "size": 20129,
+   "rows": 27,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "a85ae89b5e91a5897a72a73531e378df71a4f6ea99f8a218fd0280c3ff21a820",
+   "size": 190204,
+   "rows": 318,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "b9bff10852377d35132de9c19ae28a94fc11bc3f8be91b26a2b913b3673983cb",
+   "size": 297337,
+   "rows": 484,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "bcee4f482817afdf724736dbc318e9a0e98b68a17a72b122e6212c1454766f67",
+   "size": 115774,
+   "rows": 191,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "bd846cddcbab6a0859ba3baeaff9a91f699fc6cab1efd185406d3a6ae777a444",
+   "size": 137434,
+   "rows": 219,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "d65b212cc75bea7932f04f0d78b25d87364b77126065cc78fadf0e7e111358cd",
+   "size": 163283,
+   "rows": 264,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "dbfc386e9c3e5b4cef9a522ebea7a747e76349cef31e60395ca67b416fa5b5e3",
+   "size": 20397,
+   "rows": 30,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "e7f799e634b448e32f350f033ac61a5a99f7829e114d93357474db8cbe572d46",
+   "size": 102669,
+   "rows": 168,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "f493b420942507dfccf7f13e1e10809f3c0748ee281fb902d0bf3a03b14afcd9",
+   "size": 218225,
+   "rows": 364,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  },
+  {
+   "sha256": "fc44c037094ca4fecbeb9ca900d1bc8e82161b49d25c55ba0ebae1a5705e5d11",
+   "size": 296213,
+   "rows": 500,
+   "cameras": 12,
+   "reproduced": true,
+   "db_spread": "equal"
+  }
+ ],
+ "excluded": [
+  {
+   "sha256": "8538c528665b81d917d1420921d4675bde722e06a96bf82d8bc8f3fd57dfb053",
+   "size": 189669,
+   "rows": 395,
+   "cameras": 12,
+   "reason": "pre_v2_writer",
+   "detail": "no diagnostics_version: written before the diagnostics (v2) writer; keys queue_depths, diagnostics_version, camera_error_summary, frame_skip_events, ptp_jump_events are missing",
+   "keys": [
+    "real_times",
+    "timestamps",
+    "frame_id",
+    "frame_id_abs",
+    "chunk_serial_data",
+    "serial_msg",
+    "serials",
+    "camera_config_hash",
+    "camera_info",
+    "meta_info",
+    "system_info",
+    "exposure_times",
+    "frame_rates_requested",
+    "frame_rates_binning"
+   ]
+  },
+  {
+   "sha256": "ac239c231f1bcdeafc7a72c2247d025957b4a62cf82d28ebb81132c65760f01f",
+   "size": 208629,
+   "rows": 440,
+   "cameras": 12,
+   "reason": "pre_v2_writer",
+   "detail": "no diagnostics_version: written before the diagnostics (v2) writer; keys queue_depths, diagnostics_version, camera_error_summary, frame_skip_events, ptp_jump_events are missing",
+   "keys": [
+    "real_times",
+    "timestamps",
+    "frame_id",
+    "frame_id_abs",
+    "chunk_serial_data",
+    "serial_msg",
+    "serials",
+    "camera_config_hash",
+    "camera_info",
+    "meta_info",
+    "system_info",
+    "exposure_times",
+    "frame_rates_requested",
+    "frame_rates_binning"
+   ]
+  },
+  {
+   "sha256": "bf181a11f75d541b2215380d4f2f26f66977874dd83c981f3e36e86b93b9280c",
+   "size": 340040,
+   "rows": 387,
+   "cameras": 12,
+   "reason": "older_v2_writer",
+   "detail": "diagnostics_version 2 but without frame_skip_events, ptp_jump_events, which the current writer always emits (fra:1584-1585): written by an older v2 writer",
+   "keys": [
+    "real_times",
+    "timestamps",
+    "frame_id",
+    "sync_wait_cycles",
+    "queue_depths",
+    "frame_id_cross_delta",
+    "sync_bottleneck_cameras",
+    "frame_id_abs",
+    "chunk_serial_data",
+    "serial_msg",
+    "serials",
+    "camera_config_hash",
+    "camera_info",
+    "meta_info",
+    "system_info",
+    "exposure_times",
+    "frame_rates_requested",
+    "frame_rates_binning",
+    "diagnostics_version",
+    "camera_error_summary",
+    "camera_stream_stats"
+   ]
+  },
+  {
+   "sha256": "e13a05d4bf23d872915ff11b5a60afa8fa616a380b5f70345064cdc1b2caef4e",
+   "size": 196389,
+   "rows": 409,
+   "cameras": 12,
+   "reason": "pre_v2_writer",
+   "detail": "no diagnostics_version: written before the diagnostics (v2) writer; keys queue_depths, diagnostics_version, camera_error_summary, frame_skip_events, ptp_jump_events are missing",
+   "keys": [
+    "real_times",
+    "timestamps",
+    "frame_id",
+    "frame_id_abs",
+    "chunk_serial_data",
+    "serial_msg",
+    "serials",
+    "camera_config_hash",
+    "camera_info",
+    "meta_info",
+    "system_info",
+    "exposure_times",
+    "frame_rates_requested",
+    "frame_rates_binning"
+   ]
+  },
+  {
+   "sha256": "f8a761ac647d67de8a0d9d933576b0b59068a9cae4cef0c9a24d68916f7b5a6b",
+   "size": 175923,
+   "rows": 371,
+   "cameras": 12,
+   "reason": "pre_v2_writer",
+   "detail": "no diagnostics_version: written before the diagnostics (v2) writer; keys queue_depths, diagnostics_version, camera_error_summary, frame_skip_events, ptp_jump_events are missing",
+   "keys": [
+    "real_times",
+    "timestamps",
+    "frame_id",
+    "frame_id_abs",
+    "chunk_serial_data",
+    "serial_msg",
+    "serials",
+    "camera_config_hash",
+    "camera_info",
+    "meta_info",
+    "system_info",
+    "exposure_times",
+    "frame_rates_requested",
+    "frame_rates_binning"
+   ]
+  }
+ ]
+}

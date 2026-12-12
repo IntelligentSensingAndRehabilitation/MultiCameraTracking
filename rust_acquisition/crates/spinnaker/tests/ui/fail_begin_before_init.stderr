@@ -1,0 +1,7 @@
+error[E0599]: no method named `begin` found for struct `Camera` in the current scope
+  --> tests/ui/fail_begin_before_init.rs:10:20
+   |
+10 |     let _ = camera.begin();
+   |                    ^^^^^ method not found in `Camera`
+   |
+   = note: the method was found for `Camera<spinnaker::camera::Init>`

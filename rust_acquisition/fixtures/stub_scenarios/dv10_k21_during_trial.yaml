@@ -1,0 +1,35 @@
+schema: 1
+id: dv10_k21_during_trial
+title: DV10 - an unguarded K21 route (POST /current_config "") arriving during a trial
+refs: ["DV10 strictly better: K21 route during a trial waits on ctl", "4.2 rules 2 and 4", "K21"]
+dv10: true
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    start_acquisition:
+      - {status: Recording}
+      - {progress: 0.0}
+      - {block: 1.5}
+      - {progress: 1.0}
+      - {write_sidecar: {path: "${recording_path}.json", serials: ["20000001", "20000002"], n_frames: 30}}
+      - {status: Idle}
+      - return:
+          - {filename: "$recording_path", timestamp_spread: 0.05, recording_timestamp: {$datetime: "2026-03-07T14:05:10"}, duration: 1.0, frame_skip_count: 0}
+bridge:
+  session_insights: [{found: true, n_trials: 1, session: [], per_trial: []}]
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", id: trial}
+  - {wait_status: Recording, quiesce: false}
+  - {sleep: 0.3}
+  - {http: "POST /api/v1/current_config", json: {config: ""}, background: true, id: k21_empty_config}
+  - {sleep: 0.5}
+  - {expect_pending: [k21_empty_config], pending: false}
+  - {http: "GET /api/v1/recording_status", id: mid_status}
+  - {http: "GET /api/v1/current_config", id: mid_config}
+  - {wait_status: Idle}
+  - {ws_collect: status, until: {status: Idle}, id: ws_status}
+  - {ws_collect: diag, count: 1, id: ws_diag}
+  - {snapshot: end}

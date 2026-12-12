@@ -1,0 +1,23 @@
+[package]
+name = "recdb"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "SQLite recording database with SQLAlchemy-identical DDL, migrations and encodings."
+
+[lints]
+workspace = true
+
+[dependencies]
+pycompat.workspace = true
+rusqlite.workspace = true
+chrono.workspace = true
+crossbeam-channel.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true

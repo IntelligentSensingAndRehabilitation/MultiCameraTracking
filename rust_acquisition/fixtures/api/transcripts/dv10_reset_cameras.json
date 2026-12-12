@@ -1,0 +1,555 @@
+{
+ "schema": 1,
+ "id": "dv10_reset_cameras",
+ "title": "DV10 - requests issued while reset_cameras blocks the loop (Resetting, then the Reset complete sleep)",
+ "refs": [
+  "DV10 (a)",
+  "DV10 (b)",
+  "4.2 rule 6 camera-status cache",
+  "K25",
+  "L2 round-1 additions"
+ ],
+ "scenario_file": "stub_scenarios/dv10_reset_cameras.yaml",
+ "scenario_sha256": "36254e65b0027221890e683b63193f92092b0701eef1c7cc0c59779038cfdb10",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "ws_open",
+   "name": "status",
+   "path": "/api/v1/ws",
+   "subprotocol": null
+  },
+  {
+   "step": 1,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/camera_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "before",
+   "note": "live read before the reset",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "327"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"SerialNumber\":\"20000001\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":12.0},{\"SerialNumber\":\"20000002\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":-7.0}]"
+   }
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/reset_cameras",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "id": "reset",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "20"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status\":\"success\"}"
+   }
+  },
+  {
+   "step": 4,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/recording_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "r_status",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "41"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "\"Reset complete. Waiting to reconfigure.\""
+   }
+  },
+  {
+   "step": 5,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/camera_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "r_cameras",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[]"
+   }
+  },
+  {
+   "step": 6,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "id": "g_new_trial",
+   "background": true,
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "108"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Reset complete. Waiting to reconfigure.).\"}"
+   }
+  },
+  {
+   "step": 7,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/restart_acquisition",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "id": "g_restart",
+   "background": true,
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "114"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restart acquisition while the system is busy (state: Reset complete. Waiting to reconfigure.).\"}"
+   }
+  },
+  {
+   "step": 9,
+   "kind": "expect_pending",
+   "ids": [
+    "reset",
+    "r_status",
+    "r_cameras",
+    "g_new_trial",
+    "g_restart"
+   ],
+   "pending": true
+  },
+  {
+   "step": 10,
+   "kind": "join",
+   "ids": [
+    "r_status",
+    "r_cameras",
+    "g_new_trial",
+    "g_restart"
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "expect_pending",
+   "ids": [
+    "reset"
+   ],
+   "pending": true
+  },
+  {
+   "step": 12,
+   "kind": "join",
+   "ids": [
+    "reset"
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "ws_collect",
+   "name": "status",
+   "messages": [
+    {
+     "text": "{\"status\":\"Resetting\"}"
+    },
+    {
+     "text": "{\"status\":\"Reset complete. Waiting to reconfigure.\"}"
+    },
+    {
+     "text": "{\"status\":\"Configuring\"}"
+    },
+    {
+     "text": "{\"status\":\"Synchronized\"}"
+    },
+    {
+     "text": "{\"status\":\"Idle\"}"
+    }
+   ],
+   "id": "ws_status"
+  },
+  {
+   "step": 14,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/camera_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "after",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "327"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"SerialNumber\":\"20000001\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":12.0},{\"SerialNumber\":\"20000002\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":-7.0}]"
+   }
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Idle",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": "/configs/rig2.yaml",
+   "cams": [
+    "20000001",
+    "20000002"
+   ],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [
+   {
+    "method": "reset_cameras",
+    "args": {}
+   },
+   {
+    "method": "close",
+    "args": {}
+   },
+   {
+    "method": "configure_cameras",
+    "args": {
+     "config_file": "/configs/rig2.yaml"
+    }
+   }
+  ],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {
+   "status": []
+  }
+ }
+}

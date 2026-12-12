@@ -1,0 +1,23 @@
+schema: 1
+id: dj_unreachable
+title: The five DataJoint routes and the startup sync with DataJoint unreachable (real code under the no-DataJoint guard)
+refs: ["B5 DJ unreachable", "5.3 unreachable bridge -> 500", "9.0 no-DataJoint guard", "DV7", "fa:507-512"]
+sync_dj: real
+dj: {mode: unreachable}
+bridge:
+  proxied:
+    cal: {status: 500, content_type: "text/plain; charset=utf-8", body: Internal Server Error}
+    process: {status: 500, content_type: "text/plain; charset=utf-8", body: Internal Server Error}
+    mesh: {status: 500, content_type: "text/plain; charset=utf-8", body: Internal Server Error}
+    trials: {status: 500, content_type: "text/plain; charset=utf-8", body: Internal Server Error}
+    smpl: {status: 500, content_type: "text/plain; charset=utf-8", body: Internal Server Error}
+steps:
+  - {http: "GET /api/v1/recording_status", note: "the app started although synchronize_to_datajoint failed"}
+  - {http: "POST /api/v1/session?subject_id=p1", note: "local routes are unaffected"}
+  - {http: "POST /api/v1/calibrate?charuco_flag=true", json: "@values.prior_recording", id: cal, covers: "calibrate:500_unreachable"}
+  - {http: "POST /api/v1/process_session", id: process, covers: "process_session:500_unreachable",
+     json: {participant_name: p1, session_date: "2026-03-07", video_project: CUET}}
+  - {http: "GET /api/v1/mesh?filename=walk", id: mesh, covers: "mesh:500_unreachable"}
+  - {http: "GET /api/v1/smpl_trials", id: trials, covers: "smpl_trials:500_unreachable"}
+  - {http: "GET /api/v1/smpl?filename=walk", id: smpl, covers: "smpl:500_unreachable"}
+  - {http: "GET /api/v1/recording_status"}

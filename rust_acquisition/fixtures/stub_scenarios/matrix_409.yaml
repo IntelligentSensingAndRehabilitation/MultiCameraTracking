@@ -1,0 +1,89 @@
+schema: 1
+id: matrix_409
+title: The 409 matrix - 7 BUSY states x 7 guarded routes, guard order, config-required and unguarded routes (K21)
+refs: ["7.10 409 matrix", "B: Guard column", "fa:1388-1398", "K21", "K24", "DV10 (a) wording"]
+recorder:
+  initial:
+    config_file: /configs/rig2.yaml
+    camera_config: null
+    cams: "@cams.two"
+steps:
+  - {control: {state: {recording_status: "Configuring"}}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", covers: ["409:new_trial:Configuring", "new_trial:409_busy"]}
+  - {http: "POST /api/v1/preview", json: {max_frames: 100}, covers: ["409:preview:Configuring", "preview:409_busy"]}
+  - {http: "POST /api/v1/restart_acquisition", covers: ["409:restart_acquisition:Configuring", "restart_acquisition:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/exclude", covers: ["409:exclude:Configuring", "exclude:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/include", covers: ["409:include:Configuring", "include:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/restore_defaults", covers: ["409:restore_defaults:Configuring", "restore_defaults:409_busy"]}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, covers: ["409:force_ip:Configuring", "force_ip:409_busy"]}
+  - {control: {state: {recording_status: "Synchronizing"}}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", covers: ["409:new_trial:Synchronizing", "new_trial:409_busy"]}
+  - {http: "POST /api/v1/preview", json: {max_frames: 100}, covers: ["409:preview:Synchronizing", "preview:409_busy"]}
+  - {http: "POST /api/v1/restart_acquisition", covers: ["409:restart_acquisition:Synchronizing", "restart_acquisition:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/exclude", covers: ["409:exclude:Synchronizing", "exclude:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/include", covers: ["409:include:Synchronizing", "include:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/restore_defaults", covers: ["409:restore_defaults:Synchronizing", "restore_defaults:409_busy"]}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, covers: ["409:force_ip:Synchronizing", "force_ip:409_busy"]}
+  - {control: {state: {recording_status: "Synchronized"}}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", covers: ["409:new_trial:Synchronized", "new_trial:409_busy"]}
+  - {http: "POST /api/v1/preview", json: {max_frames: 100}, covers: ["409:preview:Synchronized", "preview:409_busy"]}
+  - {http: "POST /api/v1/restart_acquisition", covers: ["409:restart_acquisition:Synchronized", "restart_acquisition:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/exclude", covers: ["409:exclude:Synchronized", "exclude:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/include", covers: ["409:include:Synchronized", "include:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/restore_defaults", covers: ["409:restore_defaults:Synchronized", "restore_defaults:409_busy"]}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, covers: ["409:force_ip:Synchronized", "force_ip:409_busy"]}
+  - {control: {state: {recording_status: "Starting"}}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", covers: ["409:new_trial:Starting", "new_trial:409_busy"]}
+  - {http: "POST /api/v1/preview", json: {max_frames: 100}, covers: ["409:preview:Starting", "preview:409_busy"]}
+  - {http: "POST /api/v1/restart_acquisition", covers: ["409:restart_acquisition:Starting", "restart_acquisition:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/exclude", covers: ["409:exclude:Starting", "exclude:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/include", covers: ["409:include:Starting", "include:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/restore_defaults", covers: ["409:restore_defaults:Starting", "restore_defaults:409_busy"]}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, covers: ["409:force_ip:Starting", "force_ip:409_busy"]}
+  - {control: {state: {recording_status: "Recording"}}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", covers: ["409:new_trial:Recording", "new_trial:409_busy"]}
+  - {http: "POST /api/v1/preview", json: {max_frames: 100}, covers: ["409:preview:Recording", "preview:409_busy"]}
+  - {http: "POST /api/v1/restart_acquisition", covers: ["409:restart_acquisition:Recording", "restart_acquisition:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/exclude", covers: ["409:exclude:Recording", "exclude:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/include", covers: ["409:include:Recording", "include:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/restore_defaults", covers: ["409:restore_defaults:Recording", "restore_defaults:409_busy"]}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, covers: ["409:force_ip:Recording", "force_ip:409_busy"]}
+  - {control: {state: {recording_status: "Resetting"}}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", covers: ["409:new_trial:Resetting", "new_trial:409_busy"]}
+  - {http: "POST /api/v1/preview", json: {max_frames: 100}, covers: ["409:preview:Resetting", "preview:409_busy"]}
+  - {http: "POST /api/v1/restart_acquisition", covers: ["409:restart_acquisition:Resetting", "restart_acquisition:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/exclude", covers: ["409:exclude:Resetting", "exclude:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/include", covers: ["409:include:Resetting", "include:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/restore_defaults", covers: ["409:restore_defaults:Resetting", "restore_defaults:409_busy"]}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, covers: ["409:force_ip:Resetting", "force_ip:409_busy"]}
+  - {control: {state: {recording_status: "Reset complete. Waiting to reconfigure."}}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", covers: ["409:new_trial:Reset complete. Waiting to reconfigure.", "new_trial:409_busy"]}
+  - {http: "POST /api/v1/preview", json: {max_frames: 100}, covers: ["409:preview:Reset complete. Waiting to reconfigure.", "preview:409_busy"]}
+  - {http: "POST /api/v1/restart_acquisition", covers: ["409:restart_acquisition:Reset complete. Waiting to reconfigure.", "restart_acquisition:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/exclude", covers: ["409:exclude:Reset complete. Waiting to reconfigure.", "exclude:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/include", covers: ["409:include:Reset complete. Waiting to reconfigure.", "include:409_busy"]}
+  - {http: "POST /api/v1/cameras/20000001/restore_defaults", covers: ["409:restore_defaults:Reset complete. Waiting to reconfigure.", "restore_defaults:409_busy"]}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, covers: ["409:force_ip:Reset complete. Waiting to reconfigure.", "force_ip:409_busy"]}
+  # Still Reset complete...: unguarded routes answer normally in a BUSY state (K21, K31).
+  - {http: "GET /api/v1/recording_status"}
+  - {http: "POST /api/v1/stop", note: "sets the latch only"}
+  - {http: "POST /api/v1/select_camera", json: {camera_index: 0}}
+  - {http: "GET /api/v1/camera_status"}
+  - {http: "GET /api/v1/current_config"}
+  - {http: "POST /api/v1/rig/recalibrate", covers: "rig_recalibrate:409", note: "config-required, not BUSY-guarded (K24)"}
+  # Force IP checks the deployment mode before BUSY.
+  - {control: {state: {deployment_mode: network}}}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, covers: "force_ip:409_mode"}
+  - {control: {state: {deployment_mode: laptop, recording_status: Idle}}}
+  # Not BUSY but no cameras: the second guard of new_trial and preview.
+  - {control: {recorder: {cams: []}}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", covers: "new_trial:409_no_cameras"}
+  - {http: "POST /api/v1/preview", json: {max_frames: 100}, covers: "preview:409_no_cameras"}
+  - {control: {state: {recording_status: ""}}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", note: "empty status is not BUSY"}
+  - {control: {state: {recording_status: Uninitialized}}}
+  - {http: "POST /api/v1/preview", json: {max_frames: 100}}
+  # Validation runs before every guard.
+  - {control: {state: {recording_status: Recording}}}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: x}}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", note: "no body"}

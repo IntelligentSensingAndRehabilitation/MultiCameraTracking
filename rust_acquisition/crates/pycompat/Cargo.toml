@@ -1,0 +1,21 @@
+[package]
+name = "pycompat"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Python-compatible primitives: pyjson, round, float repr, isoformat, YAML 1.1 loader, camera_config_hash."
+
+[lints]
+workspace = true
+
+[dependencies]
+sha2.workspace = true
+hex.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+proptest.workspace = true
+tempfile.workspace = true

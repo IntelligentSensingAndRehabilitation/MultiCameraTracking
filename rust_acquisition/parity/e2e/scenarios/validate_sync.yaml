@@ -1,0 +1,22 @@
+schema: 1
+id: validate_sync
+title: POST /validate_sync on the engine - 100 unrecorded frames, result body, then a normal trial
+refs: ["WP48: validate_sync", "B:/validate_sync", "K21", "DV4"]
+engine_scenario: validate-sync
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/validate_sync"}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_validate}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: walk, comment: after validate, max_frames: 12}}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_trial}
+trials:
+  - {name: walk, base: data/p1/20260307/walk, video_sequences: true}

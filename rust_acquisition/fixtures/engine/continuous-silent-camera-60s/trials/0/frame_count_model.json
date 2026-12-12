@@ -1,0 +1,185 @@
+{
+ "status": "not_applicable",
+ "model": "decoded = total_acquired + extra_after_put (plan §6.5, round 3)",
+ "cameras": {
+  "24000001": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000001 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000002": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000002 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000003": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000003 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000004": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000004 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000005": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000005 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000006": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000006 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000007": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000007 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000008": {
+   "lane_puts": 29,
+   "total_acquired": 29,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 0,
+   "expected_decoded": 29,
+   "decoded_per_file": [
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000008 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000009": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000009 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000010": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000010 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000011": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000011 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  },
+  "24000012": {
+   "lane_puts": 1030,
+   "total_acquired": 1029,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 1,
+   "files": 2,
+   "decoded": 1000,
+   "expected_decoded": 1030,
+   "decoded_per_file": [
+    1000,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000012 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  }
+ }
+}

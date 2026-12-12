@@ -1,0 +1,8 @@
+error[E0515]: cannot return value referencing local variable `camera`
+  --> tests/ui/fail_nodemap_outlives_raw_camera.rs:12:5
+   |
+12 |     camera.node_map(NodeMapKind::Camera).unwrap()
+   |     ------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     returns a value referencing data owned by the current function
+   |     `camera` is borrowed here

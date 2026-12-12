@@ -1,0 +1,49 @@
+[
+ {
+  "step": 0,
+  "op": "configure",
+  "waits_requested_s": [],
+  "returned": null
+ },
+ {
+  "step": 1,
+  "op": "camera_status",
+  "returned": [
+   {
+    "SerialNumber": "24000001",
+    "Status": "Initialized",
+    "PixelFormat": "BayerRG8",
+    "BinningHorizontal": 2,
+    "BinningVertical": 2,
+    "Width": 64,
+    "Height": 48,
+    "SyncOffset": 10
+   },
+   {
+    "SerialNumber": "24000002",
+    "Status": "Initialized",
+    "PixelFormat": "BayerRG8",
+    "BinningHorizontal": 2,
+    "BinningVertical": 2,
+    "Width": 64,
+    "Height": 48,
+    "SyncOffset": 11
+   },
+   {
+    "SerialNumber": "24000003",
+    "Status": "Initialized",
+    "PixelFormat": "BayerRG8",
+    "BinningHorizontal": 2,
+    "BinningVertical": 2,
+    "Width": 64,
+    "Height": 48,
+    "SyncOffset": 12
+   }
+  ]
+ },
+ {
+  "step": 2,
+  "op": "close",
+  "returned": null
+ }
+]

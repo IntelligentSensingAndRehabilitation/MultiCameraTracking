@@ -1,0 +1,38 @@
+# Compose override: run the acquisition service on the Rust backend (mct-acq)
+# with its Python DataJoint bridge, instead of multi_camera.backend.fastapi.
+#
+#   docker compose -f docker-compose.yml -f docker/docker-compose.rust.yml config   # validate
+#   docker compose -f docker-compose.yml -f docker/docker-compose.rust.yml up mocap
+#
+# What it changes for the `mocap` service, and nothing else:
+#
+# * the entrypoint script starts mct-acq and the bridge in the working
+#   directory "/" (recording paths and data/recordings.db are relative to it);
+# * the NVIDIA GPUs are reserved and the driver's `video` capability is
+#   requested: without `video` the container has no libnvidia-encode and the
+#   H.265 encoder falls back to the CPU (`encoder: nvenc` then refuses to start);
+# * stop_grace_period leaves time for a running trial to be stopped and its
+#   video files finalized on `docker compose stop` (the default is 10 s).
+#
+# The image must contain the mct-acq binary at MCT_ACQ_BIN
+# (default /usr/local/bin/mct-acq); adding it to docker/Dockerfile is part of
+# the cutover, not of this file. Hosts without an NVIDIA GPU must not use the
+# `deploy` block (set `encoder: cpu` and remove it in a host-local override).
+
+services:
+  mocap:
+    working_dir: /
+    command: /Mocap/entrypoints/start_rust_acquisition.sh
+    stop_grace_period: 150s
+    environment:
+      NVIDIA_VISIBLE_DEVICES: ${NVIDIA_VISIBLE_DEVICES:-all}
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,video
+      MCT_ACQ_BIN: ${MCT_ACQ_BIN:-/usr/local/bin/mct-acq}
+      MCT_DJ_BRIDGE_PORT: ${MCT_DJ_BRIDGE_PORT:-8010}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

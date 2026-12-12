@@ -1,0 +1,52 @@
+{
+ "status": "pass",
+ "model": "decoded = total_acquired + extra_after_put (plan §6.5, round 3)",
+ "cameras": {
+  "24000001": {
+   "lane_puts": 25,
+   "total_acquired": 25,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 5,
+   "decoded": 25,
+   "expected_decoded": 25,
+   "decoded_per_file": [
+    6,
+    6,
+    6,
+    6,
+    1
+   ],
+   "status": "pass"
+  },
+  "24000002": {
+   "lane_puts": 25,
+   "total_acquired": 25,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 5,
+   "decoded": 25,
+   "expected_decoded": 25,
+   "decoded_per_file": [
+    6,
+    6,
+    6,
+    6,
+    1
+   ],
+   "status": "pass"
+  }
+ },
+ "tools_equiv_video_check": {
+  "ran": true,
+  "exit_code": 1,
+  "output_tail": [
+   "== video check /mct-fixture/rec/trial0_20260101_120015.json: FAIL (5 failure(s), 5 rule(s) run)",
+   "  [fail] frame_count_model at camera 24000001: decoded 19 frame(s) [trial0_20260101_120000.24000001.mp4=6, trial0_20260101_120006.24000001.mp4=6, trial0_20260101_120009.24000001.mp4=6, trial0_20260101_120012.24000001.mp4=1] != model 25 (total_acquired 25 + extra_after_put 0 - sink_dropped 0 - frames_missing 0 = 25)",
+   "  [fail] segment_counts at camera 24000001: decoded per segment {0: 6, 1: 6, 2: 6, 3: 1} != lane puts per segment {0: 6, 1: 6, 2: 6, 3: 6, 4: 1}",
+   "  [fail] pixel_code at trial0_20260101_120006.24000001.mp4: frame id(s) [13, 14, 15, 16, 17, 18] belong to another segment's sidecar",
+   "  [fail] pixel_code at trial0_20260101_120009.24000001.mp4: frame id(s) [19, 20, 21, 22, 23, 24] belong to another segment's sidecar",
+   "  [fail] pixel_code at trial0_20260101_120012.24000001.mp4: frame id(s) [25] belong to another segment's sidecar"
+  ]
+ }
+}

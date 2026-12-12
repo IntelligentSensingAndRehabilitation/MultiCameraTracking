@@ -1,0 +1,193 @@
+-- mct sqldump v1
+-- pragma
+journal_mode=delete
+user_version=0
+application_id=0
+encoding=UTF-8
+foreign_keys=0
+-- schema
+index|ix_imported_id|imported|CREATE INDEX ix_imported_id ON imported (id)
+index|ix_participant_fin_id|participant_fin|CREATE INDEX ix_participant_fin_id ON participant_fin (id)
+index|ix_participants_id|participants|CREATE INDEX ix_participants_id ON participants (id)
+index|ix_photos_id|photos|CREATE INDEX ix_photos_id ON photos (id)
+index|ix_recordings_id|recordings|CREATE INDEX ix_recordings_id ON recordings (id)
+index|ix_sessions_id|sessions|CREATE INDEX ix_sessions_id ON sessions (id)
+index|sqlite_autoindex_participant_fin_1|participant_fin|NULL
+table|imported|imported|CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|participant_fin|participant_fin|CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+table|participants|participants|CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+)
+table|photos|photos|CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|recordings|recordings|CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, duration FLOAT, recording_metadata JSON, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|sessions|sessions|CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+-- iterdump
+BEGIN TRANSACTION;
+CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "imported" VALUES(1,2);
+CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+);
+INSERT INTO "participants" VALUES(1,'p101');
+INSERT INTO "participants" VALUES(2,'t7');
+INSERT INTO "participants" VALUES(3,'TF47');
+INSERT INTO "participants" VALUES(4,'Zoë');
+CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, duration FLOAT, recording_metadata JSON, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "recordings" VALUES(1,1,'data/p101/20251103/trial0_20251103_090000','2025-11-03 09:00:00.000000','baseline 10MWT: 12.34s',NULL,1,NULL,NULL,'{"comment": "baseline", "10mwt_time": 12.34}');
+INSERT INTO "recordings" VALUES(2,2,'data/t7/20251103/trial0_20251103_090000','2025-11-03 09:01:00.000250',NULL,'cotton_lab_config_12_cam.yaml',1,12,NULL,'{"comment": ""}');
+INSERT INTO "recordings" VALUES(3,2,'data/t7/20251103/trial1_20251103_090000','2025-11-03 09:02:00.000500','plain walking note','',1,3.75,NULL,'{"comment": "plain walking note"}');
+INSERT INTO "recordings" VALUES(4,3,'data/t7/20251110/trial0_20251103_090000','2025-11-03 09:03:00.000750','10MWT: 9.87s 10MWT: 12.34s',NULL,0,-1,NULL,'{"comment": "", "10mwt_time": 12.34}');
+INSERT INTO "recordings" VALUES(5,3,'data/t7/20251110/trial1_20251103_090000','2025-11-03 09:04:00.001000','fast walk 10mwt: 5.50s','cotton_lab_config_12_cam.yaml',1,0,NULL,'{"comment": "fast walk", "10mwt_time": 5.5}');
+INSERT INTO "recordings" VALUES(6,3,'data/t7/20251110/trial2_20251103_090000','2025-11-03 09:05:00.001250','','',1,NULL,NULL,'{"comment": ""}');
+INSERT INTO "recordings" VALUES(7,4,'data/TF47/20251103/trial0_20251103_090000','2025-11-03 09:06:00.001500','10MWT: 1.2.3s',NULL,1,12,NULL,'{"comment": "10MWT: 1.2.3s"}');
+INSERT INTO "recordings" VALUES(8,4,'data/TF47/20251103/trial1_20251103_090000','2025-11-03 09:07:00.001750','charuco','cotton_lab_config_12_cam.yaml',0,3.75,NULL,'{"comment": "charuco"}');
+INSERT INTO "recordings" VALUES(9,4,'data/TF47/20251103/trial2_20251103_090000','2025-11-03 09:08:00.002000','Zoë''s trial 😀 "quoted"','',1,-1,NULL,'{"comment": "Zo\u00eb''s trial \ud83d\ude00 \"quoted\""}');
+INSERT INTO "recordings" VALUES(10,5,'data/TF47/20251110/trial0_20251103_090000','2025-11-03 09:09:00.002250','  spaced   out 10MWT: 7١.5 S  end ',NULL,1,0,NULL,'{"comment": "spaced out end", "10mwt_time": 71.5}');
+INSERT INTO "recordings" VALUES(11,6,'data/TF47/20251117/trial0_20251103_090000','2025-11-03 09:10:00.002500','calibration','cotton_lab_config_12_cam.yaml',1,NULL,NULL,'{"comment": "calibration"}');
+INSERT INTO "recordings" VALUES(12,6,'data/TF47/20251117/trial1_20251103_090000','2025-11-03 09:11:00.002750','10MWT: 5ſ tail','',0,12,NULL,'{"comment": "tail", "10mwt_time": 5.0}');
+INSERT INTO "recordings" VALUES(13,7,'data/Zoë/20251103/trial0_20251103_090000','2025-11-03 09:12:00.003000','baseline 10MWT: 12.34s',NULL,1,3.75,NULL,'{"comment": "baseline", "10mwt_time": 12.34}');
+INSERT INTO "recordings" VALUES(14,NULL,'data/orphan/rec','2025-10-01 08:00:00.000000','10MWT: 3s orphan',NULL,1,NULL,NULL,'{"comment": "orphan", "10mwt_time": 3.0}');
+CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+INSERT INTO "sessions" VALUES(1,'2025-11-03','data/p101/20251103',1,NULL);
+INSERT INTO "sessions" VALUES(2,'2025-11-03','data/t7/20251103',2,NULL);
+INSERT INTO "sessions" VALUES(3,'2025-11-10','data/t7/20251110',2,NULL);
+INSERT INTO "sessions" VALUES(4,'2025-11-03','data/TF47/20251103',3,NULL);
+INSERT INTO "sessions" VALUES(5,'2025-11-10','data/TF47/20251110',3,NULL);
+INSERT INTO "sessions" VALUES(6,'2025-11-17','data/TF47/20251117',3,NULL);
+INSERT INTO "sessions" VALUES(7,'2025-11-03','data/Zoë/20251103',4,NULL);
+INSERT INTO "sessions" VALUES(8,'2025-10-01','data/orphan/20251001',NULL,NULL);
+INSERT INTO "sessions" VALUES(9,'2025-10-02','data/orphan/20251002',NULL,NULL);
+CREATE INDEX ix_participants_id ON participants (id);
+CREATE INDEX ix_sessions_id ON sessions (id);
+CREATE INDEX ix_recordings_id ON recordings (id);
+CREATE INDEX ix_imported_id ON imported (id);
+CREATE INDEX ix_photos_id ON photos (id);
+CREATE INDEX ix_participant_fin_id ON participant_fin (id);
+COMMIT;
+-- typeof
+table imported (id, session_id)
+  integer:1 | integer:2
+table participant_fin (id, participant_id, fin, created_at, updated_at)
+table participants (id, name)
+  integer:1 | text:'p101'
+  integer:2 | text:'t7'
+  integer:3 | text:'TF47'
+  integer:4 | text:'Zoë'
+table photos (id, session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp)
+table recordings (id, session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, duration, recording_metadata)
+  integer:1 | integer:1 | text:'data/p101/20251103/trial0_20251103_090000' | text:'2025-11-03 09:00:00.000000' | text:'baseline 10MWT: 12.34s' | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "baseline", "10mwt_time": 12.34}'
+  integer:2 | integer:2 | text:'data/t7/20251103/trial0_20251103_090000' | text:'2025-11-03 09:01:00.000250' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:12 | null:NULL | text:'{"comment": ""}'
+  integer:3 | integer:2 | text:'data/t7/20251103/trial1_20251103_090000' | text:'2025-11-03 09:02:00.000500' | text:'plain walking note' | text:'' | integer:1 | real:3.75 | null:NULL | text:'{"comment": "plain walking note"}'
+  integer:4 | integer:3 | text:'data/t7/20251110/trial0_20251103_090000' | text:'2025-11-03 09:03:00.000750' | text:'10MWT: 9.87s 10MWT: 12.34s' | null:NULL | integer:0 | integer:-1 | null:NULL | text:'{"comment": "", "10mwt_time": 12.34}'
+  integer:5 | integer:3 | text:'data/t7/20251110/trial1_20251103_090000' | text:'2025-11-03 09:04:00.001000' | text:'fast walk 10mwt: 5.50s' | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:0 | null:NULL | text:'{"comment": "fast walk", "10mwt_time": 5.5}'
+  integer:6 | integer:3 | text:'data/t7/20251110/trial2_20251103_090000' | text:'2025-11-03 09:05:00.001250' | text:'' | text:'' | integer:1 | null:NULL | null:NULL | text:'{"comment": ""}'
+  integer:7 | integer:4 | text:'data/TF47/20251103/trial0_20251103_090000' | text:'2025-11-03 09:06:00.001500' | text:'10MWT: 1.2.3s' | null:NULL | integer:1 | integer:12 | null:NULL | text:'{"comment": "10MWT: 1.2.3s"}'
+  integer:8 | integer:4 | text:'data/TF47/20251103/trial1_20251103_090000' | text:'2025-11-03 09:07:00.001750' | text:'charuco' | text:'cotton_lab_config_12_cam.yaml' | integer:0 | real:3.75 | null:NULL | text:'{"comment": "charuco"}'
+  integer:9 | integer:4 | text:'data/TF47/20251103/trial2_20251103_090000' | text:'2025-11-03 09:08:00.002000' | text:'Zoë''s trial 😀 "quoted"' | text:'' | integer:1 | integer:-1 | null:NULL | text:'{"comment": "Zo\u00eb''s trial \ud83d\ude00 \"quoted\""}'
+  integer:10 | integer:5 | text:'data/TF47/20251110/trial0_20251103_090000' | text:'2025-11-03 09:09:00.002250' | text:'  spaced   out 10MWT: 7١.5 S  end ' | null:NULL | integer:1 | integer:0 | null:NULL | text:'{"comment": "spaced out end", "10mwt_time": 71.5}'
+  integer:11 | integer:6 | text:'data/TF47/20251117/trial0_20251103_090000' | text:'2025-11-03 09:10:00.002500' | text:'calibration' | text:'cotton_lab_config_12_cam.yaml' | integer:1 | null:NULL | null:NULL | text:'{"comment": "calibration"}'
+  integer:12 | integer:6 | text:'data/TF47/20251117/trial1_20251103_090000' | text:'2025-11-03 09:11:00.002750' | text:'10MWT: 5ſ tail' | text:'' | integer:0 | integer:12 | null:NULL | text:'{"comment": "tail", "10mwt_time": 5.0}'
+  integer:13 | integer:7 | text:'data/Zoë/20251103/trial0_20251103_090000' | text:'2025-11-03 09:12:00.003000' | text:'baseline 10MWT: 12.34s' | null:NULL | integer:1 | real:3.75 | null:NULL | text:'{"comment": "baseline", "10mwt_time": 12.34}'
+  integer:14 | null:NULL | text:'data/orphan/rec' | text:'2025-10-01 08:00:00.000000' | text:'10MWT: 3s orphan' | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "orphan", "10mwt_time": 3.0}'
+table sessions (id, session_date, session_path, participant_id, fin)
+  integer:1 | text:'2025-11-03' | text:'data/p101/20251103' | integer:1 | null:NULL
+  integer:2 | text:'2025-11-03' | text:'data/t7/20251103' | integer:2 | null:NULL
+  integer:3 | text:'2025-11-10' | text:'data/t7/20251110' | integer:2 | null:NULL
+  integer:4 | text:'2025-11-03' | text:'data/TF47/20251103' | integer:3 | null:NULL
+  integer:5 | text:'2025-11-10' | text:'data/TF47/20251110' | integer:3 | null:NULL
+  integer:6 | text:'2025-11-17' | text:'data/TF47/20251117' | integer:3 | null:NULL
+  integer:7 | text:'2025-11-03' | text:'data/Zoë/20251103' | integer:4 | null:NULL
+  integer:8 | text:'2025-10-01' | text:'data/orphan/20251001' | null:NULL | null:NULL
+  integer:9 | text:'2025-10-02' | text:'data/orphan/20251002' | null:NULL | null:NULL

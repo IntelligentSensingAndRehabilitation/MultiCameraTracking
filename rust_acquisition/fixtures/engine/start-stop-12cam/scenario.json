@@ -1,0 +1,275 @@
+{
+ "name": "start-stop-12cam",
+ "description": "12 camera(s): a 400-frame trial stopped after 8 rows (stop_frame = frame_counter + 10); grab threads run to their own stop frame (K5).",
+ "deadline_s": 60,
+ "rig": {
+  "pacing": {
+   "mode": "realtime",
+   "rate_hz": 100.0
+  },
+  "cameras": [
+   {
+    "serial": "24000002",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 1000,
+    "ptp_offsets_ns": [
+     11,
+     21
+    ],
+    "temperatures_c": [
+     41.0,
+     42.5
+    ]
+   },
+   {
+    "serial": "24000003",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 2000,
+    "ptp_offsets_ns": [
+     12,
+     22
+    ],
+    "temperatures_c": [
+     42.0,
+     43.5
+    ]
+   },
+   {
+    "serial": "24000004",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 3000,
+    "ptp_offsets_ns": [
+     13,
+     23
+    ],
+    "temperatures_c": [
+     43.0,
+     44.5
+    ]
+   },
+   {
+    "serial": "24000005",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 4000,
+    "ptp_offsets_ns": [
+     14,
+     24
+    ],
+    "temperatures_c": [
+     44.0,
+     45.5
+    ]
+   },
+   {
+    "serial": "24000006",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 5000,
+    "ptp_offsets_ns": [
+     15,
+     25
+    ],
+    "temperatures_c": [
+     45.0,
+     46.5
+    ]
+   },
+   {
+    "serial": "24000007",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 6000,
+    "ptp_offsets_ns": [
+     16,
+     26
+    ],
+    "temperatures_c": [
+     46.0,
+     47.5
+    ]
+   },
+   {
+    "serial": "24000008",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 7000,
+    "ptp_offsets_ns": [
+     17,
+     27
+    ],
+    "temperatures_c": [
+     47.0,
+     48.5
+    ]
+   },
+   {
+    "serial": "24000009",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 8000,
+    "ptp_offsets_ns": [
+     18,
+     28
+    ],
+    "temperatures_c": [
+     48.0,
+     49.5
+    ]
+   },
+   {
+    "serial": "24000010",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 9000,
+    "ptp_offsets_ns": [
+     19,
+     29
+    ],
+    "temperatures_c": [
+     49.0,
+     50.5
+    ]
+   },
+   {
+    "serial": "24000011",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 10000,
+    "ptp_offsets_ns": [
+     20,
+     30
+    ],
+    "temperatures_c": [
+     50.0,
+     51.5
+    ]
+   },
+   {
+    "serial": "24000012",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 11000,
+    "ptp_offsets_ns": [
+     21,
+     31
+    ],
+    "temperatures_c": [
+     51.0,
+     52.5
+    ]
+   },
+   {
+    "serial": "24000001",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 0,
+    "ptp_offsets_ns": [
+     10,
+     20
+    ],
+    "temperatures_c": [
+     40.0,
+     41.5
+    ]
+   }
+  ]
+ },
+ "config": {
+  "meta-info": {
+   "setup": "synthetic",
+   "note": "WP05 engine scenario"
+  },
+  "acquisition-type": "max_frames",
+  "acquisition-settings": {
+   "exposure_time": 15000,
+   "frame_rate": 30,
+   "chunk_data": [],
+   "video_segment_len": 0
+  },
+  "gpio-settings": {
+   "line0": "Off",
+   "line2": "Off",
+   "line3": "Off"
+  },
+  "camera-info": {
+   "24000001": {
+    "lens_info": "synthetic"
+   },
+   "24000002": {
+    "lens_info": "synthetic"
+   },
+   "24000003": {
+    "lens_info": "synthetic"
+   },
+   "24000004": {
+    "lens_info": "synthetic"
+   },
+   "24000005": {
+    "lens_info": "synthetic"
+   },
+   "24000006": {
+    "lens_info": "synthetic"
+   },
+   "24000007": {
+    "lens_info": "synthetic"
+   },
+   "24000008": {
+    "lens_info": "synthetic"
+   },
+   "24000009": {
+    "lens_info": "synthetic"
+   },
+   "24000010": {
+    "lens_info": "synthetic"
+   },
+   "24000011": {
+    "lens_info": "synthetic"
+   },
+   "24000012": {
+    "lens_info": "synthetic"
+   }
+  }
+ },
+ "steps": [
+  {
+   "op": "configure"
+  },
+  {
+   "op": "start",
+   "max_frames": 400,
+   "record": true,
+   "stop_after_rows": 8
+  },
+  {
+   "op": "close"
+  }
+ ]
+}

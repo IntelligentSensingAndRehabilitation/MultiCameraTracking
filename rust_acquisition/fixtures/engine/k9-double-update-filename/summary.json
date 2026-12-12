@@ -1,0 +1,457 @@
+{
+ "scenario": "k9-double-update-filename",
+ "outcome": {
+  "kind": "return"
+ },
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle",
+  "Recording",
+  "Idle"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "configure",
+   "waits_requested_s": [],
+   "returned": null
+  },
+  {
+   "step": 1,
+   "op": "start",
+   "trial": 0,
+   "returned": {
+    "records": [
+     {
+      "filename": "/mct-fixture/rec/trial0_20260101_120000",
+      "timestamp_spread": 499.9990000000001,
+      "recording_timestamp": "2026-12-09T02:40:39.636227",
+      "duration": 0.000422,
+      "frame_skip_count": 1
+     },
+     {
+      "filename": "/mct-fixture/rec/trial0_20260101_120006",
+      "timestamp_spread": 500.00100000000015,
+      "recording_timestamp": "2026-12-09T02:40:39.738119",
+      "duration": 0.000395,
+      "frame_skip_count": 1
+     },
+     {
+      "filename": "/mct-fixture/rec/trial0_20260101_120009",
+      "timestamp_spread": 500.00100000000015,
+      "recording_timestamp": "2026-12-09T02:40:39.839421",
+      "duration": 0.00674,
+      "frame_skip_count": 1
+     },
+     {
+      "filename": "/mct-fixture/rec/trial0_20260101_120012",
+      "timestamp_spread": 500.00100000000015,
+      "recording_timestamp": "2026-12-09T02:40:39.847097",
+      "duration": 0.004768,
+      "frame_skip_count": 1
+     },
+     {
+      "filename": "/mct-fixture/rec/trial0_20260101_120015",
+      "timestamp_spread": 500.00100000000003,
+      "recording_timestamp": "2026-12-09T02:40:39.851970",
+      "duration": 0.0,
+      "frame_skip_count": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": 2,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "BeginAcquisition": 2,
+  "Clear": 4,
+  "DeInit": 2,
+  "EndAcquisition": 2,
+  "GetBySerial": 4,
+  "GetInstance": 1,
+  "GetInterfaces": 1,
+  "GetNextImage": 49,
+  "GetNodeMap": 2,
+  "GetNodes": 2,
+  "Init": 2,
+  "IsCameraInUse": 1,
+  "IsValid": 2,
+  "Release": 49,
+  "ReleaseInstance": 1,
+  "UpdateCameras": 1,
+  "discover": 4,
+  "exec": 6,
+  "is_readable": 97,
+  "is_writable": 40,
+  "read": 97,
+  "write": 47
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": [
+  {
+   "trial": 0,
+   "op": "start",
+   "recording": true,
+   "stop_raced": true,
+   "ended_by": "return",
+   "stop_fired": true,
+   "during": [
+    {
+     "after_rows": 15,
+     "op": "stop"
+    }
+   ],
+   "during_results": [],
+   "cam_serials": [
+    "24000001",
+    "24000002"
+   ],
+   "rows": 25,
+   "n_sidecars": 5,
+   "sidecar_rows": [
+    6,
+    6,
+    6,
+    6,
+    1
+   ],
+   "records": [
+    "trial0_20260101_120000",
+    "trial0_20260101_120006",
+    "trial0_20260101_120009",
+    "trial0_20260101_120012",
+    "trial0_20260101_120015"
+   ],
+   "n_records": 5,
+   "record_names": [
+    "trial0_20260101_120000",
+    "trial0_20260101_120006",
+    "trial0_20260101_120009",
+    "trial0_20260101_120012",
+    "trial0_20260101_120015"
+   ],
+   "final_keys": [
+    "camera_config_hash",
+    "camera_error_summary",
+    "camera_info",
+    "camera_stream_stats",
+    "camera_temperature_end",
+    "camera_temperature_start",
+    "diagnostics_version",
+    "exposure_times",
+    "frame_id",
+    "frame_id_cross_delta",
+    "frame_rates_binning",
+    "frame_rates_requested",
+    "frame_skip_events",
+    "meta_info",
+    "ptp_jump_events",
+    "ptp_offset_end",
+    "ptp_offset_start",
+    "queue_depths",
+    "real_times",
+    "serials",
+    "system_info",
+    "system_snapshots",
+    "timespread_alerts",
+    "timestamps"
+   ],
+   "rollover_keys": [
+    [
+     "camera_config_hash",
+     "camera_error_summary",
+     "camera_info",
+     "camera_temperature_start",
+     "diagnostics_version",
+     "exposure_times",
+     "frame_id",
+     "frame_rates_binning",
+     "frame_rates_requested",
+     "frame_skip_events",
+     "meta_info",
+     "ptp_jump_events",
+     "ptp_offset_start",
+     "queue_depths",
+     "real_times",
+     "serials",
+     "sync_bottleneck_cameras",
+     "sync_wait_cycles",
+     "system_info",
+     "timestamps"
+    ],
+    [
+     "camera_config_hash",
+     "camera_error_summary",
+     "camera_info",
+     "camera_temperature_start",
+     "diagnostics_version",
+     "exposure_times",
+     "frame_id",
+     "frame_id_cross_delta",
+     "frame_rates_binning",
+     "frame_rates_requested",
+     "frame_skip_events",
+     "meta_info",
+     "ptp_jump_events",
+     "ptp_offset_start",
+     "queue_depths",
+     "real_times",
+     "serials",
+     "sync_bottleneck_cameras",
+     "sync_wait_cycles",
+     "system_info",
+     "timestamps"
+    ],
+    [
+     "camera_config_hash",
+     "camera_error_summary",
+     "camera_info",
+     "camera_temperature_start",
+     "diagnostics_version",
+     "exposure_times",
+     "frame_id",
+     "frame_id_cross_delta",
+     "frame_rates_binning",
+     "frame_rates_requested",
+     "frame_skip_events",
+     "meta_info",
+     "ptp_jump_events",
+     "ptp_offset_start",
+     "queue_depths",
+     "real_times",
+     "serials",
+     "sync_bottleneck_cameras",
+     "sync_wait_cycles",
+     "system_info",
+     "timestamps"
+    ],
+    [
+     "camera_config_hash",
+     "camera_error_summary",
+     "camera_info",
+     "camera_temperature_start",
+     "diagnostics_version",
+     "exposure_times",
+     "frame_id",
+     "frame_id_cross_delta",
+     "frame_rates_binning",
+     "frame_rates_requested",
+     "frame_skip_events",
+     "meta_info",
+     "ptp_jump_events",
+     "ptp_offset_start",
+     "queue_depths",
+     "real_times",
+     "serials",
+     "system_info",
+     "timestamps"
+    ]
+   ],
+   "all_keys": [
+    "camera_config_hash",
+    "camera_error_summary",
+    "camera_info",
+    "camera_stream_stats",
+    "camera_temperature_end",
+    "camera_temperature_start",
+    "diagnostics_version",
+    "exposure_times",
+    "frame_id",
+    "frame_id_cross_delta",
+    "frame_rates_binning",
+    "frame_rates_requested",
+    "frame_skip_events",
+    "meta_info",
+    "ptp_jump_events",
+    "ptp_offset_end",
+    "ptp_offset_start",
+    "queue_depths",
+    "real_times",
+    "serials",
+    "sync_bottleneck_cameras",
+    "sync_wait_cycles",
+    "system_info",
+    "system_snapshots",
+    "timespread_alerts",
+    "timestamps"
+   ],
+   "config_hash": "55f72a1c4b",
+   "exposure_times": [
+    15000,
+    15000
+   ],
+   "frame_rates_requested": [
+    30,
+    30
+   ],
+   "counters": {
+    "24000001": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 25,
+     "frame_id_gaps": 0
+    },
+    "24000002": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 1,
+     "total_acquired": 25,
+     "frame_id_gaps": 2
+    }
+   },
+   "total_acquired": {
+    "24000001": 25,
+    "24000002": 25
+   },
+   "extra_after_put": {
+    "24000001": 0,
+    "24000002": 0
+   },
+   "skip_events": [
+    {
+     "frame_idx": 4,
+     "camera_serial": "24000002",
+     "expected_frame_id": 5,
+     "actual_frame_id": 7,
+     "gap_size": 2,
+     "recovered": true
+    }
+   ],
+   "ptp_jump_events": [],
+   "timespread_alerts": {
+    "count": 19,
+    "first_frame": 0,
+    "last_frame": 0,
+    "max_spread_ms": 500.001
+   },
+   "n_sync_timeouts": 0,
+   "stream_stats": {
+    "24000001": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000002": {
+     "TransferQueueOverflowCount": 0
+    }
+   },
+   "stream_stats_keys": {
+    "24000001": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000002": [
+     "TransferQueueOverflowCount"
+    ]
+   },
+   "max_sync_wait_cycles": 1,
+   "max_queue_depth": {
+    "24000001": 6,
+    "24000002": 6
+   },
+   "cross_delta_max": {
+    "24000001": 0,
+    "24000002": 1
+   },
+   "bottleneck_cameras": [
+    "24000001",
+    "24000002"
+   ],
+   "orphan_video_bases": [
+    "trial0_20260101_120003"
+   ],
+   "image_queue": {
+    "24000001": 25,
+    "24000002": 25
+   },
+   "placeholders": {
+    "24000001": 0,
+    "24000002": 2
+   },
+   "meta_placeholders": {
+    "24000002": 2
+   },
+   "lane_puts": {
+    "24000001": 25,
+    "24000002": 25
+   },
+   "n_skip_events_trace": 1,
+   "n_videos": 10,
+   "files_per_serial": {
+    "24000001": 5,
+    "24000002": 5
+   },
+   "frames_per_file": {
+    "24000001": [
+     6,
+     6,
+     6,
+     6,
+     1
+    ],
+    "24000002": [
+     6,
+     6,
+     6,
+     6,
+     1
+    ]
+   },
+   "decoded": {
+    "24000001": 25,
+    "24000002": 25
+   },
+   "video_first_ids": {
+    "24000001": [
+     1,
+     7,
+     13,
+     19,
+     25
+    ],
+    "24000002": [
+     1,
+     8,
+     14,
+     20,
+     26
+    ]
+   },
+   "video_bases": {
+    "24000001": [
+     "trial0_20260101_120000",
+     "trial0_20260101_120003",
+     "trial0_20260101_120006",
+     "trial0_20260101_120009",
+     "trial0_20260101_120012"
+    ],
+    "24000002": [
+     "trial0_20260101_120000",
+     "trial0_20260101_120006",
+     "trial0_20260101_120009",
+     "trial0_20260101_120012",
+     "trial0_20260101_120015"
+    ]
+   },
+   "preview_calls": 0,
+   "preview_empty": 0,
+   "preview_last_is_none": false,
+   "discover_ops": 0,
+   "model": "pass",
+   "trace_ok": true,
+   "trace_absent_before_start": false,
+   "trace_events": 427
+  }
+ ]
+}

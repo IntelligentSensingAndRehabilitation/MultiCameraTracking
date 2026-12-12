@@ -1,0 +1,36 @@
+schema: 1
+id: reset_cameras
+title: POST /reset_cameras - Resetting, Reset complete, reconfigure; no saved config leaves the BUSY status; failure 500
+refs: ["B:/reset_cameras", "K21", "K25", "fra:2470-2535"]
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    configure_cameras: [{use: configure_two}]
+    reset_cameras:
+      calls:
+        - &reset_ok
+          - {status: Resetting}
+          - {yield: 0.1}
+          - {close: true}
+          - {block: 0.2}
+          - {status: "Reset complete. Waiting to reconfigure."}
+          - {yield: 0.3}
+          - {configure: "$saved_config"}
+        - *reset_ok
+        - - {status: Resetting}
+          - {yield: 0.1}
+          - {close: true}
+          - {raise: {class: RuntimeError, text: "Spinnaker: System instance cannot be acquired. [-1012]"}}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/reset_cameras", covers: "reset_cameras:200"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_reset}
+  - {http: "POST /api/v1/current_config", json: {config: ""}}
+  - {http: "POST /api/v1/reset_cameras", note: "no saved config: nothing reconfigures"}
+  - {ws_collect: status, until: {status: "Reset complete. Waiting to reconfigure."}}
+  - {http: "GET /api/v1/recording_status", note: "the BUSY status stays until the next configure"}
+  - {http: "POST /api/v1/reset_cameras", covers: "reset_cameras:500"}
+  - {ws_collect: status, until: {status: Resetting}}
+  - {http: "GET /api/v1/recording_status"}

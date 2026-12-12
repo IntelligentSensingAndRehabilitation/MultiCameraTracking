@@ -1,0 +1,71 @@
+# Shared building blocks for the stub scenarios (see README.md in this directory).
+# Scenarios reference values as "@section.name" and op macros as {use: name}.
+# Serial numbers, MACs and addresses are synthetic.
+schema: 1
+
+cams:
+  a: &cam_a {serial: "20000001", pixel_format: BayerRG8, binning_horizontal: 1, binning_vertical: 1,
+             width: 2048, height: 1536, sync_offset: 12, ip: 192.168.1.51,
+             link_speed: 1000000000, throughput: 125000000}
+  b: &cam_b {serial: "20000002", pixel_format: BayerRG8, binning_horizontal: 1, binning_vertical: 1,
+             width: 2048, height: 1536, sync_offset: -7, ip: 192.168.1.52,
+             link_speed: 1000000000, throughput: 125000000}
+  two: [*cam_a, *cam_b]
+  one: [*cam_a]
+
+camera_configs:
+  two:
+    camera-info:
+      "20000001": {lens_info: stub}
+      "20000002": {lens_info: stub}
+    acquisition-settings: {exposure_time: 15000, frame_rate: 30}
+
+ops:
+  # configure_cameras with cameras already PTP-synchronised: one frozen span (fra:1118-1284).
+  configure_two:
+    - {status: Configuring}
+    - {set: {config_file: "$config_file", camera_config: "@camera_configs.two"}}
+    - {status: Synchronized}
+    - {set: {cams: "@cams.two"}}
+    - {status: Idle}
+  # A clean single-file trial: Recording, three progress ticks, a sidecar on disk, Idle,
+  # one record (the list start_acquisition returns, fra:806-815).
+  trial_one_record:
+    - {status: Recording}
+    - {progress: 0.0}
+    - {progress: 0.5}
+    - {progress: 1.0}
+    - {write_sidecar: {path: "${recording_path}.json", serials: ["20000001", "20000002"], n_frames: 30}}
+    - {status: Idle}
+    - return:
+        - {filename: "$recording_path", timestamp_spread: 0.0481,
+           recording_timestamp: {$datetime: "2026-03-07T14:05:10.250000"},
+           duration: 3.4056, frame_skip_count: 0}
+
+health:
+  # All-green laptop deployment.
+  default:
+    ip_addr: "    inet 192.168.1.1/24"
+    host_subnet: 192.168.1.0/24
+    lease_file:
+      text: "lease 192.168.1.51 {\n  ends 1 2099/01/01 12:00:00;\n}\nlease 192.168.1.52 {\n  ends 1 2099/01/01 12:00:00;\n}\n"
+      age_s: 10
+    link_state: {present: true, carrier: true, mtu: 9000}
+    rmem_max: 10000000
+    power: {ac_online: true, battery_percent: null, power_profile: performance}
+    enumerated: []
+    wrong_subnet: []
+
+recorders:
+  # recorder.initial for "a config is loaded and two cameras are up".
+  configured_two:
+    config_file: /configs/rig2.yaml
+    camera_config: "@camera_configs.two"
+    cams: "@cams.two"
+
+values:
+  prior_recording: {participant: p1, filename: data/p1/20260307/calib_20260307_140509,
+                    recording_timestamp: "2026-03-07T14:05:10.250000", metadata: {comment: calibration},
+                    config_file: rig2.yaml, should_process: true, timestamp_spread: 0.0481}
+  new_trial_body: {recording_dir: data/p1/20260307, recording_filename: walk, comment: first trial,
+                   max_frames: 300}

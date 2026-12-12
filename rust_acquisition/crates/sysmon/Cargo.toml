@@ -1,0 +1,20 @@
+[package]
+name = "sysmon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Port of system_monitor.py: NIC, CPU and disk sampling with injectable roots and clock."
+
+[lints]
+workspace = true
+
+[dependencies]
+pycompat.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true

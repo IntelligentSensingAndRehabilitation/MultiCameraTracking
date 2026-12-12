@@ -1,0 +1,930 @@
+{
+ "schema": "mct-pyspin-surface",
+ "version": 1,
+ "source": {
+  "path": "/usr/local/lib/python3.10/dist-packages/PySpin.py",
+  "sha256": "c6a839a023733a52aa8ba7c6e0d2247303f7ede486b2acf6e4897a1472942cfc",
+  "spinnaker_python": "4.2.0.46",
+  "method": "ast.parse of the file text; the module was not imported"
+ },
+ "pointer_classes": {
+  "CIntegerPtr": {
+   "bases": [],
+   "capabilities": [
+    "GetValue",
+    "SetValue",
+    "ToString",
+    "FromString",
+    "GetAccessMode"
+   ],
+   "methods": [
+    "DeregisterCallback",
+    "FromString",
+    "GetAccessMode",
+    "GetAlias",
+    "GetCachingMode",
+    "GetCastAlias",
+    "GetChildren",
+    "GetDescription",
+    "GetDeviceName",
+    "GetDisplayName",
+    "GetDocuURL",
+    "GetEventID",
+    "GetInc",
+    "GetIncMode",
+    "GetListOfValidValues",
+    "GetLockNodes",
+    "GetMax",
+    "GetMin",
+    "GetName",
+    "GetNameSpace",
+    "GetNode",
+    "GetNodeMap",
+    "GetParents",
+    "GetPollingTime",
+    "GetPrincipalInterfaceType",
+    "GetProperty",
+    "GetPropertyNames",
+    "GetRepresentation",
+    "GetSelectedFeatures",
+    "GetSelectingFeatures",
+    "GetToolTip",
+    "GetUnit",
+    "GetValue",
+    "GetVisibility",
+    "ImposeAccessMode",
+    "ImposeMax",
+    "ImposeMin",
+    "ImposeVisibility",
+    "InvalidateNode",
+    "IsAccessModeCacheable",
+    "IsCachable",
+    "IsDeprecated",
+    "IsFeature",
+    "IsSelector",
+    "IsStreamable",
+    "IsValid",
+    "IsValueCacheValid",
+    "RegisterCallback",
+    "SetReference",
+    "SetValue",
+    "ToString",
+    "__call__"
+   ]
+  },
+  "CFloatPtr": {
+   "bases": [
+    "_SWIG_CFltPtr"
+   ],
+   "capabilities": [
+    "GetValue",
+    "SetValue",
+    "ToString",
+    "FromString",
+    "GetAccessMode"
+   ],
+   "methods": [
+    "DeregisterCallback",
+    "FromString",
+    "GetAccessMode",
+    "GetAlias",
+    "GetCachingMode",
+    "GetCastAlias",
+    "GetChildren",
+    "GetDescription",
+    "GetDeviceName",
+    "GetDisplayName",
+    "GetDisplayNotation",
+    "GetDisplayPrecision",
+    "GetDocuURL",
+    "GetEnumAlias",
+    "GetEventID",
+    "GetInc",
+    "GetIncMode",
+    "GetIntAlias",
+    "GetListOfValidValues",
+    "GetLockNodes",
+    "GetMax",
+    "GetMin",
+    "GetName",
+    "GetNameSpace",
+    "GetNode",
+    "GetNodeMap",
+    "GetParents",
+    "GetPollingTime",
+    "GetPrincipalInterfaceType",
+    "GetProperty",
+    "GetPropertyNames",
+    "GetRepresentation",
+    "GetSelectedFeatures",
+    "GetSelectingFeatures",
+    "GetToolTip",
+    "GetUnit",
+    "GetValue",
+    "GetVisibility",
+    "HasInc",
+    "ImposeAccessMode",
+    "ImposeMax",
+    "ImposeMin",
+    "ImposeVisibility",
+    "InvalidateNode",
+    "IsAccessModeCacheable",
+    "IsCachable",
+    "IsDeprecated",
+    "IsFeature",
+    "IsSelector",
+    "IsStreamable",
+    "IsValid",
+    "IsValueCacheValid",
+    "RegisterCallback",
+    "SetReference",
+    "SetValue",
+    "ToString",
+    "__call__"
+   ]
+  },
+  "CBooleanPtr": {
+   "bases": [],
+   "capabilities": [
+    "GetValue",
+    "SetValue",
+    "ToString",
+    "FromString",
+    "GetAccessMode"
+   ],
+   "methods": [
+    "DeregisterCallback",
+    "FromString",
+    "GetAccessMode",
+    "GetAlias",
+    "GetCachingMode",
+    "GetCastAlias",
+    "GetChildren",
+    "GetDescription",
+    "GetDeviceName",
+    "GetDisplayName",
+    "GetDocuURL",
+    "GetEventID",
+    "GetLockNodes",
+    "GetName",
+    "GetNameSpace",
+    "GetNode",
+    "GetNodeMap",
+    "GetParents",
+    "GetPollingTime",
+    "GetPrincipalInterfaceType",
+    "GetProperty",
+    "GetPropertyNames",
+    "GetSelectedFeatures",
+    "GetSelectingFeatures",
+    "GetToolTip",
+    "GetValue",
+    "GetVisibility",
+    "ImposeAccessMode",
+    "ImposeVisibility",
+    "InvalidateNode",
+    "IsAccessModeCacheable",
+    "IsCachable",
+    "IsDeprecated",
+    "IsFeature",
+    "IsSelector",
+    "IsStreamable",
+    "IsValid",
+    "IsValueCacheValid",
+    "RegisterCallback",
+    "SetReference",
+    "SetValue",
+    "ToString",
+    "__call__"
+   ]
+  },
+  "CStringPtr": {
+   "bases": [],
+   "capabilities": [
+    "GetValue",
+    "SetValue",
+    "ToString",
+    "FromString",
+    "GetAccessMode"
+   ],
+   "methods": [
+    "DeregisterCallback",
+    "FromString",
+    "GetAccessMode",
+    "GetAlias",
+    "GetCachingMode",
+    "GetCastAlias",
+    "GetChildren",
+    "GetDescription",
+    "GetDeviceName",
+    "GetDisplayName",
+    "GetDocuURL",
+    "GetEventID",
+    "GetLockNodes",
+    "GetMaxLength",
+    "GetName",
+    "GetNameSpace",
+    "GetNode",
+    "GetNodeMap",
+    "GetParents",
+    "GetPollingTime",
+    "GetPrincipalInterfaceType",
+    "GetProperty",
+    "GetPropertyNames",
+    "GetSelectedFeatures",
+    "GetSelectingFeatures",
+    "GetToolTip",
+    "GetValue",
+    "GetVisibility",
+    "ImposeAccessMode",
+    "ImposeVisibility",
+    "InvalidateNode",
+    "IsAccessModeCacheable",
+    "IsCachable",
+    "IsDeprecated",
+    "IsFeature",
+    "IsSelector",
+    "IsStreamable",
+    "IsValid",
+    "IsValueCacheValid",
+    "RegisterCallback",
+    "SetReference",
+    "SetValue",
+    "ToString",
+    "__call__"
+   ]
+  },
+  "CEnumerationPtr": {
+   "bases": [],
+   "capabilities": [
+    "ToString",
+    "FromString",
+    "SetIntValue",
+    "GetIntValue",
+    "GetEntryByName",
+    "GetAccessMode"
+   ],
+   "methods": [
+    "DeregisterCallback",
+    "FromString",
+    "GetAccessMode",
+    "GetAlias",
+    "GetCachingMode",
+    "GetCastAlias",
+    "GetChildren",
+    "GetCurrentEntry",
+    "GetDescription",
+    "GetDeviceName",
+    "GetDisplayName",
+    "GetDocuURL",
+    "GetEntries",
+    "GetEntry",
+    "GetEntryByName",
+    "GetEventID",
+    "GetIntValue",
+    "GetLockNodes",
+    "GetName",
+    "GetNameSpace",
+    "GetNode",
+    "GetNodeMap",
+    "GetParents",
+    "GetPollingTime",
+    "GetPrincipalInterfaceType",
+    "GetProperty",
+    "GetPropertyNames",
+    "GetSelectedFeatures",
+    "GetSelectingFeatures",
+    "GetSymbolics",
+    "GetToolTip",
+    "GetVisibility",
+    "ImposeAccessMode",
+    "ImposeVisibility",
+    "InvalidateNode",
+    "IsAccessModeCacheable",
+    "IsCachable",
+    "IsDeprecated",
+    "IsFeature",
+    "IsSelector",
+    "IsStreamable",
+    "IsValid",
+    "IsValueCacheValid",
+    "RegisterCallback",
+    "SetIntValue",
+    "SetReference",
+    "ToString",
+    "__call__"
+   ]
+  },
+  "CCommandPtr": {
+   "bases": [],
+   "capabilities": [
+    "ToString",
+    "FromString",
+    "Execute",
+    "IsDone",
+    "GetAccessMode"
+   ],
+   "methods": [
+    "DeregisterCallback",
+    "Execute",
+    "FromString",
+    "GetAccessMode",
+    "GetAlias",
+    "GetCachingMode",
+    "GetCastAlias",
+    "GetChildren",
+    "GetDescription",
+    "GetDeviceName",
+    "GetDisplayName",
+    "GetDocuURL",
+    "GetEventID",
+    "GetLockNodes",
+    "GetName",
+    "GetNameSpace",
+    "GetNode",
+    "GetNodeMap",
+    "GetParents",
+    "GetPollingTime",
+    "GetPrincipalInterfaceType",
+    "GetProperty",
+    "GetPropertyNames",
+    "GetSelectedFeatures",
+    "GetSelectingFeatures",
+    "GetToolTip",
+    "GetVisibility",
+    "ImposeAccessMode",
+    "ImposeVisibility",
+    "InvalidateNode",
+    "IsAccessModeCacheable",
+    "IsCachable",
+    "IsDeprecated",
+    "IsDone",
+    "IsFeature",
+    "IsSelector",
+    "IsStreamable",
+    "IsValid",
+    "IsValueCacheValid",
+    "RegisterCallback",
+    "SetReference",
+    "ToString",
+    "__call__"
+   ]
+  },
+  "CValuePtr": {
+   "bases": [],
+   "capabilities": [
+    "ToString",
+    "FromString",
+    "GetAccessMode"
+   ],
+   "methods": [
+    "DeregisterCallback",
+    "FromString",
+    "GetAccessMode",
+    "GetAlias",
+    "GetCachingMode",
+    "GetCastAlias",
+    "GetChildren",
+    "GetDescription",
+    "GetDeviceName",
+    "GetDisplayName",
+    "GetDocuURL",
+    "GetEventID",
+    "GetLockNodes",
+    "GetName",
+    "GetNameSpace",
+    "GetNode",
+    "GetNodeMap",
+    "GetParents",
+    "GetPollingTime",
+    "GetPrincipalInterfaceType",
+    "GetProperty",
+    "GetPropertyNames",
+    "GetSelectedFeatures",
+    "GetSelectingFeatures",
+    "GetToolTip",
+    "GetVisibility",
+    "ImposeAccessMode",
+    "ImposeVisibility",
+    "InvalidateNode",
+    "IsAccessModeCacheable",
+    "IsCachable",
+    "IsDeprecated",
+    "IsFeature",
+    "IsSelector",
+    "IsStreamable",
+    "IsValid",
+    "IsValueCacheValid",
+    "RegisterCallback",
+    "SetReference",
+    "ToString",
+    "__call__"
+   ]
+  },
+  "CEnumEntryPtr": {
+   "bases": [],
+   "capabilities": [
+    "GetValue",
+    "ToString",
+    "FromString",
+    "GetAccessMode"
+   ],
+   "methods": [
+    "DeregisterCallback",
+    "FromString",
+    "GetAccessMode",
+    "GetAlias",
+    "GetCachingMode",
+    "GetCastAlias",
+    "GetChildren",
+    "GetDescription",
+    "GetDeviceName",
+    "GetDisplayName",
+    "GetDocuURL",
+    "GetEventID",
+    "GetLockNodes",
+    "GetName",
+    "GetNameSpace",
+    "GetNode",
+    "GetNodeMap",
+    "GetNumericValue",
+    "GetParents",
+    "GetPollingTime",
+    "GetPrincipalInterfaceType",
+    "GetProperty",
+    "GetPropertyNames",
+    "GetSelectedFeatures",
+    "GetSelectingFeatures",
+    "GetSymbolic",
+    "GetToolTip",
+    "GetValue",
+    "GetVisibility",
+    "ImposeAccessMode",
+    "ImposeVisibility",
+    "InvalidateNode",
+    "IsAccessModeCacheable",
+    "IsCachable",
+    "IsDeprecated",
+    "IsFeature",
+    "IsSelector",
+    "IsSelfClearing",
+    "IsStreamable",
+    "IsValid",
+    "IsValueCacheValid",
+    "RegisterCallback",
+    "SetReference",
+    "ToString",
+    "__call__"
+   ]
+  },
+  "CNodePtr": {
+   "bases": [],
+   "capabilities": [
+    "GetAccessMode"
+   ],
+   "methods": [
+    "DeregisterCallback",
+    "GetAccessMode",
+    "GetAlias",
+    "GetCachingMode",
+    "GetCastAlias",
+    "GetChildren",
+    "GetDescription",
+    "GetDeviceName",
+    "GetDisplayName",
+    "GetDocuURL",
+    "GetEventID",
+    "GetLockNodes",
+    "GetName",
+    "GetNameSpace",
+    "GetNodeMap",
+    "GetParents",
+    "GetPollingTime",
+    "GetPrincipalInterfaceType",
+    "GetProperty",
+    "GetPropertyNames",
+    "GetSelectedFeatures",
+    "GetSelectingFeatures",
+    "GetToolTip",
+    "GetVisibility",
+    "ImposeAccessMode",
+    "ImposeVisibility",
+    "InvalidateNode",
+    "IsAccessModeCacheable",
+    "IsCachable",
+    "IsDeprecated",
+    "IsFeature",
+    "IsSelector",
+    "IsStreamable",
+    "IsValid",
+    "RegisterCallback",
+    "SetReference",
+    "__call__"
+   ]
+  }
+ },
+ "classes": {
+  "System": {
+   "bases": [
+    "ISystem"
+   ],
+   "methods": [
+    "GetCameras",
+    "GetInstance",
+    "GetInterfaces",
+    "GetLibraryVersion",
+    "GetLoggingEventPriorityLevel",
+    "GetTLNodeMap",
+    "IsInUse",
+    "RegisterEventHandler",
+    "RegisterLoggingEventHandler",
+    "ReleaseInstance",
+    "SendActionCommand",
+    "SetLoggingEventPriorityLevel",
+    "UnregisterAllLoggingEventHandlers",
+    "UnregisterEventHandler",
+    "UnregisterLoggingEventHandler",
+    "UpdateCameras",
+    "UpdateInterfaceList"
+   ]
+  },
+  "SystemPtr": {
+   "bases": [
+    "_SWIG_SysPtr"
+   ],
+   "methods": [
+    "GetCameras",
+    "GetInterfaces",
+    "GetLibraryVersion",
+    "GetLoggingEventPriorityLevel",
+    "GetTLNodeMap",
+    "IsInUse",
+    "IsValid",
+    "RegisterEventHandler",
+    "RegisterLoggingEventHandler",
+    "ReleaseInstance",
+    "SendActionCommand",
+    "SetLoggingEventPriorityLevel",
+    "UnregisterAllLoggingEventHandlers",
+    "UnregisterEventHandler",
+    "UnregisterLoggingEventHandler",
+    "UpdateCameras",
+    "UpdateInterfaceList",
+    "get"
+   ]
+  },
+  "InterfaceList": {
+   "bases": [
+    "IInterfaceList"
+   ],
+   "methods": [
+    "Add",
+    "Append",
+    "Clear",
+    "GetByIndex",
+    "GetByInterfaceID",
+    "GetSize",
+    "Remove",
+    "__getitem__",
+    "__len__"
+   ]
+  },
+  "InterfacePtr": {
+   "bases": [
+    "_SWIG_IFacePtr"
+   ],
+   "methods": [
+    "GetCameras",
+    "GetTLNodeMap",
+    "IsCameraInUse",
+    "IsValid",
+    "RegisterEventHandler",
+    "SendActionCommand",
+    "UnregisterEventHandler",
+    "UpdateCameras",
+    "get"
+   ]
+  },
+  "CameraList": {
+   "bases": [
+    "ICameraList"
+   ],
+   "methods": [
+    "Add",
+    "Append",
+    "Clear",
+    "GetByDeviceID",
+    "GetByIndex",
+    "GetBySerial",
+    "GetSize",
+    "Remove",
+    "RemoveByDeviceID",
+    "RemoveByIndex",
+    "RemoveBySerial",
+    "__getitem__",
+    "__len__"
+   ]
+  },
+  "CameraPtr": {
+   "bases": [
+    "_SWIG_CamPtr"
+   ],
+   "methods": [
+    "BeginAcquisition",
+    "DeInit",
+    "DiscoverMaxPacketSize",
+    "EndAcquisition",
+    "ForceIP",
+    "GetAccessMode",
+    "GetActiveNumDataStreams",
+    "GetBufferOwnership",
+    "GetDeviceID",
+    "GetGuiXml",
+    "GetNextImage",
+    "GetNextImageSync",
+    "GetNodeMap",
+    "GetNumDataStreams",
+    "GetNumImagesInUse",
+    "GetTLDeviceNodeMap",
+    "GetTLStreamNodeMap",
+    "GetUniqueID",
+    "GetUserBufferCount",
+    "GetUserBufferSize",
+    "GetUserBufferTotalSize",
+    "Init",
+    "IsInitialized",
+    "IsStreaming",
+    "IsValid",
+    "ReadPort",
+    "RegisterEventHandler",
+    "SetBufferOwnership",
+    "SetUserBuffers",
+    "UnregisterEventHandler",
+    "WritePort",
+    "get"
+   ]
+  },
+  "ImagePtr": {
+   "bases": [
+    "_SWIG_ImgPtr"
+   ],
+   "methods": [
+    "CalculateChannelStatistics",
+    "CalculateStatistics",
+    "CheckCRC",
+    "DeepCopy",
+    "GetBitsPerPixel",
+    "GetBufferSize",
+    "GetChunkData",
+    "GetChunkLayoutId",
+    "GetColorProcessing",
+    "GetData",
+    "GetDataAbsoluteMax",
+    "GetDataAbsoluteMin",
+    "GetFrameID",
+    "GetHeight",
+    "GetID",
+    "GetImagePayloadType",
+    "GetImageSize",
+    "GetImageStatus",
+    "GetNDArray",
+    "GetNumChannels",
+    "GetPayloadType",
+    "GetPixelFormat",
+    "GetPixelFormatIntType",
+    "GetPixelFormatName",
+    "GetPrivateData",
+    "GetStreamIndex",
+    "GetStride",
+    "GetTLPayloadType",
+    "GetTLPixelFormat",
+    "GetTLPixelFormatNamespace",
+    "GetTimeStamp",
+    "GetValidPayloadSize",
+    "GetWidth",
+    "GetXOffset",
+    "GetXPadding",
+    "GetYOffset",
+    "GetYPadding",
+    "HasCRC",
+    "HasChunkData",
+    "IsCompressed",
+    "IsInUse",
+    "IsIncomplete",
+    "IsValid",
+    "Release",
+    "ResetImage",
+    "Save",
+    "get"
+   ]
+  },
+  "ChunkData": {
+   "bases": [
+    "IChunkData"
+   ],
+   "methods": [
+    "GetBlackLevel",
+    "GetCRC",
+    "GetCompressionMode",
+    "GetCompressionRatio",
+    "GetCounterValue",
+    "GetCurrentDatarate",
+    "GetEnable",
+    "GetEncoderValue",
+    "GetExposureEndLineStatusAll",
+    "GetExposureTime",
+    "GetFrameID",
+    "GetGain",
+    "GetHeight",
+    "GetImage",
+    "GetInferenceBoundingBoxResult",
+    "GetInferenceConfidence",
+    "GetInferenceFrameId",
+    "GetInferenceResult",
+    "GetLinePitch",
+    "GetLineStatusAll",
+    "GetModeActive",
+    "GetOffsetX",
+    "GetOffsetY",
+    "GetPartSelector",
+    "GetPixelDynamicRangeMax",
+    "GetPixelDynamicRangeMin",
+    "GetScan3dAxisMax",
+    "GetScan3dAxisMin",
+    "GetScan3dCoordinateOffset",
+    "GetScan3dCoordinateReferenceValue",
+    "GetScan3dCoordinateScale",
+    "GetScan3dInvalidDataFlag",
+    "GetScan3dInvalidDataValue",
+    "GetScan3dTransformValue",
+    "GetScanLineSelector",
+    "GetSequencerSetActive",
+    "GetSerialData",
+    "GetSerialDataLength",
+    "GetSerialReceiveOverflow",
+    "GetStreamChannelID",
+    "GetTimerValue",
+    "GetTimestamp",
+    "GetTimestampLatchValue",
+    "GetTransferBlockID",
+    "GetTransferQueueCurrentBlockCount",
+    "GetWidth",
+    "SetChunks"
+   ]
+  },
+  "INodeMap": {
+   "bases": [],
+   "methods": [
+    "Connect",
+    "GetDeviceName",
+    "GetNode",
+    "GetNodes",
+    "GetNumNodes",
+    "InvalidateNodes",
+    "Poll"
+   ]
+  },
+  "InterfaceEventHandler": {
+   "bases": [
+    "IInterfaceEventHandler",
+    "IDeviceArrivalEventHandler",
+    "EventHandler",
+    "IDeviceRemovalEventHandler"
+   ],
+   "methods": [
+    "GetEventPayloadData",
+    "GetEventPayloadDataSize",
+    "GetEventType",
+    "OnDeviceArrival",
+    "OnDeviceRemoval",
+    "SetEventType"
+   ]
+  }
+ },
+ "discovery_defaults": {
+  "System": {
+   "GetCameras": {
+    "params": [
+     {
+      "name": "updateInterfaces",
+      "default": true
+     },
+     {
+      "name": "updateCameras",
+      "default": true
+     }
+    ],
+    "line": 38187
+   },
+   "GetInterfaces": {
+    "params": [
+     {
+      "name": "updateInterface",
+      "default": true
+     }
+    ],
+    "line": 38159
+   },
+   "UpdateCameras": {
+    "params": [
+     {
+      "name": "updateInterfaces",
+      "default": true
+     }
+    ],
+    "line": 38225
+   }
+  },
+  "SystemPtr": {
+   "GetCameras": {
+    "params": [
+     {
+      "name": "updateInterfaces",
+      "default": true
+     },
+     {
+      "name": "updateCameras",
+      "default": true
+     }
+    ],
+    "line": 38570
+   },
+   "GetInterfaces": {
+    "params": [
+     {
+      "name": "updateInterface",
+      "default": true
+     }
+    ],
+    "line": 38555
+   },
+   "UpdateCameras": {
+    "params": [
+     {
+      "name": "updateInterfaces",
+      "default": true
+     }
+    ],
+    "line": 38582
+   }
+  },
+  "InterfacePtr": {
+   "GetCameras": {
+    "params": [
+     {
+      "name": "updateCameras",
+      "default": true
+     }
+    ],
+    "line": 37646
+   },
+   "UpdateCameras": {
+    "params": [],
+    "line": 37657
+   }
+  }
+ },
+ "grab_defaults": {
+  "CameraPtr": {
+   "GetNextImage": {
+    "params": [],
+    "line": 36864,
+    "varargs": true
+   }
+  }
+ },
+ "module_functions": {
+  "IsAvailable": true,
+  "IsReadable": true,
+  "IsWritable": true,
+  "IsImplemented": true
+ },
+ "constants": {
+  "NI": true,
+  "NA": true,
+  "WO": true,
+  "RO": true,
+  "RW": true,
+  "intfIValue": true,
+  "intfIBase": true,
+  "intfIInteger": true,
+  "intfIBoolean": true,
+  "intfICommand": true,
+  "intfIFloat": true,
+  "intfIString": true,
+  "intfIRegister": true,
+  "intfICategory": true,
+  "intfIEnumeration": true,
+  "intfIEnumEntry": true,
+  "intfIPort": true,
+  "EVENT_TIMEOUT_NONE": true,
+  "EVENT_TIMEOUT_INFINITE": true,
+  "SpinnakerException": true,
+  "SPINNAKER_ERR_NOT_INITIALIZED": true,
+  "SPINNAKER_ERR_TIMEOUT": true,
+  "SPINNAKER_ERR_ABORT": true,
+  "SPINNAKER_IMAGE_STATUS_NO_ERROR": true,
+  "SPINNAKER_IMAGE_STATUS_DATA_INCOMPLETE": true,
+  "SPINNAKER_IMAGE_STATUS_MISSING_PACKETS": true
+ }
+}

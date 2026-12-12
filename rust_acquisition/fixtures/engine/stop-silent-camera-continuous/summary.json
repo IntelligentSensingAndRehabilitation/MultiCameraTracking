@@ -1,0 +1,215 @@
+{
+ "scenario": "stop-silent-camera-continuous",
+ "outcome": {
+  "kind": "hang",
+  "site": "fra:2153",
+  "step": 1,
+  "reason": "deadline of 10 s expired",
+  "function": "start_acquisition"
+ },
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle",
+  "Recording"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "configure",
+   "waits_requested_s": [],
+   "returned": null
+  },
+  {
+   "step": 1,
+   "op": "start",
+   "trial": 0,
+   "blocked": true
+  }
+ ],
+ "thread_names": [
+  "MainThread",
+  "ThreadPoolExecutor-2_0",
+  "ThreadPoolExecutor-2_1",
+  "ThreadPoolExecutor-3_0",
+  "system_monitor",
+  "write_image_24000001",
+  "write_image_24000002",
+  "write_metadata"
+ ],
+ "thread_functions": {
+  "MainThread": "start_acquisition",
+  "write_image_24000001": "write_image_queue",
+  "write_image_24000002": "write_image_queue",
+  "write_metadata": "write_metadata_queue",
+  "system_monitor": null,
+  "ThreadPoolExecutor-2_0": "get_camera_image",
+  "ThreadPoolExecutor-2_1": "get_camera_image",
+  "ThreadPoolExecutor-3_0": "process_synchronized_metadata"
+ },
+ "thread_sites": {
+  "MainThread": "fra:2153",
+  "write_image_24000001": "O:532",
+  "write_image_24000002": "O:532",
+  "write_metadata": "fra:771",
+  "system_monitor": "threading.py:324 wait",
+  "ThreadPoolExecutor-2_0": "fra:1972",
+  "ThreadPoolExecutor-2_1": "fra:1775",
+  "ThreadPoolExecutor-3_0": "fra:2040"
+ },
+ "ops": {
+  "BeginAcquisition": 2,
+  "Clear": 4,
+  "GetBySerial": 4,
+  "GetInstance": 1,
+  "GetInterfaces": 1,
+  "GetNextImage": 59,
+  "GetNodeMap": 2,
+  "GetNodes": 2,
+  "Init": 2,
+  "IsCameraInUse": 1,
+  "IsValid": 2,
+  "Release": 58,
+  "UpdateCameras": 1,
+  "discover": 4,
+  "exec": 4,
+  "is_readable": 73,
+  "is_writable": 40,
+  "read": 73,
+  "write": 47
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": [
+  {
+   "trial": 0,
+   "op": "start",
+   "recording": true,
+   "stop_raced": true,
+   "ended_by": "deadline",
+   "stop_fired": true,
+   "during": [
+    {
+     "after_s": 1.0,
+     "op": "stop"
+    }
+   ],
+   "during_results": [],
+   "cam_serials": [
+    "24000001",
+    "24000002"
+   ],
+   "rows": 4,
+   "n_sidecars": 0,
+   "sidecar_rows": [],
+   "records": null,
+   "n_records": 0,
+   "record_names": [],
+   "final_keys": [],
+   "rollover_keys": [],
+   "all_keys": [],
+   "config_hash": null,
+   "exposure_times": null,
+   "frame_rates_requested": null,
+   "counters": {
+    "24000001": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 54,
+     "frame_id_gaps": 0
+    },
+    "24000002": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 4,
+     "frame_id_gaps": 0
+    }
+   },
+   "total_acquired": {
+    "24000001": 54,
+    "24000002": 4
+   },
+   "extra_after_put": {
+    "24000001": 1,
+    "24000002": 0
+   },
+   "skip_events": [],
+   "ptp_jump_events": [],
+   "timespread_alerts": {
+    "count": 0,
+    "first_frame": -1,
+    "last_frame": -1,
+    "max_spread_ms": 0.0
+   },
+   "n_sync_timeouts": 0,
+   "stream_stats": {},
+   "stream_stats_keys": {},
+   "max_sync_wait_cycles": 0,
+   "max_queue_depth": {},
+   "cross_delta_max": {},
+   "bottleneck_cameras": [],
+   "orphan_video_bases": [],
+   "image_queue": {
+    "24000001": 55,
+    "24000002": 4
+   },
+   "placeholders": {
+    "24000001": 0,
+    "24000002": 0
+   },
+   "meta_placeholders": {},
+   "lane_puts": {
+    "24000001": 55,
+    "24000002": 4
+   },
+   "n_skip_events_trace": 0,
+   "n_videos": 3,
+   "files_per_serial": {
+    "24000001": 2,
+    "24000002": 1
+   },
+   "frames_per_file": {
+    "24000001": [
+     50,
+     0
+    ],
+    "24000002": [
+     0
+    ]
+   },
+   "decoded": {
+    "24000001": 50,
+    "24000002": 0
+   },
+   "video_first_ids": {
+    "24000001": [
+     1
+    ],
+    "24000002": []
+   },
+   "video_bases": {
+    "24000001": [
+     "trial0_20260101_120000",
+     "trial0_20260101_120002"
+    ],
+    "24000002": [
+     "trial0_20260101_120000"
+    ]
+   },
+   "preview_calls": 0,
+   "preview_empty": 0,
+   "preview_last_is_none": false,
+   "discover_ops": 0,
+   "model": "not_applicable",
+   "trace_ok": true,
+   "trace_absent_before_start": false,
+   "trace_events": 773
+  }
+ ]
+}

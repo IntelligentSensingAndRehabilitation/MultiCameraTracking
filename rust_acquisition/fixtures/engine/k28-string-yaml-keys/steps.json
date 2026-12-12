@@ -1,0 +1,15 @@
+[
+ {
+  "step": 0,
+  "op": "configure",
+  "raised": {
+   "type": "KeyError",
+   "message": "24000001"
+  }
+ },
+ {
+  "step": 1,
+  "op": "close",
+  "returned": null
+ }
+]

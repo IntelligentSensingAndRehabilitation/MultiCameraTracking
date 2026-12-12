@@ -1,0 +1,14 @@
+{"seq":0,"scope":"system","op":"GetInstance","value":1,"phase":"construct","part":"setup","thread":0}
+{"seq":1,"scope":"system","op":"discover","args":{"kind":"system","update_ifaces":1,"update_cams":1},"phase":"construct","part":"setup","thread":0}
+{"seq":2,"scope":"system","op":"GetInterfaces","args":{"update_ifaces":1},"phase":"configure#0","part":"setup","thread":0}
+{"seq":3,"scope":"iface:fake-iface-0","op":"UpdateCameras","value":false,"phase":"configure#0","part":"setup","thread":0}
+{"seq":4,"scope":"iface:fake-iface-0","op":"discover","args":{"kind":"iface","update_ifaces":0,"update_cams":1},"phase":"configure#0","part":"setup","thread":0}
+{"seq":5,"scope":"iface:fake-iface-0","op":"GetBySerial","value":false,"args":{"serial":"24999998"},"phase":"configure#0","part":"setup","thread":0}
+{"seq":6,"scope":"iface:fake-iface-0","op":"GetBySerial","value":false,"args":{"serial":"24999999"},"phase":"configure#0","part":"setup","thread":0}
+{"seq":7,"scope":"iface:fake-iface-0","op":"Clear","args":{"list":"cameras"},"phase":"configure#0","part":"setup","thread":0}
+{"seq":8,"scope":"iface:fake-iface-0","op":"IsCameraInUse","value":false,"phase":"configure#0","part":"setup","thread":0}
+{"seq":9,"scope":"system","op":"Clear","args":{"list":"interfaces"},"phase":"configure#0","part":"setup","thread":0}
+{"seq":10,"scope":"iface:fake-iface-0","map":"tl_interface","op":"write","node":"GevActionDeviceKey","value":0,"phase":"configure#0","part":"setup","thread":0}
+{"seq":11,"scope":"iface:fake-iface-0","map":"tl_interface","op":"write","node":"GevActionGroupKey","value":1,"phase":"configure#0","part":"setup","thread":0}
+{"seq":12,"scope":"iface:fake-iface-0","map":"tl_interface","op":"write","node":"GevActionGroupMask","value":1,"phase":"configure#0","part":"setup","thread":0}
+{"seq":13,"scope":"system","op":"ReleaseInstance","value":0,"phase":"close#1","part":"setup","thread":0}

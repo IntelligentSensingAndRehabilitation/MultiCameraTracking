@@ -1,0 +1,26 @@
+schema: 1
+id: hang_sidecar_io_failure
+class: hang
+title: DV19 - the sidecar cannot be written (ENOSPC); Python hangs in json_queue.join() at Recording, Rust reports trial_failed and returns to Idle
+refs: ["WP48: hang-class sidecar I/O failure", "DV19", "B3 sidecar-io-failure-enospc"]
+engine_scenario: sidecar-io-failure-enospc
+expect:
+  golden: sidecar-io-failure-enospc
+  base: data/p1/20260307/walk
+
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {sidecar_fault: {recording: data/p1/20260307/walk_20260307_140509, errno: ENOSPC}}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: walk, comment: disk full, max_frames: 8}}
+  - {hang_check: {deadline: 8, settle: 1.0}}
+  # From here on only the Rust server is driven (Python is hung, or its process cannot
+  # exit); every request must be answered.
+  - {http: "GET /api/v1/recording_status"}
+  - {http: "GET /api/v1/prior_recordings"}
+  - {http: "GET /api/v1/camera_status"}
+  - {sidecar_fault: clear}

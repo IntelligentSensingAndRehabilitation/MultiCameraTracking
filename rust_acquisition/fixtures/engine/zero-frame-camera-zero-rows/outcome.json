@@ -1,0 +1,55 @@
+{
+ "kind": "hang",
+ "reason": "deadline of 8 s expired",
+ "site": "fra:2230",
+ "step": 1,
+ "threads": [
+  {
+   "name": "MainThread",
+   "site": "fra:2230",
+   "daemon": false,
+   "function": "start_acquisition",
+   "stack": [
+    "threading.py:320 wait",
+    "queue.py:90 join",
+    "flir_recording_api.py:2205 start_acquisition",
+    "scenario_runner.py:624 step_start",
+    "scenario_runner.py:482 run",
+    "scenario_runner.py:805 child_main",
+    "gen_engine.py:1548 child_main",
+    "gen_engine.py:2663 main",
+    "gen_engine.py:2725 <module>"
+   ]
+  }
+ ],
+ "files_written": [
+  "rec/trial0_20260101_120000.24000001.mp4"
+ ],
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle",
+  "Recording"
+ ],
+ "diagnostics": [
+  "stream_aborted"
+ ],
+ "stdout_tail": [
+  "24000001: Finished writing images. Final fps: 29.080000389672005",
+  "/usr/local/lib/python3.10/dist-packages/numpy/_core/fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.",
+  "  return _methods._mean(a, axis=axis, dtype=dtype,",
+  "/usr/local/lib/python3.10/dist-packages/numpy/_core/_methods.py:145: RuntimeWarning: invalid value encountered in scalar divide",
+  "  ret = ret.dtype.type(ret / rcount)",
+  "24000002: Finished writing images. Final fps: nan",
+  "Exception in thread write_metadata:",
+  "Traceback (most recent call last):",
+  "  File \"/usr/lib/python3.10/threading.py\", line 1016, in _bootstrap_inner",
+  "    self.run()",
+  "  File \"/usr/lib/python3.10/threading.py\", line 953, in run",
+  "    self._target(*self._args, **self._kwargs)",
+  "  File \"/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py\", line 825, in write_metadata_queue",
+  "    json_data[\"serials\"] = frame[\"camera_serials\"]",
+  "UnboundLocalError: local variable 'frame' referenced before assignment"
+ ]
+}

@@ -1,0 +1,663 @@
+{
+ "schema": "mct-fixtures-manifest",
+ "fixture_set": "engine (B3)",
+ "fixture_version": 1,
+ "equivalence_level": "E1-I (rerun-stable projection), E1-R (committed traces and outputs)",
+ "generator": "rust_acquisition/oracle/gen_engine.py",
+ "arguments": [
+  "generate"
+ ],
+ "oracle": {
+  "base_commit": "4e915291d884c1b8752725721feb5a589822b4c3",
+  "patches": [
+   {
+    "name": "0001-first-segment-dropped-frame.patch",
+    "sha256": "6a5cb16b498c17d561d731650d7c266ecdd67b94f2ae191cd088bdb7a3e28d8a"
+   },
+   {
+    "name": "0002-stale-stop-latch.patch",
+    "sha256": "276779082b3359339b0401ee81c0f8e105bdaea0291d179efdd84994ac416af5"
+   }
+  ],
+  "sources": {
+   "multi_camera/acquisition/flir_recording_api.py": "ca25d4e36b4fc2aff3c063f011dd9409f684837430c27c5afe57de4a2293e96b",
+   "multi_camera/acquisition/diagnostics/system_monitor.py": "33ca7e13211c555c553e34c475d9ebeed2c449dadde5c7e7219724d6e0e4c70f"
+  }
+ },
+ "sources": {
+  "O:multi_camera/acquisition/flir_recording_api.py": "ca25d4e36b4fc2aff3c063f011dd9409f684837430c27c5afe57de4a2293e96b",
+  "O:multi_camera/acquisition/diagnostics/system_monitor.py": "33ca7e13211c555c553e34c475d9ebeed2c449dadde5c7e7219724d6e0e4c70f"
+ },
+ "provisional": {
+  "D7/WP54": "built on the synthetic nodemap fixture; regenerate on the real dump (rework protocol)",
+  "D11": "library versions are this container's; version-dependent goldens are provisional",
+  "D12/D16/D26/D27/D6": "rust_expect.json files encode the council's recommendations; owner sign-off pending"
+ },
+ "scenarios": {
+  "aligner-stall": {
+   "outcome": "return",
+   "manifest_sha256": "77d47c1f02ddfa4156471ab49fff4755ea0864b2c0de02adc1f621b42229516b",
+   "recorded_utc": "2026-12-09T08:41:47Z"
+  },
+  "aligner-stall-over-capacity": {
+   "outcome": "return",
+   "manifest_sha256": "5fd9eba46190c2f44db7365d471411ebd429e131f7a44c4e123ada32fc6a4a0b",
+   "recorded_utc": "2026-12-09T08:41:48Z"
+  },
+  "all-placeholder-row-preview": {
+   "outcome": "return",
+   "manifest_sha256": "83e4b1fe679a25d0a30123aec1b8c383e79fb21ababe4541754d56d2d8cbb549",
+   "recorded_utc": "2026-12-09T08:41:02Z"
+  },
+  "bad-frame": {
+   "outcome": "return",
+   "manifest_sha256": "981ceb6c9418c070660a68b605ac0565139dfecc06fcad56ff89adadac3e978c",
+   "recorded_utc": "2026-12-09T08:40:46Z"
+  },
+  "bad-frame-after-image-put": {
+   "outcome": "return",
+   "manifest_sha256": "5ed91b94b6b823580d7d5ebb562da831c52f82762b050e24f449c2ce3ce9a861",
+   "recorded_utc": "2026-12-09T08:40:46Z"
+  },
+  "bad-pixel-format": {
+   "outcome": "raise",
+   "manifest_sha256": "191ddd533f601365b5505c70ad7be1a9baa260c8613f4df3903e87be6cc30f87",
+   "recorded_utc": "2026-12-09T08:41:04Z"
+  },
+  "camera-removed-between-enumerations": {
+   "outcome": "return",
+   "manifest_sha256": "733f63d20d43ed86654c7f2ad72d5f533d677afe08dde53ea5601aeca4e3de3c",
+   "recorded_utc": "2026-12-09T08:41:09Z"
+  },
+  "chunk-serial-gap": {
+   "outcome": "return",
+   "manifest_sha256": "5d503b8860e01559da15a8ede03dc00e54bef9b303d7a8c5f42d440e1d46883a",
+   "recorded_utc": "2026-12-09T08:40:44Z"
+  },
+  "classified-grab-error": {
+   "outcome": "return",
+   "manifest_sha256": "238c73f87e884d23d1435af85698914867fc7d3fe045cc697aed955f1a0253a5",
+   "recorded_utc": "2026-12-09T08:40:47Z"
+  },
+  "clean-12cam": {
+   "outcome": "return",
+   "manifest_sha256": "2153f8729db04b94fdec5ff8d0fc7a690b7499d29721c0454d307078f2185ba7",
+   "recorded_utc": "2026-12-09T08:40:36Z"
+  },
+  "clean-1cam": {
+   "outcome": "return",
+   "manifest_sha256": "524b4dcd58e3bd95a35d323c7c1fa7e3623f373d468f6de04ce913ccc2613353",
+   "recorded_utc": "2026-12-09T08:40:35Z"
+  },
+  "clean-2cam": {
+   "outcome": "return",
+   "manifest_sha256": "472b51defe92393462b06d9c041dbd74f51e9ba76c1c1a668ea8371338c9930c",
+   "recorded_utc": "2026-12-09T08:40:35Z"
+  },
+  "clean-4cam": {
+   "outcome": "return",
+   "manifest_sha256": "e072df04ceeb857fadde7ab8e91770f9582a4534aecde85a853fe0bc9e588cab",
+   "recorded_utc": "2026-12-09T08:40:35Z"
+  },
+  "config-hash-salt": {
+   "outcome": "return",
+   "manifest_sha256": "ddf8432696cff1fa5bbe172b3cb9c80801756f27a7e02ae7e1f7043f695a9700",
+   "recorded_utc": "2026-12-09T08:41:06Z"
+  },
+  "config-missing-serial": {
+   "outcome": "return",
+   "manifest_sha256": "6b500fb62d264b527d1f106c88c18ea617b1d108af8c47638971d68a167c9827",
+   "recorded_utc": "2026-12-09T08:41:07Z"
+  },
+  "configure-matrix-01": {
+   "outcome": "return",
+   "manifest_sha256": "9039e6e02f492f1490df790b5e1c78ff746becec0fd8836d161096fae5ece805",
+   "recorded_utc": "2026-12-09T08:41:07Z"
+  },
+  "configure-matrix-02": {
+   "outcome": "return",
+   "manifest_sha256": "8e0a56efa9cd17d28a7049b3bf82e26fa8bf31df26df4e429c1dc4434578435f",
+   "recorded_utc": "2026-12-09T08:41:07Z"
+  },
+  "configure-matrix-03": {
+   "outcome": "return",
+   "manifest_sha256": "56ae6899e63bd4308773b853b1041f3313389b763f561ba4e56b6328fc6bce21",
+   "recorded_utc": "2026-12-09T08:41:07Z"
+  },
+  "configure-matrix-04": {
+   "outcome": "return",
+   "manifest_sha256": "0d475de63b1f5fde8ec16e8a954ae281f8f70ec5105d77a9cc481c3395705511",
+   "recorded_utc": "2026-12-09T08:41:07Z"
+  },
+  "configure-matrix-05": {
+   "outcome": "return",
+   "manifest_sha256": "68652af79b0a7d92b0d588d44d06e7cafdea79fad35eb61623b49550817e6196",
+   "recorded_utc": "2026-12-09T08:41:07Z"
+  },
+  "configure-matrix-06": {
+   "outcome": "return",
+   "manifest_sha256": "deaf7da4a413b4c934621767b658e228bb05aae1be4eee54a85a56f4954ccac4",
+   "recorded_utc": "2026-12-09T08:41:07Z"
+  },
+  "configure-matrix-07": {
+   "outcome": "return",
+   "manifest_sha256": "b4ae18719f9da7cd3a7f4740ea5073c0980d96cf111ca1163ba76518e5d59109",
+   "recorded_utc": "2026-12-09T08:41:07Z"
+  },
+  "configure-matrix-08": {
+   "outcome": "return",
+   "manifest_sha256": "25ef674c4211f96724a02ba65344648ffb60d682579ddb682c3d167dc978f55f",
+   "recorded_utc": "2026-12-09T08:41:08Z"
+  },
+  "configure-matrix-09": {
+   "outcome": "return",
+   "manifest_sha256": "f11e2bef0b34e22de13ca5174159be3317fea2cf29bca2ba3bb522f6e5be4d02",
+   "recorded_utc": "2026-12-09T08:41:08Z"
+  },
+  "configure-matrix-10": {
+   "outcome": "return",
+   "manifest_sha256": "3c496ff95e51b404156d367128b94ba20070c6bef94abeccddff3e2061450961",
+   "recorded_utc": "2026-12-09T08:41:08Z"
+  },
+  "configure-matrix-11": {
+   "outcome": "return",
+   "manifest_sha256": "d348071211e75d668584488e28cb1abc93692873e1c6932e8d96e292fdfe2630",
+   "recorded_utc": "2026-12-09T08:41:08Z"
+  },
+  "configure-matrix-12": {
+   "outcome": "return",
+   "manifest_sha256": "ed95664bb37aa98375967c74b067adf91d6f849875a110e11554f8d91f15fe5d",
+   "recorded_utc": "2026-12-09T08:41:08Z"
+  },
+  "configure-matrix-13": {
+   "outcome": "return",
+   "manifest_sha256": "9640107c34c912dae64e92411eba723c8397270f6f88cebf41f2c693e63f6afd",
+   "recorded_utc": "2026-12-09T08:41:08Z"
+  },
+  "configure-no-trigger": {
+   "outcome": "return",
+   "manifest_sha256": "5fda028bb6fcc29a70c934dff8c9e8eac86f334b155034e1d35f83f64775121f",
+   "recorded_utc": "2026-12-09T08:41:04Z"
+  },
+  "continuous-disconnect-stop": {
+   "outcome": "hang",
+   "manifest_sha256": "ed250a2d257c8c27ce64598deca0491a450e788177710fee856dc657a763d552",
+   "recorded_utc": "2026-12-09T08:41:01Z"
+  },
+  "continuous-gap-after-first-segment": {
+   "outcome": "return",
+   "manifest_sha256": "dd36414bc5d475fb199841bdd419720806656ae53be73e3f84497bc48939a5e2",
+   "recorded_utc": "2026-12-09T08:40:41Z"
+  },
+  "continuous-rollover-stop-2cam": {
+   "outcome": "return",
+   "manifest_sha256": "37592c59fd299ca4667fa183d24803fb382b97fdcff631a7607e6c7042dcccee",
+   "recorded_utc": "2026-12-09T08:40:38Z"
+  },
+  "continuous-rollover-stop-4cam": {
+   "outcome": "return",
+   "manifest_sha256": "462b950da5bdf6cee37b4ebdea6537f0f1dc6779f496ddd92040bccabd588c24",
+   "recorded_utc": "2026-12-09T08:40:39Z"
+  },
+  "continuous-silent-camera-60s": {
+   "outcome": "hang",
+   "manifest_sha256": "53da28500ebe0152599469620b039017ced988fff7ab8297c87c3b25643f4b83",
+   "recorded_utc": "2026-12-09T08:43:21Z"
+  },
+  "continuous-slow-camera-60s": {
+   "outcome": "return",
+   "manifest_sha256": "346a434df8b778e4779dfe6e085d2f22f5c86d26873763d44e701b9e02916c4f",
+   "recorded_utc": "2026-12-09T08:42:56Z"
+  },
+  "dead-handle-at-start": {
+   "outcome": "return",
+   "manifest_sha256": "02d545b8b068dadfff36212488ded3f8d4946cbaa3c1f5d1e170f9a6b351dbf2",
+   "recorded_utc": "2026-12-09T08:40:48Z"
+  },
+  "dead-handle-at-start-raise-mode": {
+   "outcome": "return",
+   "manifest_sha256": "38ef1cdd22fd0c660c75eefd75ae65b55fa27dfbe992fd0394b75e4e9c571b58",
+   "recorded_utc": "2026-12-09T08:40:47Z"
+  },
+  "diagnostics-level-0": {
+   "outcome": "return",
+   "manifest_sha256": "ec0a06837d9e389b898e059f48ef3fc8fa622425198566a72bacab9a668d0b30",
+   "recorded_utc": "2026-12-09T08:40:50Z"
+  },
+  "diagnostics-level-1": {
+   "outcome": "return",
+   "manifest_sha256": "f262aec3c1278d4c6dc0b61714c62e4968c4d31140951103342a53f594d5280b",
+   "recorded_utc": "2026-12-09T08:40:50Z"
+  },
+  "drop-at-max-frames": {
+   "outcome": "return",
+   "manifest_sha256": "b7dfd11c7a1688665ad18caaa1bf617d29f97bc27ec06d5ff7f21d97c78ec3a9",
+   "recorded_utc": "2026-12-09T08:40:45Z"
+  },
+  "drop-crossing-segment-boundary": {
+   "outcome": "return",
+   "manifest_sha256": "a707d9d3da80e6d1152e58628e6b5a8cca32c8690098ad63e453eab15d8ffc37",
+   "recorded_utc": "2026-12-09T08:40:40Z"
+  },
+  "drop-first-frame": {
+   "outcome": "return",
+   "manifest_sha256": "5a13752f677f074e783ceda35246a698cfd7ab3cef9cdd6f18913668a7257a07",
+   "recorded_utc": "2026-12-09T08:40:44Z"
+  },
+  "drop-log-transplant": {
+   "outcome": "return",
+   "manifest_sha256": "93a7c9559915a2409186828e0cf920804fde9d274cec8698710738f5150844cb",
+   "recorded_utc": "2026-12-09T08:41:11Z"
+  },
+  "excluded-serial": {
+   "outcome": "return",
+   "manifest_sha256": "a85d95e6132a62177446d545f909c119628b16c1eda0337165ed7f4bb3d14773",
+   "recorded_utc": "2026-12-09T08:41:05Z"
+  },
+  "excluded-serial-baseline": {
+   "outcome": "return",
+   "manifest_sha256": "f72b7960798815e935e55af9520d89af7a483ff23d170891e19156ba17eaa412",
+   "recorded_utc": "2026-12-09T08:41:05Z"
+  },
+  "first-segment-every-frame": {
+   "outcome": "return",
+   "manifest_sha256": "34f69e5fc5cf6c1794517aaaf8ab29ae34e37a542ec007a7e0768793b1caf810",
+   "recorded_utc": "2026-12-09T08:40:35Z"
+  },
+  "first-segment-every-frame-continuous": {
+   "outcome": "return",
+   "manifest_sha256": "7762422e5081b95dbb5462e4d182b0a4a44ee6f50c0927d16eb9b96de469342a",
+   "recorded_utc": "2026-12-09T08:40:36Z"
+  },
+  "force-ip-auto": {
+   "outcome": "return",
+   "manifest_sha256": "5c10e8a29806a78895810160bdbefe89901eec13fef33d184c91465e70d79a98",
+   "recorded_utc": "2026-12-09T08:41:09Z"
+  },
+  "force-ip-auto-no-interface": {
+   "outcome": "raise",
+   "manifest_sha256": "c5bbac00e3a7cb7651bf03154c5f8c218039896c3bfb042fc824a8b7996275a1",
+   "recorded_utc": "2026-12-09T08:41:09Z"
+  },
+  "force-ip-override": {
+   "outcome": "return",
+   "manifest_sha256": "0081e38476469609d66cdebee3b5abc4127f999f2ae303d4508215926ffa2457",
+   "recorded_utc": "2026-12-09T08:41:09Z"
+  },
+  "frame-id-wrap-to-0": {
+   "outcome": "return",
+   "manifest_sha256": "4826109b954a1c10f7001adeb6ff670e6fd92d2560c5024ab92c08b77c3da4b1",
+   "recorded_utc": "2026-12-09T08:40:46Z"
+  },
+  "frame-id-wrap-to-1": {
+   "outcome": "return",
+   "manifest_sha256": "7b333b873bacb52d3998433e45866d545f1a7b9a6978e3f8b5b516cd0eb8775f",
+   "recorded_utc": "2026-12-09T08:40:45Z"
+  },
+  "gap-1": {
+   "outcome": "return",
+   "manifest_sha256": "4fa73031937572faf3018301f62da5bceae6b6bb2b5e33bf0c658f52d46465f6",
+   "recorded_utc": "2026-12-09T08:49:34Z"
+  },
+  "gap-15": {
+   "outcome": "return",
+   "manifest_sha256": "12e190c36a81296edd6bfeb1ec6ace89cc5914b2018aa517e4c87239b6dfdfcb",
+   "recorded_utc": "2026-12-09T08:40:43Z"
+  },
+  "gap-3": {
+   "outcome": "return",
+   "manifest_sha256": "540ff7969ca11832ba92cc58934f94f86b67419741fdc14018b90587eb7564b6",
+   "recorded_utc": "2026-12-09T08:40:42Z"
+  },
+  "gap-3-4cam": {
+   "outcome": "return",
+   "manifest_sha256": "db70bfb64c712c3477f88098685e102fa9f065c0ed4e6fe34045bd024e98dcfb",
+   "recorded_utc": "2026-12-09T08:40:43Z"
+  },
+  "gap-3-recovery-off": {
+   "outcome": "return",
+   "manifest_sha256": "c2bd503e78cba35cbb47fe99966beca60ced6f0633615f4e480b1683ec3c9603",
+   "recorded_utc": "2026-12-09T08:40:44Z"
+  },
+  "gap-before-shape-known": {
+   "outcome": "return",
+   "manifest_sha256": "3f89cd1b2002627878ec4d1cf8cf62993564e396da540e100c319e47ba895a53",
+   "recorded_utc": "2026-12-09T08:40:44Z"
+  },
+  "gap-not-recording": {
+   "outcome": "return",
+   "manifest_sha256": "cda1ee5f7cae1f710c8d8800f55b9550695f92f65764b86a9a516fe4d6f23fec",
+   "recorded_utc": "2026-12-09T08:40:44Z"
+  },
+  "generic-exception": {
+   "outcome": "return",
+   "manifest_sha256": "c87d727b53ea104a768a6716af74715995dfef7eb61bb8987318563b8e6f2f20",
+   "recorded_utc": "2026-12-09T08:40:47Z"
+  },
+  "health-poll-while-busy": {
+   "outcome": "return",
+   "manifest_sha256": "c6ef45133360f072887d26b6a8e4cb69288010340906ee0260598faf590cef9b",
+   "recorded_utc": "2026-12-09T08:41:11Z"
+  },
+  "ieee1588-initially-off": {
+   "outcome": "return",
+   "manifest_sha256": "546c9c5d8e3b89c5c346cf28215acddee4de17868676f79bb70e121d801725bd",
+   "recorded_utc": "2026-12-09T08:41:03Z"
+  },
+  "incomplete-frame": {
+   "outcome": "return",
+   "manifest_sha256": "29e5d9f85ae2620424c51b3c8ae7d48ee7a652a5645b6cfb21170e1f1230c5c1",
+   "recorded_utc": "2026-12-09T08:40:46Z"
+  },
+  "k28-no-interface-match": {
+   "outcome": "raise",
+   "manifest_sha256": "1a2f794b60b4dd520975b5913e6f210a19d7949544569224325c0d843f89d185",
+   "recorded_utc": "2026-12-09T08:41:06Z"
+  },
+  "k28-serial-on-without-chunk": {
+   "outcome": "return",
+   "manifest_sha256": "9c5cfbbcaabac55cc44c1761f4591c135de5387e3a2a580f3d0d9c7189af6cbb",
+   "recorded_utc": "2026-12-09T08:41:05Z"
+  },
+  "k28-serial-on-without-chunk-recording": {
+   "outcome": "hang",
+   "manifest_sha256": "d9ec155f50dfcd76cc565eeb010ee8da67a1ba154b2f904403a1726c04a6a51b",
+   "recorded_utc": "2026-12-09T08:41:13Z"
+  },
+  "k28-string-yaml-keys": {
+   "outcome": "raise",
+   "manifest_sha256": "270afe7148315bf8028686263745b0ed4b1443fa412632e52f9c310835c9e123",
+   "recorded_utc": "2026-12-09T08:41:06Z"
+  },
+  "k41-records": {
+   "outcome": "hang",
+   "manifest_sha256": "a380385d53a532614b2abc152358fe2f2b5f23e4ebad633a31163d22089b6c2c",
+   "recorded_utc": "2026-12-09T08:41:05Z"
+  },
+  "k7-event-frame-idx": {
+   "outcome": "return",
+   "manifest_sha256": "af02d0e850c0acf1b4a892c86084ef41467c695defda916d13d77f9c0e0c3b07",
+   "recorded_utc": "2026-12-09T08:40:41Z"
+  },
+  "k9-double-update-filename": {
+   "outcome": "return",
+   "manifest_sha256": "84adf1349701fac3bc092903325787d7148131a972f8611152d687240f55f2ae",
+   "recorded_utc": "2026-12-09T08:40:40Z"
+  },
+  "last-camera-frame-rate": {
+   "outcome": "return",
+   "manifest_sha256": "4e7745a121dbc3ab9f8752261e7d8edab3b818cc64cd5d1081dcb9968cd42b3e",
+   "recorded_utc": "2026-12-09T08:40:38Z"
+  },
+  "late-writer-rollover": {
+   "outcome": "return",
+   "manifest_sha256": "7324a598432bbccce165db6c771ddfd5bdc2633afeea4579f484cbdc757c2e0d",
+   "recorded_utc": "2026-12-09T08:40:51Z"
+  },
+  "minus1002-max-frame": {
+   "outcome": "return",
+   "manifest_sha256": "572c3537096d249c889cf0ccec40150af1dea381b6d59b3613cece6c7d368b12",
+   "recorded_utc": "2026-12-09T08:40:48Z"
+  },
+  "minus1012-max-frame": {
+   "outcome": "return",
+   "manifest_sha256": "b5f45e1c045a38eb1e239a99841b37abd7e51a7ef5c1c9245b5f1480b55e525f",
+   "recorded_utc": "2026-12-09T08:40:48Z"
+  },
+  "negative-gap": {
+   "outcome": "return",
+   "manifest_sha256": "e15d50178f346a24d01e79a2c83766ec982a5bd83120744991b716e6d42a6d43",
+   "recorded_utc": "2026-12-09T08:40:45Z"
+  },
+  "nic-autodetect": {
+   "outcome": "return",
+   "manifest_sha256": "5363a5449051c57f3bf8a02c173a2c300fc8e7a8912c8b93126f3609ce2f3d4b",
+   "recorded_utc": "2026-12-09T08:40:50Z"
+  },
+  "no-live-cameras": {
+   "outcome": "raise",
+   "manifest_sha256": "683d93a0fd8ac6f5826438f14af295e910fe6d4302e4108c9794cc4475fa999c",
+   "recorded_utc": "2026-12-09T08:40:48Z"
+  },
+  "noconfig-2cam": {
+   "outcome": "return",
+   "manifest_sha256": "683e427fd6d1fbe75d171bdced44fd6516c743db65720918b5a1e82862800a2b",
+   "recorded_utc": "2026-12-09T08:41:03Z"
+  },
+  "non-ascii-meta-info": {
+   "outcome": "return",
+   "manifest_sha256": "bc7e7fe3d3766e1662624ea6aeb9b121598734cb001619ffebd137cc5ba6a8e6",
+   "recorded_utc": "2026-12-09T08:41:06Z"
+  },
+  "one-frame-camera": {
+   "outcome": "return",
+   "manifest_sha256": "6c4d548a1732398187ccb57a24cb8cc61f6ca42eb7925c41d9d026b90d72e980",
+   "recorded_utc": "2026-12-09T08:40:35Z"
+  },
+  "one-frame-trial": {
+   "outcome": "return",
+   "manifest_sha256": "1627146916cfabdd4197913baf1bdd429b161c028dc4a28938c7a1f6f181ee2d",
+   "recorded_utc": "2026-12-09T08:40:35Z"
+  },
+  "pixel-formats": {
+   "outcome": "return",
+   "manifest_sha256": "da04cc27fdf6ac22adc20ce798240f6c93a90cf0201ad0a8a8e19e79f3fdf8c7",
+   "recorded_utc": "2026-12-09T08:41:04Z"
+  },
+  "preview": {
+   "outcome": "return",
+   "manifest_sha256": "3a9c8eef46c5e04b23dd45dc52b02e2996ef4bf3ae8cce844123f7bcdbcdaa2c",
+   "recorded_utc": "2026-12-09T08:41:01Z"
+  },
+  "ptp-jump-backward": {
+   "outcome": "return",
+   "manifest_sha256": "d8e8e0fabb69e2a706127382476458aaefc0e67f74728a8d1d49ec7054abe290",
+   "recorded_utc": "2026-12-09T08:40:49Z"
+  },
+  "ptp-jump-forward": {
+   "outcome": "return",
+   "manifest_sha256": "6ac230149e9136e012de5c883836e8a54f01be4090baca53835a8d1227d9c226",
+   "recorded_utc": "2026-12-09T08:40:49Z"
+  },
+  "reset-cameras": {
+   "outcome": "return",
+   "manifest_sha256": "625c28644507dbcc75617757df7c829ee8eb2fca57c559a3db5960c69e5c5d84",
+   "recorded_utc": "2026-12-09T08:41:09Z"
+  },
+  "restore-defaults": {
+   "outcome": "return",
+   "manifest_sha256": "f80af8435a94a38e64aa05cebc35d99615c4ccf9483e051fc3a169d9d8eca5eb",
+   "recorded_utc": "2026-12-09T08:41:08Z"
+  },
+  "restore-defaults-unknown-serial": {
+   "outcome": "raise",
+   "manifest_sha256": "1fb8b3142e2a153763d466f481b90df5a7c46105e1835350502397458a822a60",
+   "recorded_utc": "2026-12-09T08:41:08Z"
+  },
+  "rollover-short-segments-2": {
+   "outcome": "hang",
+   "manifest_sha256": "919094da81fdadfc90082a4f9db90801a3bda936f603dbee9402a44cfffe11d7",
+   "recorded_utc": "2026-12-09T08:40:47Z"
+  },
+  "rollover-short-segments-3": {
+   "outcome": "hang",
+   "manifest_sha256": "b3b3bbfbce3fdcd8d3ddf90f12804a014ae068b7fb3d7373123f6251b1868517",
+   "recorded_utc": "2026-12-09T08:40:47Z"
+  },
+  "serial-nul-high-bytes": {
+   "outcome": "return",
+   "manifest_sha256": "0dd171ac05d4a535fa6cdbf30f99d63ff18e8b8c97a8358e467f291c57d9d32d",
+   "recorded_utc": "2026-12-09T08:41:06Z"
+  },
+  "serial-string-sort": {
+   "outcome": "return",
+   "manifest_sha256": "739e917ed85b0e5503047c0efd36bf305c942cb37b0912811ec3bd5ca7bae361",
+   "recorded_utc": "2026-12-09T08:41:05Z"
+  },
+  "sidecar-io-failure-enoent": {
+   "outcome": "hang",
+   "manifest_sha256": "35327bf9869738563e6d6ee561c1021346a4d49dd0f631e3154da2f562d5e6ef",
+   "recorded_utc": "2026-12-09T08:41:09Z"
+  },
+  "sidecar-io-failure-enospc": {
+   "outcome": "hang",
+   "manifest_sha256": "a3f74db9a1a1f7e7adae1532d87c262be3fee1b488bbaf8f858a6884e8de6d11",
+   "recorded_utc": "2026-12-09T08:41:08Z"
+  },
+  "slow-camera": {
+   "outcome": "return",
+   "manifest_sha256": "46f487ee4f588b7e0861e536456d71a4bb4b70562b1ac442e3ac28f2af570f6a",
+   "recorded_utc": "2026-12-09T08:41:00Z"
+  },
+  "stale-stop": {
+   "outcome": "return",
+   "manifest_sha256": "d25e897f524514295e02f22a3a79de971ada7ae2822bcc98fbb8f20a8275877e",
+   "recorded_utc": "2026-12-09T08:41:04Z"
+  },
+  "stall-5s": {
+   "outcome": "return",
+   "manifest_sha256": "2bb91acedbb3530a65f8a456411914c033d8fdbccf6b04e17d4f9a82a50eb853",
+   "recorded_utc": "2026-12-09T08:41:30Z"
+  },
+  "stall-5s-gap": {
+   "outcome": "return",
+   "manifest_sha256": "3e63fd90ba691ebd873a6d6965bfeae68ab1aab42d93b5d7ed4a2215e7b2f7bf",
+   "recorded_utc": "2026-12-09T08:42:03Z"
+  },
+  "stall-5s-over-capacity": {
+   "outcome": "return",
+   "manifest_sha256": "4527ce9c6d8e2dc4e4ad5c9708285431ffe0ad94685d478766d7ca83f11b51ae",
+   "recorded_utc": "2026-12-09T08:41:30Z"
+  },
+  "start-stop-12cam": {
+   "outcome": "return",
+   "manifest_sha256": "2c31aef90924af030e6b9e594c6705754802fca7c88cc574dc220793fb99f45d",
+   "recorded_utc": "2026-12-09T08:40:38Z"
+  },
+  "start-stop-1cam": {
+   "outcome": "return",
+   "manifest_sha256": "d82a01069685095df018f56e6f0d3ef28815728b008114a861dfdc3c28e8e6a4",
+   "recorded_utc": "2026-12-09T08:40:36Z"
+  },
+  "start-stop-2cam": {
+   "outcome": "return",
+   "manifest_sha256": "110f69d9f52319a626e973a9affea78134d1989a1bbab101d3552f1ac18506c0",
+   "recorded_utc": "2026-12-09T08:40:37Z"
+  },
+  "start-stop-4cam": {
+   "outcome": "return",
+   "manifest_sha256": "ff355e1ce9fd96e84497eabda6036575a369a848798f77c43980eea01f0fc7ce",
+   "recorded_utc": "2026-12-09T08:40:37Z"
+  },
+  "stop-silent-after-others-finished": {
+   "outcome": "hang",
+   "manifest_sha256": "67e55aaaf8d483f2c17b96fa799de600f14f23d2a5e66c82621716ddeb329e21",
+   "recorded_utc": "2026-12-09T08:41:00Z"
+  },
+  "stop-silent-camera": {
+   "outcome": "hang",
+   "manifest_sha256": "40a53dff792cefa62da2eb7fc3d17fde9dd923015bf776536dd263bb1676c0dc",
+   "recorded_utc": "2026-12-09T08:41:00Z"
+  },
+  "stop-silent-camera-continuous": {
+   "outcome": "hang",
+   "manifest_sha256": "026ad601ad0ecd55605887bcc2e1fde62b71323dd5416996b7c753fc5d26f8d2",
+   "recorded_utc": "2026-12-09T08:41:00Z"
+  },
+  "stop-silent-camera-grab-crash": {
+   "outcome": "hang",
+   "manifest_sha256": "6c22fa3e8e47011f04ae531badc6ba8f4518cbd7396c235d85b2f0b8f4e07ad7",
+   "recorded_utc": "2026-12-09T08:41:00Z"
+  },
+  "stop-silent-camera-level0": {
+   "outcome": "hang",
+   "manifest_sha256": "6d476c7f8be35a3ce2c93941076db92f8a97f2e54df613c0ec7f59bcc92d741e",
+   "recorded_utc": "2026-12-09T08:41:00Z"
+  },
+  "stream-stats": {
+   "outcome": "return",
+   "manifest_sha256": "a2fd30f5d28acd11927d199a21997e9a906d4051d12f0b1b22973d83cab8f722",
+   "recorded_utc": "2026-12-09T08:40:50Z"
+  },
+  "sync-timeout-stall": {
+   "outcome": "return",
+   "manifest_sha256": "d849d6602675f050e43f413f8ae0ab14b99106768121b643a59dadf68af4d414",
+   "recorded_utc": "2026-12-09T08:40:55Z"
+  },
+  "sync-wait-cycles": {
+   "outcome": "return",
+   "manifest_sha256": "fec94835a9c452204238e1cd97e18f5cef51353aad355e50fe80cb750a19628c",
+   "recorded_utc": "2026-12-09T08:40:50Z"
+  },
+  "teardown-dead-camera": {
+   "outcome": "hang",
+   "manifest_sha256": "b89d4da3f7f19286e6075ea7311b83d08c8357cfd1f9b877e00257539e69ac72",
+   "recorded_utc": "2026-12-09T08:40:49Z"
+  },
+  "timespread-threshold-above": {
+   "outcome": "return",
+   "manifest_sha256": "a3cbf42978dd31a739982ce7e72cbde34000af81c802a25a7f57c5a33059299a",
+   "recorded_utc": "2026-12-09T08:40:49Z"
+  },
+  "timespread-threshold-at": {
+   "outcome": "return",
+   "manifest_sha256": "a3340a3cd3c76a755000812290409d80825c47e812e5690415b250d3e1d3861a",
+   "recorded_utc": "2026-12-09T08:40:49Z"
+  },
+  "timespread-threshold-below": {
+   "outcome": "return",
+   "manifest_sha256": "6647c46fab51bd4b4fddb6724280048ea9bdd80769396d7488a1447562589c32",
+   "recorded_utc": "2026-12-09T08:40:49Z"
+  },
+  "update-filename-round-half-even": {
+   "outcome": "return",
+   "manifest_sha256": "6eed04d908e96eb7abbe70574b435fc9ac3a1f38606cf51f50c0a68862dace6c",
+   "recorded_utc": "2026-12-09T08:40:39Z"
+  },
+  "update-filename-round-half-even-odd": {
+   "outcome": "return",
+   "manifest_sha256": "c3c0d616e2251aa70027ec6a308c05a0b50f72fa5d9f3003dd4bb7f03611ce8d",
+   "recorded_utc": "2026-12-09T08:40:40Z"
+  },
+  "validate-sync": {
+   "outcome": "return",
+   "manifest_sha256": "618a6e938d94b3814ba411c887d0f96b13f66535d4fa0628f8d77a6a5108517e",
+   "recorded_utc": "2026-12-09T08:41:02Z"
+  },
+  "validate-sync-alerts": {
+   "outcome": "return",
+   "manifest_sha256": "7b749590a6af98760695ca1972305569af619c64133646b43751bdbdadfdd7f8",
+   "recorded_utc": "2026-12-09T08:41:02Z"
+  },
+  "validate-sync-continuous": {
+   "outcome": "return",
+   "manifest_sha256": "51fac38e3370a478a446d5937d716960352bd28067f2d6eac9faed1b35b2af1a",
+   "recorded_utc": "2026-12-09T08:41:03Z"
+  },
+  "video-io-failure-enoent-dir": {
+   "outcome": "hang",
+   "manifest_sha256": "c77ac879fd3540ed19f33d705e5a215c6cd4f98e039f3658b79ad375b64cc756",
+   "recorded_utc": "2026-12-09T08:41:09Z"
+  },
+  "video-io-failure-one-camera": {
+   "outcome": "return",
+   "manifest_sha256": "0f3fe45165b5caa230870e89b5337f55530da1e349d83a73c97590bfd1466521",
+   "recorded_utc": "2026-12-09T08:41:01Z"
+  },
+  "zero-frame-camera": {
+   "outcome": "return",
+   "manifest_sha256": "5669ad0b059c5fee7225bbc18732522d447f60b05b23cb24127c73636a08f633",
+   "recorded_utc": "2026-12-09T08:40:36Z"
+  },
+  "zero-frame-camera-zero-rows": {
+   "outcome": "hang",
+   "manifest_sha256": "d6d51d332a08e1c90c84e6451e0b44054cfe6ec408b4844a561596ac09fea8d1",
+   "recorded_utc": "2026-12-09T08:40:43Z"
+  },
+  "zero-rows": {
+   "outcome": "hang",
+   "manifest_sha256": "e0f55cf446a6c4cc7dc43fa403803ff28d113f74fed66f361a14c3c235fb12a4",
+   "recorded_utc": "2026-12-09T08:40:43Z"
+  }
+ }
+}

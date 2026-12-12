@@ -1,0 +1,45 @@
+{
+ "scenario": "force-ip-auto",
+ "outcome": {
+  "kind": "return"
+ },
+ "statuses": [
+  "Uninitialized"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "force_ip",
+   "returned": {
+    "mac": "00:11:1c:00:00:01",
+    "ip": "127.0.0.240"
+   }
+  },
+  {
+   "step": 1,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "Clear": 6,
+  "GetByIndex": 6,
+  "GetInstance": 1,
+  "GetInterfaces": 3,
+  "GetNode": 17,
+  "ReleaseInstance": 1,
+  "discover": 4,
+  "exec": 1,
+  "is_available": 8,
+  "is_readable": 8,
+  "read": 13,
+  "write": 3
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": []
+}

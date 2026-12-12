@@ -1,0 +1,50 @@
+{
+ "trial": 1,
+ "step": 3,
+ "op": "start",
+ "recording": true,
+ "stop_raced": false,
+ "ended_by": "return",
+ "cam_serials": [
+  "24000001",
+  "24000002"
+ ],
+ "recording_path": "/mct-fixture/rec/trial1_20260101_120100",
+ "rows": 4,
+ "sidecars": [
+  "trial1_20260101_120100.json"
+ ],
+ "during_fired": [],
+ "during_results": [],
+ "camera_error_counters": {
+  "24000001": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 4,
+   "frame_id_gaps": 0
+  },
+  "24000002": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 4,
+   "frame_id_gaps": 0
+  }
+ },
+ "timespread_alerts": {
+  "count": 0,
+  "first_frame": -1,
+  "last_frame": -1,
+  "max_spread_ms": 0.0
+ },
+ "trace": {
+  "file": "trace.json.gz",
+  "events": 71,
+  "problems": [],
+  "unknown_sites": [],
+  "error": null
+ }
+}

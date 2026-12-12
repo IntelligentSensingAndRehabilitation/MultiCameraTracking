@@ -1,0 +1,36 @@
+schema: 1
+id: restart_exclude_include
+title: POST /restart_acquisition, /cameras/{serial}/exclude and /include on the engine, with a trial on the reduced and on the full rig
+refs: ["WP48: restart/exclude/include", "B:/restart_acquisition", "B:/cameras/{serial}/exclude", "B:/cameras/{serial}/include", "C.4"]
+engine_scenario: clean-2cam
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/restart_acquisition"}
+  - {ws_collect: diag, until: {code: restart_complete}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "GET /api/v1/camera_status"}
+  - {http: "POST /api/v1/cameras/24000002/exclude"}
+  - {ws_collect: diag, until: {code: post_configure_refresh}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "GET /api/v1/camera_status"}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: one, comment: one camera, max_frames: 8}}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_one_camera_trial}
+  - {http: "POST /api/v1/cameras/24000002/include"}
+  - {ws_collect: diag, until: {code: post_configure_refresh}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "GET /api/v1/camera_status"}
+  - {control: {clock_advance_s: 60}}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: two, comment: two cameras, max_frames: 8}}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_two_camera_trial}
+trials:
+  - {name: one, base: data/p1/20260307/one, video_sequences: true, python: {decoded: {"24000001": 8}}, rust: {decoded: {"24000001": 8}}}
+  - {name: two, base: data/p1/20260307/two, video_sequences: true}

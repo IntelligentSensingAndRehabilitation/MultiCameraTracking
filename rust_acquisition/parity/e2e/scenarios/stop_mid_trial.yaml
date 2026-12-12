@@ -1,0 +1,25 @@
+schema: 1
+id: stop_mid_trial
+title: A 100-frame trial at 20 Hz stopped over REST after about 10 frames
+refs: ["WP48: stop mid-trial", "B:/stop", "K17", "6.5", "E1-R progress"]
+engine_scenario: paced-2cam
+ws:
+  status: {progress: {min: 8, max: 40}}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: walk, comment: stopped, max_frames: 100}}
+  - {wait_progress: {ws: status, count: 10}}
+  - {http: "POST /api/v1/stop"}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_trial}
+  - {http: "GET /api/v1/recording_status"}
+trials:
+  # The stop lands after frame 10 on both sides; where exactly is a race with the
+  # 20 Hz rig, so the rows compared are the ones guaranteed before it.
+  - {name: walk, base: data/p1/20260307/walk, rows: 8, counts: model, python: {min_rows: 9}, rust: {min_rows: 9}}

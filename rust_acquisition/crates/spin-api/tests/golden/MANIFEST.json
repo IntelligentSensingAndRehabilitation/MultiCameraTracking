@@ -1,0 +1,41 @@
+{
+ "fixture_set": "SimpleCam table test (simple_pyspin on fake_pyspin)",
+ "work_package": "WP19",
+ "equivalence_level": "E0",
+ "generator": "rust_acquisition/crates/spin-api/tests/gen_simple_cam_golden.py",
+ "regeneration": "python3 rust_acquisition/crates/spin-api/tests/gen_simple_cam_golden.py --check  (byte-identical no-op expected)",
+ "provisional": [
+  "The nodemap is synthetic (fixtures/nodemap/synthetic_bfs.json, provenance 'synthetic'); WP54 (D7) replaces it with a real dump and this golden is regenerated.",
+  "SpinnakerException texts and the SWIG TypeError rules are fake_pyspin's; they are confirmed against PySpin at hardware milestone H2."
+ ],
+ "counts": {
+  "sessions": 8,
+  "steps": 1553,
+  "node_types": [
+   "boolean",
+   "category",
+   "command",
+   "enumeration",
+   "float",
+   "integer",
+   "string"
+  ]
+ },
+ "versions": {
+  "simple_pyspin": "0.1.1",
+  "fake_pyspin": "fake-4.2.0.46"
+ },
+ "sources": {
+  "rust_acquisition/oracle/fake_pyspin.py": "3952843dbbf3ab143dfc8917898a649f0a7d36bb284ea9ab80aaa850403fc082",
+  "rust_acquisition/fixtures/nodemap/synthetic_bfs.json": "672781916f8799c07044c9df788ee1fb9d05b2eea64e6629f18e2d0446eed2fe",
+  "rust_acquisition/fixtures/pyspin_surface.json": "99ff22d44cb10fd3e0e59ccadb6a62b25281210f1e745c35ad76011fb8a83e9e",
+  "rust_acquisition/crates/spin-api/tests/gen_simple_cam_golden.py": "4dfe4d4a966809773e27255f300a6940e8745d4f1dcf79b3579a3f0c048e0940"
+ },
+ "external_sources": {
+  "/usr/local/lib/python3.10/dist-packages/simple_pyspin/__init__.py": "1e43c6923803abb08e1ebd660f49da98d42e9a831e5710ff2ee2b01ed11d5659"
+ },
+ "outputs": {
+  "simple_cam.json": "864bb2fdf837ef63a8427607ab59ca3a84b13e1fec1827d5e1e23edd46943b64",
+  "nodemap_static.json": "a4626e174eaac51be709e9c8fabc43cd34191785203af55b28c05f790c2985d8"
+ }
+}

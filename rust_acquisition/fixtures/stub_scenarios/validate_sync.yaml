@@ -1,0 +1,33 @@
+schema: 1
+id: validate_sync
+title: POST /validate_sync - result body (pyjson floats), engine error 500, NaN in a REST body is a 500 (K20)
+refs: ["B:/validate_sync", "K20", "K21", "DV4", "7.10 wire: NaN in a REST body"]
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    validate_sync:
+      calls:
+        - - {status: Recording}
+          - {status: Idle}
+          - return: {passed: true, n_frames: 100, max_timespread_ms: 0.0481, timespread_alert_count: 0,
+                     ptp_offsets: {"20000001": 12, "20000002": -7},
+                     camera_temperatures: {"20000001": 41.5, "20000002": 39.25}}
+        - - {status: Recording}
+          - {status: Idle}
+          - return: {passed: false, n_frames: 100, max_timespread_ms: 5.555555555555556e-05, timespread_alert_count: 3,
+                     ptp_offsets: {"20000001": -123456789012, "20000002": 10000000000000000},
+                     camera_temperatures: {"20000001": 1.0e+16, "20000002": 1.0e-07, "20000003": 100.0}}
+        - - {status: Recording}
+          - {status: Idle}
+          - return: {passed: true, n_frames: 100, max_timespread_ms: .nan, timespread_alert_count: 0,
+                     ptp_offsets: {}, camera_temperatures: {}}
+        - - {status: Recording}
+          - {raise: {class: KeyError, text: "count"}}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {http: "POST /api/v1/validate_sync", covers: "validate_sync:200"}
+  - {http: "POST /api/v1/validate_sync", note: "float repr profile of an un-annotated route"}
+  - {http: "POST /api/v1/validate_sync", note: "NaN: JSONResponse(allow_nan=False) raises: 500 text, no CORS"}
+  - {http: "POST /api/v1/validate_sync", covers: "validate_sync:500"}
+  - {ws_collect: status, count: 7}
+  - {http: "GET /api/v1/recording_status", note: "left at Recording by the failed call"}

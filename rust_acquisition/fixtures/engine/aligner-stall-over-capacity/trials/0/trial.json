@@ -1,0 +1,152 @@
+{
+ "trial": 0,
+ "step": 1,
+ "op": "start",
+ "recording": true,
+ "stop_raced": true,
+ "ended_by": "return",
+ "cam_serials": [
+  "24000001",
+  "24000002",
+  "24000003",
+  "24000004",
+  "24000005",
+  "24000006",
+  "24000007",
+  "24000008",
+  "24000009",
+  "24000010",
+  "24000011",
+  "24000012"
+ ],
+ "recording_path": "/mct-fixture/rec/trial0_20260101_120000",
+ "rows": 710,
+ "sidecars": [
+  "trial0_20260101_120000.json",
+  "trial0_20260101_120003.json",
+  "trial0_20260101_120006.json",
+  "trial0_20260101_120009.json",
+  "trial0_20260101_120012.json",
+  "trial0_20260101_120015.json",
+  "trial0_20260101_120018.json",
+  "trial0_20260101_120021.json"
+ ],
+ "during_fired": [
+  {
+   "after_rows": 700,
+   "op": "stop"
+  }
+ ],
+ "during_results": [],
+ "camera_error_counters": {
+  "24000001": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 710,
+   "frame_id_gaps": 0
+  },
+  "24000002": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 718,
+   "frame_id_gaps": 0
+  },
+  "24000003": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 710,
+   "frame_id_gaps": 0
+  },
+  "24000004": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 723,
+   "frame_id_gaps": 0
+  },
+  "24000005": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 726,
+   "frame_id_gaps": 0
+  },
+  "24000006": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 713,
+   "frame_id_gaps": 0
+  },
+  "24000007": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 722,
+   "frame_id_gaps": 0
+  },
+  "24000008": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 716,
+   "frame_id_gaps": 0
+  },
+  "24000009": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 718,
+   "frame_id_gaps": 0
+  },
+  "24000010": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 722,
+   "frame_id_gaps": 0
+  },
+  "24000011": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 715,
+   "frame_id_gaps": 0
+  },
+  "24000012": {
+   "incomplete_frames": 0,
+   "exceptions": 0,
+   "image_none": 0,
+   "bad_frames": 0,
+   "total_acquired": 723,
+   "frame_id_gaps": 0
+  }
+ },
+ "timespread_alerts": {
+  "count": 0,
+  "first_frame": -1,
+  "last_frame": -1,
+  "max_spread_ms": 0.0
+ },
+ "trace": {
+  "file": "trace.json.gz",
+  "events": 38949,
+  "problems": [],
+  "unknown_sites": [],
+  "error": null
+ }
+}

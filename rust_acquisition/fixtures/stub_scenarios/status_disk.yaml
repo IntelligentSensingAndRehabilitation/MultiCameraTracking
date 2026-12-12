@@ -1,0 +1,17 @@
+schema: 1
+id: status_disk
+title: GET /status disk-space arithmetic, the 50 GB warning boundary and the error fallback
+refs: ["B:/status", "fa:363-392"]
+disk: {total: 1000000000000, free: 400000000000}
+steps:
+  - {http: "GET /api/v1/status", covers: "status:200"}
+  - {control: {disk: {total: 500107862016, free: 53687091199}}}
+  - {http: "GET /api/v1/status", note: "one byte under 50 GiB: warning true"}
+  - {control: {disk: {total: 500107862016, free: 53687091200}}}
+  - {http: "GET /api/v1/status", note: "exactly 50 GiB: warning false"}
+  - {control: {disk: {total: 3000592982016, free: 1234567890123}}}
+  - {http: "GET /api/v1/status", note: "rounding to 2 decimals"}
+  - {control: {disk: {total: 0, free: 0}}}
+  - {http: "GET /api/v1/status", note: "total 0: percent 0 (int)"}
+  - {control: {disk: {error: "[Errno 2] No such file or directory: '/data'"}}}
+  - {http: "GET /api/v1/status", covers: "status:200_error_zeros"}

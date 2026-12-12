@@ -1,0 +1,25 @@
+error[E0277]: `Cell<()>` cannot be shared between threads safely
+  --> tests/ui/fail_camera_not_sync.rs:13:21
+   |
+13 |         scope.spawn(|| camera.is_valid());
+   |               ----- ^^^^^^^^^^^^^^^^^^^^ `Cell<()>` cannot be shared between threads safely
+   |               |
+   |               required by a bound introduced by this call
+   |
+   = help: within `RawCam`, the trait `Sync` is not implemented for `Cell<()>`
+   = note: if you want to do aliasing and mutation between multiple threads, use `std::sync::RwLock`
+note: required because it appears within the type `PhantomData<Cell<()>>`
+  --> $RUST/core/src/marker.rs
+note: required because it appears within the type `RawCam`
+  --> src/camera.rs
+   |
+   | pub struct RawCam {
+   |            ^^^^^^
+   = note: required for `&RawCam` to implement `Send`
+note: required because `camera` is used within this closure
+  --> tests/ui/fail_camera_not_sync.rs:13:24
+   |
+13 |         scope.spawn(|| camera.is_valid());
+   |                        ^^^^^^
+note: required by a bound in `Scope::<'scope, 'env>::spawn`
+  --> $RUST/std/src/thread/scoped.rs

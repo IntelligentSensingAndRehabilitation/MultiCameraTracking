@@ -1,0 +1,6 @@
+{
+ "comment": "Differences the twin harness finds today between the live Python app and the live mct-acq binary, by cause. 'scenarios' (L2): per scenario and cause, the pinned differences as '<step>:<field>' keys of twin.runner.compare_detailed, optionally with text the difference line must contain. test_l2_twin.py fails on any difference that no pin names and on any pin that no longer matches (remove it then). 'l3': ported functions that fail on a backend for a listed cause; they are strict xfails, so they must be removed when they pass. Nothing here changes what is compared.",
+ "classes": {},
+ "scenarios": {},
+ "l3": {}
+}

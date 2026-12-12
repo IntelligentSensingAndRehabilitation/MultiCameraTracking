@@ -1,0 +1,457 @@
+{
+  "schema": "mct-safety-policy-table",
+  "version": 1,
+  "generated_from": "rust_acquisition/crates/spin-api/policy/policy.toml",
+  "regenerate": "cargo run -p spin-api --bin policy-table -- --write",
+  "default": "deny",
+  "parity_mode": "the production column with in_scope and holds_cameras always true and no remap; simulation only, never valid on hardware",
+  "kinds": {
+    "camera": "camera",
+    "tl_device": "tl_device",
+    "tl_stream": "tl_stream",
+    "iface_tl": "tl_interface",
+    "system_tl": "tl_system"
+  },
+  "conditions": {
+    "in_scope": "test: the camera's serial is in MCT_HW_ALLOWLIST; production: the camera is in the configured rig; parity: always true",
+    "holds_cameras": "the engine currently holds cameras (test: all of them allowlisted; production: a configured rig); parity: always true",
+    "allow_destructive": "test only: the run was started with --allow-destructive",
+    "expendable": "test only: ALLOCATION.yaml marks the camera expendable",
+    "sacrificial_force_ip": "test only: ALLOCATION.yaml marks the camera sacrificial_force_ip",
+    "ptp_window": "test only: a production_idle_window contains now and no allowlisted camera is PTP master",
+    "gpio": "test only: allow_gpio is set and the serial is in line2_free",
+    "activity:force_ip": "the operation runs inside force_camera_ip",
+    "activity:reset_cameras": "the operation runs inside reset_cameras",
+    "activity:restore_defaults": "the operation runs inside restore_camera_defaults"
+  },
+  "test_remap": {
+    "device_key": 1296258130,
+    "group_key": 21076,
+    "group_mask": 2147483648
+  },
+  "init": {
+    "test": ["in_scope"],
+    "production": "allow",
+    "reason": "Init takes the control channel: tests may only Init allowlisted cameras. Production Inits whatever the Python recorder would (configure, reset_cameras)."
+  },
+  "discover": {
+    "test": "allow",
+    "production": "allow",
+    "reason": "GigE discovery changes no camera state; every call is logged."
+  },
+  "calls": [
+    {
+      "name": "spinCameraDiscoverMaxPacketSize",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Changes the camera's packet size (SpinnakerC.h:1390)."
+    },
+    {
+      "name": "spinCameraForceIP",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Force IP goes through the TL-device nodes inside force_camera_ip only."
+    },
+    {
+      "name": "spinCameraWritePort",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Raw register writes bypass the node policy."
+    },
+    {
+      "name": "spinSystemSendActionCommand",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Action commands are sent through the interface ActionCommand node only (B-23)."
+    },
+    {
+      "name": "spinInterfaceSendActionCommand",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Action commands are sent through the interface ActionCommand node only (B-23)."
+    },
+    {
+      "name": "spinSystemRegisterDeviceArrivalEventHandler",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Interface and device event registration is not used (K33)."
+    },
+    {
+      "name": "spinSystemRegisterDeviceRemovalEventHandler",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Interface and device event registration is not used (K33)."
+    },
+    {
+      "name": "spinSystemRegisterInterfaceEventHandler",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Interface and device event registration is not used (K33)."
+    },
+    {
+      "name": "spinInterfaceRegisterDeviceArrivalEventHandler",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Interface and device event registration is not used (K33)."
+    },
+    {
+      "name": "spinInterfaceRegisterDeviceRemovalEventHandler",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Interface and device event registration is not used (K33)."
+    },
+    {
+      "name": "spinInterfaceRegisterInterfaceEventHandler",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Interface and device event registration is not used (K33)."
+    },
+    {
+      "name": "spinCameraRegisterDeviceEventHandler",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Interface and device event registration is not used (K33)."
+    },
+    {
+      "name": "spinCameraRegisterDeviceEventHandlerEx",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Interface and device event registration is not used (K33)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "camera.geometry",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope"],
+      "production": ["in_scope"],
+      "reason": "init_camera geometry script (B-13 steps 3-7).",
+      "source": "fra:393-414",
+      "nodes": ["BinningHorizontal", "BinningVertical", "Width", "Height", "ReverseX", "ReverseY"]
+    },
+    {
+      "id": "camera.exposure",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope"],
+      "production": ["in_scope"],
+      "reason": "init_camera exposure and gain script (B-13 steps 8-9).",
+      "source": "fra:418-422",
+      "nodes": ["ExposureAuto", "ExposureTime", "GainAuto"]
+    },
+    {
+      "id": "camera.packet-size",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope"],
+      "production": ["in_scope"],
+      "values": {"test": [9000], "production": [9000, 1500]},
+      "reason": "Stream packet size (B-13 step 10). Tests may only write 9000 (jumbo); production also writes 1500 when jumbo packets are off.",
+      "source": "fra:427-431",
+      "nodes": ["GevSCPSPacketSize"]
+    },
+    {
+      "id": "camera.packet-delay",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope"],
+      "production": ["in_scope"],
+      "reason": "Inter-packet delay (B-13 step 10).",
+      "source": "fra:434",
+      "nodes": ["GevSCPD"]
+    },
+    {
+      "id": "camera.gpio",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope", "gpio"],
+      "production": ["in_scope"],
+      "reason": "Line2 3V3_Enable script at init, start and teardown (B-13 step 11, B-22, section 7.7 step 6). It drives external hardware, so tests need allow_gpio and the serial in line2_free.",
+      "source": "fra:442-443, 1672-1674, 2214-2216",
+      "nodes": ["LineSelector", "LineMode", "V3_3Enable"]
+    },
+    {
+      "id": "camera.chunk",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope"],
+      "production": ["in_scope"],
+      "reason": "Chunk data script (B-13 step 12).",
+      "source": "fra:449-452",
+      "nodes": ["ChunkModeActive", "ChunkSelector", "ChunkEnable"]
+    },
+    {
+      "id": "camera.action-keys",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope"],
+      "production": ["in_scope"],
+      "remap": {"ActionDeviceKey": "device_key", "ActionGroupKey": "group_key", "ActionGroupMask": "group_mask"},
+      "reason": "Action-command keys (B-13 step 13). Action commands are broadcast, so test mode rewrites the keys to the test values.",
+      "source": "fra:456-458",
+      "nodes": ["ActionDeviceKey", "ActionGroupKey", "ActionGroupMask"]
+    },
+    {
+      "id": "camera.trigger",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope"],
+      "production": ["in_scope"],
+      "reason": "Trigger script for line0 (B-13 step 14).",
+      "source": "fra:462-474",
+      "nodes": ["TriggerMode", "TriggerSelector", "TriggerSource", "TriggerActivation", "TriggerOverlap"]
+    },
+    {
+      "id": "camera.serial-port",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope"],
+      "production": ["in_scope"],
+      "reason": "Serial input script for line3 (B-13 step 15).",
+      "source": "fra:477-482",
+      "nodes": ["SerialPortSelector", "SerialPortSource", "SerialPortBaudRate", "SerialPortDataBits", "SerialPortStopBits", "SerialPortParity"]
+    },
+    {
+      "id": "camera.ptp-enable",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope", "ptp_window"],
+      "production": ["in_scope"],
+      "values": {"production": [true]},
+      "reason": "synchronize_cameras enables IEEE1588 (B-14). Enabling PTP can move the grandmaster of the shared domain, so tests need an open production_idle_window (PTP gate).",
+      "source": "fra:1112",
+      "nodes": ["GevIEEE1588"]
+    },
+    {
+      "id": "camera.latches",
+      "kind": "camera",
+      "op": "execute",
+      "test": ["in_scope"],
+      "production": ["in_scope"],
+      "reason": "Latch commands of the scheduled start and of the status and PTP-offset reads (B-23, B-24, B-57). They change no camera state.",
+      "source": "fra:1319, 1457, 1703",
+      "nodes": ["TimestampLatch", "GevIEEE1588DataSetLatch"]
+    },
+    {
+      "id": "camera.serial-queue-clear",
+      "kind": "camera",
+      "op": "execute",
+      "test": ["in_scope"],
+      "production": ["in_scope"],
+      "reason": "Clears the serial receive queue at start when line3 is SerialOn (B-22).",
+      "source": "fra:1678",
+      "nodes": ["SerialReceiveQueueClear"]
+    },
+    {
+      "id": "camera.device-reset",
+      "kind": "camera",
+      "op": "execute",
+      "test": ["in_scope", "allow_destructive", "expendable", "ptp_window"],
+      "production": ["activity:reset_cameras"],
+      "reason": "reset_cameras (B-62). Production resets every visible camera (K25; scope is the engine's decision, D10). PTP-affecting and destructive in tests.",
+      "source": "fra:2498",
+      "nodes": ["DeviceReset"]
+    },
+    {
+      "id": "camera.userset-restore",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope", "allow_destructive", "expendable"],
+      "production": ["in_scope", "activity:restore_defaults"],
+      "reason": "restore_camera_defaults selects and pins the Default UserSet (B-60). UserSetDefault is persistent.",
+      "source": "fra:2325-2352",
+      "nodes": ["UserSetSelector", "UserSetDefault"]
+    },
+    {
+      "id": "camera.userset-load",
+      "kind": "camera",
+      "op": "execute",
+      "test": ["in_scope", "allow_destructive", "expendable", "ptp_window"],
+      "production": ["in_scope", "activity:restore_defaults"],
+      "reason": "restore_camera_defaults loads the Default UserSet (B-60), which turns IEEE1588 off: PTP-affecting.",
+      "source": "fra:2337-2340",
+      "nodes": ["UserSetLoad"]
+    },
+    {
+      "id": "camera.userset-save",
+      "kind": "camera",
+      "op": "execute",
+      "test": ["in_scope", "allow_destructive", "expendable"],
+      "production": "deny",
+      "reason": "Persistent write of a UserSet. Python never does it; tests only on an expendable camera.",
+      "nodes": ["UserSetSave"]
+    },
+    {
+      "id": "camera.destructive",
+      "kind": "camera",
+      "op": "write",
+      "test": ["in_scope", "allow_destructive", "expendable"],
+      "production": "deny",
+      "reason": "Persistent or destructive camera state (identity, persistent IP configuration, heartbeat, file access). Python never writes these; tests only with --allow-destructive on an expendable camera.",
+      "nodes": ["DeviceUserID", "GevPersistentIPAddress", "GevPersistentSubnetMask", "GevPersistentDefaultGateway", "GevCurrentIPConfigurationDHCP", "GevCurrentIPConfigurationLLA", "GevCurrentIPConfigurationPersistentIP", "GevGVCPHeartbeatDisable", "FileAccessOffset", "FileAccessLength", "FileAccessBuffer", "FileOpenMode", "FileOperationSelector", "FileSelector"]
+    },
+    {
+      "id": "camera.file-operation",
+      "kind": "camera",
+      "op": "execute",
+      "test": ["in_scope", "allow_destructive", "expendable"],
+      "production": "deny",
+      "reason": "File operations include firmware and UserSet file writes. Python never does them.",
+      "nodes": ["FileOperationExecute"]
+    },
+    {
+      "id": "camera.never-written",
+      "kind": "camera",
+      "op": "write",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Never written: the frame rate, throughput limit and pixel format are part of the rig's found state (the Python writes are commented out).",
+      "source": "fra:424-433",
+      "nodes": ["AcquisitionFrameRate", "AcquisitionFrameRateEnable", "DeviceLinkThroughputLimit", "PixelFormat"]
+    },
+    {
+      "id": "camera.force-ip",
+      "kind": "camera",
+      "op": "any",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Force-IP nodes, if a camera nodemap exposes them. Force IP goes through the TL-device nodemap only; GevDeviceAutoForceIP is denied in every mode.",
+      "nodes": ["GevDeviceForceIP", "GevDeviceForceIPAddress", "GevDeviceForceSubnetMask", "GevDeviceForceGateway", "GevDeviceAutoForceIP"]
+    },
+    {
+      "id": "camera.dangerous-commands",
+      "kind": "camera",
+      "op": "execute",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Commands with rig-wide or persistent effects, or that bypass BeginAcquisition/EndAcquisition (TimestampReset steps the device clock; FactoryReset erases the camera).",
+      "nodes": ["FactoryReset", "TimestampReset", "DeviceFeaturePersistenceStart", "DeviceFeaturePersistenceEnd", "DeviceRegistersStreamingStart", "DeviceRegistersStreamingEnd", "AcquisitionStart", "AcquisitionStop", "AcquisitionAbort", "AcquisitionArm", "TriggerSoftware", "ActionQueueEmpty"]
+    },
+    {
+      "id": "tl_device.force-ip",
+      "kind": "tl_device",
+      "op": "write",
+      "test": ["in_scope", "allow_destructive", "sacrificial_force_ip", "activity:force_ip"],
+      "production": ["activity:force_ip"],
+      "reason": "force_camera_ip parameters (B-61). The target is off-subnet, so production cannot scope it to the configured rig; tests need a camera marked sacrificial_force_ip.",
+      "source": "fra:188-222",
+      "nodes": ["GevDeviceForceIPAddress", "GevDeviceForceSubnetMask", "GevDeviceForceGateway"]
+    },
+    {
+      "id": "tl_device.force-ip-execute",
+      "kind": "tl_device",
+      "op": "execute",
+      "test": ["in_scope", "allow_destructive", "sacrificial_force_ip", "activity:force_ip"],
+      "production": ["activity:force_ip"],
+      "reason": "force_camera_ip command (B-61).",
+      "source": "fra:221-223",
+      "nodes": ["GevDeviceForceIP"]
+    },
+    {
+      "id": "tl_device.denied",
+      "kind": "tl_device",
+      "op": "any",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Denied in every mode: GevDeviceAutoForceIP re-addresses cameras, DeviceReset on the TL device and the packet-size discovery change camera state, DeviceUserID is persistent. Python uses none of them.",
+      "nodes": ["GevDeviceAutoForceIP", "DeviceReset", "GevDeviceDiscoverMaximumPacketSize", "DeviceUserID"]
+    },
+    {
+      "id": "iface_tl.selectors",
+      "kind": "iface_tl",
+      "op": "write",
+      "test": "allow",
+      "production": "allow",
+      "reason": "Host-local selectors of the health enumerator (wrong-subnet and device lists).",
+      "source": "h:593-665",
+      "nodes": ["IncompatibleDeviceSelector", "DeviceSelector"]
+    },
+    {
+      "id": "iface_tl.action-keys",
+      "kind": "iface_tl",
+      "op": "write",
+      "test": "allow",
+      "production": "allow",
+      "remap": {"GevActionDeviceKey": "device_key", "GevActionGroupKey": "group_key", "GevActionGroupMask": "group_mask"},
+      "reason": "Action-command keys at configure and start (B-10, B-23). Rewritten to the test values in test mode.",
+      "source": "fra:1196-1198, 1707-1711",
+      "nodes": ["GevActionDeviceKey", "GevActionGroupKey", "GevActionGroupMask"]
+    },
+    {
+      "id": "iface_tl.action-time",
+      "kind": "iface_tl",
+      "op": "write",
+      "test": "allow",
+      "production": "allow",
+      "reason": "Scheduled action time (B-23).",
+      "source": "fra:1706",
+      "nodes": ["GevActionTime"]
+    },
+    {
+      "id": "iface_tl.action-command",
+      "kind": "iface_tl",
+      "op": "execute",
+      "test": ["holds_cameras"],
+      "production": ["holds_cameras"],
+      "reason": "Broadcast action command (B-23): only from an engine that currently holds cameras (allowlisted cameras in test mode, a configured rig in production).",
+      "source": "fra:1712",
+      "nodes": ["ActionCommand"]
+    },
+    {
+      "id": "iface_tl.denied",
+      "kind": "iface_tl",
+      "op": "any",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Denied in every mode (D20). GevDeviceAutoForceIP sends FORCEIP to every camera this host sees as wrong-subnet, i.e. other rigs' cameras on the shared segment; interface-level force IP is not what Python uses (it uses the TL-device nodemap); the rest change discovery or lock state.",
+      "source": "TransportLayerInterfaceC.h:76-90",
+      "nodes": ["GevDeviceAutoForceIP", "GevDeviceForceIP", "GevDeviceForceIPAddress", "GevDeviceForceSubnetMask", "GevDeviceForceGateway", "DeviceUnlock", "GevDeviceEnableDiscovery", "GevDeviceDisableDiscovery", "GevActionAckRequired", "DeviceUpdateList"]
+    },
+    {
+      "id": "camera.unused",
+      "kind": "camera",
+      "op": "any",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Not part of the init, start, teardown or status scripts (plan Appendix D): never written or executed. Listed so that every quickSpin member has an explicit decision.",
+      "nodes": ["AcquisitionLineRate", "ExposureMode", "AcquisitionResultingFrameRate", "AcquisitionMode", "BufferedBurstFrameCountMax", "AcquisitionFrameCount", "SensorShutterMode", "BufferedBurstMode", "AcquisitionFrameRatePersistence", "AcquisitionTransferFrameRate", "TriggerDelay", "AcquisitionBurstFrameCount", "ActionSignalSize", "ActionQueueSize", "ActionUnconditionalMode", "ActionSelector", "BlackLevelClampingEnable", "BalanceWhiteAuto", "SharpeningThreshold", "SharpeningAuto", "Sharpening", "BalanceRatioSelector", "GainConversion", "BlackLevelRaw", "Gamma", "BlackLevelSelector", "GammaEnable", "BalanceRatio", "GainSelector", "BlackLevel", "SharpeningEnable", "AasRoiOffsetY", "AasRoiOffsetX", "AutoExposureControlPriority", "BalanceWhiteAutoLowerLimit", "BalanceWhiteAutoDamping", "AasRoiHeight", "AutoExposureGreyValueUpperLimit", "AutoExposureTargetGreyValue", "AutoExposureGainLowerLimit", "AutoExposureGreyValueLowerLimit", "AutoExposureMeteringMode", "AutoExposureExposureTimeUpperLimit", "AutoExposureGainUpperLimit", "AutoExposureControlLoopDamping", "AutoExposureEVCompensation", "AutoExposureExposureTimeLowerLimit", "BalanceWhiteAutoProfile", "AutoAlgorithmSelector", "AutoExposureTargetGreyValueAuto", "AasRoiEnable", "AutoExposureLightingMode", "AasRoiWidth", "BalanceWhiteAutoUpperLimit", "ChunkBlackLevel", "ChunkFrameID", "ChunkLineStatusAll", "ChunkSerialData", "ChunkCurrentDatarate", "ChunkExposureTime", "ChunkSerialReceiveOverflow", "ChunkTimestamp", "ChunkExposureEndLineStatusAll", "ChunkGainSelector", "ChunkBlackLevelSelector", "ChunkWidth", "ChunkImage", "ChunkHeight", "ChunkPixelFormat", "ChunkGain", "ChunkSequencerSetActive", "ChunkCompressionRatio", "ChunkCRC", "ChunkOffsetX", "ChunkOffsetY", "ChunkCompressionMode", "ChunkSerialDataLength", "ColorTransformationValue", "ColorTransformationEnable", "ColorTransformationSelector", "RgbTransformLightSource", "Saturation", "SaturationEnable", "ColorTransformationValueSelector", "CounterValueAtReset", "CounterTriggerSource", "CounterEventActivation", "CounterDuration", "CounterResetActivation", "CounterTriggerActivation", "CounterValue", "CounterSelector", "CounterStatus", "CounterDelay", "CounterResetSource", "CounterEventSource", "DefectTableIndex", "DefectTableFactoryRestore", "DefectTableCoordinateY", "DefectTableSave", "DefectCorrectionMode", "DefectTableCoordinateX", "DefectTablePixelCount", "DefectTableSensor", "DefectCorrectStaticEnable", "DefectTableApply", "TimestampLatchValue", "DeviceTemperature", "MaxDeviceResetTime", "DeviceTLVersionMinor", "DeviceSerialNumber", "DeviceVendorName", "DeviceRegistersEndianness", "DeviceManufacturerInfo", "DeviceLinkSpeed", "LinkUptime", "DeviceEventChannelCount", "DeviceScanType", "DeviceCharacterSet", "DeviceFirmwareVersion", "DeviceStreamChannelCount", "DeviceGenCPVersionMajor", "DeviceTLType", "DeviceVersion", "DevicePowerSupplySelector", "SensorDescription", "DeviceModelName", "DeviceTLVersionMajor", "DeviceTemperatureSelector", "TimestampIncrement", "EnumerationCount", "PowerSupplyCurrent", "DeviceID", "DeviceUptime", "DeviceLinkCurrentThroughput", "DeviceMaxThroughput", "ControlPacketsReservedBandwidth", "DeviceSensorChroma", "PowerSupplyVoltage", "DeviceIndicatorMode", "DeviceLinkBandwidthReserve", "DeviceGenCPVersionMinor", "UserOutputValue", "ExternalVoltageSelector", "ExternalVoltageValue", "LineFormat", "ExposureActiveMode", "LineInverter", "LineFilterWidth", "ExternalVoltageEnable", "LineSource", "LineInputFilterSelector", "UserOutputValueAll", "LineStatus", "UserOutputSelector", "EventTest", "EventTestTimestamp", "EventExposureEnd", "EventExposureEndTimestamp", "EventExposureEndFrameID", "EventError", "EventErrorTimestamp", "EventErrorFrameID", "EventErrorCode", "EventSelector", "EventSerialPortReceive", "EventSerialData", "EventSerialDataLength", "EventSerialPortReceiveTimestamp", "EventSerialReceiveOverflow", "EventNotification", "FileOperationStatus", "FileOperationResult", "FileSize", "BsiFlatFieldCorrectionGainSelector", "BsiFlatFieldCorrectionAuto", "BsiFlatFieldCorrectionAutoDamping", "FfcMode", "BsiFlatFieldCorrectionEnable", "FfcUserGain", "FfcUserTableXCoordinate", "FfcUserOffset", "FfcUserTableSave", "FfcUserTableReset", "BsiFlatFieldCorrectionGain", "FfcEnable", "BinningSelector", "PixelDynamicRangeMin", "MaxDatarateThreshold", "MultiRoiWidth", "PixelDynamicRangeMax", "TestPatternGeneratorSelector", "MultiRoiSelector", "TestPattern", "MultiRoiOffsetY", "MultiRoiOffsetX", "PixelColorFilter", "WidthMax", "MultiRoiWindows", "CompressedFrameDropCount", "CompressionSaturationPriority", "MultiRoiHeight", "MultiRoiConfigurationInvalidReasonAll", "MultiRoiFeatureEnable", "AdaptiveCompressionEnable", "AdcBitDepth", "ComponentActiveCount", "HeightMax", "ComponentSelector", "MultiRoiEnable", "DecimationHorizontal", "PixelSize", "SensorHeight", "DecimationSelector", "IspEnable", "DecimationHorizontalMode", "ImageCompressionMode", "DecimationVertical", "BinningHorizontalMode", "MultiRoiConfigurationInvalidReason", "ComponentDestination", "SensorWidth", "ComponentEnable", "DecimationVerticalMode", "BinningVerticalMode", "LensShadingCorrectionVersion", "LensShadingCorrectionStepSize", "LensShadingCorrectionCalibrationSetup", "LensShadingCoefficientActiveSet", "LensShadingCorrectionCalibrationStatus", "LensShadingCorrectionCalibrationGainLimit", "LensShadingCorrectionMode", "LensShadingCorrectionCalibration", "LogicBlockLUTRowIndex", "LogicBlockSelector", "LogicBlockLUTInputActivation", "LogicBlockLUTInputSelector", "LogicBlockLUTInputSource", "LogicBlockLUTOutputValue", "LogicBlockLUTOutputValueAll", "LogicBlockLUTSelector", "LUTIndex", "LUTSelector", "LUTEnable", "LUTValue", "Scan3dInvalidDataValue", "Scan3dFocalLength", "Scan3dCoordinateOffset", "Scan3dBaseline", "Scan3dPrincipalPointU", "Scan3dPrincipalPointV", "Scan3dInvalidDataFlag", "Scan3dCoordinateScale", "SequencerPathSelector", "SequencerTriggerActivation", "SequencerConfigurationMode", "SequencerSetNext", "SequencerSetValid", "SequencerSetStart", "SequencerMode", "SequencerConfigurationValid", "SequencerSetSelector", "SequencerSetSave", "SequencerSetLoad", "SequencerTriggerSource", "SequencerFeatureEnable", "SequencerConfigurationReset", "SerialTransmitQueueMaxCharacterCount", "SerialReceiveFramingErrorCount", "SerialTransmitQueueCurrentCharacterCount", "SerialReceiveParityErrorCount", "SerialReceiveQueueCurrentCharacterCount", "SerialReceiveQueueMaxCharacterCount", "SourceSelector", "SourceCount", "StereoResolution", "LargePenalty", "UniquenessRatio", "StereoHeight", "NumDirections", "StereoWidth", "WindowSizeH", "WindowSizeW", "TotalDisparity", "SmallPenalty", "TestPendingAck", "TriggerEventTest", "GuiXmlManifestAddress", "Test0001", "TestEventGenerate", "TransferBlockCount", "TransferStart", "TransferQueueMaxBlockCount", "TransferQueueCurrentBlockCount", "TransferQueueMode", "TransferOperationMode", "TransferStop", "TransferQueueOverflowCount", "TransferControlMode", "GevInterfaceSelector", "GevIEEE1588ClockId", "GevSCCFGUnconditionalStreaming", "GevMCTT", "GevSCPSDoNotFragment", "GevCurrentSubnetMask", "GevIEEE1588ClockAccuracy", "GevIEEE1588Status", "GevMCDA", "GevSCPInterfaceIndex", "GevSupportedOption", "GevIEEE1588Mode", "GevSCSP", "GevSCCFGExtendedChunkData", "GevGVCPExtendedStatusCodesSelector", "GevHeartbeatTimeout", "GevCCP", "GevPhysicalLinkConfigurationCapability", "GevSCDA", "GevIEEE1588ParentClockIdLatched", "GevNumberOfInterfaces", "GevNumberOfActiveLinks", "GevTimestampTickFrequency", "GevCurrentDefaultGateway", "GevStreamChannelSelector", "GevCurrentIPAddress", "GevPAUSEFrameReception", "GevGVCPExtendedStatusCodes", "GevMCSP", "GevGVCPPendingTimeout", "GevIEEE1588StatusLatched", "GevFirstURL", "GevMACAddress", "GevMCPHostPort", "GevSCPHostPort", "GevGVCPPendingAck", "GevIEEE1588OffsetFromMasterLatched", "GevSCPDirection", "GevPhysicalLinkConfiguration", "GevSCPSFireTestPacket", "GevSecondURL", "GevSupportedOptionSelector", "GevMCRC", "GevSCPSBigEndian", "U3VMaxDeviceResponseTime", "U3VNumberOfStreamChannels", "U3VCPSIRMAvailable", "U3VCurrentSpeed", "U3VCPIIDC2Available", "U3VCPCapability", "U3VAccessPrivilege", "U3VMaxAcknowledgeTransferLength", "U3VMessageChannelID", "U3VCPEIRMAvailable", "U3VMaxCommandTransferLength", "U3VVersionMajor", "U3VVersionMinor", "LinkErrorCount", "PayloadSize", "PacketResendRequestCount", "LinkRecoveryCount", "TransmissionDelayMax", "PauseFrameCount", "TransmissionDelayAverage", "PacketResendRequestsDroppedCount", "TLParamsLocked", "TransmissionDelay", "UserSetFeatureEnable", "DeviceType", "DeviceFamilyName", "DeviceSFNCVersionMajor", "DeviceSFNCVersionMinor", "DeviceSFNCVersionSubMinor", "DeviceManifestEntrySelector", "DeviceManifestXMLMajorVersion", "DeviceManifestXMLMinorVersion", "DeviceManifestXMLSubMinorVersion", "DeviceManifestSchemaMajorVersion", "DeviceManifestSchemaMinorVersion", "DeviceManifestPrimaryURL", "DeviceManifestSecondaryURL", "DeviceTLVersionSubMinor", "DeviceConnectionSelector", "DeviceConnectionSpeed", "DeviceConnectionStatus", "DeviceLinkSelector", "DeviceLinkThroughputLimitMode", "DeviceLinkConnectionCount", "DeviceLinkHeartbeatMode", "DeviceLinkHeartbeatTimeout", "DeviceLinkCommandTimeout", "DeviceStreamChannelSelector", "DeviceStreamChannelType", "DeviceStreamChannelLink", "DeviceStreamChannelEndianness", "DeviceStreamChannelPacketSize", "DeviceRegistersCheck", "DeviceRegistersValid", "DeviceClockSelector", "DeviceClockFrequency", "DeviceSerialPortSelector", "DeviceSerialPortBaudRate", "Timestamp", "SensorTaps", "SensorDigitizationTaps", "RegionSelector", "RegionMode", "RegionDestination", "ImageComponentSelector", "ImageComponentEnable", "OffsetX", "OffsetY", "LinePitch", "PixelFormatInfoSelector", "PixelFormatInfoID", "Deinterlacing", "ImageCompressionRateOption", "ImageCompressionQuality", "ImageCompressionBitrate", "ImageCompressionJPEGFormatOption", "AcquisitionStatusSelector", "AcquisitionStatus", "TriggerDivider", "TriggerMultiplier", "ExposureTimeMode", "ExposureTimeSelector", "Gain", "GainAutoBalance", "BlackLevelAuto", "BlackLevelAutoBalance", "WhiteClipSelector", "WhiteClip", "LUTValueAll", "LineStatusAll", "UserOutputValueAllMask", "CounterReset", "TimerSelector", "TimerDuration", "TimerDelay", "TimerReset", "TimerValue", "TimerStatus", "TimerTriggerSource", "TimerTriggerActivation", "EncoderSelector", "EncoderSourceA", "EncoderSourceB", "EncoderMode", "EncoderDivider", "EncoderOutputMode", "EncoderStatus", "EncoderTimeout", "EncoderResetSource", "EncoderResetActivation", "EncoderReset", "EncoderValue", "EncoderValueAtReset", "SoftwareSignalSelector", "SoftwareSignalPulse", "EventAcquisitionTrigger", "EventAcquisitionTriggerTimestamp", "EventAcquisitionTriggerFrameID", "EventAcquisitionStart", "EventAcquisitionStartTimestamp", "EventAcquisitionStartFrameID", "EventAcquisitionEnd", "EventAcquisitionEndTimestamp", "EventAcquisitionEndFrameID", "EventAcquisitionTransferStart", "EventAcquisitionTransferStartTimestamp", "EventAcquisitionTransferStartFrameID", "EventAcquisitionTransferEnd", "EventAcquisitionTransferEndTimestamp", "EventAcquisitionTransferEndFrameID", "EventAcquisitionError", "EventAcquisitionErrorTimestamp", "EventAcquisitionErrorFrameID", "EventFrameTrigger", "EventFrameTriggerTimestamp", "EventFrameTriggerFrameID", "EventFrameStart", "EventFrameStartTimestamp", "EventFrameStartFrameID", "EventFrameEnd", "EventFrameEndTimestamp", "EventFrameEndFrameID", "EventFrameBurstStart", "EventFrameBurstStartTimestamp", "EventFrameBurstStartFrameID", "EventFrameBurstEnd", "EventFrameBurstEndTimestamp", "EventFrameBurstEndFrameID", "EventFrameTransferStart", "EventFrameTransferStartTimestamp", "EventFrameTransferStartFrameID", "EventFrameTransferEnd", "EventFrameTransferEndTimestamp", "EventFrameTransferEndFrameID", "EventExposureStart", "EventExposureStartTimestamp", "EventExposureStartFrameID", "EventStream0TransferStart", "EventStream0TransferStartTimestamp", "EventStream0TransferStartFrameID", "EventStream0TransferEnd", "EventStream0TransferEndTimestamp", "EventStream0TransferEndFrameID", "EventStream0TransferPause", "EventStream0TransferPauseTimestamp", "EventStream0TransferPauseFrameID", "EventStream0TransferResume", "EventStream0TransferResumeTimestamp", "EventStream0TransferResumeFrameID", "EventStream0TransferBlockStart", "EventStream0TransferBlockStartTimestamp", "EventStream0TransferBlockStartFrameID", "EventStream0TransferBlockEnd", "EventStream0TransferBlockEndTimestamp", "EventStream0TransferBlockEndFrameID", "EventStream0TransferBlockTrigger", "EventStream0TransferBlockTriggerTimestamp", "EventStream0TransferBlockTriggerFrameID", "EventStream0TransferBurstStart", "EventStream0TransferBurstStartTimestamp", "EventStream0TransferBurstStartFrameID", "EventStream0TransferBurstEnd", "EventStream0TransferBurstEndTimestamp", "EventStream0TransferBurstEndFrameID", "EventStream0TransferOverflow", "EventStream0TransferOverflowTimestamp", "EventStream0TransferOverflowFrameID", "EventSequencerSetChange", "EventSequencerSetChangeTimestamp", "EventSequencerSetChangeFrameID", "EventCounter0Start", "EventCounter0StartTimestamp", "EventCounter0StartFrameID", "EventCounter1Start", "EventCounter1StartTimestamp", "EventCounter1StartFrameID", "EventCounter0End", "EventCounter0EndTimestamp", "EventCounter0EndFrameID", "EventCounter1End", "EventCounter1EndTimestamp", "EventCounter1EndFrameID", "EventTimer0Start", "EventTimer0StartTimestamp", "EventTimer0StartFrameID", "EventTimer1Start", "EventTimer1StartTimestamp", "EventTimer1StartFrameID", "EventTimer0End", "EventTimer0EndTimestamp", "EventTimer0EndFrameID", "EventTimer1End", "EventTimer1EndTimestamp", "EventTimer1EndFrameID", "EventEncoder0Stopped", "EventEncoder0StoppedTimestamp", "EventEncoder0StoppedFrameID", "EventEncoder1Stopped", "EventEncoder1StoppedTimestamp", "EventEncoder1StoppedFrameID", "EventEncoder0Restarted", "EventEncoder0RestartedTimestamp", "EventEncoder0RestartedFrameID", "EventEncoder1Restarted", "EventEncoder1RestartedTimestamp", "EventEncoder1RestartedFrameID", "EventLine0RisingEdge", "EventLine0RisingEdgeTimestamp", "EventLine0RisingEdgeFrameID", "EventLine1RisingEdge", "EventLine1RisingEdgeTimestamp", "EventLine1RisingEdgeFrameID", "EventLine0FallingEdge", "EventLine0FallingEdgeTimestamp", "EventLine0FallingEdgeFrameID", "EventLine1FallingEdge", "EventLine1FallingEdgeTimestamp", "EventLine1FallingEdgeFrameID", "EventLine0AnyEdge", "EventLine0AnyEdgeTimestamp", "EventLine0AnyEdgeFrameID", "EventLine1AnyEdge", "EventLine1AnyEdgeTimestamp", "EventLine1AnyEdgeFrameID", "EventLinkTrigger0", "EventLinkTrigger0Timestamp", "EventLinkTrigger0FrameID", "EventLinkTrigger1", "EventLinkTrigger1Timestamp", "EventLinkTrigger1FrameID", "EventActionLate", "EventActionLateTimestamp", "EventActionLateFrameID", "EventLinkSpeedChange", "EventLinkSpeedChangeTimestamp", "EventLinkSpeedChangeFrameID", "SequencerSetActive", "TransferSelector", "TransferBurstCount", "TransferAbort", "TransferPause", "TransferResume", "TransferTriggerSelector", "TransferTriggerMode", "TransferTriggerSource", "TransferTriggerActivation", "TransferStatusSelector", "TransferStatus", "TransferComponentSelector", "TransferStreamChannel", "Scan3dDistanceUnit", "Scan3dCoordinateSystem", "Scan3dOutputMode", "Scan3dCoordinateSystemReference", "Scan3dCoordinateSelector", "Scan3dAxisMin", "Scan3dAxisMax", "Scan3dCoordinateTransformSelector", "Scan3dTransformValue", "Scan3dCoordinateReferenceSelector", "Scan3dCoordinateReferenceValue", "ChunkPartSelector", "ChunkImageComponent", "ChunkPixelDynamicRangeMin", "ChunkPixelDynamicRangeMax", "ChunkTimestampLatchValue", "ChunkCounterSelector", "ChunkCounterValue", "ChunkTimerSelector", "ChunkTimerValue", "ChunkEncoderSelector", "ChunkScanLineSelector", "ChunkEncoderValue", "ChunkEncoderStatus", "ChunkExposureTimeSelector", "ChunkLinePitch", "ChunkSourceID", "ChunkRegionID", "ChunkTransferBlockID", "ChunkTransferStreamID", "ChunkTransferQueueCurrentBlockCount", "ChunkStreamChannelID", "ChunkScan3dDistanceUnit", "ChunkScan3dOutputMode", "ChunkScan3dCoordinateSystem", "ChunkScan3dCoordinateSystemReference", "ChunkScan3dCoordinateSelector", "ChunkScan3dCoordinateScale", "ChunkScan3dCoordinateOffset", "ChunkScan3dInvalidDataFlag", "ChunkScan3dInvalidDataValue", "ChunkScan3dAxisMin", "ChunkScan3dAxisMax", "ChunkScan3dCoordinateTransformSelector", "ChunkScan3dTransformValue", "ChunkScan3dCoordinateReferenceSelector", "ChunkScan3dCoordinateReferenceValue", "DeviceTapGeometry", "GevCurrentPhysicalLinkConfiguration", "GevActiveLinkCount", "GevPAUSEFrameTransmission", "GevIPConfigurationStatus", "GevDiscoveryAckDelay", "GevPrimaryApplicationSwitchoverKey", "GevGVSPExtendedIDMode", "GevPrimaryApplicationSocket", "GevPrimaryApplicationIPAddress", "GevSCCFGPacketResendDestination", "GevSCCFGAllInTransmission", "GevSCZoneCount", "GevSCZoneDirectionAll", "GevSCZoneConfigurationLock", "aPAUSEMACCtrlFramesTransmitted", "aPAUSEMACCtrlFramesReceived", "ClConfiguration", "ClTimeSlotsCount", "CxpLinkConfigurationStatus", "CxpLinkConfigurationPreferred", "CxpLinkConfiguration", "CxpConnectionSelector", "CxpConnectionTestMode", "CxpConnectionTestErrorCount", "CxpConnectionTestPacketCount", "CxpPoCxpAuto", "CxpPoCxpTurnOff", "CxpPoCxpTripReset", "CxpPoCxpStatus", "ChunkInferenceFrameId", "ChunkInferenceResult", "ChunkInferenceConfidence", "ChunkInferenceBoundingBoxResult"]
+    },
+    {
+      "id": "tl_device.unused",
+      "kind": "tl_device",
+      "op": "any",
+      "test": "deny",
+      "production": "deny",
+      "reason": "TL-device information nodes: read for enumeration only.",
+      "nodes": ["DeviceID", "DeviceSerialNumber", "DeviceVendorName", "DeviceModelName", "DeviceVersion", "DeviceBootloaderVersion", "DeviceType", "DeviceDisplayName", "DeviceAccessStatus", "DeviceLinkSpeed", "DeviceDriverVersion", "DeviceIsUpdater", "GenICamXMLLocation", "GenICamXMLPath", "GUIXMLLocation", "GUIXMLPath", "GevCCP", "GevDeviceMACAddress", "GevDeviceIPAddress", "GevDeviceSubnetMask", "GevDeviceGateway", "GevVersionMajor", "GevVersionMinor", "GevDeviceModeIsBigEndian", "GevDeviceReadAndWriteTimeout", "GevDeviceMaximumRetryCount", "GevDevicePort", "GevDeviceMaximumPacketSize", "GevDeviceIsWrongSubnet", "DeviceMulticastMonitorMode", "DeviceEndianessMechanism", "StreamSelector", "StreamID", "DeviceInstanceId", "DeviceLocation", "DeviceCurrentSpeed", "DeviceU3VProtocol", "DevicePortId"]
+    },
+    {
+      "id": "tl_stream.read-only",
+      "kind": "tl_stream",
+      "op": "any",
+      "test": "deny",
+      "production": "deny",
+      "reason": "TL-stream nodes are read only (statistics): Python never writes them. A StreamBufferCountManual opt-in (D30) is deferred.",
+      "nodes": ["StreamID", "StreamType", "StreamMode", "StreamBufferCountManual", "StreamBufferCountResult", "StreamBufferCountMax", "StreamBufferCountMode", "StreamBufferHandlingMode", "StreamAnnounceBufferMinimum", "StreamAnnouncedBufferCount", "StreamStartedFrameCount", "StreamDeliveredFrameCount", "StreamReceivedFrameCount", "StreamIncompleteFrameCount", "StreamLostFrameCount", "StreamDroppedFrameCount", "StreamInputBufferCount", "StreamOutputBufferCount", "StreamIsGrabbing", "StreamChunkCountMaximum", "StreamBufferAlignment", "StreamCRCCheckEnable", "StreamReceivedPacketCount", "StreamMissedPacketCount", "StreamPacketResendEnable", "StreamPacketResendTimeout", "StreamPacketResendMaxRequests", "StreamPacketResendRequestCount", "StreamPacketResendRequestTimeoutCount", "StreamPacketResendRequestedPacketCount", "StreamPacketResendReceivedPacketCount", "StreamPacketsDuplicatedCount", "StreamPacketsTimeoutCount", "StreamPacketsNotYetAvailableCount", "StreamPacketsTemporarilyUnavailableCount", "StreamPacketsPerFrameCount", "StreamPacketsUnavailableCount", "StreamBlocksReceptionTimeLast", "StreamBlocksReceptionTimeMin", "StreamBlocksReceptionTimeMax", "StreamBlocksProcessingTimeLast", "StreamBlocksProcessingTimeMin", "StreamBlocksProcessingTimeMax", "StreamBlockTransferSize"]
+    },
+    {
+      "id": "iface_tl.unused",
+      "kind": "iface_tl",
+      "op": "any",
+      "test": "deny",
+      "production": "deny",
+      "reason": "Interface information nodes: read only.",
+      "nodes": ["InterfaceID", "InterfaceDisplayName", "InterfaceType", "GevInterfaceGatewaySelector", "GevInterfaceGateway", "GevInterfaceMACAddress", "GevInterfaceSubnetSelector", "GevInterfaceSubnetIPAddress", "GevInterfaceSubnetMask", "GevInterfaceTransmitLinkSpeed", "GevInterfaceReceiveLinkSpeed", "GevInterfaceMTU", "GevInterfaceIsIPConflict", "POEStatus", "FLIRFilterDriverStatus", "TeledyneGigeVisionFilterDriverStatus", "DeviceCount", "DeviceID", "DeviceVendorName", "DeviceModelName", "DeviceSerialNumber", "DeviceAccessStatus", "GevDeviceIPAddress", "GevDeviceSubnetMask", "GevDeviceGateway", "GevDeviceMACAddress", "IncompatibleDeviceCount", "IncompatibleDeviceID", "IncompatibleDeviceVendorName", "IncompatibleDeviceModelName", "IncompatibleGevDeviceIPAddress", "IncompatibleGevDeviceSubnetMask", "IncompatibleGevDeviceMACAddress", "GevDeviceDiscoveryEnabled", "HostAdapterName", "HostAdapterVendor", "HostAdapterDriverVersion"]
+    },
+    {
+      "id": "system_tl.read-only",
+      "kind": "system_tl",
+      "op": "any",
+      "test": "deny",
+      "production": "deny",
+      "reason": "System TL nodes are never written or executed (interface enumeration switches and GEVAutoAssignIPEnable would change what this host does on the shared segment).",
+      "nodes": ["TLID", "TLVendorName", "TLModelName", "TLVersion", "TLFileName", "TLDisplayName", "TLPath", "TLType", "GenTLVersionMajor", "GenTLVersionMinor", "GenTLSFNCVersionMajor", "GenTLSFNCVersionMinor", "GenTLSFNCVersionSubMinor", "GevVersionMajor", "GevVersionMinor", "InterfaceUpdateList", "InterfaceSelector", "InterfaceID", "InterfaceDisplayName", "GevInterfaceMACAddress", "GevInterfaceDefaultIPAddress", "GevInterfaceDefaultSubnetMask", "GevInterfaceDefaultGateway", "EnumerateGEVInterfaces", "EnumerateUSBInterfaces", "EnumerateGen2Cameras", "GEVAutoAssignIPEnable"]
+    }
+  ]
+}

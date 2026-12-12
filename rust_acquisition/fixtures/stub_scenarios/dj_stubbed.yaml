@@ -1,0 +1,46 @@
+schema: 1
+id: dj_stubbed
+title: The five DataJoint routes with DataJoint stubbed - bodies the bridge must relay, lax charuco_flag
+refs: ["B:/calibrate", "B:/process_session", "B:/mesh", "B:/smpl_trials", "B:/smpl", "5.3 handlers", "F.2 test_calibrate_accepts_container_body"]
+dj:
+  mode: stubbed
+  calibrate: {import_delay: 0, delay: 0.1}
+  process_session: {delay: 0}
+  mesh: {result: {ids: [0, 1], frames: 3, type: smpl, faces: [[0, 1, 2], [2, 3, 0]], meshes: "QUJDRA=="}}
+  smpl_trials:
+    result:
+      - {participant_id: p1, session_date: "2026-03-07", video_base_filename: walk_20260307_140509}
+      - {participant_id: "Zoë", session_date: "2026-03-08", video_base_filename: tug_20260308_090000}
+  smpl: {result: {faces: [[0, 1, 2]], vertices: "QUJD"}}
+bridge:
+  proxied:
+    cal_true: {status: 200, content_type: application/json, body: "{}"}
+    cal_false: {status: 200, content_type: application/json, body: "{}"}
+    cal_yes: {status: 200, content_type: application/json, body: "{}"}
+    cal_zero: {status: 200, content_type: application/json, body: "{}"}
+    process: {status: 200, content_type: application/json, body: "{}"}
+    mesh2: {status: 200, content_type: application/json, body: '{"ids":[0,1],"frames":3,"type":"smpl","faces":[[0,1,2],[2,3,0]],"meshes":"QUJDRA=="}'}
+    mesh_default: {status: 200, content_type: application/json, body: '{"ids":[0,1],"frames":3,"type":"smpl","faces":[[0,1,2],[2,3,0]],"meshes":"QUJDRA=="}'}
+    mesh_nofile: {status: 200, content_type: application/json, body: '{"ids":[0,1],"frames":3,"type":"smpl","faces":[[0,1,2],[2,3,0]],"meshes":"QUJDRA=="}'}
+    trials: {status: 200, content_type: application/json, body: '[{"participant_id":"p1","session_date":"2026-03-07","video_base_filename":"walk_20260307_140509"},{"participant_id":"Zoë","session_date":"2026-03-08","video_base_filename":"tug_20260308_090000"}]'}
+    trials_smplx: {status: 200, content_type: application/json, body: '[{"participant_id":"p1","session_date":"2026-03-07","video_base_filename":"walk_20260307_140509"},{"participant_id":"Zoë","session_date":"2026-03-08","video_base_filename":"tug_20260308_090000"}]'}
+    smpl: {status: 200, content_type: application/json, body: '{"ids":[0],"frames":-1,"type":"smpl","faces":[[0,1,2]],"meshes":"QUJD"}'}
+steps:
+  - {http: "POST /api/v1/calibrate?charuco_flag=true", json: "@values.prior_recording", id: cal_true, covers: "calibrate:200"}
+  - {http: "POST /api/v1/calibrate?charuco_flag=false", json: "@values.prior_recording", id: cal_false}
+  - {http: "POST /api/v1/calibrate?charuco_flag=yes", json: "@values.prior_recording", id: cal_yes, note: "lax bool"}
+  - {http: "POST /api/v1/calibrate?charuco_flag=0", json: "@values.prior_recording", id: cal_zero}
+  - {http: "POST /api/v1/calibrate", json: "@values.prior_recording", covers: "calibrate:422_missing_flag"}
+  - {http: "POST /api/v1/calibrate?charuco_flag=maybe", json: "@values.prior_recording"}
+  - {http: "POST /api/v1/calibrate?charuco_flag=true", json: {participant: p1}}
+  - {sleep: 0.4}
+  - {http: "POST /api/v1/process_session", id: process, covers: "process_session:200",
+     json: {participant_name: p1, session_date: "2026-03-07", video_project: CUET}}
+  - {http: "POST /api/v1/process_session", json: {participant_name: p1, session_date: "07/03/2026", video_project: CUET}}
+  - {http: "GET /api/v1/mesh?filename=walk_20260307_140509&downsample=2", id: mesh2, covers: "mesh:200"}
+  - {http: "GET /api/v1/mesh?filename=walk_20260307_140509", id: mesh_default}
+  - {http: "GET /api/v1/mesh", id: mesh_nofile, note: "filename defaults to None"}
+  - {http: "GET /api/v1/mesh?filename=x&downsample=two"}
+  - {http: "GET /api/v1/smpl_trials", id: trials, covers: "smpl_trials:200"}
+  - {http: "GET /api/v1/smpl_trials?model=smplx", id: trials_smplx}
+  - {http: "GET /api/v1/smpl?filename=walk_20260307_140509&model=smpl", id: smpl, covers: "smpl:200"}

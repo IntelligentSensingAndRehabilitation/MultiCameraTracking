@@ -1,0 +1,62 @@
+{
+ "schema": 1,
+ "transcript": "dv10_process_session_slow",
+ "comment": "Hand-written (plan DV10, the only sanctioned non-oracle expectation). Each entry states what the responsive Rust server returns for one event of the Python transcript and cites the DV10 clause. Every event, header and byte that is not listed, and every entry with rust.same_as_python, must equal the Python transcript. See ../README.md for the schema.",
+ "expect": [
+  {
+   "event": "process",
+   "dv10": "unchanged",
+   "python": {
+    "status": 200,
+    "body": "{}"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "the proxied request itself"
+  },
+  {
+   "event": "r_status",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "\"Idle\""
+   },
+   "rust": {
+    "status": 200,
+    "body": "\"Recording\""
+   },
+   "timing": "immediate",
+   "why": "issued 0.6 s into a 1.5 s trial while /process_session (2.5 s) held Python's loop; Python answered after the trial had ended"
+  },
+  {
+   "ws": "status",
+   "dv10": "c",
+   "rust": {
+    "same_as_python": true
+   },
+   "delivery": "live",
+   "why": "same five messages in order; Python delivered all of them only after /process_session returned"
+  },
+  {
+   "ws": "diag",
+   "dv10": [
+    "c",
+    "d"
+   ],
+   "rust": {
+    "same_as_python": true
+   },
+   "delivery": "live, before the /process_session response",
+   "why": "the two trial_symptom_detected envelopes (multiset, normaliser insight_set_order): Python's done-callback was queued behind /process_session; the bridge keeps its loop free (5.3), so Rust delivers them when the trial ends"
+  },
+  {
+   "final": true,
+   "dv10": "unchanged",
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "same row, files and calls"
+  }
+ ]
+}

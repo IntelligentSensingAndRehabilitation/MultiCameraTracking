@@ -1,0 +1,11 @@
+[
+ {
+  "level": "warn",
+  "code": "camera_grab_error",
+  "message": "Camera 24000002 failed to deliver a frame: Spinnaker: Unknown error. [-1001]",
+  "details": {
+   "serial": "24000002",
+   "spinnaker_error": "Spinnaker: Unknown error. [-1001]"
+  }
+ }
+]

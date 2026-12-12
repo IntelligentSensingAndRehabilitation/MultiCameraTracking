@@ -1,0 +1,60 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "continuous-disconnect-stop",
+ "python_oracle": {
+  "outcome_kind": "hang",
+  "hang_site": "fra:2153",
+  "hang_function": "start_acquisition",
+  "blocked_threads": {
+   "ThreadPoolExecutor-2_0": {
+    "function": "get_camera_image",
+    "site": "fra:1972"
+   },
+   "system_monitor": {
+    "function": null,
+    "site": "threading.py:324 wait"
+   },
+   "write_image_24000001": {
+    "function": "write_image_queue",
+    "site": "O:532"
+   },
+   "write_image_24000002": {
+    "function": "write_image_queue",
+    "site": "O:532"
+   },
+   "write_metadata": {
+    "function": "write_metadata_queue",
+    "site": "fra:771"
+   }
+  },
+  "statuses": [
+   "Uninitialized",
+   "Configuring",
+   "Synchronized",
+   "Idle",
+   "Recording"
+  ]
+ },
+ "deviation": "DV2",
+ "quirks": [
+  "K6",
+  "K46"
+ ],
+ "decision": "D6",
+ "decision_status": "provisional: council recommendation applied, owner sign-off pending",
+ "rust": {
+  "outcome": "return",
+  "hang": false,
+  "stop": "the stop handler finds aligner_exited set in continuous mode and performs set_stop_frame(10) itself with the aligner's final frame_counter (8): stop_frame = 18; the healthy grab thread stops at its own stop_frame (K5)",
+  "sidecars": "written (8 rows)",
+  "records": "normal",
+  "final_status": "Idle",
+  "videos": "all finalized; healthy cameras are never stopped early by the aligner's death"
+ },
+ "notes": [
+  "A silent camera in this state would need DV25b, which is deferred (§14 X18); this scenario has none.",
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

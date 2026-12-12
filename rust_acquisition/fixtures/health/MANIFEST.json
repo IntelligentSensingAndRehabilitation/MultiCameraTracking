@@ -1,0 +1,108 @@
+{
+ "fixture_set": "B6 health cases (plan 7.11; every tests/acquisition/test_health_* function)",
+ "generator": "rust_acquisition/oracle/export_health_cases.py",
+ "status": "PROVISIONAL (owner decision D11 not provided): generated with the dev-container library versions recorded here, not the production acquisition image's. Regenerate with the production pip freeze before these goldens are final.",
+ "equivalence_level": "E0 on the JSON result of each case",
+ "oracle": {
+  "oracle_tree": "working tree (multi_camera/ == base commit)",
+  "base_commit": "4e91529",
+  "sources_sha256": {
+   "multi_camera/backend/fastapi.py": "fc8303545101761ab67ba9eaa117de653a7c67cc8c571cbe4d1a07843dbc6608",
+   "multi_camera/backend/recording_db.py": "1ac52bfa35857600ea544b18cad98cd48f9adff72595c75ba60136c8af8ffc7a",
+   "multi_camera/backend/templates/index.html": "c3ca266a8ccbb023544b5cb842da182632bd62e302d20f45206a3db367c744b3",
+   "multi_camera/acquisition/health.py": "7134425761dcc77bb3ebc9a4ef123f11b1849485467a6d72c3ab592527f70578",
+   "multi_camera/acquisition/flir_recording_api.py": "199d4800035e644559109a40925abf55d5ca662f2ef60340a36765ae400b6efb",
+   "multi_camera/acquisition/diagnostics/json_parser.py": "3e5414bb4280f8f15716a3102a0a09c93f4bc38113597974ed594f05eb60f311"
+  },
+  "imported_from": {
+   "fastapi.py": "multi_camera/backend/fastapi.py",
+   "health.py": "multi_camera/acquisition/health.py"
+  },
+  "multi_camera_equals_base_commit": true,
+  "head": "4e915291d884c1b8752725721feb5a589822b4c3",
+  "o_patches_sha256": {
+   "0001-first-segment-dropped-frame.patch": "6a5cb16b498c17d561d731650d7c266ecdd67b94f2ae191cd088bdb7a3e28d8a",
+   "0002-stale-stop-latch.patch": "276779082b3359339b0401ee81c0f8e105bdaea0291d179efdd84994ac416af5"
+  },
+  "o_patches_note": "The two O patches (plan 2.1) change only write_image_queue and the first statements of start_acquisition in flir_recording_api.py. The API oracle never executes either: StubRecorder overrides start_acquisition (and reproduces the K31 latch clear). fastapi.py, health.py and recording_db.py are identical in O and the base commit."
+ },
+ "library_versions": {
+  "python": "3.10.12",
+  "fastapi": "0.162.2",
+  "starlette": "1.7.0",
+  "pydantic": "2.14.3",
+  "pydantic-core": "2.50.4",
+  "uvicorn": "0.54.0",
+  "websockets": "16.1.1",
+  "httptools": "0.9.0",
+  "uvloop": "0.23.0",
+  "h11": "0.16.0",
+  "anyio": "4.16.0",
+  "python-multipart": "0.0.32",
+  "jinja2": "3.1.6",
+  "sqlalchemy": "2.0.57",
+  "pyyaml": "6.0.3",
+  "opencv-python": "5.0.0.93",
+  "numpy": "2.2.6",
+  "httpx": "0.28.1",
+  "wsproto": null
+ },
+ "test_files": {
+  "test_health_cameras.py": "1ccc0997fdb6cb84b35ff2a8dd7fbc9f32d9f8920216f4dc52fbffe791700606",
+  "test_health_dhcp.py": "81aef8fb3c13b9e61eda10d7d4b19e61cc3132336a89d395de1fef424f4422f3",
+  "test_health_integration.py": "38bbf7e1cbabddac783ef5760114094c5dfcd848948234dcb42548a4aa7a8b1d",
+  "test_health_poller.py": "ac9051d639a26e4a6f7b79e8e9a9562f346170a4b6640b583912399655940c77",
+  "test_health_poller_busy_states.py": "99fdd3e8015a0b40290f5848b6a5c8c0f77c621bef977c58be2345478393d05f"
+ },
+ "pytest": {
+  "summary": "122 passed, 1 warning",
+  "tests_by_file": {
+   "test_health_cameras.py": 52,
+   "test_health_dhcp.py": 18,
+   "test_health_integration.py": 6,
+   "test_health_poller.py": 10,
+   "test_health_poller_busy_states.py": 36
+  },
+  "outcomes": {
+   "passed": 122
+  }
+ },
+ "cases": {
+  "total": 91,
+  "by_function": {
+   "HealthConfig.from_env": 3,
+   "_int_to_ipv4": 2,
+   "_no_cameras_to_enumerate": 8,
+   "_parse_interface_ipv4": 3,
+   "_parse_lease_file": 6,
+   "_should_skip_camera_enumeration": 19,
+   "_snapshot_from_recorder": 3,
+   "check_camera_reachability": 22,
+   "check_dhcp_server": 8,
+   "run_health_check": 13,
+   "severity_changed": 4
+  },
+  "tests_with_cases": 73,
+  "tests_without_cases": 49,
+  "replayed_ok": 91
+ },
+ "sudo_remediation_runner_calls": 0,
+ "files": {
+  "cases.json": {
+   "sha256": "51bb60dc4261f5f6c9595f5b0a401b1d0755e625abb0f4a4326126d9d357b508",
+   "bytes": 165714
+  },
+  "tests.json": {
+   "sha256": "4c2cceed54fb11d6e50c6ab877f5517606e9e9f9a57628f67c44038c922f4bd6",
+   "bytes": 29852
+  }
+ },
+ "guard_evidence": {
+  "guard_installed_processes": 1,
+  "port_3306_attempts": 0,
+  "socket_blocked": 0,
+  "dns_blocked": 0,
+  "pyspin_blocked": 0,
+  "dj_blocked": 0
+ }
+}

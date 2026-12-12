@@ -1,0 +1,32 @@
+schema: 1
+id: dv10_configure_guarded_ptp
+title: DV10 - BUSY-guarded routes issued during configure; Python defers them to the PTP sleep and answers 409 Synchronizing
+refs: ["DV10 (a)", "4.2 rule 3", "K35"]
+dv10: true
+configs_dir: [rig2.yaml]
+recorder:
+  methods:
+    configure_cameras:
+      - {status: Configuring}
+      - {set: {config_file: "$config_file", camera_config: "@camera_configs.two"}}
+      - {block: 1.2}
+      - {status: Synchronizing}
+      - {yield: 1.0}
+      - {status: Synchronized}
+      - {set: {cams: "@cams.two"}}
+      - {status: Idle}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {http: "POST /api/v1/current_config", json: {config: rig2.yaml}, background: true, id: configure}
+  - {sleep: 0.3}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", background: true, id: g_new_trial}
+  - {http: "POST /api/v1/preview", json: {max_frames: 100}, background: true, id: g_preview}
+  - {http: "POST /api/v1/restart_acquisition", background: true, id: g_restart}
+  - {http: "POST /api/v1/cameras/20000001/exclude", background: true, id: g_exclude}
+  - {http: "POST /api/v1/cameras/20000001/restore_defaults", background: true, id: g_restore}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, background: true, id: g_force_ip}
+  - {sleep: 0.4}
+  - {expect_pending: [configure, g_new_trial, g_preview, g_restart, g_exclude, g_restore, g_force_ip], pending: true}
+  - {join: [g_new_trial, g_preview, g_restart, g_exclude, g_restore, g_force_ip]}
+  - {join: [configure]}
+  - {ws_collect: status, until: {status: Idle}}

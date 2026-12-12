@@ -1,0 +1,241 @@
+{"id":"update_cameras","args":{"changed":true},"text":"Update cameras: True"}
+{"id":"update_cameras","args":{"changed":false},"text":"Update cameras: False"}
+{"id":"missing_camera_ids","args":{"invalid_ids":[21219799]},"text":"The following camera ID(s) from are missing: [21219799] but continuing"}
+{"id":"missing_camera_ids","args":{"invalid_ids":[21219799,23336091,5]},"text":"The following camera ID(s) from are missing: [21219799, 23336091, 5] but continuing"}
+{"id":"missing_camera_ids","args":{"invalid_ids":["21219799","it's"]},"text":"The following camera ID(s) from are missing: ['21219799', \"it's\"] but continuing"}
+{"id":"missing_camera_ids","args":{"invalid_ids":[21219799,"23336091"]},"text":"The following camera ID(s) from are missing: [21219799, '23336091'] but continuing"}
+{"id":"no_config_selecting","args":{"num_cams":1},"text":"No config file passed. Selecting the first 1 cameras in the list."}
+{"id":"no_config_selecting","args":{"num_cams":12},"text":"No config file passed. Selecting the first 12 cameras in the list."}
+{"id":"initializing","args":{"serial":"21219799"},"text":"Initializing 21219799"}
+{"id":"initializing","args":{"serial":"23336091"},"text":"Initializing 23336091"}
+{"id":"flipping_image","args":{"serial":"21219799"},"text":"Flipping image for camera 21219799"}
+{"id":"flipping_image","args":{"serial":"23336091"},"text":"Flipping image for camera 23336091"}
+{"id":"invalid_line_setting","args":{"line":2,"value":"Bogus"},"text":"Bogus is not valid for line2. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":2,"value":""},"text":" is not valid for line2. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":2,"value":"3V3_Enable"},"text":"3V3_Enable is not valid for line2. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":2,"value":"serialon"},"text":"serialon is not valid for line2. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":0,"value":"Bogus"},"text":"Bogus is not valid for line0. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":0,"value":""},"text":" is not valid for line0. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":0,"value":"3V3_Enable"},"text":"3V3_Enable is not valid for line0. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":0,"value":"serialon"},"text":"serialon is not valid for line0. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":3,"value":"Bogus"},"text":"Bogus is not valid for line3. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":3,"value":""},"text":" is not valid for line3. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":3,"value":"3V3_Enable"},"text":"3V3_Enable is not valid for line3. Setting to 'Off'"}
+{"id":"invalid_line_setting","args":{"line":3,"value":"serialon"},"text":"serialon is not valid for line3. Setting to 'Off'"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"403e000000000000"}},"text":"Writing FPS: 30.0"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"403d147ae147ae14"}},"text":"Writing FPS: 29.08"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"403df853e2556b28"}},"text":"Writing FPS: 29.97002997002997"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"404e000000000000"}},"text":"Writing FPS: 60.0"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"404df851eb851eb8"}},"text":"Writing FPS: 59.94"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"403d147ae0000000"}},"text":"Writing FPS: 29.079999923706055"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"3fb999999999999a"}},"text":"Writing FPS: 0.1"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"4341c37937e08000"}},"text":"Writing FPS: 1e+16"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"3eef75104d551d69"}},"text":"Writing FPS: 1.5e-05"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"3f1a36e2eb1c432d"}},"text":"Writing FPS: 0.0001"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"42dc12218377de6b"}},"text":"Writing FPS: 123456789012345.67"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"4480f0cf064dd592"}},"text":"Writing FPS: 1e+22"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"0000000000000001"}},"text":"Writing FPS: 5e-324"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"0000000000000000"}},"text":"Writing FPS: 0.0"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"8000000000000000"}},"text":"Writing FPS: -0.0"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"7ff8000000000000"}},"text":"Writing FPS: nan"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"7ff0000000000000"}},"text":"Writing FPS: inf"}
+{"id":"writing_fps","args":{"acquisition_fps":{"f":"fff0000000000000"}},"text":"Writing FPS: -inf"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"403e000000000000"}},"text":"21219799: Finished writing images. Final fps: 30.0"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"403d147ae147ae14"}},"text":"21219799: Finished writing images. Final fps: 29.08"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"403df853e2556b28"}},"text":"21219799: Finished writing images. Final fps: 29.97002997002997"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"404e000000000000"}},"text":"21219799: Finished writing images. Final fps: 60.0"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"404df851eb851eb8"}},"text":"21219799: Finished writing images. Final fps: 59.94"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"403d147ae0000000"}},"text":"21219799: Finished writing images. Final fps: 29.079999923706055"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"3fb999999999999a"}},"text":"21219799: Finished writing images. Final fps: 0.1"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"4341c37937e08000"}},"text":"21219799: Finished writing images. Final fps: 1e+16"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"3eef75104d551d69"}},"text":"21219799: Finished writing images. Final fps: 1.5e-05"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"3f1a36e2eb1c432d"}},"text":"21219799: Finished writing images. Final fps: 0.0001"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"42dc12218377de6b"}},"text":"21219799: Finished writing images. Final fps: 123456789012345.67"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"4480f0cf064dd592"}},"text":"21219799: Finished writing images. Final fps: 1e+22"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"0000000000000001"}},"text":"21219799: Finished writing images. Final fps: 5e-324"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"0000000000000000"}},"text":"21219799: Finished writing images. Final fps: 0.0"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"8000000000000000"}},"text":"21219799: Finished writing images. Final fps: -0.0"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"7ff8000000000000"}},"text":"21219799: Finished writing images. Final fps: nan"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"7ff0000000000000"}},"text":"21219799: Finished writing images. Final fps: inf"}
+{"id":"finished_writing","args":{"serial":"21219799","fps":{"f":"fff0000000000000"}},"text":"21219799: Finished writing images. Final fps: -inf"}
+{"id":"timestamps_aligned","args":{},"text":"Timestamps well aligned and clean"}
+{"id":"timestamps_max_spread","args":{"max_spread_ms":{"f":"3f50c6f7a0b5ed8d"}},"text":"Timestamps showed a maximum spread of 0.001024 ms"}
+{"id":"timestamps_max_spread","args":{"max_spread_ms":{"f":"4014000000000000"}},"text":"Timestamps showed a maximum spread of 5.0 ms"}
+{"id":"timestamps_max_spread","args":{"max_spread_ms":{"f":"404131bd1676640a"}},"text":"Timestamps showed a maximum spread of 34.388583 ms"}
+{"id":"timestamps_max_spread","args":{"max_spread_ms":{"f":"3f50624dd2f1a9fc"}},"text":"Timestamps showed a maximum spread of 0.001 ms"}
+{"id":"timestamps_max_spread","args":{"max_spread_ms":{"f":"41678c29dccccccd"}},"text":"Timestamps showed a maximum spread of 12345678.9 ms"}
+{"id":"timestamps_max_spread","args":{"max_spread_ms":{"f":"3fe0000000000001"}},"text":"Timestamps showed a maximum spread of 0.5000000000000001 ms"}
+{"id":"timestamps_max_spread","args":{"max_spread_ms":{"f":"7ff8000000000000"}},"text":"Timestamps showed a maximum spread of nan ms"}
+{"id":"timestamps_max_spread","args":{"max_spread_ms":{"f":"7ff0000000000000"}},"text":"Timestamps showed a maximum spread of inf ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"0000000000000000"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread 0.000 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"3f40624dd2f1a9fc"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread 0.001 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"3f589374bc6a7efa"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread 0.002 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"3f647ae147ae147b"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread 0.003 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"3ff3c083126e978d"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread 1.234 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"4004000000000000"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread 2.500 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"408f3ffef9db22d1"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread 1000.000 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"3f889374bc6a7efa"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread 0.012 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"bf3a36e2eb1c432d"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread -0.000 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"7ff8000000000000"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread nan ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"21219799","filtered_ms":{"f":"7ff0000000000000"}},"text":"  \u21b3 Camera 21219799 PTP jump detected. Excl. outlier: max spread inf ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"0000000000000000"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread 0.000 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"3f40624dd2f1a9fc"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread 0.001 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"3f589374bc6a7efa"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread 0.002 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"3f647ae147ae147b"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread 0.003 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"3ff3c083126e978d"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread 1.234 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"4004000000000000"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread 2.500 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"408f3ffef9db22d1"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread 1000.000 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"3f889374bc6a7efa"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread 0.012 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"bf3a36e2eb1c432d"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread -0.000 ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"7ff8000000000000"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread nan ms"}
+{"id":"ptp_jump_outlier","args":{"serial":"1","filtered_ms":{"f":"7ff0000000000000"}},"text":"  \u21b3 Camera 1 PTP jump detected. Excl. outlier: max spread inf ms"}
+{"id":"timestamp_std","args":{"std_max":{"f":"3ff8000000000000"},"std_min":{"f":"3fd0000000000000"}},"text":"Timestamp standard deviation 1.25 ms"}
+{"id":"timestamp_std","args":{"std_max":{"f":"0000000000000000"},"std_min":{"f":"0000000000000000"}},"text":"Timestamp standard deviation 0.0 ms"}
+{"id":"timestamp_std","args":{"std_max":{"f":"3fd3333333333333"},"std_min":{"f":"3fb999999999999a"}},"text":"Timestamp standard deviation 0.19999999999999998 ms"}
+{"id":"timestamp_std","args":{"std_max":{"f":"3e7ad7f29abcaf48"},"std_min":{"f":"0000000000000000"}},"text":"Timestamp standard deviation 1e-07 ms"}
+{"id":"timestamp_std","args":{"std_max":{"f":"7ff8000000000000"},"std_min":{"f":"7ff8000000000000"}},"text":"Timestamp standard deviation nan ms"}
+{"id":"timestamp_std","args":{"std_max":{"f":"40c81cd6c8b43958"},"std_min":{"f":"3f50624dd2f1a9fc"}},"text":"Timestamp standard deviation 12345.677 ms"}
+{"id":"ptp_jump_summary","args":{"events":[]},"text":""}
+{"id":"ptp_jump_summary","args":{"events":[],"absent":true},"text":""}
+{"id":"ptp_jump_summary","args":{"events":[{"camera_serial":"21219799","frame_idx":17,"direction":"forward","jump_ms":{"f":"40757e2d0e560419"}}]},"text":"  PTP timestamp jumps detected (1):\n    Camera 21219799: frame 17, forward +343.9ms\n"}
+{"id":"ptp_jump_summary","args":{"events":[{"camera_serial":"21219799","frame_idx":0,"direction":"backward","jump_ms":{"f":"c08f400000000000"}},{"camera_serial":"23336091","frame_idx":1234567,"direction":"forward","jump_ms":{"f":"3fa999999999999a"}},{"camera_serial":"1","frame_idx":2,"direction":"forward","jump_ms":{"f":"3fc3333333333333"}},{"camera_serial":"1","frame_idx":3,"direction":"backward","jump_ms":{"f":"bfd0000000000000"}},{"camera_serial":"1","frame_idx":4,"direction":"forward","jump_ms":{"f":"0000000000000000"}},{"camera_serial":"1","frame_idx":5,"direction":"backward","jump_ms":{"f":"bfa47ae147ae147b"}},{"camera_serial":"1","frame_idx":6,"direction":"forward","jump_ms":{"f":"40f869ff2f1a9fbe"}},{"camera_serial":"1","frame_idx":7,"direction":"forward","jump_ms":{"f":"3fd6666666666666"}},{"camera_serial":"1","frame_idx":8,"direction":"forward","jump_ms":{"f":"4004000000000000"}}]},"text":"  PTP timestamp jumps detected (9):\n    Camera 21219799: frame 0, backward -1000.0ms\n    Camera 23336091: frame 1234567, forward +0.1ms\n    Camera 1: frame 2, forward +0.1ms\n    Camera 1: frame 3, backward -0.2ms\n    Camera 1: frame 4, forward +0.0ms\n    Camera 1: frame 5, backward -0.0ms\n    Camera 1: frame 6, forward +99999.9ms\n    Camera 1: frame 7, forward +0.3ms\n    Camera 1: frame 8, forward +2.5ms\n"}
+{"id":"frame_skip_summary","args":{"events":[]},"text":""}
+{"id":"frame_skip_summary","args":{"events":[],"absent":true},"text":""}
+{"id":"frame_skip_summary","args":{"events":[{"camera_serial":"21219799","frame_idx":5,"gap_size":1,"recovered":true}]},"text":"  Frame skips detected (1):\n    Camera 21219799: frame 5, gap=1 (recovered)\n"}
+{"id":"frame_skip_summary","args":{"events":[{"camera_serial":"21219799","frame_idx":5,"gap_size":1,"recovered":true},{"camera_serial":"23336091","frame_idx":0,"gap_size":300,"recovered":true},{"camera_serial":"21219799","frame_idx":77,"gap_size":-3,"recovered":false},{"camera_serial":"23336091","frame_idx":1000000,"gap_size":0,"recovered":false}]},"text":"  Frame skips detected (4):\n    Camera 21219799: frame 5, gap=1 (recovered)\n    Camera 23336091: frame 0, gap=300 (recovered)\n    Camera 21219799: frame 77, gap=-3 (NOT recovered)\n    Camera 23336091: frame 1000000, gap=0 (NOT recovered)\n"}
+{"id":"config_hash_bumped","args":{"reason":"rig recalibrate","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='rig recalibrate'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":null,"new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason=None); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason=''); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"it's","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason=\"it's\"); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"say \"hi\"","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='say \"hi\"'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"both ' and \"","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='both \\' and \"'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"back\\slash","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='back\\\\slash'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"tab\there\nnewline\r","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='tab\\there\\nnewline\\r'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"nul\u0000\u001f\u007f","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='nul\\x00\\x1f\\x7f'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"caf\u00e9","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='caf\u00e9'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"\u0080\u009f\u00a0\u00ad\u00ff","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='\\x80\\x9f\\xa0\\xad\u00ff'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"ascii ~ !","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='ascii ~ !'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='\\x00\\x01\\x02\\x03\\x04\\x05\\x06\\x07\\x08\\t\\n\\x0b\\x0c\\r\\x0e\\x0f\\x10\\x11\\x12\\x13\\x14\\x15\\x16\\x17\\x18\\x19\\x1a\\x1b\\x1c\\x1d\\x1e\\x1f'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":" !\"#$%&'()*+,-./0123456789:;<=>?","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason=' !\"#$%&\\'()*+,-./0123456789:;<=>?'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"`abcdefghijklmnopqrstuvwxyz{|}~\u007f","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='`abcdefghijklmnopqrstuvwxyz{|}~\\x7f'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='\\x80\\x81\\x82\\x83\\x84\\x85\\x86\\x87\\x88\\x89\\x8a\\x8b\\x8c\\x8d\\x8e\\x8f\\x90\\x91\\x92\\x93\\x94\\x95\\x96\\x97\\x98\\x99\\x9a\\x9b\\x9c\\x9d\\x9e\\x9f'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"\u00a0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\u00ad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='\\xa0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\\xad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe\u00ff","new_hash":"70fa5e403b"},"text":"[config_hash] bumped salt (reason='\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe\u00ff'); new hash=70fa5e403b"}
+{"id":"config_hash_bumped","args":{"reason":"rig recalibrate","new_hash":"?"},"text":"[config_hash] bumped salt (reason='rig recalibrate'); new hash=?"}
+{"id":"setting_status","args":{"status":"Uninitialized"},"text":"setting status:  Uninitialized"}
+{"id":"setting_status","args":{"status":"Configuring"},"text":"setting status:  Configuring"}
+{"id":"setting_status","args":{"status":"Synchronizing"},"text":"setting status:  Synchronizing"}
+{"id":"setting_status","args":{"status":"Synchronized"},"text":"setting status:  Synchronized"}
+{"id":"setting_status","args":{"status":"Idle"},"text":"setting status:  Idle"}
+{"id":"setting_status","args":{"status":"Recording"},"text":"setting status:  Recording"}
+{"id":"setting_status","args":{"status":"Resetting"},"text":"setting status:  Resetting"}
+{"id":"setting_status","args":{"status":"Reset complete. Waiting to reconfigure."},"text":"setting status:  Reset complete. Waiting to reconfigure."}
+{"id":"setting_status","args":{"status":""},"text":"setting status:  "}
+{"id":"diagnostics_callback_raised","args":{"serial":"21219799","code":"camera_disconnected","error":"Spinnaker: Camera is not initialized. [-1002]"},"text":"[diagnostics_callback] 21219799/camera_disconnected raised: Spinnaker: Camera is not initialized. [-1002]"}
+{"id":"diagnostics_callback_raised","args":{"serial":"21219799","code":"camera_disconnected","error":""},"text":"[diagnostics_callback] 21219799/camera_disconnected raised: "}
+{"id":"diagnostics_callback_raised","args":{"serial":"21219799","code":"camera_disconnected","error":"caf\u00e9 \u2014 \ud83d\udcf7"},"text":"[diagnostics_callback] 21219799/camera_disconnected raised: caf\u00e9 \u2014 \ud83d\udcf7"}
+{"id":"diagnostics_callback_raised","args":{"serial":"?","code":"camera_disconnected","error":"Spinnaker: Camera is not initialized. [-1002]"},"text":"[diagnostics_callback] ?/camera_disconnected raised: Spinnaker: Camera is not initialized. [-1002]"}
+{"id":"diagnostics_callback_raised","args":{"serial":"?","code":"camera_disconnected","error":""},"text":"[diagnostics_callback] ?/camera_disconnected raised: "}
+{"id":"diagnostics_callback_raised","args":{"serial":"?","code":"camera_disconnected","error":"caf\u00e9 \u2014 \ud83d\udcf7"},"text":"[diagnostics_callback] ?/camera_disconnected raised: caf\u00e9 \u2014 \ud83d\udcf7"}
+{"id":"event_handler_register_failed","args":{"interface_id":"enp5s0","error":"Spinnaker: Camera is not initialized. [-1002]"},"text":"[event_handler] failed to register on enp5s0: Spinnaker: Camera is not initialized. [-1002]"}
+{"id":"event_handler_register_failed","args":{"interface_id":"enp5s0","error":""},"text":"[event_handler] failed to register on enp5s0: "}
+{"id":"event_handler_register_failed","args":{"interface_id":"enp5s0","error":"caf\u00e9 \u2014 \ud83d\udcf7"},"text":"[event_handler] failed to register on enp5s0: caf\u00e9 \u2014 \ud83d\udcf7"}
+{"id":"event_handler_register_failed","args":{"interface_id":"Net 2","error":"Spinnaker: Camera is not initialized. [-1002]"},"text":"[event_handler] failed to register on Net 2: Spinnaker: Camera is not initialized. [-1002]"}
+{"id":"event_handler_register_failed","args":{"interface_id":"Net 2","error":""},"text":"[event_handler] failed to register on Net 2: "}
+{"id":"event_handler_register_failed","args":{"interface_id":"Net 2","error":"caf\u00e9 \u2014 \ud83d\udcf7"},"text":"[event_handler] failed to register on Net 2: caf\u00e9 \u2014 \ud83d\udcf7"}
+{"id":"event_handler_unregister_failed","args":{"error":"Spinnaker: Camera is not initialized. [-1002]"},"text":"[event_handler] failed to unregister: Spinnaker: Camera is not initialized. [-1002]"}
+{"id":"event_handler_unregister_failed","args":{"error":""},"text":"[event_handler] failed to unregister: "}
+{"id":"event_handler_unregister_failed","args":{"error":"caf\u00e9 \u2014 \ud83d\udcf7"},"text":"[event_handler] failed to unregister: caf\u00e9 \u2014 \ud83d\udcf7"}
+{"id":"queue_size","args":{"name":"21219799","size":0},"text":"21219799 0"}
+{"id":"queue_size","args":{"name":"json","size":150},"text":"json 150"}
+{"id":"cameras_not_synchronized","args":{},"text":"Cameras not synchronized. Enabling IEEE1588 (takes 10 seconds)"}
+{"id":"requested_cameras","args":{"requested_cameras":[21219799,23336091]},"text":"Requested cameras: [21219799, 23336091]"}
+{"id":"requested_cameras","args":{"requested_cameras":[]},"text":"Requested cameras: []"}
+{"id":"requested_cameras","args":{"requested_cameras":["21219799"]},"text":"Requested cameras: ['21219799']"}
+{"id":"requested_cameras","args":{"requested_cameras":[21219799,"x'y"]},"text":"Requested cameras: [21219799, \"x'y\"]"}
+{"id":"requested_cameras","args":{"requested_cameras":1},"text":"Requested cameras: 1"}
+{"id":"requested_cameras","args":{"requested_cameras":12},"text":"Requested cameras: 12"}
+{"id":"using_interface","args":{"index":0,"selected_cams":["21219799","23336091"],"in_use":false},"text":"Using interface 0 with ['21219799', '23336091'] cameras. In use: False"}
+{"id":"using_interface","args":{"index":3,"selected_cams":2,"in_use":true},"text":"Using interface 3 with 2 cameras. In use: True"}
+{"id":"using_interface","args":{"index":1,"selected_cams":["1"],"in_use":true},"text":"Using interface 1 with ['1'] cameras. In use: True"}
+{"id":"chunk_data_variables","args":{"chunk_data":["FrameID","SerialData"]},"text":"Extracting the following variables from chunk data: ['FrameID', 'SerialData']"}
+{"id":"chunk_data_variables","args":{"chunk_data":["FrameID"]},"text":"Extracting the following variables from chunk data: ['FrameID']"}
+{"id":"chunk_data_variables","args":{"chunk_data":["it's"]},"text":"Extracting the following variables from chunk data: [\"it's\"]"}
+{"id":"stop_frame","args":{"stop_frame":0},"text":"stop_frame 0"}
+{"id":"stop_frame","args":{"stop_frame":10},"text":"stop_frame 10"}
+{"id":"stop_frame","args":{"stop_frame":123456},"text":"stop_frame 123456"}
+{"id":"stop_frame","args":{"stop_frame":null},"text":"stop_frame None"}
+{"id":"trial_config_hash","args":{"hash":"70fa5e403b","salt_set":false},"text":"[config_hash] trial recording under camera_config_hash=70fa5e403b (salt=empty)"}
+{"id":"trial_config_hash","args":{"hash":"0123456789","salt_set":true},"text":"[config_hash] trial recording under camera_config_hash=0123456789 (salt=set)"}
+{"id":"trial_config_hash","args":{"hash":null,"salt_set":false},"text":"[config_hash] trial recording under camera_config_hash=None (salt=empty)"}
+{"id":"trial_config_hash","args":{"hash":null,"salt_set":true},"text":"[config_hash] trial recording under camera_config_hash=None (salt=set)"}
+{"id":"rates_header","args":{},"text":"Acquisition, Resulting, Exposure, DeviceLinkThroughputLimit:"}
+{"id":"camera_rates","args":{"serial":"21219799","acquisition":{"f":"403d147ae0000000"},"resulting":{"f":"403d147c520290cd"},"exposure":{"f":"40cd4c0000000000"},"throughput":125000000},"text":"21219799: 29.079999923706055, 29.08002197802198, 15000.0, 125000000 "}
+{"id":"camera_rates","args":{"serial":"23336091","acquisition":{"f":"403e000000000000"},"resulting":{"f":"403df853e2556b28"},"exposure":{"f":"40cd4a8000000000"},"throughput":71120000},"text":"23336091: 30.0, 29.97002997002997, 14997.0, 71120000 "}
+{"id":"camera_rates","args":{"serial":"1","acquisition":{"f":"404e000000000000"},"resulting":{"f":"404df853e2556b28"},"exposure":{"f":"3ee4f8b588e368f1"},"throughput":0},"text":"1: 60.0, 59.94005994005994, 1e-05, 0 "}
+{"id":"frame_size","args":{"width":2048,"height":1536},"text":"Frame Size: 2048 1536"}
+{"id":"frame_size","args":{"width":1024,"height":768},"text":"Frame Size: 1024 768"}
+{"id":"packet_size","args":{"packet_size":9000,"packet_delay":25000},"text":"9000, 25000"}
+{"id":"packet_size","args":{"packet_size":1400,"packet_delay":0},"text":"1400, 0"}
+{"id":"serial_queue_count","args":{"count":0},"text":"0"}
+{"id":"serial_queue_count","args":{"count":5},"text":"5"}
+{"id":"serial_queue_count","args":{"count":2048},"text":"2048"}
+{"id":"stopping_recording","args":{"serial":"21219799","frame_idx":150,"stop_frame":150},"text":"Stopping 21219799 recording: 150,150"}
+{"id":"stopping_recording","args":{"serial":"23336091","frame_idx":0,"stop_frame":0},"text":"Stopping 23336091 recording: 0,0"}
+{"id":"stopping_recording","args":{"serial":"1","frame_idx":1234567,"stop_frame":1234560},"text":"Stopping 1 recording: 1234567,1234560"}
+{"id":"starting_segment","args":{"serial":"21219799","frame_idx":300,"filename":"/data/p1/20261209/trial_20261209_101010"},"text":"300 21219799: Starting new video segment: /data/p1/20261209/trial_20261209_101010"}
+{"id":"starting_segment","args":{"serial":"1","frame_idx":9000,"filename":"rel/caf\u00e9_20260101_000000"},"text":"9000 1: Starting new video segment: rel/caf\u00e9_20260101_000000"}
+{"id":"image_incomplete","args":{"serial":"21219799","description":"Image has missing packets"},"error_type":"incomplete_frames","text":"21219799: Image incomplete \u2014 Image has missing packets"}
+{"id":"image_incomplete","args":{"serial":"21219799","description":"Image data is incomplete"},"error_type":"incomplete_frames","text":"21219799: Image incomplete \u2014 Image data is incomplete"}
+{"id":"image_incomplete","args":{"serial":"21219799","description":""},"error_type":"incomplete_frames","text":"21219799: Image incomplete \u2014 "}
+{"id":"image_incomplete","args":{"serial":"21219799","description":"caf\u00e9"},"error_type":"incomplete_frames","text":"21219799: Image incomplete \u2014 caf\u00e9"}
+{"id":"image_incomplete","args":{"serial":"23336091","description":"Image has missing packets"},"error_type":"incomplete_frames","text":"23336091: Image incomplete \u2014 Image has missing packets"}
+{"id":"image_incomplete","args":{"serial":"23336091","description":"Image data is incomplete"},"error_type":"incomplete_frames","text":"23336091: Image incomplete \u2014 Image data is incomplete"}
+{"id":"image_incomplete","args":{"serial":"23336091","description":""},"error_type":"incomplete_frames","text":"23336091: Image incomplete \u2014 "}
+{"id":"image_incomplete","args":{"serial":"23336091","description":"caf\u00e9"},"error_type":"incomplete_frames","text":"23336091: Image incomplete \u2014 caf\u00e9"}
+{"id":"skip_gap_warning","args":{"serial":"21219799","gap":11,"prev_frame_id":100,"frame_id":112},"text":"WARNING: 21219799 frame skip gap=11 (frame_id 100\u2192112), inserting 11 placeholders"}
+{"id":"skip_gap_warning","args":{"serial":"1","gap":100000,"prev_frame_id":1,"frame_id":100002},"text":"WARNING: 1 frame skip gap=100000 (frame_id 1\u2192100002), inserting 100000 placeholders"}
+{"id":"failed_to_get_image","args":{"serial":"21219799","error":"Spinnaker: Camera is not initialized. [-1002]"},"error_type":"exceptions","text":"21219799: Failed to get image \u2014 Spinnaker: Camera is not initialized. [-1002]"}
+{"id":"failed_to_get_image","args":{"serial":"21219799","error":""},"error_type":"exceptions","text":"21219799: Failed to get image \u2014 "}
+{"id":"failed_to_get_image","args":{"serial":"21219799","error":"caf\u00e9 \u2014 \ud83d\udcf7"},"error_type":"exceptions","text":"21219799: Failed to get image \u2014 caf\u00e9 \u2014 \ud83d\udcf7"}
+{"id":"image_none","args":{"serial":"21219799"},"error_type":"image_none","text":"21219799: Image is None"}
+{"id":"image_none","args":{"serial":"23336091"},"error_type":"image_none","text":"23336091: Image is None"}
+{"id":"bad_frame","args":{"serial":"21219799","error":"Spinnaker: Camera is not initialized. [-1002]"},"error_type":"bad_frames","text":"21219799: Bad frame \u2014 Spinnaker: Camera is not initialized. [-1002]"}
+{"id":"bad_frame","args":{"serial":"21219799","error":""},"error_type":"bad_frames","text":"21219799: Bad frame \u2014 "}
+{"id":"bad_frame","args":{"serial":"21219799","error":"caf\u00e9 \u2014 \ud83d\udcf7"},"error_type":"bad_frames","text":"21219799: Bad frame \u2014 caf\u00e9 \u2014 \ud83d\udcf7"}
+{"id":"setting_stop_frame","args":{},"text":"setting stop frame"}
+{"id":"cleaning_up","args":{"frame_idx":150,"stop_frame":160,"max_frames":1000},"text":"cleaning_up 150 160 1000"}
+{"id":"cleaning_up","args":{"frame_idx":0,"stop_frame":10,"max_frames":0},"text":"cleaning_up 0 10 0"}
+{"id":"exiting_metadata_loop","args":{},"text":"exiting metadata loop"}
+{"id":"finished_recording","args":{},"text":"Finished recording"}
+{"id":"restore_defaults_before","args":{"serial":"21219799","before":125000000},"text":"[restore_defaults] camera 21219799 DeviceLinkThroughputLimit before: 125000000"}
+{"id":"restore_defaults_before","args":{"serial":"21219799","before":null},"text":"[restore_defaults] camera 21219799 DeviceLinkThroughputLimit before: None"}
+{"id":"restore_defaults_executed","args":{"serial":"21219799"},"text":"[restore_defaults] camera 21219799 UserSetLoad executed"}
+{"id":"restore_defaults_executed","args":{"serial":"23336091"},"text":"[restore_defaults] camera 23336091 UserSetLoad executed"}
+{"id":"restore_defaults_after","args":{"serial":"21219799","before":71120000,"after":125000000},"text":"[restore_defaults] camera 21219799 DeviceLinkThroughputLimit after: 125000000 (delta: 53880000)"}
+{"id":"restore_defaults_after","args":{"serial":"21219799","before":125000000,"after":71120000},"text":"[restore_defaults] camera 21219799 DeviceLinkThroughputLimit after: 71120000 (delta: -53880000)"}
+{"id":"restore_defaults_after","args":{"serial":"1","before":5,"after":5},"text":"[restore_defaults] camera 1 DeviceLinkThroughputLimit after: 5 (delta: 0)"}
+{"id":"restore_defaults_after","args":{"serial":"1","before":null,"after":125000000},"text":"[restore_defaults] camera 1 DeviceLinkThroughputLimit after: 125000000 (delta: None)"}
+{"id":"restore_defaults_after","args":{"serial":"1","before":125000000,"after":null},"text":"[restore_defaults] camera 1 DeviceLinkThroughputLimit after: None (delta: None)"}
+{"id":"restore_defaults_after","args":{"serial":"1","before":null,"after":null},"text":"[restore_defaults] camera 1 DeviceLinkThroughputLimit after: None (delta: None)"}
+{"id":"reopening_and_resetting","args":{},"text":"Reopening and resetting"}
+{"id":"resetting_cameras","args":{"n_cams":0},"text":"Resetting 0 cameras."}
+{"id":"resetting_cameras","args":{"n_cams":12},"text":"Resetting 12 cameras."}
+{"id":"opening_and_resetting","args":{"serial":"21219799"},"text":"Opening and resetting camera 21219799"}
+{"id":"opening_and_resetting","args":{"serial":"23336091"},"text":"Opening and resetting camera 23336091"}
+{"id":"reset_failed","args":{"serial":"21219799","error":"Spinnaker: Camera is not initialized. [-1002]"},"text":"  ! Failed to reset 21219799: Spinnaker: Camera is not initialized. [-1002]"}
+{"id":"reset_failed","args":{"serial":"21219799","error":""},"text":"  ! Failed to reset 21219799: "}
+{"id":"reset_failed","args":{"serial":"21219799","error":"caf\u00e9 \u2014 \ud83d\udcf7"},"text":"  ! Failed to reset 21219799: caf\u00e9 \u2014 \ud83d\udcf7"}
+{"id":"reset_failures_warning","args":{"failed":1,"n_cams":12},"text":"WARNING: 1 of 12 cameras failed to reset. Power-cycle those cameras manually if they remain unresponsive."}
+{"id":"reset_failures_warning","args":{"failed":12,"n_cams":12},"text":"WARNING: 12 of 12 cameras failed to reset. Power-cycle those cameras manually if they remain unresponsive."}
+{"id":"closing_camera","args":{"serial":"21219799"},"text":"Closing camera 21219799"}
+{"id":"closing_camera","args":{"serial":"23336091"},"text":"Closing camera 23336091"}
+{"id":"deinit_raised","args":{"serial":"21219799","error":"Spinnaker: Camera is not initialized. [-1002]"},"text":"DeInit on 21219799 raised (continuing): Spinnaker: Camera is not initialized. [-1002]"}
+{"id":"deinit_raised","args":{"serial":"21219799","error":""},"text":"DeInit on 21219799 raised (continuing): "}
+{"id":"deinit_raised","args":{"serial":"21219799","error":"caf\u00e9 \u2014 \ud83d\udcf7"},"text":"DeInit on 21219799 raised (continuing): caf\u00e9 \u2014 \ud83d\udcf7"}
+{"id":"close_raised","args":{"serial":"21219799","error":"Spinnaker: Camera is not initialized. [-1002]"},"text":"close on 21219799 raised (continuing): Spinnaker: Camera is not initialized. [-1002]"}
+{"id":"close_raised","args":{"serial":"21219799","error":""},"text":"close on 21219799 raised (continuing): "}
+{"id":"close_raised","args":{"serial":"21219799","error":"caf\u00e9 \u2014 \ud83d\udcf7"},"text":"close on 21219799 raised (continuing): caf\u00e9 \u2014 \ud83d\udcf7"}
+{"id":"pyspin_system_released","args":{},"text":"PySpin system released"}

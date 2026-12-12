@@ -1,0 +1,42 @@
+schema: 1
+id: dv10_dj_reads_slow
+title: DV10 round 2 - status reads issued while /mesh, /smpl_trials, /smpl and the /calibrate import block the Python loop
+refs: ["DV10 (b)", "B:/mesh F", "B:/smpl_trials F", "B:/smpl F", "B:/calibrate F (import phase)", "L2 round-2 additions"]
+dv10: true
+dj:
+  mode: stubbed
+  calibrate: {import_delay: 1.2, delay: 0}
+  mesh: {delay: 1.2, result: {ids: [0], frames: 1, type: smpl, faces: [[0, 1, 2]], meshes: "QQ=="}}
+  smpl_trials: {delay: 1.2, result: []}
+  smpl: {delay: 1.2, result: {faces: [[0, 1, 2]], vertices: "QQ=="}}
+bridge:
+  proxied:
+    mesh: {status: 200, content_type: application/json, body: '{"ids":[0],"frames":1,"type":"smpl","faces":[[0,1,2]],"meshes":"QQ=="}'}
+    trials: {status: 200, content_type: application/json, body: "[]"}
+    smpl: {status: 200, content_type: application/json, body: '{"ids":[0],"frames":-1,"type":"smpl","faces":[[0,1,2]],"meshes":"QQ=="}'}
+    calibrate: {status: 200, content_type: application/json, body: "{}"}
+steps:
+  - {http: "GET /api/v1/mesh?filename=walk", background: true, id: mesh}
+  - {sleep: 0.3}
+  - {http: "GET /api/v1/recording_status", background: true, id: r_during_mesh}
+  - {sleep: 0.4}
+  - {expect_pending: [mesh, r_during_mesh], pending: true}
+  - {join: [mesh, r_during_mesh]}
+  - {http: "GET /api/v1/smpl_trials", background: true, id: trials}
+  - {sleep: 0.3}
+  - {http: "GET /api/v1/recording_status", background: true, id: r_during_trials}
+  - {sleep: 0.4}
+  - {expect_pending: [trials, r_during_trials], pending: true}
+  - {join: [trials, r_during_trials]}
+  - {http: "GET /api/v1/smpl?filename=walk", background: true, id: smpl}
+  - {sleep: 0.3}
+  - {http: "GET /api/v1/recording_status", background: true, id: r_during_smpl}
+  - {sleep: 0.4}
+  - {expect_pending: [smpl, r_during_smpl], pending: true}
+  - {join: [smpl, r_during_smpl]}
+  - {http: "POST /api/v1/calibrate?charuco_flag=true", json: "@values.prior_recording", background: true, id: calibrate}
+  - {sleep: 0.3}
+  - {http: "GET /api/v1/recording_status", background: true, id: r_during_calibrate}
+  - {sleep: 0.4}
+  - {expect_pending: [calibrate, r_during_calibrate], pending: true}
+  - {join: [calibrate, r_during_calibrate]}

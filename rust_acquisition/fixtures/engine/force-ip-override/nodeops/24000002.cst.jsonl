@@ -1,0 +1,3 @@
+{"scope":"cam:24000002","op":"GetByIndex","args":{"index":0},"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000002","map":"tl_device","op":"GetNode","node":"GevDeviceMACAddress","value":true,"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000002","map":"tl_device","op":"read","node":"GevDeviceMACAddress","value":73484206080,"phase":"force_ip#0","part":"setup"}

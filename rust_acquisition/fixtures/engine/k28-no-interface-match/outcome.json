@@ -1,0 +1,9 @@
+{
+ "kind": "raise",
+ "step": 0,
+ "op": "configure",
+ "exception": {
+  "type": "TypeError",
+  "message": "'NoneType' object is not iterable"
+ }
+}

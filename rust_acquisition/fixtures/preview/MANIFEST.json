@@ -1,0 +1,137 @@
+{
+ "fixture_set": "preview: receive_frames geometry, resize, label, pixels",
+ "work_package": "WP42",
+ "equivalence_level": "geometry, resize, label and pre-JPEG images: E0 (exact); decoded JPEGs: tolerance (plan 7.10)",
+ "provisional": true,
+ "provisional_reason": "D11 (production pip freeze) is not provided: generated with a development cv2 4.x, not the production acquisition image's. Regenerate with --production in a venv pinned to D11; any changed file goes through the plan 11 rework protocol.",
+ "opencv_major_version_matters": "OpenCV 4.x draws FONT_HERSHEY_SIMPLEX with Hershey strokes (plan 7.10 specifies this label); OpenCV 5.x draws it with a TrueType face. The generator refuses cv2 != 4.x. If production runs OpenCV 5 (D11), the label goldens and hershey.rs must be revisited.",
+ "generator": "rust_acquisition/oracle/gen_preview.py",
+ "generator_sha256": "be749515b95f22536103e93d85d222bdc54078ab3b1851c947871fb591d878d6",
+ "regeneration": "python3 rust_acquisition/oracle/gen_preview.py --check  (byte-identical no-op expected)",
+ "oracle": {
+  "definition": "O = base_commit + the K1/K31 fixes (plan 2.1); the fixes do not touch the preview functions",
+  "base_commit": "4e915291d884c1b8752725721feb5a589822b4c3",
+  "source": "multi_camera/backend/fastapi.py",
+  "sha256_at_base": "fc8303545101761ab67ba9eaa117de653a7c67cc8c571cbe4d1a07843dbc6608",
+  "executed_functions": {
+   "downsample_image": "223b255d4ed6e096f14082c657d608c1b3869cad6f6aae576e2c595bd139d526",
+   "convert_rgb_to_jpeg": "9eb50b5d78d1c9e7a4a6174c49f3a75e027bbcadd27d781c57c91d73764a9508",
+   "draw_serial_label": "e365af3a7d0d3847a566835a91c0ec52a29a22891a26b9538cf0e2b56347e052",
+   "receive_frames": "dda2bcf41b35028fad90e9440d19d0608099794cc751eb1e393848fe0f89901d"
+  },
+  "how": "functions extracted by AST position and exec'd unmodified with cv2, np, math and a stand-in get_global_state()",
+  "conversions": {
+   "BayerRG8": 46,
+   "BayerBG8": 48,
+   "Mono8": 8
+  }
+ },
+ "versions": {
+  "cv2": "4.11.0",
+  "cv2_jpeg_library": "build-libjpeg-turbo (ver 3.0.3-70)",
+  "numpy": "2.2.6",
+  "python": "3.10.12"
+ },
+ "anchors": {
+  "hershey_metric": "getTextSize('2425 Ag', FONT_HERSHEY_SIMPLEX, 1.0, 1) == ((134, 22), 10)",
+  "jpeg": "imencode('.jpg'): SOF0, 3 components, luma sampling 0x22 (4:2:0), quality 95 (cv2 default)",
+  "superpixel_top_left_channel": {
+   "BayerRG8": 2,
+   "BayerBG8": 0
+  }
+ },
+ "tolerances": {
+  "single_vs_oracle": {
+   "mae_max": 2.0,
+   "ssim_min": 0.98
+  },
+  "grid_vs_d24_reference": {
+   "mae_max": 2.0,
+   "ssim_min": 0.98
+  },
+  "grid_vs_oracle": {
+   "mae_max": 2.0,
+   "ssim_min": 0.98
+  },
+  "metric": "decoded JPEGs, same decoder for both sides; MAE over all bytes; SSIM = mean over non-overlapping 8x8 luma blocks, luma = (299R + 587G + 114B) / 1000, C1 = 6.5025, C2 = 58.5225",
+  "before_jpeg": "single: Rust image == oracle image (oracle_image_sha256); grid: Rust image == D24 reference (d24_reference_image_sha256)"
+ },
+ "counts": {
+  "geometry_cases": 228,
+  "resize_cases": 18,
+  "label_cases": 18,
+  "label_cases_stored": 18,
+  "pixel_cases": 11,
+  "pixel_grid_cases": 7
+ },
+ "files": {
+  "geometry.json": "32f881d530be5c482a55bf9acc81f9bd25776f918f97e2c3023521438205cf1d",
+  "label/l00_w120.bin": "b9de8fa4071915d2e4ed2b61f9a5c472c6a7c76bc51e43acc8b4092ea38785cf",
+  "label/l01_w180.bin": "11c5065861f8edcdb0d6dca5fb653e4cc6b49f614cebd9dbd5e344d375380f31",
+  "label/l02_w341.bin": "11c5065861f8edcdb0d6dca5fb653e4cc6b49f614cebd9dbd5e344d375380f31",
+  "label/l03_w512.bin": "389447cdfd7d77a9c8e24e6b99b99993de856b2f62c432c2e40acef2c6175bd7",
+  "label/l04_w512.bin": "cacab4ef550ed0995273ecbacfbadea5b345e66eaadb0cba7a678cf6ab131c01",
+  "label/l05_w599.bin": "b2d945daba8667c06bdfbb1fc72575e52d0eeb19e5d4218ae3aafbbfdc27570f",
+  "label/l06_w600.bin": "a823184e99f9a498343cc677d7eeda9085e57afb664aa2724bba9ce8069b6f33",
+  "label/l07_w682.bin": "935c44244ff68996d2cac84f47b6d4ea5900e9ad539b8fb30ee37ca5e13cf06e",
+  "label/l08_w899.bin": "1a562aa0cb4d5a51940eff27fcc707c3285a34fed58fb64333dd8521c062997a",
+  "label/l09_w900.bin": "e8f97cc9b3b305c2a20e325742ad7614f3327858a62c7a1cc6a0a0c1c1811060",
+  "label/l10_w1024.bin": "fbf8b4358bd0311cfb4f2272b042e7168ae5d5ee0c60548322c1bda53e46c18c",
+  "label/l11_w1080.bin": "688e43452c1641b7e168453a895ad2fd6763eab9f8d5a7931a4a6f875943c7c0",
+  "label/l12_w1080.bin": "6f13f440e62cd818d974adc3ca07b673de19a7833ed5a919f657a136636a7cc3",
+  "label/l13_w1224.bin": "4feea774f656ab44fc0404cff6094119f94e291f964e35ba30f563d1a90dd252",
+  "label/l14_w2048.bin": "4d7bff2a19835d5cdf209cb9e96139256a98554f79449a008cb646cf33889fb9",
+  "label/l15_w300.bin": "59c58874d742eeaf6976be1a6dd89873990b9684cfc34a00a99af4213fd2a67f",
+  "label/l16_w40.bin": "73cbb031c1432f82ec7381abd9343cc3c2a92d538d346f7d51877a0ad5f7a58c",
+  "label/l17_w512.bin": "31afd38623c888b713fce2ed689d4fac4589a19b260c9e284d39d72b2e5c0bb8",
+  "label_cases.json": "01a80ba198239f3d029b33d585434a0514bb99116fe0ce71386d96835c19203f",
+  "pixel/grid12_rg_2048.d24.jpg": "2b2c2a0d0c6a16ffd969c91fb861401177f1f2c6a73b6c5c0f9b2a91ff9bcdf0",
+  "pixel/grid12_rg_2048.oracle.jpg": "d7f45eb9fc25afbe6550efe0f25ba8258a86fd72e50837dc826da7f506171781",
+  "pixel/grid16_bg_720.d24.jpg": "1e2b5b2cf72b7be98a8045153e5d312075da95cc8db1b63343669c1803844df6",
+  "pixel/grid16_bg_720.oracle.jpg": "251dc56a80edddb1d31848a36fe04b92a7cfcc6635b60a8ec0c1423f1ab93383",
+  "pixel/grid1_rg_2048.d24.jpg": "7ca176a5f5bbd1c2e144da5304ff4801e9d149431cc7fce69ac6af194fa3339d",
+  "pixel/grid1_rg_2048.oracle.jpg": "c8d42eb60d9414dc2ed080ce1bd7627ad8d0ffd4c8b7fc894d126c2ecff8937e",
+  "pixel/grid2_mono_720.d24.jpg": "64eea531f1a8128906f2b072f61501660d1e9c3c775f128d85fe227d27e93017",
+  "pixel/grid2_mono_720.oracle.jpg": "e3e3b940507f3ad6b68c1ffe73bae8c4c33070504850cd475fc7154ea574344f",
+  "pixel/grid3_rg_odd_1001_selected_minus1.d24.jpg": "a8d58f1d538aa47940b6920f897203d7bd9851017ae0b6b45a708cf7dc97c891",
+  "pixel/grid3_rg_odd_1001_selected_minus1.oracle.jpg": "64dfdca3e7024f4bbe4b0f8fe0004575aca557f205bc8af6fa638bad2528b9bd",
+  "pixel/grid4_rg_720_selected_99.d24.jpg": "73f02f803b0055f6c5e1d9182adbfeecfec93280f02969ce5cde309d04f1a0ba",
+  "pixel/grid4_rg_720_selected_99.oracle.jpg": "6518bb86713d00fb840f753c4dbde7ede40a6c567231468b8eddcf23091cc557",
+  "pixel/grid5_mixed_1440.d24.jpg": "9fad0e0ff806fd76aeda06c3ff7608d6b4127bb42166ca89ca98c7b179f2917e",
+  "pixel/grid5_mixed_1440.oracle.jpg": "1e2d141ece621f0493ea0ece05490acd8c43d0ff510e945588b47678cba94f52",
+  "pixel/single_bg_of4_1440.oracle.jpg": "e60eaa27909b1cda3cdf8823ce9d95aec883ce314c3051a1ef2013483cc8124f",
+  "pixel/single_mono_of2_720.oracle.jpg": "8b812d67f08008239312331d44181893e1553d0f089744ace4c4854f973c436f",
+  "pixel/single_rg_2048.oracle.jpg": "35dfc8d99e67221562629d41e03188cac3ef5f92cf970a9b35ede1a3703a97be",
+  "pixel/single_rg_odd_1001.oracle.jpg": "d5bd4a7323e76d39cf8978a3036b719b11306a43295940c00da0b35ac133a8a4",
+  "pixel_cases.json": "b56d7ae9977acfa6373ffab44dc6757066e49f349a4e9705847dddf4bb810480",
+  "resize/r00_64x48_to_32x24.dst.bin": "f2510e5e8b35ccc0cb084c84734ca296808795ee362dfae1e64f0d69b7160b75",
+  "resize/r00_64x48_to_32x24.src.bin": "b8eee4d9a5fa7f74d42be5d44b00d5cdcd2f99c4d37a1a8f81e7b9519654c343",
+  "resize/r01_64x48_to_16x16.dst.bin": "4a4007ee3a803448941433ea58fa9720582b6ee920e32e8627c66a3c3dd0a123",
+  "resize/r01_64x48_to_16x16.src.bin": "ef6f69d97548599c02fe3090ab59ceed65bfcbbf0b424061bd46283c00444121",
+  "resize/r02_64x48_to_60x34.dst.bin": "f6d72d43be399b278125f133bb48434540dcc08d0952b391d84b975947ce9d0f",
+  "resize/r02_64x48_to_60x34.src.bin": "9fe529653d40aa0b1626236b44323eb89faefc4512cf82739d9f177704cb3829",
+  "resize/r03_32x24_to_64x48.dst.bin": "35886ebbda5f6d949a6f91a61528185ba3357e9f5b764a9252d318d172f53c96",
+  "resize/r03_32x24_to_64x48.src.bin": "ca9db847ec05e8111f6fe0b1044fd5850c231cf3f643beace8dad4d03de42e45",
+  "resize/r04_33x17_to_80x5.dst.bin": "9ed20f90bd42ecba09b881fa2d90ef6872d53c295a4a8b5f661a4e63259b242e",
+  "resize/r04_33x17_to_80x5.src.bin": "5bdb56da601e58c2c7a5027eced7a27b8f614d1a34593ba09a87c8e99118b658",
+  "resize/r05_100x75_to_54x40.dst.bin": "6bf24459990e79a7b909bbd3612b03f37a9c50d67e3e3d7fbdc5fe9cf6a17fd4",
+  "resize/r05_100x75_to_54x40.src.bin": "7d4bdb172de3522738a60d6dbf7e6eeb1c42256b3e863acc150cfdf2d6bbf487",
+  "resize/r06_50x40_to_50x40.dst.bin": "d56a32525338da0f15d5324235c4fa78a42fa5d95e2d9b1d24c28717f04ae652",
+  "resize/r06_50x40_to_50x40.src.bin": "d56a32525338da0f15d5324235c4fa78a42fa5d95e2d9b1d24c28717f04ae652",
+  "resize/r07_7x5_to_1x1.dst.bin": "2c8d07cd986f58eb210bd800133d6645c7340c59865377c8ea431cebca0b3113",
+  "resize/r07_7x5_to_1x1.src.bin": "319cc91e5791224e22ec2f98dc5b158d86dadd445cb2171f471edc972b681e2f",
+  "resize/r08_3x2_to_9x7.dst.bin": "9739f085aaaf50d85d91f8c2d7e63c931d1cdd8e20238793e4664e95a843b696",
+  "resize/r08_3x2_to_9x7.src.bin": "9d3d423454f39848b3418777d54db31ffce7deda0636ca383caf6a56e8ee4da1",
+  "resize/r09_1x1_to_4x3.dst.bin": "46800bb3b3c374ed7dc717f2f7c1cf425acb4f7203598ffd70ea5ad2cbb3f10f",
+  "resize/r09_1x1_to_4x3.src.bin": "283486b6ae6ba14d912bab85ef2cc6a13d3c9b1f19c0ef1ea61c6638da5dbc0b",
+  "resize/r10_2x9_to_5x4.dst.bin": "21bbe22f460aebe64f9bafa0f0dfb2d026871e807de9b82b1f50628c38c970c3",
+  "resize/r10_2x9_to_5x4.src.bin": "c038e998a789999217f978e40be807e88f21338555985ea654379b622b21bedb",
+  "resize/r11_120x90_to_43x90.dst.bin": "b0295f0bb1826f879e75d1216a3a95d5695e9e844e7cb21aff2550bd6dfa37a4",
+  "resize/r11_120x90_to_43x90.src.bin": "9d1c96e295f2426d359ff501c3d32bd133ae7ca17eb47c42f7f5a7a4cc92c4f1",
+  "resize/r12_96x72_to_48x37.dst.bin": "acd74dbc5a2fe8d09ca487537771b37124dccc7a498758c6076fdd529fe6fc6f",
+  "resize/r12_96x72_to_48x37.src.bin": "21dfec0a0e73ef825fb934131c54cec44e970968c3540e0cba53e916bb09ddaa",
+  "resize/r13_257x131_to_131x257.dst.bin": "78607add836e22bca9bbff8e9b3bed04108bd8452e8f0952f73168f80ae9d815",
+  "resize/r13_257x131_to_131x257.src.bin": "1f7d20338e6957e490cbc9721eaede4fef30bf9c58b335b80775670bb7266485",
+  "resize_cases.json": "c65fa375c8b50c3b6aa2720527c30b83278e207af17c556ee2b23fe381cba191"
+ }
+}
