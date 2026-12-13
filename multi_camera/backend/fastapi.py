@@ -34,7 +34,9 @@ import re
 import time
 from pathlib import Path
 
-from multi_camera.acquisition.flir_recording_api import FlirRecorder, CameraStatus
+from multi_camera.acquisition.camera_status import CameraStatus
+from multi_camera.acquisition.mock_flir_recorder import MockFlirRecorder, sim_mode
+from multi_camera.acquisition.preview_h264 import H264Preview
 from multi_camera.acquisition.diagnostics.json_parser import (
     diagnose_session_issues,
     diagnose_sync_issues,
@@ -69,6 +71,12 @@ from multi_camera.backend.recording_db import (
     RecordingOut,
 )
 
+
+SIM_MODE = sim_mode()
+if SIM_MODE:
+    FlirRecorder = MockFlirRecorder
+else:
+    from multi_camera.acquisition.flir_recording_api import FlirRecorder
 
 # file templates directory, which is located relative to this file location
 templates = os.path.split(__file__)[0]
@@ -148,6 +156,8 @@ def _load_session_salt(session: "Session | None") -> str:
 @dataclass
 class GlobalState:
     preview_queue: asyncio.Queue = field(default_factory=asyncio.Queue)
+    jpeg_viewers: int = 0
+    h264_preview: H264Preview = field(default_factory=H264Preview)
     current_session: Session = None
     recording_status: str = ""
     acquisition = None
@@ -399,6 +409,12 @@ def get_disk_space_info(path: str) -> Dict:
         }
 
 
+if SIM_MODE:
+    # Simulated cameras need no config, so a development machine may have no /configs.
+    os.makedirs(RECORDING_BASE, exist_ok=True)
+    if not os.path.isdir(CONFIG_PATH):
+        CONFIG_PATH = RECORDING_BASE
+
 print(CONFIG_PATH)
 config_files = os.listdir(CONFIG_PATH)
 print(config_files)
@@ -506,10 +522,13 @@ async def lifespan(app: FastAPI):
 
     # adding a try/except here to catch the case where the database is not available
     # this can happen if the database is not running or if the network is down
-    try:
-        synchronize_to_datajoint(db)
-    except Exception as e:
-        acquisition_logger.error(f"Could not synchronize to datajoint: {e}")
+    if SIM_MODE:
+        acquisition_logger.warning("MCT_SIM_MODE=1: simulated cameras, DataJoint sync skipped")
+    else:
+        try:
+            synchronize_to_datajoint(db)
+        except Exception as e:
+            acquisition_logger.error(f"Could not synchronize to datajoint: {e}")
 
     yield
 
@@ -1106,7 +1125,7 @@ async def new_trial(data: NewTrialData, db: Session = Depends(db_dependency)):
             )
 
     def receive_frames_wrapper(frames):
-        loop.create_task(receive_frames(frames))
+        loop.call_soon_threadsafe(loop.create_task, receive_frames(frames))
 
     # Flip status synchronously before scheduling the acquisition thread, so
     # recovery endpoints (restart/restore/exclude) immediately see the system
@@ -1198,7 +1217,7 @@ async def preview(data: PreviewData):
     max_frames = data.max_frames
 
     def receive_frames_wrapper(frames):
-        loop.create_task(receive_frames(frames))
+        loop.call_soon_threadsafe(loop.create_task, receive_frames(frames))
 
     state.selected_camera = None
     await run_in_threadpool(
@@ -1884,15 +1903,45 @@ def draw_serial_label(frame, serial: str):
 
 async def receive_frames(frames):
     state: GlobalState = get_global_state()
-    if not state.preview_queue.empty():
+    h264 = state.h264_preview
+    want_h264 = h264.viewer_count > 0
+    # With only H.264 viewers, a JPEG would sit in the queue unread.
+    want_jpeg = state.preview_queue.empty() and (not want_h264 or state.jpeg_viewers > 0)
+    if not (want_jpeg or want_h264) or h264.rendering:
         return
 
     if frames is None:
         print("Received empty frame")
         return
 
-    if state.selected_camera is not None:
-        idx = state.selected_camera
+    selected_camera = state.selected_camera
+    if not want_h264:
+        image = compose_preview(frames, selected_camera)
+        await state.preview_queue.put(convert_rgb_to_jpeg(image))
+        return
+
+    force_idr = h264.take_idr_request()
+
+    def render() -> tuple[list[bytes], bytes | None]:
+        image = compose_preview(frames, selected_camera)
+        return h264.encode(image, force_idr), convert_rgb_to_jpeg(image) if want_jpeg else None
+
+    # Every row is wanted here, unlike for JPEG where the full queue drops most of them. Rendering
+    # off the event loop, and dropping rows that arrive meanwhile, keeps the loop responsive.
+    h264.rendering = True
+    try:
+        messages, jpeg_image = await run_in_threadpool(render)
+    finally:
+        h264.rendering = False
+    h264.publish(messages)
+    if jpeg_image is not None:
+        await state.preview_queue.put(jpeg_image)
+
+
+def compose_preview(frames, selected_camera: int | None) -> np.ndarray:
+    """The preview image of one row of frames: the selected camera, or all of them in a grid."""
+    if selected_camera is not None:
+        idx = selected_camera
         if 0 <= idx < len(frames):
             frame, conversion, serial = frames[idx]
             rgb_frame = cv2.cvtColor(frame, conversion)
@@ -1901,9 +1950,7 @@ async def receive_frames(frames):
             target_height = int(target_width * h / w)
             downsampled = downsample_image(rgb_frame, target_width, target_height)
             draw_serial_label(downsampled, serial)
-            jpeg_image = convert_rgb_to_jpeg(downsampled)
-            await state.preview_queue.put(jpeg_image)
-            return
+            return downsampled
 
     num_frames = len(frames)
     grid_width = math.ceil(math.sqrt(num_frames))
@@ -1948,10 +1995,7 @@ async def receive_frames(frames):
     ratio = frame_ratio * grid_ratio
     width = 1080
 
-    downsampled_frame = downsample_image(grid_image, int(ratio * width), width)
-    jpeg_image = convert_rgb_to_jpeg(downsampled_frame)
-
-    await state.preview_queue.put(jpeg_image)
+    return downsample_image(grid_image, int(ratio * width), width)
 
 
 # @api_router.get("/video")
@@ -1985,10 +2029,21 @@ async def video_endpoint():
 
 
 @api_router.websocket("/video_ws")
-async def video_websocket_endpoint(websocket: WebSocket):
+async def video_websocket_endpoint(
+    websocket: WebSocket, codec: str = Query(default="jpeg")
+):
+    """Preview stream. ``codec=jpeg`` (the default, and any unknown value): one JPEG per message.
+    ``codec=h264`` or ``auto``: ``CV01`` H.264 access units, see ``preview_h264``, or JPEG when no
+    encoder is available. Clients tell them apart by the first bytes (``FF D8`` or ``CV01``)."""
     state: GlobalState = get_global_state()
     await websocket.accept()
     logger.info("Video Websocket connected")
+    if codec.lower() in ("h264", "auto") and state.h264_preview.available:
+        await _serve_h264_preview(websocket, state.h264_preview)
+        logger.info("H.264 video websocket exited")
+        return
+
+    state.jpeg_viewers += 1
     try:
         while not AppStatus.should_exit:
             try:
@@ -2003,8 +2058,39 @@ async def video_websocket_endpoint(websocket: WebSocket):
         logger.info("Video Websocket disconnected with WebSocketDisconnect: %s", e)
     except ConnectionClosedOK as e:
         logger.info("Video  Websocket disconnected with ConnectionClosedOK: %s", e)
+    finally:
+        state.jpeg_viewers -= 1
 
     logger.info("Video websocket exited")
+
+
+async def _serve_h264_preview(websocket: WebSocket, preview: H264Preview) -> None:
+    viewer = preview.connect()
+
+    async def send() -> None:
+        while True:
+            await websocket.send_bytes(await viewer.queue.get())
+
+    async def wait_for_disconnect() -> None:
+        while (await websocket.receive())["type"] != "websocket.disconnect":
+            pass
+
+    # Reading as well as sending notices a viewer that leaves while no frames flow, so the encoder
+    # closes with its last viewer.
+    tasks = [asyncio.create_task(send()), asyncio.create_task(wait_for_disconnect())]
+    try:
+        while not AppStatus.should_exit:
+            done, _ = await asyncio.wait(
+                tasks, timeout=2.5, return_when=asyncio.FIRST_COMPLETED
+            )
+            if done:
+                break
+    finally:
+        preview.disconnect(viewer)
+        for task in tasks:
+            task.cancel()
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+        logger.info("H.264 video websocket disconnected: %s", results)
 
 
 class SMPLData(BaseModel):

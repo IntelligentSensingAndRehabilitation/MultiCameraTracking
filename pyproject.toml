@@ -43,6 +43,8 @@ dependencies = [
 opencv = ["opencv-python>=4.11.0.86"]
 opencv-headless = ["opencv-python-headless>=4.11.0.86"]
 opencv-contrib = ["opencv-contrib-python>=4.11.0.86"]
+# H.264 camera preview of the acquisition backend (these releases bundle FFmpeg 7.1)
+preview = ["av>=14,<16"]
 
 [tool.uv]
 find-links = ["https://storage.googleapis.com/jax-releases/jax_cuda_releases.html"]

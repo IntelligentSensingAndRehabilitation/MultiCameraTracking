@@ -6,7 +6,6 @@ from tqdm import tqdm
 import datetime
 from queue import Queue
 from typing import List, Callable, Awaitable
-from pydantic import BaseModel
 import concurrent.futures
 import threading
 import asyncio
@@ -20,19 +19,7 @@ import pandas as pd
 import hashlib
 import platform
 
-
-# Data structures we will expose outside this library
-class CameraStatus(BaseModel):
-    # This contains the information from init_camera
-    SerialNumber: str
-    Status: str = "Not Initialized"
-    # PixelSize: float = 0.0
-    PixelFormat: str = ""
-    BinningHorizontal: int = 0
-    BinningVertical: int = 0
-    Width: int = 0
-    Height: int = 0
-    SyncOffset: float = 0.0
+from multi_camera.acquisition.camera_status import CameraStatus
 
 
 def select_interface(interface, cameras):

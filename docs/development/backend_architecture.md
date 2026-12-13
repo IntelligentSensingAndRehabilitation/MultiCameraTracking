@@ -24,6 +24,23 @@ The backend serves two independent HTTP APIs, each backed by its own React front
 
 The acquisition API uses a `GlobalState` dataclass singleton that holds the `FlirRecorder`, current session, and a frame queue. Camera callbacks run on a background thread; the FastAPI event loop reads from the frame queue to stream previews.
 
+### Live preview (`WS /api/v1/video_ws`)
+
+| `?codec=` | Messages |
+|---|---|
+| none, `jpeg`, anything unknown | One JPEG per message |
+| `h264`, `auto` | H.264 access units in a `CV01` envelope, or JPEG if the server has no encoder |
+
+Clients tell the two apart by the first bytes of each message: `FF D8` is a JPEG, `CV01` is H.264. The envelope is the 20-byte, big-endian one of capture-app's `PreviewPacketCodec.kt`; `multi_camera/acquisition/preview_h264.py` documents it.
+
+- Encoding runs only while an H.264 viewer is connected. A new viewer gets a keyframe at once; there is one at least every second.
+- `MCT_PREVIEW_H264_ENCODER` is `auto` (default: `h264_nvenc`, else `libx264`), `h264_nvenc`, `libx264` or `off`. The encoder comes from PyAV, the `preview` extra.
+- The React viewer decodes with WebCodecs, which browsers offer only over https or on `localhost`. Opened as `http://<other-host>:3000` it uses JPEG.
+
+### Running without cameras
+
+`MCT_SIM_MODE=1 python -m multi_camera.backend.fastapi` replaces `FlirRecorder` with `MockFlirRecorder`: four synthetic cameras, no Spinnaker SDK. Simulated trials write no files, and the startup sync with DataJoint is skipped.
+
 Both apps live behind their containers' entrypoint scripts — they're started by `start_acquisition_gui.sh` / `run_annotate.sh`, which also build and serve the React bundles.
 
 ## Dual-database pattern
