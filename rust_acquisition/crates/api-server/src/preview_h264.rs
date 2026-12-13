@@ -109,8 +109,14 @@ mod libav {
 
     impl H264EncoderFactory for Factory {
         fn open(&self, width: usize, height: usize) -> Result<Box<dyn H264Encoder>, String> {
-            let encoder = PreviewH264::open(self.0, width, height).map_err(|e| e.to_string())?;
-            Ok(Box::new(Libav(encoder)))
+            let opened = PreviewH264::open(self.0, width, height).or_else(|error| {
+                if self.0 == PreviewH264Backend::Cpu {
+                    return Err(error);
+                }
+                tracing::warn!("H.264 preview: cannot open {}: {error}; using libx264", self.name());
+                PreviewH264::open(PreviewH264Backend::Cpu, width, height)
+            });
+            Ok(Box::new(Libav(opened.map_err(|e| e.to_string())?)))
         }
 
         fn name(&self) -> &str {

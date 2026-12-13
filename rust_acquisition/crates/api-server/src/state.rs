@@ -236,7 +236,7 @@ impl ServerConfig {
         match PreviewH264Backend::from_setting(setting.as_deref()) {
             Ok(backend) => config.preview_h264 = backend,
             Err(value) => tracing::warn!(
-                "MCT_PREVIEW_H264_ENCODER={value:?} is not libx264, h264_nvenc or off; using libx264"
+                "MCT_PREVIEW_H264_ENCODER={value:?} is not libx264, h264_nvenc, h264_vaapi or off; using libx264"
             ),
         }
         if !production {

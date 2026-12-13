@@ -28,7 +28,7 @@
 
 use std::sync::Arc;
 use std::thread::JoinHandle;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use acquisition_core::engine_handle::PreviewFrame as RowFrame;
 use acquisition_core::PreviewSink;
@@ -189,12 +189,21 @@ fn wanted(state: &AppState) -> Wanted {
     }
 }
 
+/// The longest time between two IDRs of the H.264 preview. The encoder's GOP
+/// counts frames, and the preview's frame rate depends on the rig.
+const IDR_INTERVAL: Duration = Duration::from_secs(1);
+
+fn idr_due(last_idr: Option<Instant>, now: Instant) -> bool {
+    last_idr.is_none_or(|last| now.duration_since(last) >= IDR_INTERVAL)
+}
+
 /// The H.264 side of one render thread (DV29): the encoder, opened while
 /// H.264 viewers are connected and reopened when the composed size changes
 /// (grid / single camera), whose first frame is then an IDR.
 struct H264Stream {
     encoder: Option<Box<dyn H264Encoder>>,
     started: Instant,
+    last_idr: Option<Instant>,
     units: Vec<AccessUnit>,
 }
 
@@ -203,6 +212,7 @@ impl H264Stream {
         Self {
             encoder: None,
             started: Instant::now(),
+            last_idr: None,
             units: Vec::new(),
         }
     }
@@ -235,7 +245,9 @@ impl H264Stream {
         let Some(encoder) = self.encoder.as_mut() else {
             return;
         };
-        let force_idr = hub.take_idr_request();
+        let now = Instant::now();
+        // Not short-circuited: the request is consumed either way.
+        let force_idr = hub.take_idr_request() | idr_due(self.last_idr, now);
         self.units.clear();
         if let Err(error) = encoder.encode(img.pixels, img.width, img.height, force_idr, &mut self.units) {
             tracing::warn!("H.264 preview frame dropped: {error}");
@@ -244,11 +256,13 @@ impl H264Stream {
             return;
         }
         let (width, height) = encoder.size();
-        // Wrapping microseconds, as the CV01 header carries them.
-        let pts_us = self.started.elapsed().as_micros() as u32;
+        let pts_us = now.duration_since(self.started).as_micros() as i64;
         for unit in self.units.drain(..) {
             let message = cv01::h264_message(&unit.data, unit.key, width, height, pts_us);
             let keyframe = cv01::Header::parse(&message).is_some_and(|(h, _)| h.is_keyframe());
+            if keyframe {
+                self.last_idr = Some(now);
+            }
             hub.publish(Bytes::from(message), keyframe);
         }
     }
@@ -336,7 +350,7 @@ mod tests {
         )*};
     }
 
-    use std::time::Duration;
+    use std::time::{Duration, Instant};
 
     use acquisition_core::PreviewSink;
     use pycompat::pyjson::PyInt;
@@ -388,7 +402,7 @@ mod tests {
     use preview::cv01;
     use tokio_tungstenite::tungstenite::Message;
 
-    use super::{wanted, Wanted};
+    use super::{idr_due, wanted, Wanted, IDR_INTERVAL};
     use crate::preview_h264::{AccessUnit, H264Encoder, H264EncoderFactory};
     use crate::ws::test_support::{manual_ctx, settle, FakeSocket};
     use crate::ws::{Keepalive, Outgoing};
@@ -538,6 +552,14 @@ mod tests {
         assert_eq!(state.ws.video_viewer_count(), 0);
     }
 
+    #[test]
+    fn an_idr_is_due_first_and_after_the_interval() {
+        let now = Instant::now();
+        assert!(idr_due(None, now));
+        assert!(!idr_due(Some(now), now + IDR_INTERVAL / 2));
+        assert!(idr_due(Some(now), now + IDR_INTERVAL));
+    }
+
     /// The whole path: rows from the engine reach an H.264 viewer as `CV01`
     /// messages starting with a keyframe, a second viewer forces an IDR,
     /// a size change reopens the encoder, and the JPEG mailbox is not used
@@ -568,7 +590,8 @@ mod tests {
         let first = frames_of(&viewers[0].0);
         let headers: Vec<cv01::Header> = first.iter().map(|m| cv01::Header::parse(m).unwrap().0).collect();
         assert_eq!(headers[0].flags, cv01::FLAG_KEYFRAME | cv01::FLAG_CONFIG);
-        assert_eq!((headers[0].codec, headers[0].stream_index), (cv01::CODEC_H264, 0));
+        assert_eq!(headers[0].codec, cv01::CODEC_H264);
+        assert_eq!((headers[0].stream_index, headers[0].stream_count), (0, 1));
         assert!(!headers[1].is_keyframe() && !headers[2].is_keyframe());
         assert!(headers.iter().all(|h| (h.width, h.height) == (headers[0].width, headers[0].height)));
         assert!(headers[0].width.is_multiple_of(2) && headers[0].height.is_multiple_of(2));
@@ -604,6 +627,55 @@ mod tests {
             task.await.unwrap();
         }
         assert_eq!(state.ws.video_h264.viewer_count(), 0);
+    }
+
+    /// Camera rows to a real socket with the real libx264: the default
+    /// connection gets JPEGs, `?codec=h264` gets `CV01` access units that
+    /// start with SPS + PPS + IDR.
+    #[cfg(feature = "ffmpeg-nvenc")]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn video_ws_streams_jpeg_and_libx264() {
+        let state = AppState::new();
+        state
+            .ws
+            .video_h264
+            .set_factory(crate::preview_h264::default_factory(Some(Default::default())));
+        let app = crate::app::with_contract_layers(super::router(), state.clone());
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move { axum::serve(listener, app).await });
+        let connect = |query: &'static str| async move {
+            let url = format!("ws://{addr}/api/v1/video_ws{query}");
+            tokio_tungstenite::connect_async(url).await.unwrap().0
+        };
+        let mut jpeg = connect("").await;
+        let mut h264 = connect("?codec=h264").await;
+        wait_until(|| (state.ws.video.viewer_count(), state.ws.video_h264.viewer_count()) == (1, 1)).await;
+
+        let relay = PreviewRelay::start(&state, vec!["20000001".to_owned()]).unwrap();
+        let pool = LanePool::new(Arena::with_spec(&ArenaSpec::fixed(640 * 480, 4)).unwrap());
+        let mut flags = Vec::new();
+        for n in 0..3 {
+            relay.on_row(&row(&pool, 640, 480, 40 * n));
+            let Some(Ok(Message::Binary(frame))) = h264.next().await else {
+                panic!("no H.264");
+            };
+            let (header, payload) = cv01::Header::parse(&frame).unwrap();
+            assert!(payload.starts_with(&[0, 0, 0, 1]), "{:?}", &payload[..8]);
+            assert_eq!(header.flags, cv01::annexb_flags(payload));
+            flags.push(header.flags);
+            if n == 0 {
+                let types = cv01::annexb_nal_types(payload);
+                assert!(types.starts_with(&[7, 8]) && types.contains(&5), "{types:?}");
+            }
+            let Some(Ok(Message::Binary(frame))) = jpeg.next().await else {
+                panic!("no JPEG");
+            };
+            assert!(frame.starts_with(&[0xff, 0xd8]));
+        }
+        assert_eq!(flags[0], cv01::FLAG_KEYFRAME | cv01::FLAG_CONFIG);
+        relay.finish();
+        server.abort();
     }
 
     /// An encoder that cannot be opened switches H.264 off for new

@@ -18,8 +18,16 @@
 //!   size their NVENC sessions at configure (`session_pool`); a preview
 //!   session opened behind their back could make a lane's open fail.
 //!
-//! Both: GOP 30 frames, `forced-idr=1` so that [`PreviewH264::encode_bgr`]
-//! with `force_idr` yields an IDR (sent when a new viewer connects).
+//! * **VAAPI (opt-in)**: `h264_vaapi` on the recorder's default render node
+//!   ([`VaapiSettings`](crate::vaapi::VaapiSettings)), constrained baseline,
+//!   constant quantiser, `async_depth=1` where the FFmpeg release has it. The
+//!   low-power entrypoint is tried first; GPUs without one for H.264 (Arrow
+//!   Lake) use the normal one. Opt-in like NVENC: on such hosts the recording
+//!   lanes share the same engine.
+//!
+//! All: no B-frames, a GOP of at most 30 frames, and
+//! [`PreviewH264::encode_bgr`] with `force_idr` yields an IDR (sent when a new
+//! viewer connects and at least once per second).
 //! H.264 4:2:0 needs even dimensions: an odd last column or row of the
 //! composed image is dropped.
 //!
@@ -35,6 +43,8 @@ pub enum PreviewH264Backend {
     Cpu,
     /// `h264_nvenc` (`p1`, `ull`), opt-in.
     Nvenc,
+    /// `h264_vaapi` (low power where the GPU has it), opt-in.
+    Vaapi,
 }
 
 impl PreviewH264Backend {
@@ -43,16 +53,18 @@ impl PreviewH264Backend {
         match self {
             Self::Cpu => "libx264",
             Self::Nvenc => "h264_nvenc",
+            Self::Vaapi => "h264_vaapi",
         }
     }
 
     /// `MCT_PREVIEW_H264_ENCODER`: `libx264`/`cpu` (default when unset or
-    /// empty), `h264_nvenc`/`nvenc`, or `off`/`none` for no H.264 preview
-    /// (`None`). An unknown value is `Err` with the value.
+    /// empty), `h264_nvenc`/`nvenc`, `h264_vaapi`/`vaapi`, or `off`/`none` for
+    /// no H.264 preview (`None`). An unknown value is `Err` with the value.
     pub fn from_setting(value: Option<&str>) -> Result<Option<Self>, String> {
         match value.map(str::trim).unwrap_or("") {
             "" | "libx264" | "cpu" => Ok(Some(Self::Cpu)),
             "h264_nvenc" | "nvenc" => Ok(Some(Self::Nvenc)),
+            "h264_vaapi" | "vaapi" => Ok(Some(Self::Vaapi)),
             "off" | "none" => Ok(None),
             other => Err(other.to_owned()),
         }
@@ -74,6 +86,8 @@ impl PreviewH264Backend {
                 ("bf", "0"),
                 ("forced-idr", "1"),
             ],
+            // A frame submitted as intra is always an IDR.
+            Self::Vaapi => &[("profile", "constrained_baseline"), ("rc_mode", "CQP"), ("qp", "28")],
         };
         pairs.iter().map(|(k, v)| ((*k).to_owned(), (*v).to_owned())).collect()
     }
@@ -129,7 +143,9 @@ mod imp {
     use super::{coded_size, AccessUnit, PreviewH264Backend, PREVIEW_GOP, PREVIEW_NOMINAL_FPS};
     use crate::csc::{bgr24_to_yuv420, ChromaLayout, ColorRange};
     use crate::ffi::enc::{Encoder, EncoderParams, Received, VideoFrame};
-    use crate::ffi::{cstring, init, sys, AvError};
+    use crate::ffi::hw::{HwFrames, VaapiFrames};
+    use crate::ffi::{cstring, init, sys, with_quiet_log, AvError};
+    use crate::vaapi::VaapiSettings;
 
     pub(super) fn available(backend: PreviewH264Backend) -> bool {
         init();
@@ -144,6 +160,8 @@ mod imp {
     pub struct PreviewH264 {
         encoder: Encoder,
         frame: VideoFrame,
+        /// VAAPI: the surfaces `frame` is uploaded to.
+        surfaces: Option<VaapiFrames>,
         /// The SPS/PPS (Annex-B) from the encoder's global header.
         config: Vec<u8>,
         width: u16,
@@ -169,29 +187,49 @@ mod imp {
                 AvError::new(sys::AVERROR(libc::EINVAL), format!("preview size {width}x{height}"))
             };
             let (w, h) = coded_size(width, height).ok_or_else(invalid)?;
-            let params = EncoderParams {
+            let layout = match backend {
+                PreviewH264Backend::Vaapi => ChromaLayout::Nv12,
+                PreviewH264Backend::Cpu | PreviewH264Backend::Nvenc => ChromaLayout::Planar,
+            };
+            let mut params = EncoderParams {
                 name: backend.encoder_name().to_owned(),
                 width: u32::from(w),
                 height: u32::from(h),
-                layout: ChromaLayout::Planar,
+                layout,
                 fps: (PREVIEW_NOMINAL_FPS, 1),
                 gop: PREVIEW_GOP,
                 color_range: ColorRange::Limited,
                 qscale: None,
                 threads: match backend {
                     PreviewH264Backend::Cpu => Some(4),
-                    PreviewH264Backend::Nvenc => None,
+                    PreviewH264Backend::Nvenc | PreviewH264Backend::Vaapi => None,
                 },
                 options: backend.options(),
             };
-            let encoder = Encoder::open(&params)?;
+            let (encoder, surfaces) = match backend {
+                PreviewH264Backend::Cpu | PreviewH264Backend::Nvenc => (Encoder::open(&params)?, None),
+                PreviewH264Backend::Vaapi => {
+                    let frames = VaapiFrames::new(&VaapiSettings::default().device, u32::from(w), u32::from(h))?;
+                    // One frame in, one out: newer FFmpeg releases queue two
+                    // by default; 4.4 has no such option and no queue.
+                    if sys::LIBAVCODEC_VERSION_MAJOR >= 60 {
+                        params.options.push(("async_depth".to_owned(), "1".to_owned()));
+                    }
+                    let hw = Some(HwFrames::Vaapi(&frames));
+                    let mut low_power = params.clone();
+                    low_power.options.push(("low_power".to_owned(), "1".to_owned()));
+                    let encoder = with_quiet_log(|| Encoder::open_with(&low_power, hw))
+                        .or_else(|_| Encoder::open_with(&params, hw))?;
+                    (encoder, Some(frames))
+                }
+            };
             // SAFETY: `open` checked that the global header exists.
             let config = unsafe {
                 let ctx = encoder.context();
                 std::slice::from_raw_parts((*ctx).extradata, (*ctx).extradata_size as usize).to_vec()
             };
-            let frame = VideoFrame::new(u32::from(w), u32::from(h), ChromaLayout::Planar)?;
-            Ok(Self { encoder, frame, config, width: w, height: h, next_pts: 0 })
+            let frame = VideoFrame::new(u32::from(w), u32::from(h), layout)?;
+            Ok(Self { encoder, frame, surfaces, config, width: w, height: h, next_pts: 0 })
         }
 
         /// The coded size.
@@ -239,8 +277,16 @@ mod imp {
             }
             let pts = self.next_pts;
             self.next_pts += 1;
+            let mut surface = match &self.surfaces {
+                Some(surfaces) => Some(surfaces.upload(&self.frame)?),
+                None => None,
+            };
             loop {
-                if self.encoder.send(&mut self.frame, pts, force_idr)? {
+                let sent = match &mut surface {
+                    Some(surface) => self.encoder.send_device(surface, pts, force_idr)?,
+                    None => self.encoder.send(&mut self.frame, pts, force_idr)?,
+                };
+                if sent {
                     break;
                 }
                 // EAGAIN: read what is ready, then send again.
@@ -282,6 +328,10 @@ mod tests {
             PreviewH264Backend::from_setting(Some("h264_nvenc")),
             Ok(Some(PreviewH264Backend::Nvenc))
         );
+        assert_eq!(
+            PreviewH264Backend::from_setting(Some("vaapi")),
+            Ok(Some(PreviewH264Backend::Vaapi))
+        );
         assert_eq!(PreviewH264Backend::from_setting(Some("off")), Ok(None));
         assert_eq!(PreviewH264Backend::from_setting(Some("x")), Err("x".to_owned()));
         assert_eq!(coded_size(1919, 1081), Some((1918, 1080)));
@@ -299,11 +349,13 @@ mod tests {
     fn unavailable_without_ffmpeg() {
         assert!(!available(PreviewH264Backend::Cpu));
         assert!(!available(PreviewH264Backend::Nvenc));
+        assert!(!available(PreviewH264Backend::Vaapi));
     }
 
-    /// libx264 only: NVENC is never opened by the tests (no GPU use).
+    /// libx264, and VAAPI where the host has it. NVENC is never opened by the
+    /// tests.
     #[cfg(feature = "ffmpeg-nvenc")]
-    mod libx264 {
+    mod libav {
         use super::super::*;
 
         fn nal_types(stream: &[u8]) -> Vec<u8> {
@@ -325,13 +377,35 @@ mod tests {
         }
 
         #[test]
-        fn first_unit_is_sps_pps_idr_and_forced_idr_works() {
+        fn libx264_stream_contract() {
             assert!(available(PreviewH264Backend::Cpu));
-            // Odd size: coded 160x90.
-            let (w, h) = (161, 91);
-            let mut enc = PreviewH264::open(PreviewH264Backend::Cpu, w, h).unwrap();
-            assert_eq!(enc.size(), (160, 90));
+            // Odd size: coded 320x240.
+            let enc = PreviewH264::open(PreviewH264Backend::Cpu, 321, 241).unwrap();
             assert_eq!(enc.encoder_name(), "libx264");
+            assert_stream_contract(enc);
+        }
+
+        /// Not run on a host without a VAAPI H.264 encoder, unless
+        /// `MCT_REQUIRE_VAAPI` is set.
+        #[test]
+        fn vaapi_stream_contract() {
+            match PreviewH264::open(PreviewH264Backend::Vaapi, 321, 241) {
+                Ok(enc) => {
+                    assert_eq!(enc.encoder_name(), "h264_vaapi");
+                    assert_stream_contract(enc);
+                }
+                Err(reason) => {
+                    assert!(std::env::var_os("MCT_REQUIRE_VAAPI").is_none(), "VAAPI unavailable: {reason}");
+                    println!("VAAPI test not run: {reason}");
+                }
+            }
+        }
+
+        /// One access unit per frame; the first and the forced one are
+        /// SPS + PPS + IDR, the others P slices.
+        fn assert_stream_contract(mut enc: PreviewH264) {
+            let (w, h) = (321, 241);
+            assert_eq!(enc.size(), (320, 240));
             let mut units = Vec::new();
             for t in 0..5 {
                 let before = units.len();

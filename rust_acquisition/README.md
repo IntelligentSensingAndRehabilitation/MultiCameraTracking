@@ -31,7 +31,7 @@ system is not yet the production recorder.
 | `acquisition-hw` | The real `SpinApi` backend and the `rs_engine` binary. Empty without `link-spinnaker`. |
 | `sysmon` | Port of `system_monitor.py`. |
 | `encoder` | Demosaic, colour conversion, MKV segment writer, CPU and NVENC encoders, capacity check, `MockEncoder`. |
-| `preview` | The `/video_ws` JPEG renderer, and the `CV01` framing of the opt-in H.264 preview (`/video_ws?codec=h264\|auto`, DV29; encoder `MCT_PREVIEW_H264_ENCODER=libx264` (default) / `h264_nvenc` / `off`, builds with `ffmpeg-nvenc` only). |
+| `preview` | The `/video_ws` JPEG renderer, and the `CV01` framing of the opt-in H.264 preview (`/video_ws?codec=h264\|auto`, DV29; encoder `MCT_PREVIEW_H264_ENCODER=libx264` (default) / `h264_nvenc` / `h264_vaapi` / `off`, builds with `ffmpeg-nvenc` only). |
 | `health` | Port of the `health.py` checks, cache and idle poller. |
 | `recdb` | The SQLite recording database with SQLAlchemy-identical DDL and encodings. |
 | `api-server` | The axum server (`mct-acq` binary). |
