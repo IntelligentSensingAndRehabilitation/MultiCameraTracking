@@ -3,11 +3,15 @@ import { useState, useContext, useRef, useCallback } from "react";
 import { Row, Image } from "react-bootstrap";
 import Accordion from 'react-bootstrap/Accordion';
 import { AcquisitionState, useEffectOnce } from "../AcquisitionApi";
+import { H264PreviewDecoder, parseCv01Packet, webCodecsAvailable } from "../h264Preview";
 
 
 const Video = () => {
     const { videoUrl, isPreview, selectedCamera, selectCamera, cameraStatusList } = useContext(AcquisitionState);
     const [imageSrc, setImageSrc] = useState("");
+    const [showCanvas, setShowCanvas] = useState(false);
+    const canvas = useRef(null);
+    const decoder = useRef(null);
     const ws = useRef(null);
     const lastUrl = useRef("");
     const pendingUrl = useRef("");
@@ -15,18 +19,23 @@ const Video = () => {
 
     useEffectOnce(() => {
 
-        console.log('Connecting to video websocket...');
-
-        ws.current = new WebSocket(videoUrl);
-
-        ws.current.onopen = () => {
-            console.log("Video WebSocket connected");
+        const drawFrame = (frame) => {
+            const target = canvas.current;
+            if (target !== null) {
+                if (target.width !== frame.displayWidth || target.height !== frame.displayHeight) {
+                    target.width = frame.displayWidth;
+                    target.height = frame.displayHeight;
+                }
+                target.getContext("2d").drawImage(frame, 0, 0);
+                setShowCanvas(true);
+            }
+            frame.close();
         };
 
         // Coalesce 30+ Hz frames to one React render per refresh; without
         // this the per-frame fiber-tree walk drowns the page in allocations.
-        ws.current.onmessage = (event) => {
-            const blob = new Blob([event.data], { type: "image/jpeg" });
+        const showJpeg = (data) => {
+            const blob = new Blob([data], { type: "image/jpeg" });
             const url = URL.createObjectURL(blob);
             if (pendingUrl.current) {
                 URL.revokeObjectURL(pendingUrl.current);
@@ -42,17 +51,52 @@ const Video = () => {
                     }
                     lastUrl.current = next;
                     setImageSrc(next);
+                    setShowCanvas(false);
                 });
             }
         };
 
-        ws.current.onclose = () => {
-            console.log("Video WebSocket disconnected");
+        const connect = (useH264) => {
+            console.log('Connecting to video websocket...');
+
+            const socket = new WebSocket(useH264 ? `${videoUrl}?codec=auto` : videoUrl);
+            socket.binaryType = "arraybuffer";
+            ws.current = socket;
+
+            if (useH264) {
+                decoder.current = new H264PreviewDecoder(drawFrame, (error) => {
+                    console.log("H.264 preview failed, falling back to JPEG:", error);
+                    decoder.current = null;
+                    socket.onmessage = null;
+                    socket.close();
+                    connect(false);
+                });
+            }
+
+            socket.onopen = () => {
+                console.log("Video WebSocket connected");
+            };
+
+            // The server sends JPEG when it has no H.264 encoder, or predates ?codec=.
+            socket.onmessage = (event) => {
+                const packet = parseCv01Packet(event.data);
+                if (packet === null) {
+                    showJpeg(event.data);
+                } else if (decoder.current !== null) {
+                    decoder.current.decode(packet);
+                }
+            };
+
+            socket.onclose = () => {
+                console.log("Video WebSocket disconnected");
+            };
+
+            socket.onerror = (event) => {
+                console.log("Video WebSocket error observed:", event);
+            };
         };
 
-        ws.current.onerror = (event) => {
-            console.log("Video WebSocket error observed:", event);
-        }
+        connect(webCodecsAvailable());
 
         return () => {
             if (rafId.current !== 0) {
@@ -62,6 +106,10 @@ const Video = () => {
             if (pendingUrl.current) {
                 URL.revokeObjectURL(pendingUrl.current);
                 pendingUrl.current = "";
+            }
+            if (decoder.current !== null) {
+                decoder.current.close();
+                decoder.current = null;
             }
             if (ws.current) {
                 ws.current.close();
@@ -109,7 +157,13 @@ const Video = () => {
                                 src={imageSrc}
                                 rounded
                                 onClick={handleImageClick}
-                                style={{ cursor: showClickable ? 'pointer' : 'default', width: '100%' }}
+                                style={{ cursor: showClickable ? 'pointer' : 'default', width: '100%', display: showCanvas ? 'none' : undefined }}
+                            />
+                            <canvas
+                                ref={canvas}
+                                className="rounded"
+                                onClick={handleImageClick}
+                                style={{ cursor: showClickable ? 'pointer' : 'default', width: '100%', display: showCanvas ? undefined : 'none' }}
                             />
                             {isPreview && selectedCamera !== null && (
                                 <button

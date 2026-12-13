@@ -10,6 +10,7 @@ readme = "README.md"
 requires-python = ">=3.8"
 dependencies = [
     "aniposelib>=0.7.0",
+    "av>=14",
     "colorlog>=6.8.2",
     "dash>=3.1.1",
     "datajoint>=0.14.3, <2.0",
