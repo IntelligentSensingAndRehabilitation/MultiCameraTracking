@@ -144,7 +144,9 @@ pub struct ShutdownBounds {
     /// aligner and the done-callback; the compose `stop_grace_period` must
     /// exceed it (D23).
     pub trial: Duration,
-    /// Step 5: `close()` (30 s).
+    /// Step 5: `close()` (90 s). The cameras are released in its first second;
+    /// the SDK then takes 17 s to 39 s to release its system on a LAN
+    /// with 20 cameras.
     pub close: Duration,
 }
 
@@ -155,7 +157,7 @@ impl Default for ShutdownBounds {
             websockets: Duration::from_secs(2),
             health_poller: Duration::from_secs(2),
             trial: Duration::from_secs(130),
-            close: Duration::from_secs(30),
+            close: Duration::from_secs(90),
         }
     }
 }

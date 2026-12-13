@@ -120,7 +120,9 @@ fn rig(status: Option<&str>, expected: &[&str], recorder: Option<Arc<FakeRecorde
     ));
     // Host readers from the scenario stand-in; cameras through the fake SDK.
     let host = ScenarioHealth::all_green().sources();
-    let via_spin = HealthSources::host(health::host_network::HostRoots::default()).with_spin(spin.clone());
+    let system = FakeSpin::clone(&spin);
+    let via_spin = HealthSources::host(health::host_network::HostRoots::default())
+        .with_spin(move || Ok(system.clone()));
     let sources = HealthSources {
         camera_enumerator: via_spin.camera_enumerator,
         wrong_subnet_enumerator: via_spin.wrong_subnet_enumerator,

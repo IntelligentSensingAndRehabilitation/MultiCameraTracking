@@ -11,7 +11,8 @@
 #   3. every declared stub module and route file exists
 #   4. cargo test --workspace with default features (no SDK, no GPU, no FFmpeg)
 #   5. pre-commit check self-test
-#   6. source env.sh && cargo build -p encoder --features ffmpeg-nvenc
+#   6. source env.sh && cargo build -p encoder --features ffmpeg-nvenc, and the
+#      mct-acq binary on a scripted rig
 #   7. the sync shim compiles with --cfg loom
 #
 # Hardware-free: nothing here opens a Spinnaker system, touches a camera or the
@@ -103,6 +104,8 @@ step "6/7 encoder with --features ffmpeg-nvenc (system FFmpeg 4.4, libclang from
     source "$ROOT/env.sh" || fail "env.sh could not provide libclang / FFmpeg"
     cargo build --locked -p encoder --features ffmpeg-nvenc
     cargo test --locked -p encoder --features ffmpeg-nvenc ffmpeg_link
+    # The mct-acq binary with its own start-up: boot, configure, H.264 preview, trial.
+    cargo test --locked -p api-server --features ffmpeg-nvenc,test-control --test server_boot
 )
 
 step "7/7 sync shim under --cfg loom"

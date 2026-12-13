@@ -157,6 +157,7 @@ impl Table {
 }
 
 /// The fake system.
+#[derive(Clone)]
 pub struct FakeSpin {
     pub log: Log,
     pub interfaces: Vec<Arc<Table>>,

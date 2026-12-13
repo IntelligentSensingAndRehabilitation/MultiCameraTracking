@@ -18,7 +18,9 @@ use acquisition_hw::spin_real::{
 };
 use acquisition_hw::write_log::WriteLog;
 use serde_json::{json, Value};
-use spin_api::{Discover, NodeMapKind, NodeValue, PolicyOp, RawCamera, SpinApi, SpinError};
+use spin_api::{
+    Discover, Node, NodeMap, NodeMapKind, NodeValue, PolicyOp, RawCamera, SpinApi, SpinError,
+};
 
 const A: &str = "24000001";
 const B: &str = "24000002";
@@ -366,4 +368,67 @@ fn the_engine_runs_on_the_gated_backend_and_leaves_the_cameras_as_found() {
     assert_eq!(markers("begin_acquisition"), 2, "validate-sync and the recorded trial");
     assert_eq!(markers("end_acquisition"), 2);
     assert!(rig.handle_balance().is_zero(), "{:?}", rig.handle_balance());
+}
+
+/// `jumbo_packet: false` (a camera link of MTU 1500) writes 1500, and the
+/// release puts the found 9000 back, so the rig's next user sees no change.
+#[test]
+fn standard_packets_are_used_for_the_run_and_the_found_size_is_restored() {
+    let rig = rig();
+    {
+        let spin = rig.system();
+        let mut camera = spin.camera_by_serial(Discover::PYSPIN_SYSTEM, A).unwrap().unwrap();
+        camera.init().unwrap();
+        {
+            let map = camera.node_map(NodeMapKind::Camera).unwrap();
+            for (node, value) in
+                [("GevSCPSPacketSize", NodeValue::Int(9000)), ("GevIEEE1588", NodeValue::Bool(true))]
+            {
+                map.node(node).unwrap().unwrap().set_value(&value, true).unwrap();
+            }
+        }
+        camera.deinit().unwrap();
+    }
+    let before = watched(&rig, A);
+    let gate = InitGate::new(
+        GateConfig { access: AccessRule::IfPresent, ..GateConfig::hardware([A]) },
+        Arc::new(CountingHost::default()),
+        None,
+    );
+    let spin = {
+        let (rig, gate) = (rig.clone(), Arc::clone(&gate));
+        Arc::new(move || Ok(GatedSpin::new(rig.system(), Arc::clone(&gate)))) as SpinFactory<_>
+    };
+    let setup = EngineSetup {
+        sinks: Arc::new(NullSinks),
+        encoder_host: session::null_host(),
+        console: Arc::new(CaptureConsole::new()),
+        monitors: Some(Arc::new(NoMonitors)),
+        clock: None,
+        options: EngineOptions { jumbo_packet: false, ..EngineOptions::default() },
+        row_stop: None,
+        meter: None,
+    };
+    let Session { engine, .. } = session::build_engine(spin, None, setup).unwrap();
+    let config = tempfile::tempdir().unwrap();
+    let path = config.path().join("one.yaml");
+    std::fs::write(
+        &path,
+        format!(
+            "camera-info:\n  {A}:\n    lens_info: x\nacquisition-type: max_frames\n\
+             acquisition-settings:\n  exposure_time: 15000\n  frame_rate: 30\n  chunk_data: []\n  \
+             video_segment_len: 0\ngpio-settings:\n  line0: 'Off'\n  line2: 'Off'\n  line3: 'Off'\n"
+        ),
+    )
+    .unwrap();
+    session::configure(&engine, &path, None, &mut std::io::sink()).unwrap();
+    session::close(&engine, None).unwrap();
+    // A restore step exists only for a value the run changed.
+    let report = gate.report();
+    let steps = report["restore"][A]["steps"].as_array().unwrap();
+    let restored = steps.iter().find(|s| s["node"] == "GevSCPSPacketSize").expect("a restore step");
+    assert_eq!((&restored["value"], &restored["read_back"]), (&json!(9000), &json!(9000)));
+    assert_eq!(report["restore"][A]["ok"], json!(true), "{report}");
+    assert_eq!(found_state(&rig, A).0, Some(9000));
+    assert_eq!(watched(&rig, A), before);
 }

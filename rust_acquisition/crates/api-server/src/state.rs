@@ -58,6 +58,11 @@ pub trait Recorder: EngineHandle {
 
     /// The serials currently excluded from configure (K16).
     fn excluded_serials(&self) -> BTreeSet<String>;
+
+    /// `false` only for [`NullRecorder`]: the server has no backend.
+    fn is_attached(&self) -> bool {
+        true
+    }
 }
 
 /// The recorder of a server with no acquisition backend attached: it holds
@@ -161,6 +166,9 @@ impl Recorder for NullRecorder {
     }
     fn excluded_serials(&self) -> BTreeSet<String> {
         BTreeSet::new()
+    }
+    fn is_attached(&self) -> bool {
+        false
     }
 }
 

@@ -388,6 +388,9 @@ pub struct EngineOptions {
     pub reset_settle: Duration,
     /// The pause of `reset_cameras` after the `Resetting` status.
     pub reset_status_pause: Duration,
+    /// 9000-byte stream packets. `false` is for a camera link of MTU 1500,
+    /// on which jumbo packets are lost.
+    pub jumbo_packet: bool,
 }
 
 impl Default for EngineOptions {
@@ -401,6 +404,7 @@ impl Default for EngineOptions {
             system_info: None,
             reset_settle: Duration::from_secs(15),
             reset_status_pause: Duration::from_millis(100),
+            jumbo_packet: true,
         }
     }
 }
@@ -1884,6 +1888,7 @@ impl<S: SpinApi + 'static> EngineHandle for Engine<S> {
             clock: inner.deps.clock.as_ref(),
             encoder_host: &inner.deps.encoder_host,
             needs_restart: &inner.needs_restart,
+            jumbo_packet: inner.deps.options.jumbo_packet,
         };
         let result = configure_cameras(spin.as_ref(), &mut rig, request, &excluded, &ctx);
         if let Some(policy) = &inner.deps.policy {

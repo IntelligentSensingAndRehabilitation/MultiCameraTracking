@@ -416,18 +416,18 @@ fn value_rules_and_the_ptp_gate_apply_to_the_value_actually_written() {
     let (mut rig, _events) = Rig::open(policy.clone());
     rig.camera.init().unwrap();
 
-    // Tests may only ever set the packet size to 9000.
+    // The packet size is 9000, or 1500 on a link without jumbo packets.
     let size = |v: i64| {
         rig.node(NodeMapKind::Camera, "GevSCPSPacketSize", |n| {
             n.set(&NodeValue::Int(v))
         })
     };
-    assert!(denied(&size(1500), PolicyOp::Write));
     assert!(denied(&size(1400), PolicyOp::Write));
+    assert!(size(1500).is_ok());
     assert!(size(9000).is_ok());
-    // ... and not through FromString either.
+    // ... and nothing else through FromString either.
     let text = rig.node(NodeMapKind::Camera, "GevSCPSPacketSize", |n| {
-        n.write_text("1500")
+        n.write_text("1400")
     });
     assert!(denied(&text, PolicyOp::Write));
 
@@ -449,7 +449,8 @@ fn value_rules_and_the_ptp_gate_apply_to_the_value_actually_written() {
             .iter()
             .map(|r| (r.node.as_str(), r.value.as_str()))
             .collect();
-        assert_eq!(log, [("GevSCPSPacketSize", "9000"), ("GevIEEE1588", "1")]);
+        let sizes = [("GevSCPSPacketSize", "1500"), ("GevSCPSPacketSize", "9000")];
+        assert_eq!(log, [sizes[0], sizes[1], ("GevIEEE1588", "1")]);
     });
     drop(rig);
     session.assert_clean();

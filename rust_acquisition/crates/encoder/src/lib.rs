@@ -44,6 +44,8 @@ pub mod mock;
 pub mod mono;
 pub mod mux_stage;
 pub mod preview_h264;
+#[cfg(feature = "ffmpeg-nvenc")]
+pub mod recording;
 pub mod segment;
 pub mod session_pool;
 pub mod sri;

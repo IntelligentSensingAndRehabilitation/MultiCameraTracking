@@ -21,12 +21,14 @@
 //! |---|---|---|
 //! | [`state`], [`errors`], [`extract`], [`cors`], [`static_assets`], [`ws`], [`models`], [`wire`], [`mock_engine`], [`shutdown`], `test_control` | WP43 | HTTP core |
 //! | [`engine_bridge`] | WP45b | wiring of the routes to the real engine |
+//! | [`backend`], `backend_hw` | WP45b | the backend `mct-acq` starts with |
 //! | `backend_hw` | WP80 | hardware backend (feature `link-spinnaker`) |
 //!
 //! The binary is `mct-acq` (`main.rs`, WP43). It binds port 8000 only with
 //! `MCT_PRODUCTION=1`; every test uses an ephemeral port or 8001.
 
 pub mod app;
+pub mod backend;
 pub mod ctl;
 pub mod routes;
 

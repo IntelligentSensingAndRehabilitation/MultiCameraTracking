@@ -66,7 +66,8 @@ pub const PTP_LATCH: &str = "GevIEEE1588DataSetLatch";
 pub const PTP_STATUS_SLAVE: &str = "Slave";
 
 /// Never restored: guaranteed, or recorded and accepted, by the post-Init
-/// found-state check (`restore.EXCLUDED`).
+/// found-state check (`restore.EXCLUDED`). The packet size is restored after
+/// all when a run writes another one than [`PACKET_SIZE`].
 pub const EXCLUDED: [&str; 2] = ["GevSCPSPacketSize", "GevIEEE1588"];
 
 /// The selector each selector-qualified node is read and written under
@@ -602,7 +603,9 @@ impl InitGate {
         read_this: &dyn Fn() -> FoundRead,
         read_other: &dyn Fn(&str) -> Option<NodeValue>,
     ) -> SpinResult<()> {
-        if EXCLUDED.contains(&node) {
+        let standard_packets = node == "GevSCPSPacketSize"
+            && written.as_ref().and_then(NodeValue::as_int) != Some(PACKET_SIZE);
+        if EXCLUDED.contains(&node) && !standard_packets {
             return Ok(());
         }
         let need = |value: Option<NodeValue>, name: &str| {
@@ -845,6 +848,11 @@ impl InitGate {
             failures.push(json!({"node": "DeInit", "selector_value": null, "error": error.to_string()}));
         }
         steps.push(step);
+        if failures.is_empty() {
+            tracing::info!(%serial, "camera released as found");
+        } else {
+            tracing::error!(%serial, ?failures, "the camera was not fully restored");
+        }
         let access = camera
             .node_map(NodeMapKind::TlDevice)
             .ok()

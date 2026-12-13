@@ -763,17 +763,15 @@ mod tests {
 
     #[test]
     fn packet_size_value_rules() {
-        let test = permissive_test();
         let target = cam(NodeMapKind::Camera);
-        assert!(test.check_write(target, "GevSCPSPacketSize", &NodeValue::Int(9000)).is_ok());
-        for bad in [1500, 1400, 576, 8999] {
-            let reason = denied(test.check_write(target, "GevSCPSPacketSize", &NodeValue::Int(bad)));
-            assert!(reason.contains("9000"), "{reason}");
-        }
-        for policy in [production(), SafetyPolicy::parity()] {
-            assert!(policy.check_write(target, "GevSCPSPacketSize", &NodeValue::Int(9000)).is_ok());
-            assert!(policy.check_write(target, "GevSCPSPacketSize", &NodeValue::Int(1500)).is_ok());
-            denied(policy.check_write(target, "GevSCPSPacketSize", &NodeValue::Int(1400)));
+        for policy in [permissive_test(), production(), SafetyPolicy::parity()] {
+            for size in [9000, 1500] {
+                assert!(policy.check_write(target, "GevSCPSPacketSize", &NodeValue::Int(size)).is_ok());
+            }
+            for bad in [1400, 576, 8999] {
+                let reason = denied(policy.check_write(target, "GevSCPSPacketSize", &NodeValue::Int(bad)));
+                assert!(reason.contains("9000"), "{reason}");
+            }
         }
     }
 

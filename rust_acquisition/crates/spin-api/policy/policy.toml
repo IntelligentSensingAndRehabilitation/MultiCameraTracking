@@ -194,8 +194,8 @@ kind = "camera"
 op = "write"
 test = ["in_scope"]
 production = ["in_scope"]
-values = { test = [9000], production = [9000, 1500] }
-reason = "Stream packet size (B-13 step 10). Tests may only write 9000 (jumbo); production also writes 1500 when jumbo packets are off."
+values = { test = [9000, 1500], production = [9000, 1500] }
+reason = "Stream packet size (B-13 step 10): 9000, or 1500 when jumbo packets are off (a camera link of MTU 1500)."
 source = "fra:427-431"
 nodes = [
     "GevSCPSPacketSize",

@@ -113,6 +113,8 @@ pub const PTP_SETTLE: Duration = Duration::from_secs(10);
 
 /// `GevSCPSPacketSize` with `jumbo_packet=True`, which is hard-coded.
 pub const JUMBO_PACKET_SIZE: i64 = 9000;
+/// `GevSCPSPacketSize` with `jumbo_packet=False`, for a camera link of MTU 1500.
+pub const STANDARD_PACKET_SIZE: i64 = 1500;
 
 /// `GevSCPD`, the inter-packet delay.
 pub const PACKET_DELAY: i64 = 25_000;
@@ -418,6 +420,8 @@ pub struct ConfigureContext<'a> {
     pub encoder_host: &'a Host,
     /// The first-pass restart latch (plan §14.2 X4).
     pub needs_restart: &'a NeedsRestart,
+    /// `jumbo_packet` of `init_camera` (always true in Python's backend).
+    pub jumbo_packet: bool,
 }
 
 // ---------------------------------------------------------------------------
@@ -644,12 +648,13 @@ fn write_interface_int<I: InterfaceOps>(
 // ---------------------------------------------------------------------------
 
 /// The arguments of `init_camera` that vary (`config_params`, `fra:1240-1249`).
-/// `jumbo_packet` is always true; `resend_enable` and `throughput_limit` are
-/// unused by Python.
+/// `resend_enable` and `throughput_limit` are unused by Python.
 #[derive(Debug, Clone, Copy)]
 pub struct InitParams<'a> {
     /// `triggering`: network-synchronized start (always true from the backend).
     pub triggering: bool,
+    /// `jumbo_packet`: 9000-byte stream packets instead of 1500.
+    pub jumbo_packet: bool,
     /// Exposure, binning, GPIO lines, chunk data and `camera-info`.
     pub settings: &'a AcquisitionSettings,
 }
@@ -832,8 +837,9 @@ pub fn init_camera<C: SimpleCamOps>(
     cam.set("ExposureTime", node_argument(&settings.exposure_time, true))?;
     cam.set("GainAuto", NodeValue::from("Continuous"))?;
 
-    // 10. Jumbo packets and the inter-packet delay.
-    cam.set("GevSCPSPacketSize", NodeValue::Int(JUMBO_PACKET_SIZE))?;
+    // 10. The packet size and the inter-packet delay.
+    let packet_size = if params.jumbo_packet { JUMBO_PACKET_SIZE } else { STANDARD_PACKET_SIZE };
+    cam.set("GevSCPSPacketSize", NodeValue::Int(packet_size))?;
     cam.set("GevSCPD", NodeValue::Int(PACKET_DELAY))?;
 
     let line0 = gpio_line(settings, "line0")?;
@@ -1157,7 +1163,11 @@ pub fn configure_cameras<S: SpinApi>(
         // ThreadPoolExecutor(max_workers=0)
         return Err(ConfigureError::Value("max_workers must be greater than 0".to_owned()));
     }
-    let params = InitParams { triggering: request.trigger, settings: &settings };
+    let params = InitParams {
+        triggering: request.trigger,
+        jumbo_packet: ctx.jumbo_packet,
+        settings: &settings,
+    };
     let results = init_all(&mut constructed, &params, console);
     rig.cams = constructed.into_iter().flatten().collect();
     let mut outcomes = Vec::with_capacity(results.len());
@@ -1442,6 +1452,7 @@ mod tests {
                 clock: &self.clock,
                 encoder_host: &self.host,
                 needs_restart: &self.needs_restart,
+                jumbo_packet: true,
             };
             configure_cameras(&self.spin, &mut self.state, request, excluded, &ctx)
         }

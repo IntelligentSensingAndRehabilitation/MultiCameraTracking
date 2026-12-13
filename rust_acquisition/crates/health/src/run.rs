@@ -23,7 +23,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use chrono::{DateTime, DurationRound, Utc};
-use spin_api::SpinApi;
+use spin_api::{SpinApi, SpinResult};
 
 use crate::cameras::{
     self, CameraCheck, CameraEnumerator, RecorderView, WrongSubnetEnumerator,
@@ -124,15 +124,23 @@ impl HealthSources {
         }
     }
 
-    /// Enumerate cameras through `spin` (TL nodes only, no `Init`).
+    /// Enumerate cameras through the system `open` returns (TL nodes only, no
+    /// `Init`). Each enumeration opens it and drops it, as Python's does: a
+    /// reference kept for longer would hold the SDK open past the engine's
+    /// close, and the SDK aborts a process that exits with it open.
     #[must_use]
-    pub fn with_spin<S: SpinApi + 'static>(mut self, spin: Arc<S>) -> Self {
-        let for_cameras = spin.clone();
+    pub fn with_spin<S, F>(mut self, open: F) -> Self
+    where
+        S: SpinApi,
+        F: Fn() -> SpinResult<S> + Send + Sync + 'static,
+    {
+        let open = Arc::new(open);
+        let for_cameras = Arc::clone(&open);
         self.camera_enumerator = Arc::new(move || {
-            cameras::spin_camera_enumerator(&*for_cameras).map_err(|e| e.to_string())
+            for_cameras().and_then(|s| cameras::spin_camera_enumerator(&s)).map_err(|e| e.to_string())
         });
         self.wrong_subnet_enumerator = Arc::new(move || {
-            cameras::spin_wrong_subnet_enumerator(&*spin).map_err(|e| e.to_string())
+            open().and_then(|s| cameras::spin_wrong_subnet_enumerator(&s)).map_err(|e| e.to_string())
         });
         self
     }

@@ -1,21 +1,23 @@
 //! `mct-acq`: the Rust acquisition server.
 //!
 //! Bind policy (plan §9): `0.0.0.0:8000` **only** when `MCT_PRODUCTION=1`;
-//! every other run listens on `0.0.0.0:8001`. There is no flag or variable
-//! that selects 8000 without the production switch.
+//! every other run listens on `0.0.0.0:8001` or the port of `MCT_TEST_PORT`.
+//! There is no flag or variable that selects 8000 without the production
+//! switch.
 //!
 //! The process serves until SIGTERM or SIGINT, then shuts down in the order
 //! of plan §4.6 ([`api_server::shutdown`]) and exits 0, or 1 if a shutdown
 //! step exceeded its bound.
 //!
-//! The acquisition backend is attached by the engine bridge (WP45b); until
-//! it is, the server runs with no cameras. Builds with the `test-control`
-//! feature additionally expose `/__test/*`, through which a scripted engine
-//! is installed.
+//! [`api_server::backend`] attaches the acquisition backend before the first
+//! request is served; without one the process exits 2. Builds with the
+//! `test-control` feature additionally expose `/__test/*`, through which a
+//! scripted engine is installed.
 
 use std::process::ExitCode;
 
 use api_server::app::{bind_address, build_router, is_production};
+use api_server::backend;
 use api_server::shutdown::{serve, termination_signal, ShutdownBounds};
 use api_server::state::{AppState, ServerConfig};
 
@@ -74,12 +76,25 @@ async fn run() -> std::io::Result<i32> {
     let config = ServerConfig::from_env();
     debug_assert_eq!(config.production, production);
     let state = build_state(config);
+    let test_port = std::env::var("MCT_TEST_PORT").ok();
+    let address =
+        bind_address(production, test_port.as_deref()).map_err(std::io::Error::other)?;
+    // Before the backend: a port in use must not leave the SDK open.
+    let listener = tokio::net::TcpListener::bind(address).await?;
+    let address = listener.local_addr()?;
+    let signal = termination_signal()?;
+
+    // Before the backend too: the DataJoint bridge waits a limited time for
+    // this file, and opening the SDK can take most of a minute.
     open_database(&state).await;
+    let attaching = state.clone();
+    tokio::task::spawn_blocking(move || {
+        backend::attach_from_env(&attaching, &|name| std::env::var(name).ok())
+    })
+    .await?
+    .map_err(std::io::Error::other)?;
     let app = build_router(state.clone());
 
-    let signal = termination_signal()?;
-    let address = bind_address(production);
-    let listener = tokio::net::TcpListener::bind(address).await?;
     tracing::info!(
         "mct-acq listening on http://{address} ({})",
         if production {

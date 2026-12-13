@@ -16,8 +16,9 @@ hardware runner `rs_engine` are implemented and have recorded on the real
 12-camera rig (2026-12-10): H.265 on NVENC for all 12 cameras with no lost
 frames or packets, and configure in 10.6 s instead of Python's 56 s (see
 [Real-camera profile](#real-camera-profile-2026-12-10)). The REST/WebSocket
-server (`api-server`) has not yet been run against the cameras, and the Rust
-system is not yet the production recorder.
+server (`api-server`) has streamed its H.264 preview from 2 real cameras
+(2026-12-13, see [Running the server](#running-the-server)); it has not yet
+recorded the full rig, and the Rust system is not yet the production recorder.
 
 ## Workspace layout
 
@@ -96,7 +97,7 @@ whichever codec is used. Two per-host settings choose how video is encoded:
 
 | Setting | Values | Meaning |
 |---------|--------|---------|
-| `encoder` | `auto` (default), `nvenc`, `cpu`, `vaapi` | `auto` uses NVENC on the GPUs when it is available and the CPU otherwise. `nvenc` requires NVENC; `cpu` never uses it. `vaapi` puts every lane on an Intel GPU (`rs_engine --encoder vaapi` only; the server does not offer it yet; `auto` never picks it). |
+| `encoder` | `auto` (default), `nvenc`, `cpu`, `vaapi` | `auto` uses NVENC on the GPUs when it is available and the CPU otherwise. `nvenc` requires NVENC; `cpu` never uses it. `vaapi` puts every lane on an Intel GPU (`auto` never picks it). `rs_engine --encoder`; `MCT_RECORDING_ENCODER` for the server. |
 | `codec` | `h265` (default), `h264`, `mp4v` | `mp4v` is MPEG-4 Part 2, the codec the Python recorder writes today. It is CPU only, since NVENC has no MPEG-4 Part 2 encoder. |
 
 The server never changes the codec by itself, so every file from a rig is
@@ -418,6 +419,31 @@ Verified with rustc and cargo 1.100.1.
 | `turbojpeg` | `preview`, `api-server` | libjpeg-turbo for the preview JPEGs. Needs cmake; see below. |
 | `test-control` | `api-server` | Test-only HTTP hooks. Never in a release build. |
 | `--cfg loom` (a rustc flag, not a feature) | `acquisition-core` | Switches `sync_shim` to loom's model-checked primitives. |
+
+### Running the server
+
+```bash
+source env.sh
+cargo build --release -p api-server --features link-spinnaker,ffmpeg-nvenc
+MCT_PRODUCTION=1 target/release/mct-acq          # port 8000, the cameras of the loaded config
+MCT_HW_ALLOWLIST=<serial>,<serial> target/release/mct-acq   # a test: port 8001, only these cameras
+```
+
+A build without both features, or a start at which no acquisition backend can
+be attached, exits 2 with the reason and never listens. The environment
+variables are listed in `crates/api-server/src/backend.rs`.
+`POST /api/v1/current_config {"config": "x.yaml"}` configures the cameras.
+
+On a LAN with 20 cameras the SDK takes about 40 s to open and 17 to 39 s to
+close, with or without configured cameras; send SIGTERM and wait. The cameras
+are released within the first second or so of the close.
+
+On a camera link of MTU 1500, set `MCT_JUMBO_PACKETS=0`: 9000-byte packets are
+lost without an error there. One 1 Gb/s link then carries about 2 cameras.
+
+`tests/server_boot.rs` starts this binary: on a scripted rig in
+`ci/check.sh`, and on real cameras by hand
+(`real_cameras_stream_h264`, ignored by default).
 
 ### `env.sh`
 

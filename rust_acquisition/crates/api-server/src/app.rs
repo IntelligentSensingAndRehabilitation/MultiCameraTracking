@@ -40,15 +40,24 @@ pub const PRODUCTION_PORT: u16 = 8000;
 pub const TEST_PORT: u16 = 8001;
 
 /// The address to listen on: `0.0.0.0:8000` with `MCT_PRODUCTION=1` and
-/// `0.0.0.0:8001` otherwise. There is no override that reaches 8000 without
-/// the production flag.
-pub const fn bind_address(production: bool) -> SocketAddr {
-    let port = if production {
-        PRODUCTION_PORT
-    } else {
-        TEST_PORT
+/// `0.0.0.0:8001` otherwise, or the port of `MCT_TEST_PORT` (0: any free
+/// port). No value of it reaches 8000 without the production flag.
+///
+/// # Errors
+///
+/// `test_port` is not a port, is 8000, or is set in production.
+pub fn bind_address(production: bool, test_port: Option<&str>) -> Result<SocketAddr, String> {
+    let port = match (production, test_port) {
+        (true, None) => PRODUCTION_PORT,
+        (false, None) => TEST_PORT,
+        (true, Some(_)) => return Err("MCT_TEST_PORT is set with MCT_PRODUCTION=1".to_owned()),
+        (false, Some(text)) => text
+            .parse()
+            .ok()
+            .filter(|port| *port != PRODUCTION_PORT)
+            .ok_or_else(|| format!("MCT_TEST_PORT={text:?} is not a port other than 8000"))?,
     };
-    SocketAddr::new(std::net::IpAddr::V4(Ipv4Addr::UNSPECIFIED), port)
+    Ok(SocketAddr::new(std::net::IpAddr::V4(Ipv4Addr::UNSPECIFIED), port))
 }
 
 /// `true` iff the environment value of `MCT_PRODUCTION` is exactly `1`.
@@ -1154,8 +1163,13 @@ mod tests {
     /// Bind policy: 8000 only with `MCT_PRODUCTION=1`, no exceptions.
     #[test]
     fn bind_policy() {
-        assert_eq!(bind_address(false).to_string(), "0.0.0.0:8001");
-        assert_eq!(bind_address(true).to_string(), "0.0.0.0:8000");
+        let bound = |production, port| bind_address(production, port).map(|a| a.to_string());
+        assert_eq!(bound(false, None).unwrap(), "0.0.0.0:8001");
+        assert_eq!(bound(true, None).unwrap(), "0.0.0.0:8000");
+        assert_eq!(bound(false, Some("0")).unwrap(), "0.0.0.0:0");
+        for (production, port) in [(false, "8000"), (false, "x"), (true, "8002")] {
+            assert!(bound(production, Some(port)).is_err(), "{production} {port}");
+        }
         assert!(is_production(Some("1")));
         for value in [
             None,
@@ -1172,7 +1186,7 @@ mod tests {
                 !is_production(value),
                 "{value:?} must not select the production port"
             );
-            assert_eq!(bind_address(is_production(value)).port(), TEST_PORT);
+            assert_eq!(bind_address(is_production(value), None).unwrap().port(), TEST_PORT);
         }
     }
 

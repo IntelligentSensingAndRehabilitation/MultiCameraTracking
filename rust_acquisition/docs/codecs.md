@@ -77,8 +77,10 @@ need adding to `SETTINGS`, with FFmpeg 7.1 on Arrow Lake.
 Lower is better quality and larger files for every quality option. The codec is
 the same for all cameras of a rig.
 
-Only `rs_engine` can select an encoder today. The API server's hardware backend
-is not implemented yet, and its planned per-host config refuses `vaapi`.
+The API server (`mct-acq`) selects its encoder with `MCT_RECORDING_ENCODER`
+(`auto`, `nvenc`, `vaapi`, `cpu`) and `MCT_RECORDING_CODEC` (`h265`, `h264`,
+`mp4v`), with the default quality of each encoder. It refuses to start when the
+encoder cannot be used. `auto` never selects `vaapi`.
 
 The recorder checks at configure time that the host can encode the rig with a
 1.3× margin. The CPU figures behind that check are for the fastest presets, so
