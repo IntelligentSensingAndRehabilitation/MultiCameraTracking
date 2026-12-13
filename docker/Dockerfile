@@ -71,7 +71,7 @@ WORKDIR /Mocap
 COPY pyproject.toml README.md /Mocap/
 COPY multi_camera /Mocap/multi_camera
 COPY model_data /Mocap/model_data
-RUN pip3 install -e "/Mocap/[preview]"
+RUN pip3 install -e /Mocap/
 
 # Copy entrypoint scripts
 COPY docker/entrypoints /Mocap/entrypoints

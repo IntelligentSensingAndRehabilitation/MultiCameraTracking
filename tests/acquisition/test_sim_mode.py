@@ -30,19 +30,22 @@ from multi_camera.acquisition.preview_h264 import (
 
 SERVER = """
 import sys
-sys.modules["PySpin"] = sys.modules["simple_pyspin"] = None
+for name in ["PySpin", "simple_pyspin", *sys.argv[2:]]:
+    sys.modules[name] = None
 import uvicorn
 uvicorn.run("multi_camera.backend.fastapi:app", host="127.0.0.1", port=int(sys.argv[1]))
 """
 
 
-def _start(cwd: Path, **env: str) -> tuple[subprocess.Popen, str]:
+def _start(
+    cwd: Path, unimportable: tuple[str, ...] = (), **env: str
+) -> tuple[subprocess.Popen, str]:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
     with open(cwd / "server.log", "w") as log:
         process = subprocess.Popen(
-            [sys.executable, "-c", SERVER, str(port)],
+            [sys.executable, "-c", SERVER, str(port), *unimportable],
             cwd=cwd,
             env={**os.environ, "MCT_SIM_MODE": "1", **env},
             stdout=log,
@@ -189,6 +192,16 @@ def test_h264_falls_back_to_jpeg_without_an_encoder(tmp_path: Path) -> None:
     try:
         with _running_preview(address) as url, connect(url + "?codec=h264") as ws:
             _assert_jpeg(_receive(ws, 2)[-1])
+    finally:
+        _stop(process)
+
+
+def test_missing_pyav_is_warned_about_at_startup(tmp_path: Path) -> None:
+    process, address = _start(tmp_path, unimportable=("av",))
+    try:
+        assert (tmp_path / "server.log").read_text().count("H.264 PREVIEW DISABLED") == 1
+        with _running_preview(address) as url, connect(url + "?codec=auto") as ws:
+            _assert_jpeg(_receive(ws, 1)[0])
     finally:
         _stop(process)
 

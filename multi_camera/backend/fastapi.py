@@ -36,7 +36,7 @@ from pathlib import Path
 
 from multi_camera.acquisition.camera_status import CameraStatus
 from multi_camera.acquisition.mock_flir_recorder import MockFlirRecorder, sim_mode
-from multi_camera.acquisition.preview_h264 import H264Preview
+from multi_camera.acquisition.preview_h264 import H264Preview, warn_if_pyav_missing
 from multi_camera.acquisition.diagnostics.json_parser import (
     diagnose_session_issues,
     diagnose_sync_issues,
@@ -482,6 +482,7 @@ async def lifespan(app: FastAPI):
 
     # Perform startup tasks
     acquisition_logger.info("Starting acquisition system")
+    warn_if_pyav_missing()
     state.acquisition = FlirRecorder(
         receive_status,
         diagnostics_callback=_on_acquisition_diagnostic,

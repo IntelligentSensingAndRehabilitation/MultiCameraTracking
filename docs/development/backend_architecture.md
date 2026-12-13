@@ -24,6 +24,8 @@ The backend serves two independent HTTP APIs, each backed by its own React front
 
 The acquisition API uses a `GlobalState` dataclass singleton that holds the `FlirRecorder`, current session, and a frame queue. Camera callbacks run on a background thread; the FastAPI event loop reads from the frame queue to stream previews.
 
+Both apps live behind their containers' entrypoint scripts — they're started by `start_acquisition_gui.sh` / `run_annotate.sh`, which also build and serve the React bundles.
+
 ### Live preview (`WS /api/v1/video_ws`)
 
 | `?codec=` | Messages |
@@ -34,14 +36,24 @@ The acquisition API uses a `GlobalState` dataclass singleton that holds the `Fli
 Clients tell the two apart by the first bytes of each message: `FF D8` is a JPEG, `CV01` is H.264. The envelope is the 20-byte, big-endian one of capture-app's `PreviewPacketCodec.kt`; `multi_camera/acquisition/preview_h264.py` documents it.
 
 - Encoding runs only while an H.264 viewer is connected. A new viewer gets a keyframe at once; there is one at least every second.
-- `MCT_PREVIEW_H264_ENCODER` is `auto` (default: `h264_nvenc`, else `libx264`), `h264_nvenc`, `libx264` or `off`. The encoder comes from PyAV, the `preview` extra.
+- `MCT_PREVIEW_H264_ENCODER` is `auto` (default: `h264_nvenc`, else `libx264`), `h264_nvenc`, `libx264` or `off`. The encoder comes from PyAV (`av`). If it is missing, the backend warns at startup and sends JPEG.
 - The React viewer decodes with WebCodecs, which browsers offer only over https or on `localhost`. Opened as `http://<other-host>:3000` it uses JPEG.
 
 ### Running without cameras
 
 `MCT_SIM_MODE=1 python -m multi_camera.backend.fastapi` replaces `FlirRecorder` with `MockFlirRecorder`: four synthetic cameras, no Spinnaker SDK. Simulated trials write no files, and the startup sync with DataJoint is skipped.
 
-Both apps live behind their containers' entrypoint scripts — they're started by `start_acquisition_gui.sh` / `run_annotate.sh`, which also build and serve the React bundles.
+### Browser tests of the preview
+
+`frontend/acquisition/e2e` runs the built GUI in Chromium against a simulated backend: H.264 playback, click-to-zoom and the JPEG fallback. It needs the Python environment of the backend.
+
+```bash
+cd frontend/acquisition && npm install && cd e2e
+npm install && npx playwright install chromium
+npm test
+```
+
+Both servers listen on 127.0.0.2, so the tests do not touch a backend on `127.0.0.1:8000`. They cannot start while one listens on all interfaces (`0.0.0.0:8000`).
 
 ## Dual-database pattern
 

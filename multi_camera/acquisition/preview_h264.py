@@ -20,7 +20,8 @@ Offset Size Field            Value
 Issue #155 calls this a 16-byte header, which is too short for the fields it lists; with 16 bytes
 every client would drop the first start code of the payload.
 
-PyAV is optional (the ``preview`` extra). Without it every viewer gets JPEG.
+Without PyAV (an environment older than the ``av`` dependency) every viewer gets JPEG, and the
+backend warns at startup.
 """
 
 from __future__ import annotations
@@ -92,9 +93,16 @@ def encoders_from_env() -> tuple[str, ...]:
         )
         setting = "auto"
     if av is None:
-        logger.info("PyAV is not installed: the preview is JPEG only")
         return ()
     return ENCODER_SETTINGS[setting]
+
+
+def warn_if_pyav_missing() -> None:
+    if av is None:
+        logger.warning(
+            "H.264 PREVIEW DISABLED: PyAV is not installed, so every viewer gets JPEG, also with "
+            "?codec=h264. Install it with: pip install 'av>=14'"
+        )
 
 
 def annexb_nal_types(stream: bytes) -> list[int]:
