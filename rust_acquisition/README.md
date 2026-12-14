@@ -296,7 +296,7 @@ host memory stalled the NIC's DMA.
 ### Intel VAAPI hosts (2026-12-12)
 
 `rs_engine --encoder vaapi` encodes every lane with `hevc_vaapi` or
-`h264_vaapi` (`--codec`), at a constant quantiser (`--vaapi-qp`, default 23) on
+`h264_vaapi` (`--codec`), at a constant quantiser (`--vaapi-qp`, default 24; `--vaapi-low-power` for the VDEnc path) on
 `--vaapi-device` (default `/dev/dri/renderD128`). A probe frame is encoded at
 startup; there is no fallback to the CPU.
 
@@ -332,8 +332,13 @@ earlier frames. Nothing is reordered (`has_b_frames=0`).
 mp4v on the same frames (luma SSIM 0.953, within 0.003), one FFmpeg 7.1.6
 process per stream, 25 s per run. *Unpaced* is the capacity per stream; cores
 and memory are the whole encode load at 30 fps. The quantisers are matched on
-synthetic frames, so qp 23 is provisional until it is swept on raw frames from
-real cameras (Python's mp4v has SSIM 0.967 there).
+synthetic frames. On live raw Bayer frames the match is qp 24 (SSIM 0.9667 vs
+Python's 0.967, measured on an Alder Lake UHD 770; [docs/codecs.md](docs/codecs.md#vaapi-on-live-raw-frames-i9-12900k-uhd-770-alder-lake-ffmpeg-71)).
+
+**Alder Lake UHD 770 (jc-compute02, 2026-12-13):** FFmpeg 7.1 is needed here
+too (4.4 writes green HEVC with no error). Use `--vaapi-low-power`: the default
+path manages 174 fps of 2048×1536 (4–5 cameras), VDEnc 733 fps. 12 cameras at
+qp 24 with `--vaapi-low-power` passed a 5-minute engine soak at 5.4 cores.
 
 | Encoder | 1080p unpaced fps | 1080p cores / GB at 30 fps | 2048×1536 unpaced fps | 2048×1536 cores / GB at 30 fps | Mb/s per stream, 1080p / 2048×1536 |
 |---|---|---|---|---|---|
@@ -362,7 +367,8 @@ For 12 cameras at the quality of today's Python recordings:
 | Host | Codec and setting | Storage vs Python | CPU (of 24 cores) |
 |------|-------------------|-------------------|-------------------|
 | NVENC that keeps up (driver ≥ 610: 12 sessions) | `h265` on NVENC, p3, CQ 29 | 0.41× | ~8 |
-| Intel Arrow Lake iGPU (see above; synthetic frames only so far) | `h265` on VAAPI, qp 23 | ~0.5× | ~4 |
+| Intel Arrow Lake iGPU (see above; qp calibrated on Alder Lake) | `h265` on VAAPI, qp 24 | ~0.36× | ~4 |
+| Intel Alder Lake UHD 770, FFmpeg 7.1 | `h265` on VAAPI, `--vaapi-low-power`, qp 24 | 0.35× | ~5.5 |
 | No usable GPU | `h264`, libx264 at Python quality: **open** — `veryfast` CRF 20 fell behind in a 30-minute 12-camera run; a faster preset still to be measured | ≥0.60× | 24 (saturated) |
 | Fallback (CPU too busy for H.264) | `mp4v` in Rust, qscale 3, or the Python recorder | 0.75× (Rust), 1.0× (Python) | ~14 |
 

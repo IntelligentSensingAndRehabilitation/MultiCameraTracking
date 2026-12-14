@@ -277,6 +277,7 @@ fn mkv_encoder(cli: &Cli) -> Result<MkvEncoder, String> {
     if let Some(qp) = cli.vaapi_qp {
         vaapi.qp = qp;
     }
+    vaapi.low_power = cli.vaapi_low_power;
     if setting == EncoderSetting::Vaapi {
         probe_vaapi(cli.codec, &vaapi).map_err(|e| format!("encoder=vaapi but VAAPI is unavailable: {e}"))?;
     }

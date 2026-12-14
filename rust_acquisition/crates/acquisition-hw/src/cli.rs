@@ -246,6 +246,8 @@ pub struct Cli {
     pub vaapi_device: Option<String>,
     /// `--vaapi-qp`.
     pub vaapi_qp: Option<u32>,
+    /// `--vaapi-low-power`: the VDEnc path (`low_power=1`).
+    pub vaapi_low_power: bool,
     /// `--x265-preset P` / `--x264-preset P`: CPU encoder presets. `None`: the encoder default.
     pub x265_preset: Option<String>,
     /// See `x265_preset`.
@@ -362,7 +364,8 @@ OPTIONS
   --x265-params P              extra libx265 parameters of CPU lanes, e.g. pools=4
   --nvenc-cq N                 NVENC constant quality 0..51 (default 23)
   --vaapi-device PATH          DRM render node (default /dev/dri/renderD128)
-  --vaapi-qp N                 VAAPI constant quantiser 1..51 (default 23)
+  --vaapi-qp N                 VAAPI constant quantiser 1..51 (default 24)
+  --vaapi-low-power            VAAPI fixed-function VDEnc path (low_power=1); own qp scale
   --x265-preset P, --x265-crf X   libx265 preset and CRF (default ultrafast, 24)
   --x264-preset P, --x264-crf X   libx264 preset and CRF (default ultrafast, 28)
   --mpeg4-qscale N             mp4v fixed quantiser 1..31 (default 5)
@@ -470,6 +473,7 @@ impl Cli {
             nvenc_cq: None,
             vaapi_device: None,
             vaapi_qp: None,
+            vaapi_low_power: false,
             x265_preset: None,
             x264_preset: None,
             x265_crf: None,
@@ -659,6 +663,7 @@ impl Cli {
                         .ok_or_else(|| format!("--nvenc-cq: {text:?} is not 0..51"))?;
                     cli.nvenc_cq = Some(n);
                 }
+                "--vaapi-low-power" => cli.vaapi_low_power = true,
                 "--vaapi-device" => cli.vaapi_device = Some(take(&mut args, flag)?.to_owned()),
                 "--vaapi-qp" => {
                     let text = take(&mut args, flag)?;
@@ -884,6 +889,7 @@ impl Cli {
             "nvenc_cq": self.nvenc_cq,
             "vaapi_device": self.vaapi_device,
             "vaapi_qp": self.vaapi_qp,
+            "vaapi_low_power": self.vaapi_low_power,
             "x265_preset": self.x265_preset,
             "x265_crf": self.x265_crf,
             "x264_preset": self.x264_preset,
@@ -1035,6 +1041,9 @@ mod tests {
         assert_eq!((cli.vaapi_qp, cli.vaapi_device.as_deref()), (Some(26), Some("/dev/dri/renderD129")));
         let plan = cli.plan("x", "lo");
         assert_eq!((&plan["encoder"], &plan["vaapi_qp"]), (&json!("vaapi"), &json!(26)));
+        assert!(!cli.vaapi_low_power);
+        let cli = parse("record --config c.yaml --encoder vaapi --vaapi-low-power").unwrap().unwrap();
+        assert!(cli.vaapi_low_power);
     }
 
     #[test]

@@ -12,8 +12,9 @@ recorder (OpenCV `mp4v`). Options are for `rs_engine record`.
 |---|---|---|---|
 | NVIDIA RTX, driver ≥ 610 (12 NVENC sessions) | `--encoder nvenc --codec h265 --nvenc-cq 29 --nvenc-session-budget 12` | 0.41–0.47× | **Recommended.** Recorded with 12 real cameras. |
 | NVIDIA RTX, older driver (8 sessions) | Update the driver. | – | 8 NVENC + 4 libx264 lanes were reported to drop packets at the camera NIC. |
-| Intel Arrow Lake iGPU | `--encoder vaapi --codec h265 --vaapi-qp 23` | not known | **Provisional.** Synthetic frames only; no real camera recorded yet. |
-| Intel Alder Lake iGPU | `--encoder vaapi` with the system FFmpeg 4.4 | not known | **Untested.** Expected to work; the startup probe will tell. |
+| Intel Alder Lake iGPU (UHD 770), FFmpeg 7.1 | `--encoder vaapi --codec h265 --vaapi-low-power --vaapi-qp 24` | 0.35× | **Calibrated on live raw Bayer frames**; 12-camera engine soak passes (real-camera frame bank, no camera NIC load). No live camera recording yet. |
+| Intel Arrow Lake iGPU, FFmpeg 7.1 | `--encoder vaapi --codec h265 --vaapi-qp 24` | ~0.36× | qp calibrated on Alder Lake; recheck on this GPU. `--vaapi-low-power` not tried here. |
+| Any Intel iGPU with the system FFmpeg 4.4 | **not `hevc_vaapi`** | – | 4.4 writes green HEVC on Gen12 GPUs with no error; the probe now refuses it. `h264_vaapi` works. |
 | No usable GPU, ≤ 6 cameras | `--encoder cpu --codec h264 --x264-preset veryfast --x264-crf 20` | 0.60× | Expected to fit; not recorded at this setting with 6 cameras. |
 | No usable GPU, 12 cameras | `--encoder cpu --codec mp4v --mpeg4-qscale 3` | 0.75× | Real time at ~14 of 24 cores. libx264 `veryfast` CRF 20 lost frames in a 30-minute run. |
 
@@ -27,10 +28,12 @@ libx264 `ultrafast` CRF 28.
    x264 `-crf 20` and VAAPI `-qp 23` (or `-global_quality`) are different
    scales. They also differ between codecs, presets and hardware generations.
    Match encoders by measured quality, never by the number.
-2. **VAAPI qp 23 is provisional.** It was matched to Python's `mp4v` at luma
-   SSIM 0.953 on *synthetic* frames with modelled sensor noise, because the
-   Arrow Lake host has no cameras. It must be swept on real raw Bayer frames
-   before it is used for data that matters. `h264_vaapi` was not matched at all.
+2. **VAAPI qp 24 is calibrated on live raw Bayer frames** (12 cameras × 150
+   frames, jc-compute02 UHD 770, 2026-12-13): `hevc_vaapi` qp 24 has SSIM
+   0.9667 against Python's 0.9669, with or without `low_power`. qp 23 is at or
+   above each camera's own Python SSIM on all 12 cameras, at 0.62× Python's
+   size. The earlier qp 23 came from synthetic frames (luma SSIM 0.953). See
+   "VAAPI on live raw frames" below.
 3. **SSIM and PSNR are only a proxy.** Before fixing final defaults, check that
    2D keypoints and 3D reprojection error from the encoded video agree with
    those from the raw frames or from Python's files.
@@ -48,8 +51,8 @@ synthetic row is luma only while the others cover all planes.
 
 To sweep an encoder on real frames: record with `rs_engine record --raw-tap 150`,
 then run `tools/quality_live.py RAW_TAP_DIR WORK_DIR` and
-`tools/quality_live_table.py`. `quality_live.py` has no VAAPI entries yet; they
-need adding to `SETTINGS`, with FFmpeg 7.1 on Arrow Lake.
+`tools/quality_live_table.py`. For VAAPI put FFmpeg 7.1 first on `PATH` and
+`LD_LIBRARY_PATH`, set `FAMILIES=vaapi` and optionally `VAAPI_QPS=22,23,24`.
 
 ## Selecting an encoder
 
@@ -69,7 +72,7 @@ need adding to `SETTINGS`, with FFmpeg 7.1 on Arrow Lake.
 | Encoder | Quality | Speed and device |
 |---|---|---|
 | NVENC | `--nvenc-cq` 0–51 | `--nvenc-preset` p1–p7, `--nvenc-session-budget` (default 7) |
-| VAAPI | `--vaapi-qp` 1–51 | `--vaapi-device` (default `/dev/dri/renderD128`) |
+| VAAPI | `--vaapi-qp` 1–51 (default 24) | `--vaapi-low-power` (VDEnc), `--vaapi-device` (default `/dev/dri/renderD128`) |
 | libx265 | `--x265-crf` | `--x265-preset`, `--x265-params` |
 | libx264 | `--x264-crf` | `--x264-preset` |
 | `mpeg4` | `--mpeg4-qscale` 1–31 | – |
@@ -155,3 +158,66 @@ These figures are for encoding only. The whole recorder, with 12 synthetic
 cameras on `hevc_vaapi` for 10 minutes, used 3.7 cores and 11.9 GB and dropped
 no frames. Its lanes sustain about 800 fps in total at 2048×1536, which is 20
 cameras with the 1.3× margin.
+
+### VAAPI on live raw frames: i9-12900K UHD 770 (Alder Lake), FFmpeg 7.1
+
+2026-12-13, iHD 22.3.1 (stock Ubuntu 22.04), FFmpeg 7.1 in `/opt/ffmpeg-7.1`.
+Quality: the 12-camera × 150-frame raw tap of 2026-12-11 (static scene, no
+person), each encoded by the FFmpeg CLI with the recorder's options (CQP, no
+B-frames, GOP 30) and scored against the engine's own demosaic. Sizes are from
+a static scene and will be larger with movement. The Rust lane writes files
+within 6 % of the CLI's size at the same qp (SSIM within 0.001).
+
+| `hevc_vaapi` | SSIM mean | worst camera | cameras ≥ their Python SSIM | PSNR (dB) | MB/cam/min | vs Python |
+|---|---|---|---|---|---|---|
+| Python `mp4v` | 0.9669 | 0.9546 | – | 43.97 | 67.3 | 1.00 |
+| qp 22 | 0.9702 | 0.9611 | 12/12 | 44.54 | 71.6 | 1.06 |
+| qp 23 | 0.9682 | 0.9574 | 12/12 | 44.22 | 42.4 | 0.63 |
+| **qp 24** | **0.9667** | 0.9543 | 1/12 | 43.96 | **24.4** | **0.36** |
+| qp 25 | 0.9655 | 0.9520 | 0/12 | 43.73 | 15.0 | 0.22 |
+| qp 24, `low_power` | 0.9666 | 0.9545 | 1/12 | 43.88 | 23.6 | 0.35 |
+| `h264_vaapi` qp 22 | 0.9678 | 0.9565 | 12/12 | 44.10 | 52.9 | 0.79 |
+| `h264_vaapi` qp 23 | 0.9663 | 0.9534 | 0/12 | 43.85 | 29.1 | 0.43 |
+
+At Python's mean SSIM (interpolated): `hevc_vaapi` qp 23.9 (0.39×),
+`h264_vaapi` qp 22.6 (0.55×), with `low_power` qp 23.8 and 21.8. Size falls
+steeply between qp 22 and 26 on this static content, where the encoder stops
+coding sensor noise in predicted frames; that is also where SSIM crosses
+Python's.
+
+Throughput through the recorder's lanes (`topology_bench capacity`, bank of
+64 real raw frames of one camera, qp 24, unpaced, total over all lanes):
+
+| Path | 2048×1536, 8 / 12 lanes (fps) | 1920×1080, 8 / 12 lanes (fps) | Cores |
+|---|---|---|---|
+| `hevc_vaapi` default (EncSlice) | 174 / 174 | 237 / 237 | 1.2–1.5 |
+| `hevc_vaapi --vaapi-low-power` (VDEnc) | 745 / 733 | 1120 / 1107 | 4.3–5.6 |
+| `h264_vaapi` default | 510 / 509 | 715 / 714 | 2.2–2.6 |
+| `h264_vaapi --vaapi-low-power` | 654 / 656 | 999 / 994 | 3.0 |
+
+12 cameras at 29.08 fps need 349 fps (454 with the 1.3× margin). **Without
+`--vaapi-low-power`, `hevc_vaapi` on the UHD 770 carries only 4–5 cameras.**
+The capacity check's VAAPI figure (800 fps, measured on Arrow Lake) overstates
+the default path here by 4.6×.
+
+Whole engine at camera rate (`topology_bench soak`, 5 min, same frame bank,
+`hevc_vaapi --vaapi-low-power` qp 24; no camera NIC traffic):
+
+| Cameras | Resolution | Frames | Drops / gaps | Lane lag p99 | Cores | RSS | Mb/s per camera | Result |
+|---|---|---|---|---|---|---|---|---|
+| 12 | 2048×1536 | 104,988 | 0 / 0 | 0.034 s | 5.4 | 15.1 GB | 2.1 | PASS |
+| 8 | 2048×1536 | 69,992 | 0 / 0 | 0.034 s | 2.9 | 10.1 GB | 2.1 | PASS |
+| 12 | 1920×1080 | 104,748 | 0 / 0 | 0.034 s | 3.7 | 10.4 GB | 1.6 | PASS |
+| 8 | 1920×1080 | 70,024 | 0 / 0 | 0.034 s | 2.0 | 7.0 GB | 1.6 | PASS |
+| 12, default path | 2048×1536 | 15,188 in 2 min | 26,968 pool drops | 14.5 s | 0.9 | 15.3 GB | – | **FAIL** |
+
+The bank loops 64 frames, so its bitrate is below a real recording's. RSS is
+mostly the engine's frame buffers.
+
+**FFmpeg 4.4 and `hevc_vaapi` on Gen12.** With the system FFmpeg 4.4 the UHD 770
+encodes HEVC without any error, but every frame decodes as green apart from the
+first 32×32 CTU (SSIM ~0.01), both from the CLI and from the recorder's lanes;
+`low_power=1` fails outright. The one-frame startup probe passed. The probe now
+refuses `hevc_vaapi` below libavcodec 60 (`MCT_VAAPI_ALLOW_OLD_FFMPEG=1`
+overrides it on a GPU verified by decoding). `h264_vaapi` is correct on 4.4.
+

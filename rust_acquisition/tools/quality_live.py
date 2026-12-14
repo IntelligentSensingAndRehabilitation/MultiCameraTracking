@@ -15,6 +15,9 @@ RS = os.environ.get('RS_ENGINE', '/workspaces/MultiCameraTracking/rust_acquisiti
 meta = json.load(open(f'{TAP}/tap.json'))
 FPS = meta['fps']; W, H = 2048, 1536
 
+VAAPI_DEVICE = os.environ.get('VAAPI_DEVICE', '/dev/dri/renderD128')
+VAAPI_QPS = [int(q) for q in os.environ.get('VAAPI_QPS', '18,20,22,24,26,28,30,32,34').split(',')]
+VAAPI = ['-vf', 'format=nv12,hwupload']  # with PRE: -vaapi_device before the input
 SETTINGS = (
     [(f'hevc_nvenc p3 cq{q}', 'hevc_nvenc', q, ['-c:v', 'hevc_nvenc', '-preset', 'p3', '-rc', 'vbr', '-cq', str(q), '-b:v', '0', '-bf', '0', '-g', '30']) for q in range(21, 38, 2)] +
     [(f'h264_nvenc p3 cq{q}', 'h264_nvenc', q, ['-c:v', 'h264_nvenc', '-preset', 'p3', '-rc', 'vbr', '-cq', str(q), '-b:v', '0', '-bf', '0', '-g', '30']) for q in range(19, 36, 2)] +
@@ -23,7 +26,13 @@ SETTINGS = (
     [(f'libx265 ultrafast crf{q}', 'libx265 ultrafast', q, ['-c:v', 'libx265', '-preset', 'ultrafast', '-crf', str(q), '-x265-params', 'log-level=error:bframes=0:keyint=30:open-gop=0']) for q in range(10, 27, 2)] +
     [(f'libx265 veryfast crf{q}', 'libx265 veryfast', q, ['-c:v', 'libx265', '-preset', 'veryfast', '-crf', str(q), '-x265-params', 'log-level=error:bframes=0:keyint=30:open-gop=0']) for q in range(14, 29, 2)]
  +
-    [(f'mpeg4 qscale{q}', 'mpeg4 (Rust mp4v)', q, ['-c:v', 'mpeg4', '-q:v', str(q), '-g', '30', '-bf', '0']) for q in range(2, 9)]
+    [(f'mpeg4 qscale{q}', 'mpeg4 (Rust mp4v)', q, ['-c:v', 'mpeg4', '-q:v', str(q), '-g', '30', '-bf', '0']) for q in range(2, 9)] +
+    # As rs_engine --encoder vaapi: rc_mode=CQP, qp, no B-frames, GOP 30, NV12 upload (VAAPI_DEVICE).
+    [(f'hevc_vaapi qp{q}', 'hevc_vaapi', q, VAAPI + ['-c:v', 'hevc_vaapi', '-rc_mode', 'CQP', '-qp', str(q), '-bf', '0', '-g', '30']) for q in VAAPI_QPS] +
+    [(f'h264_vaapi qp{q}', 'h264_vaapi', q, VAAPI + ['-c:v', 'h264_vaapi', '-rc_mode', 'CQP', '-qp', str(q), '-bf', '0', '-g', '30']) for q in VAAPI_QPS] +
+    # low_power=1: the fixed-function VDEnc path (EncSliceLP)
+    [(f'hevc_vaapi lp qp{q}', 'hevc_vaapi_lp', q, VAAPI + ['-c:v', 'hevc_vaapi', '-low_power', '1', '-rc_mode', 'CQP', '-qp', str(q), '-bf', '0', '-g', '30']) for q in VAAPI_QPS] +
+    [(f'h264_vaapi lp qp{q}', 'h264_vaapi_lp', q, VAAPI + ['-c:v', 'h264_vaapi', '-low_power', '1', '-rc_mode', 'CQP', '-qp', str(q), '-bf', '0', '-g', '30']) for q in VAAPI_QPS]
 )
 if os.environ.get('FAMILIES'):
     SETTINGS = [x for x in SETTINGS if any(f in x[1] for f in os.environ['FAMILIES'].split(','))]
@@ -66,10 +75,12 @@ def camera(lane):
     out.append(dict(serial=s, name='Python cv2 mp4v', family='python', q=None, bpf=os.path.getsize(f'{d}/python.mp4') / NF, ssim_psnr=measure(f'{d}/dec.yuv', ref)))
     for name, fam, q, args in SETTINGS:
         mkv = f'{d}/enc.mkv'
-        run('ffmpeg', '-v', 'error', '-y', *yuvin(ref), *args, mkv)
+        pre = ['-vaapi_device', VAAPI_DEVICE] if 'vaapi' in fam else []
+        run('ffmpeg', '-v', 'error', '-y', *pre, *yuvin(ref), *args, mkv)
         decode(mkv, f'{d}/dec.yuv')
         out.append(dict(serial=s, name=name, family=fam, q=q, bpf=os.path.getsize(mkv) / NF, ssim_psnr=measure(f'{d}/dec.yuv', ref)))
-    for f in ('bgr.npy', 'bgr.raw', 'dec.yuv', 'enc.mkv', 'tap.mkv'):
+    if os.environ.get('KEEP_REF'): os.replace(ref, f"{os.environ['KEEP_REF']}/{s}.yuv")
+    for f in ('bgr.npy', 'bgr.raw', 'dec.yuv', 'enc.mkv', 'tap.mkv', 'ref.yuv'):
         try: os.remove(f'{d}/{f}')
         except OSError: pass
     return out
@@ -77,3 +88,4 @@ def camera(lane):
 with cf.ProcessPoolExecutor(int(os.environ.get('JOBS', '6'))) as ex:
     for rows in ex.map(camera, meta['lanes']):
         for r in rows: print(json.dumps(r), flush=True)
+

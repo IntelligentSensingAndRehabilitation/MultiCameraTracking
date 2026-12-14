@@ -181,7 +181,7 @@ impl Args {
                 ));
             };
             let value = match name {
-                "help" | "keep" | "no-decode" | "abort-on-drop" => "1".to_owned(),
+                "help" | "keep" | "no-decode" | "abort-on-drop" | "vaapi-low-power" => "1".to_owned(),
                 _ => it
                     .next()
                     .ok_or_else(|| format!("--{name} needs a value"))?
@@ -248,7 +248,7 @@ fn settings_json(s: &CpuEncoderSettings) -> Value {
     json!({
         "x265_preset": s.x265_preset, "x265_crf": s.x265_crf, "x265_params": s.x265_params,
         "x264_preset": s.x264_preset, "x264_crf": s.x264_crf, "mpeg4_qscale": s.mpeg4_qscale,
-        "worker_nice": s.worker_nice, "vaapi_qp": VAAPI.get().map(|v| v.qp),
+        "worker_nice": s.worker_nice, "vaapi_qp": VAAPI.get().map(|v| v.qp), "vaapi_low_power": VAAPI.get().map(|v| v.low_power),
     })
 }
 
@@ -2649,6 +2649,7 @@ Production guard (capacity and soak): --yield-iface enp6s0|none  --yield-mbps 20
 
 Quality options everywhere: --x265-preset --x265-crf --x265-params --x264-preset --x264-crf --mpeg4-q
   --vaapi-qp N   every lane on the VAAPI GPU at this quantiser (h265, h264) instead of the CPU encoders
+  --vaapi-low-power   with --vaapi-qp: the fixed-function VDEnc path (low_power=1)
 Exit status: 0 pass, 1 fail or refused, 2 usage error, 3 yielded to a live acquisition.";
 
 fn main() -> ExitCode {
@@ -2674,7 +2675,8 @@ fn main() -> ExitCode {
     };
     if args.get("vaapi-qp").is_some() {
         let vaapi = args.num("vaapi-qp", 0).and_then(|qp| {
-            let vaapi = VaapiSettings { qp, ..VaapiSettings::default() };
+            let low_power = args.flag("vaapi-low-power");
+            let vaapi = VaapiSettings { qp, low_power, ..VaapiSettings::default() };
             vaapi.validate().map(|()| vaapi)
         });
         match vaapi {

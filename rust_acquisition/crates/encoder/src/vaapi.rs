@@ -28,13 +28,20 @@ use crate::x265_cpu::EncoderPlan;
 pub struct VaapiSettings {
     /// The DRM render node.
     pub device: String,
-    /// Constant quantiser (`rc_mode=CQP`), 1 (best) to 51.
+    /// Constant quantiser (`rc_mode=CQP`), 1 (best) to 51. Default 24: Python
+    /// `mp4v` quality on live raw Bayer frames (SSIM 0.967), measured on an
+    /// Alder Lake UHD 770 for both paths (2026-12-13, docs/codecs.md).
     pub qp: u32,
+    /// `low_power=1`: the fixed-function VDEnc path (`VAEntrypointEncSliceLP`)
+    /// instead of the shader-assisted one. On an Alder Lake UHD 770 it encodes
+    /// HEVC 3.5x faster (608 vs 175 fps of 2048x1536 over 12 streams). Its
+    /// quantiser scale differs: calibrate the qp for each path separately.
+    pub low_power: bool,
 }
 
 impl Default for VaapiSettings {
     fn default() -> Self {
-        Self { device: "/dev/dri/renderD128".to_owned(), qp: 23 }
+        Self { device: "/dev/dri/renderD128".to_owned(), qp: 24, low_power: false }
     }
 }
 
@@ -71,10 +78,13 @@ pub fn vaapi_encoder_plan(codec: Codec, settings: &VaapiSettings) -> Option<Enco
         layout: ChromaLayout::Nv12,
         qscale: None,
         threads: None,
-        options: vec![
+        options: [
             ("rc_mode".to_owned(), "CQP".to_owned()),
             ("qp".to_owned(), settings.qp.to_string()),
-        ],
+        ]
+        .into_iter()
+        .chain(settings.low_power.then(|| ("low_power".to_owned(), "1".to_owned())))
+        .collect(),
     })
 }
 
@@ -101,5 +111,14 @@ mod tests {
             let bad = VaapiSettings { qp, ..VaapiSettings::default() };
             assert!(bad.validate().unwrap_err().contains("1..51"), "{qp}");
         }
+    }
+
+    #[test]
+    fn low_power_adds_the_option() {
+        let settings = VaapiSettings { qp: 24, low_power: true, ..VaapiSettings::default() };
+        let plan = vaapi_encoder_plan(Codec::H265, &settings).unwrap();
+        assert!(plan.options.contains(&("low_power".to_owned(), "1".to_owned())));
+        let plan = vaapi_encoder_plan(Codec::H265, &VaapiSettings::default()).unwrap();
+        assert!(!plan.options.iter().any(|(k, _)| k == "low_power"));
     }
 }

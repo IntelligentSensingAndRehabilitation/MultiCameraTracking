@@ -604,8 +604,23 @@ mod libav {
     /// Encode one black frame with the VAAPI encoder of `codec` (the startup
     /// probe). Opening is not enough: FFmpeg 4.4's `hevc_vaapi` opens on an
     /// Arrow Lake GPU and fails at the first frame (see [`crate::vaapi`]).
+    ///
+    /// `hevc_vaapi` before libavcodec 60 (FFmpeg 6.0) is refused outright: on
+    /// an Alder Lake UHD 770, FFmpeg 4.4 encodes without any error but every
+    /// frame decodes green apart from its first CTU, so no probe frame would
+    /// catch it. `MCT_VAAPI_ALLOW_OLD_FFMPEG=1` skips the check on a GPU that
+    /// was verified by decoding.
     pub fn probe_vaapi(codec: Codec, settings: &VaapiSettings) -> Result<(), String> {
         settings.validate()?;
+        // SAFETY: a version query with no arguments and no state.
+        let major = unsafe { crate::ffi::sys::avcodec_version() } >> 16;
+        if codec == Codec::H265 && major < 60 && std::env::var_os("MCT_VAAPI_ALLOW_OLD_FFMPEG").is_none() {
+            return Err(format!(
+                "hevc_vaapi needs libavcodec 60 (FFmpeg 6.0) or newer, this build has {major}: \
+                 FFmpeg 4.4 writes undecodable (green) HEVC on Gen12 GPUs; build against FFmpeg 7.1 \
+                 (MCT_FFMPEG_PREFIX, see the README)"
+            ));
+        }
         let plan = vaapi_encoder_plan(codec, settings)
             .ok_or_else(|| format!("codec {} has no VAAPI encoder", codec.as_str()))?;
         let (width, height) = (640, 480);
@@ -2732,8 +2747,10 @@ mod libav_tests {
     #[test]
     fn vaapi_without_a_device_is_an_error() {
         let vaapi = VaapiSettings { device: "/dev/dri/none".to_owned(), ..VaapiSettings::default() };
-        let error = super::probe_vaapi(Codec::H265, &vaapi).unwrap_err();
+        // H.264: on FFmpeg < 6 the HEVC probe stops at the version check first.
+        let error = super::probe_vaapi(Codec::H264, &vaapi).unwrap_err();
         assert!(error.contains("/dev/dri/none"), "{error}");
+        assert!(super::probe_vaapi(Codec::H265, &vaapi).is_err());
         assert!(super::probe_vaapi(Codec::Mp4v, &vaapi).unwrap_err().contains("no VAAPI encoder"));
     }
 
