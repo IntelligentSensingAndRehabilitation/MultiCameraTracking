@@ -21,6 +21,63 @@ import hashlib
 import platform
 
 
+# Keys configure_cameras reads from a camera YAML. Checked up front so a bad
+# file is rejected before any status change or PySpin work (issue #148).
+_REQUIRED_CONFIG_KEYS = ("camera-info", "acquisition-settings", "gpio-settings")
+_REQUIRED_ACQUISITION_KEYS = ("exposure_time", "frame_rate", "chunk_data")
+
+# Seconds the metadata loop waits for the cameras to reach the stop frame
+# after a stop was requested, and for the camera workers to exit afterwards,
+# before it gives up on a stalled or dropped camera (issue #148).
+STOP_DRAIN_TIMEOUT_S = 10.0
+WORKER_JOIN_TIMEOUT_S = 10.0
+
+
+def load_camera_config(config_file: str) -> dict:
+    """Read and validate a camera config YAML without touching any state.
+
+    Raises:
+        FileNotFoundError: the file does not exist.
+        ValueError: the file is not valid YAML or lacks keys configure_cameras needs.
+    """
+    if not os.path.isfile(config_file):
+        raise FileNotFoundError(f"Camera config not found: {config_file}")
+    try:
+        with open(config_file, "r") as file:
+            config = yaml.safe_load(file)
+    except yaml.YAMLError as e:
+        raise ValueError(f"Camera config {config_file} is not valid YAML: {e}") from e
+    if not isinstance(config, dict):
+        raise ValueError(f"Camera config {config_file} is not a YAML mapping")  # noqa: TRY004
+    missing = [k for k in _REQUIRED_CONFIG_KEYS if k not in config]
+    settings = config.get("acquisition-settings")
+    if isinstance(settings, dict):
+        missing += [
+            f"acquisition-settings.{k}"
+            for k in _REQUIRED_ACQUISITION_KEYS
+            if k not in settings
+        ]
+    elif "acquisition-settings" in config:
+        missing.append("acquisition-settings (must be a mapping)")
+    if missing:
+        raise ValueError(f"Camera config {config_file} is missing: {', '.join(missing)}")
+    if not isinstance(config["camera-info"], dict) or not config["camera-info"]:
+        raise ValueError(f"Camera config {config_file} lists no cameras in camera-info")
+    return config
+
+
+def camera_allowlist() -> set[str] | None:
+    """Serials from ``MCT_CAMERA_ALLOWLIST`` (comma separated), or None if unset.
+
+    When set, reset_cameras only resets these cameras, so a shared camera
+    network's other rigs are never power-cycled by this server.
+    """
+    raw = os.environ.get("MCT_CAMERA_ALLOWLIST", "").strip()
+    if not raw:
+        return None
+    return {s.strip() for s in raw.split(",") if s.strip()}
+
+
 # Data structures we will expose outside this library
 class CameraStatus(BaseModel):
     # This contains the information from init_camera
@@ -939,6 +996,12 @@ class FlirRecorder:
         # "no config loaded yet" state without an AttributeError.
         self.camera_config = None
 
+        # Number of configure/reset/acquisition operations running. Lets the
+        # backend tell a live busy state from one orphaned by a crash.
+        self._ops_lock = threading.Lock()
+        self._ops_active = 0
+        self._camera_dropped_events: list[dict] = []
+
         self.set_status("Uninitialized")
 
         self.pixel_format_conversion = {
@@ -1029,6 +1092,63 @@ class FlirRecorder:
         self.status = status
         if self.status_callback is not None:
             self.status_callback(status)
+
+    # Class defaults so recorders built without __init__ (tests) still work.
+    _ops_lock = threading.Lock()
+    _ops_active = 0
+    _camera_dropped_events: list = []
+
+    def begin_operation(self) -> None:
+        """Mark a PySpin operation (configure, reset, acquisition) as running."""
+        with self._ops_lock:
+            self._ops_active += 1
+
+    def end_operation(self) -> None:
+        with self._ops_lock:
+            self._ops_active = max(0, self._ops_active - 1)
+
+    def operation_in_progress(self) -> bool:
+        """True while configure_cameras, reset_cameras or an acquisition runs."""
+        with self._ops_lock:
+            return self._ops_active > 0
+
+    def _status_after_failure(self) -> str:
+        return "Idle" if self.cams else "Uninitialized"
+
+    def _rollback_failed_configure(self, error: BaseException) -> None:
+        """Leave a clean, non-busy state after configure_cameras failed part way:
+        close whatever was opened and report Uninitialized."""
+        print(f"configure_cameras failed ({type(error).__name__}: {error}); rolling back")
+        try:
+            self.reset()
+        except Exception as e:  # noqa: BLE001
+            print(f"rollback reset after failed configure raised (continuing): {e}")
+            self.cams = []
+        self.set_status("Uninitialized")
+
+    def _rollback_failed_acquisition(self, error: BaseException) -> None:
+        """Stop streaming and return to a non-busy state after start_acquisition failed."""
+        print(f"start_acquisition failed ({type(error).__name__}: {error}); rolling back")
+        self.stop_recording.clear()
+        self.stop_frame_set.clear()
+        monitor = getattr(self, "_system_monitor", None)
+        if monitor is not None:
+            try:
+                monitor.stop()
+            except Exception as e:  # noqa: BLE001
+                print(f"system monitor stop raised (continuing): {e}")
+            self._system_monitor = None
+        for c in list(self.cams):
+            try:
+                c.stop()
+            except Exception as e:  # noqa: BLE001
+                print(f"camera stop during rollback raised (continuing): {e}")
+        if self.preview_callback:
+            try:
+                self.preview_callback(None)
+            except Exception as e:  # noqa: BLE001
+                print(f"preview callback during rollback raised (continuing): {e}")
+        self.set_status(self._status_after_failure())
 
     def set_progress(self, progress):
         if self.status_callback is not None:
@@ -1127,17 +1247,38 @@ class FlirRecorder:
             trigger (bool): Enable network synchronized triggering
         """
 
-        # Flip status before any PySpin work so HealthIdlePoller's skip
-        # predicate covers init_camera's enumeration race window.
-        self.set_status("Configuring")
+        # Validate the request before any status change: a missing or broken
+        # YAML must not strand the recorder in "Configuring" (issue #148).
+        if config_file:
+            camera_config = load_camera_config(config_file)
+        else:
+            assert num_cams is not None, (
+                "Must provide number of cameras if no config file is provided"
+            )
+            camera_config = None
 
+        self.begin_operation()
+        try:
+            # Flip status before any PySpin work so HealthIdlePoller's skip
+            # predicate covers init_camera's enumeration race window.
+            self.set_status("Configuring")
+            try:
+                await self._configure_cameras(config_file, camera_config, num_cams, trigger)
+            except BaseException as e:
+                self._rollback_failed_configure(e)
+                raise
+        finally:
+            self.end_operation()
+
+    async def _configure_cameras(
+        self, config_file: str | None, camera_config: dict | None, num_cams, trigger: bool
+    ) -> None:
         self.config_file = config_file
 
         iface_list = self.system.GetInterfaces()
 
         if config_file:
-            with open(config_file, "r") as file:
-                self.camera_config = yaml.safe_load(file)
+            self.camera_config = camera_config
 
             # Drop operator-excluded cameras from both camera_info (so
             # downstream code doesn't expect frames from them) and the
@@ -1153,9 +1294,6 @@ class FlirRecorder:
             # with the camera IDs passed
             requested_cameras = list(self.camera_config["camera-info"].keys())
         else:
-            assert num_cams is not None, (
-                "Must provide number of cameras if no config file is provided"
-            )
             requested_cameras = num_cams
             self.camera_config = {}
 
@@ -1506,7 +1644,22 @@ class FlirRecorder:
         self.stop_frame_set.set()
         print("stop_frame", self.stop_frame)
 
-    def start_acquisition(
+    def start_acquisition(self, *args, **kwargs):
+        """Run one acquisition (preview or recording); see _start_acquisition.
+
+        Any exception rolls the recorder back to a non-busy state so a failed
+        trial never strands recording_status in "Recording" (issue #148).
+        """
+        self.begin_operation()
+        try:
+            return self._start_acquisition(*args, **kwargs)
+        except BaseException as e:
+            self._rollback_failed_acquisition(e)
+            raise
+        finally:
+            self.end_operation()
+
+    def _start_acquisition(
         self,
         recording_path=None,
         preview_callback: callable = None,
@@ -1732,7 +1885,28 @@ class FlirRecorder:
                 self._system_monitor.start()
 
         # Function to get image from a single camera
+        # Set by each camera worker when it exits, for whatever reason, so the
+        # metadata loop can tell a dropped camera from a slow one.
+        worker_exited = {serial: threading.Event() for serial in self.cam_serials}
+        self._camera_dropped_events = []
+        stop_requested_at: list[float] = []
+
         def get_camera_image(camera):
+            serial = camera.DeviceSerialNumber
+            try:
+                _get_camera_image(camera)
+            finally:
+                if serial in worker_exited:
+                    worker_exited[serial].set()
+
+        def end_now(reason: str) -> None:
+            """Ask every camera worker to stop at its next frame."""
+            print(f"ending acquisition early: {reason}")
+            self.stop_recording.set()
+            self.stop_frame = self.get_frame_count()
+            self.stop_frame_set.set()
+
+        def _get_camera_image(camera):
             camera_serial = camera.DeviceSerialNumber
             pixel_format = camera.PixelFormat
             error_counters = self.camera_error_counters[camera_serial]
@@ -2000,6 +2174,7 @@ class FlirRecorder:
                     if not self.stop_frame_set.is_set():
                         print("setting stop frame")
                         self.set_stop_frame(cleanup_frames)
+                        stop_requested_at.append(time.monotonic())
                     else:
                         print("cleaning_up", frame_idx, self.stop_frame, max_frames)
 
@@ -2015,6 +2190,38 @@ class FlirRecorder:
                         c for c in self.cam_serials if self.acquisition_queue[c].empty()
                     ]
                     sync_wait_cycles += 1
+
+                    # A camera whose worker exited with an empty queue will
+                    # never deliver again (disconnect, aborted stream): end
+                    # the take instead of waiting forever (issue #148).
+                    gone = [
+                        c
+                        for c in last_empty_serials
+                        if worker_exited[c].is_set() and self.acquisition_queue[c].empty()
+                    ]
+                    if gone:
+                        self._camera_dropped_events.append(
+                            {"frame_idx": frame_idx, "cameras": gone, "reason": "worker_exited"}
+                        )
+                        end_now(f"camera(s) {gone} stopped delivering frames")
+                        break
+                    if (
+                        self.stop_frame_set.is_set()
+                        and stop_requested_at
+                        and time.monotonic() - stop_requested_at[0] > STOP_DRAIN_TIMEOUT_S
+                    ):
+                        self._camera_dropped_events.append(
+                            {
+                                "frame_idx": frame_idx,
+                                "cameras": list(last_empty_serials),
+                                "reason": "stop_drain_timeout",
+                            }
+                        )
+                        end_now(
+                            f"camera(s) {last_empty_serials} did not reach the stop frame "
+                            f"within {STOP_DRAIN_TIMEOUT_S:.0f} s"
+                        )
+                        break
 
                     if wait_start is None:
                         wait_start = time.monotonic()
@@ -2047,9 +2254,21 @@ class FlirRecorder:
                 }
 
                 acquisition_frames = []
+                dropped = []
                 for c in self.cam_serials:
-                    acquisition_frames.append(self.acquisition_queue[c].get())
+                    frame_data = self.acquisition_queue[c].get()
                     self.acquisition_queue[c].task_done()
+                    if frame_data is None:
+                        # The worker's end-of-stream sentinel (disconnect,
+                        # aborted stream or stop frame reached).
+                        dropped.append(c)
+                    acquisition_frames.append(frame_data)
+                if dropped:
+                    self._camera_dropped_events.append(
+                        {"frame_idx": frame_idx, "cameras": dropped, "reason": "sentinel"}
+                    )
+                    end_now(f"camera(s) {dropped} ended their stream")
+                    break
 
                 all_frame_ids = [fd["frame_id"] for fd in acquisition_frames]
                 min_fid = min(all_frame_ids)
@@ -2150,11 +2369,9 @@ class FlirRecorder:
                 frame_idx += 1
 
         # Start threads for acquisition
-        with concurrent.futures.ThreadPoolExecutor(
-            max_workers=len(self.cams)
-        ) as camera_executor, concurrent.futures.ThreadPoolExecutor(
-            max_workers=1
-        ) as metadata_executor:
+        camera_executor = concurrent.futures.ThreadPoolExecutor(max_workers=len(self.cams))
+        metadata_executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        try:
             # Start all camera captures in parallel
             future_to_camera = {
                 camera_executor.submit(get_camera_image, camera): camera
@@ -2163,6 +2380,10 @@ class FlirRecorder:
 
             # Start metadata processing in parallel
             metadata_future = metadata_executor.submit(process_synchronized_metadata)
+            self._join_acquisition_threads(metadata_future, future_to_camera, end_now)
+        finally:
+            camera_executor.shutdown(wait=False)
+            metadata_executor.shutdown(wait=False)
 
         if self.preview_callback:
             self.preview_callback(None)
@@ -2203,18 +2424,26 @@ class FlirRecorder:
         frame_rates = []
         camera_ids = []
         for c in self.cams:
-            # Recording the final exposure times and requested frame rates for each camera
-            # Actual frame rate can be calculated from the timestamps in the output json
-            exposure_times.append(c.ExposureTime)
-            frame_rates.append(c.BinningHorizontal * 30)
+            # Per camera, so one dropped camera cannot keep the others streaming
+            # or the trial from finishing (issue #148).
+            try:
+                # Recording the final exposure times and requested frame rates for each camera
+                # Actual frame rate can be calculated from the timestamps in the output json
+                exposure_times.append(c.ExposureTime)
+                frame_rates.append(c.BinningHorizontal * 30)
 
-            camera_ids.append(c.DeviceSerialNumber)
+                camera_ids.append(c.DeviceSerialNumber)
 
-            if self.gpio_settings["line2"] == "3V3_Enable":
-                c.LineSelector = "Line2"
-                c.V3_3Enable = False
-                c.LineMode = "Output"
-            c.stop()
+                if self.gpio_settings["line2"] == "3V3_Enable":
+                    c.LineSelector = "Line2"
+                    c.V3_3Enable = False
+                    c.LineMode = "Output"
+            except Exception as e:  # noqa: BLE001
+                print(f"end-of-trial camera readout failed (continuing): {e}")
+            try:
+                c.stop()
+            except Exception as e:  # noqa: BLE001
+                print(f"camera stop failed (continuing): {e}")
 
         records = []
         if self.video_base_file is not None:
@@ -2272,6 +2501,39 @@ class FlirRecorder:
             "ptp_offsets": ptp_offsets,
             "camera_temperatures": camera_temperatures,
         }
+
+    def _join_acquisition_threads(self, metadata_future, future_to_camera, end_now) -> None:
+        """Wait for the metadata loop, then for the camera workers, with bounds.
+
+        The metadata loop ends on max_frames, the stop frame, a dropped camera
+        or the stop-drain timeout. Workers still blocked afterwards (a stalled
+        camera waits in GetNextImage forever) get their stream ended, which
+        makes GetNextImage raise, so the trial can finish (issue #148).
+        """
+        try:
+            metadata_future.result()
+        except Exception as e:  # noqa: BLE001
+            print(f"metadata loop failed: {type(e).__name__}: {e}")
+            self._camera_dropped_events.append({"reason": f"metadata_error: {e}"})
+            end_now("metadata loop failed")
+        done, not_done = concurrent.futures.wait(
+            list(future_to_camera), timeout=WORKER_JOIN_TIMEOUT_S
+        )
+        if not_done:
+            stalled = [future_to_camera[f] for f in not_done]
+            end_now(f"{len(stalled)} camera worker(s) still running after the metadata loop")
+            for camera in stalled:
+                try:
+                    camera.stop()  # EndAcquisition: unblocks GetNextImage
+                except Exception as e:  # noqa: BLE001
+                    print(f"stopping a stalled camera raised (continuing): {e}")
+            done_late, still_running = concurrent.futures.wait(not_done, timeout=5.0)
+            done |= done_late
+            if still_running:
+                print(f"WARNING: abandoning {len(still_running)} stuck camera worker thread(s)")
+        for future in done:
+            if future.exception() is not None:
+                print(f"camera worker failed: {future.exception()}")
 
     def stop_acquisition(self):
         self.stop_recording.set()
@@ -2468,14 +2730,38 @@ class FlirRecorder:
         return {"mac": mac, "ip": ip}
 
     async def reset_cameras(self):
-        """Reset all the cameras and reopen the system."""
+        """Reset all the cameras (or those in MCT_CAMERA_ALLOWLIST), reopen the
+        system and reconfigure with the previous config.
 
+        A failure leaves the recorder Uninitialized rather than stranded in
+        "Resetting" or "Reset complete. Waiting to reconfigure." (issue #148).
+        """
+        config_file = self.config_file  # grab this before closing as it is cleared
+
+        self.begin_operation()
+        try:
+            await self._reset_cameras()
+        except BaseException as e:
+            print(f"reset_cameras failed ({type(e).__name__}: {e}); rolling back")
+            try:
+                self._get_pyspin_system()
+            except Exception as e2:  # noqa: BLE001
+                print(f"reopening the PySpin system after a failed reset raised: {e2}")
+            self.cams = []
+            self.set_status("Uninitialized")
+            raise
+        finally:
+            self.end_operation()
+
+        if config_file is not None and config_file != "":
+            await self.configure_cameras(config_file)
+
+    async def _reset_cameras(self):
         self.set_status("Resetting")
         await asyncio.sleep(0.1)  # let the web service update with this message
 
-        config_file = self.config_file  # grab this before closing as it is cleared
-
         self.close()
+        allowlist = camera_allowlist()
 
         print("Reopening and resetting")
         # Local Get/Release pair, separate from the simple_pyspin singleton.
@@ -2492,6 +2778,9 @@ class FlirRecorder:
                     serial = c.TLDevice.DeviceSerialNumber.GetValue()
                 except Exception as e:
                     return f"index={i}", f"could not read serial: {e}"
+                if allowlist is not None and serial not in allowlist:
+                    print(f"Not resetting camera {serial}: not in MCT_CAMERA_ALLOWLIST")
+                    return serial, None
                 try:
                     print(f"Opening and resetting camera {serial}")
                     c.Init()
@@ -2530,9 +2819,6 @@ class FlirRecorder:
 
         # set up the PySpin system reference again
         self._get_pyspin_system()
-
-        if config_file is not None and config_file != "":
-            await self.configure_cameras(config_file)
 
     def close(self):
         """Close all the cameras and release the system"""
