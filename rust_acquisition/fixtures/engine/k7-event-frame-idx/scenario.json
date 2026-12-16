@@ -1,0 +1,104 @@
+{
+ "name": "k7-event-frame-idx",
+ "description": "K7: frame_skip_events carry the camera's cumulative frame index, ptp_jump_events the segment-relative aligner index, and the PTP-jump check is skipped on the first row of a segment: a +2 s timestamp shift exactly at a segment start produces no event, the shift back three frames later does.",
+ "deadline_s": 60,
+ "rig": {
+  "pacing": {
+   "mode": "realtime",
+   "rate_hz": 100.0
+  },
+  "cameras": [
+   {
+    "serial": "24000002",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 1000,
+    "ptp_offsets_ns": [
+     11,
+     21
+    ],
+    "temperatures_c": [
+     41.0,
+     42.5
+    ],
+    "frame_rate": 2.0,
+    "events": [
+     {
+      "kind": "drop",
+      "frame": 9,
+      "count": 1
+     },
+     {
+      "kind": "timestamp_shift",
+      "frame": 13,
+      "delta_ns": 20000000000
+     },
+     {
+      "kind": "timestamp_shift",
+      "frame": 16,
+      "delta_ns": -20000000000
+     }
+    ]
+   },
+   {
+    "serial": "24000001",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 0,
+    "ptp_offsets_ns": [
+     10,
+     20
+    ],
+    "temperatures_c": [
+     40.0,
+     41.5
+    ],
+    "frame_rate": 2.0
+   }
+  ]
+ },
+ "config": {
+  "meta-info": {
+   "setup": "synthetic",
+   "note": "WP05 engine scenario"
+  },
+  "acquisition-type": "continuous",
+  "acquisition-settings": {
+   "exposure_time": 15000,
+   "frame_rate": 30,
+   "chunk_data": [],
+   "video_segment_len": 6
+  },
+  "gpio-settings": {
+   "line0": "Off",
+   "line2": "Off",
+   "line3": "Off"
+  },
+  "camera-info": {
+   "24000001": {
+    "lens_info": "synthetic"
+   },
+   "24000002": {
+    "lens_info": "synthetic"
+   }
+  }
+ },
+ "steps": [
+  {
+   "op": "configure"
+  },
+  {
+   "op": "start",
+   "max_frames": 20,
+   "record": true,
+   "stop_after_rows": 21
+  },
+  {
+   "op": "close"
+  }
+ ]
+}

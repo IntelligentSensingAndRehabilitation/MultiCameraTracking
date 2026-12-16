@@ -1,0 +1,6897 @@
+{
+ "comment": "One entry per top-level health call made by a test. To replay: build each source from sources[role] (consume the calls in order: 'returns' or 'raises'), build the recorder from recorder.cams (per attribute: int/str/bool/float/none, or unreadable = the read raises), put lease_file in place (text, mtime), call the function with args, and compare the JSON result. '<tmp>' is any scratch directory. Every case was replayed this way against the Python function when this file was generated.",
+ "run_time": "2026-12-09T00:00:00+00:00",
+ "canonical_host": {
+  "link_state": {
+   "present": false,
+   "carrier": null,
+   "mtu": null
+  },
+  "sysctl_int": 212992,
+  "ac_online": null,
+  "battery_percent": null,
+  "power_profile": null,
+  "ip_addr_runner": "",
+  "host_interface_network": null
+ },
+ "roles": {
+  "ip_addr_runner": "_default_ip_addr_runner",
+  "camera_enumerator": "_default_camera_enumerator",
+  "wrong_subnet_enumerator": "_default_wrong_subnet_enumerator",
+  "host_interface_network": "_get_host_interface_network",
+  "link_state": "_read_link_state",
+  "sysctl_int": "_read_sysctl_int",
+  "ac_online": "_read_ac_online",
+  "battery_percent": "_read_battery_percent",
+  "power_profile": "_read_power_profile"
+ },
+ "cases": [
+  {
+   "id": "test_health_cameras.py::TestIpInt::test_converts_ipv4_int#0",
+   "test": "test_health_cameras.py::TestIpInt::test_converts_ipv4_int",
+   "function": "_int_to_ipv4",
+   "args": {
+    "value": 3232235826
+   },
+   "sources": {},
+   "injected": [],
+   "result": "192.168.1.50"
+  },
+  {
+   "id": "test_health_cameras.py::TestIpInt::test_invalid_returns_none#0",
+   "test": "test_health_cameras.py::TestIpInt::test_invalid_returns_none",
+   "function": "_int_to_ipv4",
+   "args": {
+    "value": -1
+   },
+   "sources": {},
+   "injected": [],
+   "result": null
+  },
+  {
+   "id": "test_health_cameras.py::TestRecorderSnapshot::test_reads_full_snapshot#0",
+   "test": "test_health_cameras.py::TestRecorderSnapshot::test_reads_full_snapshot",
+   "function": "_snapshot_from_recorder",
+   "args": {},
+   "cam": {
+    "DeviceSerialNumber": {
+     "str": "22315678"
+    },
+    "GevCurrentIPAddress": {
+     "int": 3232235826
+    },
+    "GevLinkSpeed": {
+     "int": 1000000000
+    },
+    "DeviceLinkThroughputLimit": {
+     "unreadable": "AttributeError"
+    }
+   },
+   "sources": {},
+   "injected": [],
+   "result": {
+    "serial": "22315678",
+    "ip": "192.168.1.50",
+    "link_speed_mbps": 1000,
+    "link_throughput_bytes_per_sec": null
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestRecorderSnapshot::test_missing_serial_returns_none#0",
+   "test": "test_health_cameras.py::TestRecorderSnapshot::test_missing_serial_returns_none",
+   "function": "_snapshot_from_recorder",
+   "args": {},
+   "cam": {
+    "DeviceSerialNumber": {
+     "none": true
+    },
+    "GevCurrentIPAddress": {
+     "unreadable": "AttributeError"
+    },
+    "GevLinkSpeed": {
+     "unreadable": "AttributeError"
+    },
+    "DeviceLinkThroughputLimit": {
+     "unreadable": "AttributeError"
+    }
+   },
+   "sources": {},
+   "injected": [],
+   "result": null
+  },
+  {
+   "id": "test_health_cameras.py::TestRecorderSnapshot::test_partial_snapshot_when_attrs_missing#0",
+   "test": "test_health_cameras.py::TestRecorderSnapshot::test_partial_snapshot_when_attrs_missing",
+   "function": "_snapshot_from_recorder",
+   "args": {},
+   "cam": {
+    "DeviceSerialNumber": {
+     "str": "22315678"
+    },
+    "GevCurrentIPAddress": {
+     "unreadable": "AttributeError"
+    },
+    "GevLinkSpeed": {
+     "unreadable": "AttributeError"
+    },
+    "DeviceLinkThroughputLimit": {
+     "unreadable": "AttributeError"
+    }
+   },
+   "sources": {},
+   "injected": [],
+   "result": {
+    "serial": "22315678",
+    "ip": null,
+    "link_speed_mbps": null,
+    "link_throughput_bytes_per_sec": null
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_all_expected_detected#0",
+   "test": "test_health_cameras.py::TestEnumeratorPath::test_all_expected_detected",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": "192.168.1.52",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111",
+     "222"
+    ],
+    "detected": [
+     "111",
+     "222"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "192.168.1.51",
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "222",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "192.168.1.52",
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_one_missing#0",
+   "test": "test_health_cameras.py::TestEnumeratorPath::test_one_missing",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111",
+     "222"
+    ],
+    "detected": [
+     "111"
+    ],
+    "missing": [
+     "222"
+    ],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "222",
+      "detected": false,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "warn",
+      "code": "camera_unreachable",
+      "message": "Camera 222 is not reachable. Check its ethernet cable and power.",
+      "details": {
+       "serial": "222"
+      },
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "camera_reachable",
+      "message": "Camera 111 is reachable.",
+      "details": {
+       "serial": "111",
+       "ip": null,
+       "link_speed_mbps": null
+      },
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_one_extra_silent_by_default#0",
+   "test": "test_health_cameras.py::TestEnumeratorPath::test_one_extra_silent_by_default",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "999",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111",
+     "222"
+    ],
+    "detected": [
+     "111",
+     "222",
+     "999"
+    ],
+    "missing": [],
+    "extra": [
+     "999"
+    ],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "222",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "999",
+      "detected": true,
+      "expected": false,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_one_extra_visible_with_include_unexpected#0",
+   "test": "test_health_cameras.py::TestEnumeratorPath::test_one_extra_visible_with_include_unexpected",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": true,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "999",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111",
+     "222"
+    ],
+    "detected": [
+     "111",
+     "222",
+     "999"
+    ],
+    "missing": [],
+    "extra": [
+     "999"
+    ],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "222",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "999",
+      "detected": true,
+      "expected": false,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "unexpected_camera",
+      "message": "Camera 999 is on the network but not in the current config.",
+      "details": {
+       "serial": "999"
+      },
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_low_link_speed_flagged#0",
+   "test": "test_health_cameras.py::TestEnumeratorPath::test_low_link_speed_flagged",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": null,
+        "link_speed_mbps": 100,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111"
+    ],
+    "detected": [
+     "111"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 100,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "warn",
+      "code": "camera_link_speed_low",
+      "message": "Camera 111 is negotiated at 100 Mbps (expected ≥1000). Check cable/switch.",
+      "details": {
+       "serial": "111",
+       "link_speed_mbps": 100
+      },
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 1 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_enumeration_failure_is_error#0",
+   "test": "test_health_cameras.py::TestEnumeratorPath::test_enumeration_failure_is_error",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "RuntimeError",
+       "text": "PySpin bus failure"
+      }
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111"
+    ],
+    "detected": [],
+    "missing": [
+     "111"
+    ],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": false,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": "PySpin bus failure"
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "error",
+      "code": "camera_enumeration_failed",
+      "message": "Could not enumerate cameras via PySpin.",
+      "details": {
+       "error": "PySpin bus failure"
+      },
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestThroughputOutlier::test_one_camera_throttled_fires_outlier_finding#0",
+   "test": "test_health_cameras.py::TestThroughputOutlier::test_one_camera_throttled_fires_outlier_finding",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "A",
+        "ip": null,
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": 92000000
+       },
+       {
+        "serial": "B",
+        "ip": null,
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": 92000000
+       },
+       {
+        "serial": "C",
+        "ip": null,
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": 92000000
+       },
+       {
+        "serial": "D",
+        "ip": null,
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": 12000000
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "detected": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "A",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": 92000000,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "B",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": 92000000,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "C",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": 92000000,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "D",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": 12000000,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "error",
+      "code": "camera_throughput_outlier",
+      "message": "Camera D link is at ~96 Mbps (others at ~736 Mbps) — recordings unusable.",
+      "details": {
+       "serial": "D",
+       "link_throughput_bytes_per_sec": 12000000,
+       "median_throughput_bytes_per_sec": 92000000
+      },
+      "remediation": [
+       "Unplug and re-plug the camera's ethernet cable at both ends to force PHY renegotiation.",
+       "If the issue returns within a session, swap the cable with a known-good one to rule out cable damage.",
+       "If a fresh cable doesn't help, move the camera to a different switch port."
+      ]
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 4 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestThroughputOutlier::test_uniform_throughput_no_outlier#0",
+   "test": "test_health_cameras.py::TestThroughputOutlier::test_uniform_throughput_no_outlier",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "0",
+        "ip": null,
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": 92000000
+       },
+       {
+        "serial": "1",
+        "ip": null,
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": 92000000
+       },
+       {
+        "serial": "2",
+        "ip": null,
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": 92000000
+       },
+       {
+        "serial": "3",
+        "ip": null,
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": 92000000
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "detected": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "0",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": 92000000,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "1",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": 92000000,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "2",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": 92000000,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "3",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": 92000000,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 4 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestThroughputOutlier::test_below_three_cameras_skips_detector#0",
+   "test": "test_health_cameras.py::TestThroughputOutlier::test_below_three_cameras_skips_detector",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "A",
+     "B"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "A",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": 92000000
+       },
+       {
+        "serial": "B",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": 12000000
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "A",
+     "B"
+    ],
+    "detected": [
+     "A",
+     "B"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "A",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": 92000000,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "B",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": 12000000,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestShortCircuit::test_no_recorder_no_expected_short_circuits#0",
+   "test": "test_health_cameras.py::TestShortCircuit::test_no_recorder_no_expected_short_circuits",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {},
+   "injected": [],
+   "result": {
+    "expected": [],
+    "detected": [],
+    "missing": [],
+    "extra": [],
+    "cameras": [],
+    "enumerated": false,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_not_configured",
+      "message": "No camera config loaded — select a config to enable camera reachability checks.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestShortCircuit::test_empty_recorder_no_expected_also_short_circuits#0",
+   "test": "test_health_cameras.py::TestShortCircuit::test_empty_recorder_no_expected_also_short_circuits",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": {
+    "cams": []
+   },
+   "sources": {},
+   "injected": [],
+   "result": {
+    "expected": [],
+    "detected": [],
+    "missing": [],
+    "extra": [],
+    "cameras": [],
+    "enumerated": false,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_not_configured",
+      "message": "No camera config loaded — select a config to enable camera reachability checks.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestRecorderHandlePath::test_reads_from_held_handles_no_enumeration#0",
+   "test": "test_health_cameras.py::TestRecorderHandlePath::test_reads_from_held_handles_no_enumeration",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": {
+    "cams": [
+     {
+      "DeviceSerialNumber": {
+       "str": "111"
+      },
+      "GevCurrentIPAddress": {
+       "int": 3232235827
+      },
+      "GevLinkSpeed": {
+       "int": 1000000000
+      },
+      "DeviceLinkThroughputLimit": {
+       "unreadable": "AttributeError"
+      }
+     },
+     {
+      "DeviceSerialNumber": {
+       "str": "222"
+      },
+      "GevCurrentIPAddress": {
+       "int": 3232235828
+      },
+      "GevLinkSpeed": {
+       "int": 1000000000
+      },
+      "DeviceLinkThroughputLimit": {
+       "unreadable": "AttributeError"
+      }
+     }
+    ]
+   },
+   "sources": {},
+   "injected": [],
+   "result": {
+    "expected": [
+     "111",
+     "222"
+    ],
+    "detected": [
+     "111",
+     "222"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "192.168.1.51",
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "222",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "192.168.1.52",
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": false,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestRecorderHandlePath::test_empty_recorder_falls_through_to_enumerator#0",
+   "test": "test_health_cameras.py::TestRecorderHandlePath::test_empty_recorder_falls_through_to_enumerator",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": {
+    "cams": []
+   },
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111"
+    ],
+    "detected": [
+     "111"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 1 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestRunHealthCheck::test_end_to_end_all_green#0",
+   "test": "test_health_cameras.py::TestRunHealthCheck::test_end_to_end_all_green",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_end_to_end_all_green0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 2.0,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-04-22T12:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "include_unexpected_cameras",
+    "skip_camera_enumeration"
+   ],
+   "now_passed": true,
+   "recorder": null,
+   "lease_file": {
+    "path": "<tmp>/test_end_to_end_all_green0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.50",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": {
+       "present": false,
+       "carrier": null,
+       "mtu": null
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "canonical_default": true,
+      "returns": 212992
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "ip_addr_runner"
+   ],
+   "result": {
+    "generated_at": "2026-04-22T12:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "error",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_end_to_end_all_green0/dhcpd.leases",
+     "lease_count": 1,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_ok",
+       "message": "DHCP server is healthy.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111"
+     ],
+     "detected": [
+      "111"
+     ],
+     "missing": [],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.50",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": true,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "ok",
+       "code": "cameras_ok",
+       "message": "All 1 expected cameras are reachable.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": false,
+     "carrier_up": null,
+     "mtu": null,
+     "expected_mtu": 9000,
+     "rmem_max": 212992,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "error",
+       "code": "host_iface_missing",
+       "message": "Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.",
+       "details": {
+        "interface": "enp5s0"
+       },
+       "remediation": null
+      },
+      {
+       "level": "error",
+       "code": "host_rmem_too_low",
+       "message": "Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000",
+       "details": {
+        "actual": 212992,
+        "expected": 10000000
+       },
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "error",
+      "code": "host_iface_missing",
+      "message": "Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.",
+      "details": {
+       "interface": "enp5s0"
+      },
+      "remediation": null
+     },
+     {
+      "level": "error",
+      "code": "host_rmem_too_low",
+      "message": "Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000",
+      "details": {
+       "actual": 212992,
+       "expected": 10000000
+      },
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 1 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestRunHealthCheck::test_overall_is_worst_severity#0",
+   "test": "test_health_cameras.py::TestRunHealthCheck::test_overall_is_worst_severity",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_overall_is_worst_severity0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 2.0,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-04-22T12:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "recording_state",
+    "include_unexpected_cameras",
+    "skip_camera_enumeration"
+   ],
+   "now_passed": true,
+   "recorder": null,
+   "lease_file": {
+    "path": "<tmp>/test_overall_is_worst_severity0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": []
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": {
+       "present": false,
+       "carrier": null,
+       "mtu": null
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "canonical_default": true,
+      "returns": 212992
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "ip_addr_runner"
+   ],
+   "result": {
+    "generated_at": "2026-04-22T12:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "error",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_overall_is_worst_severity0/dhcpd.leases",
+     "lease_count": 1,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_ok",
+       "message": "DHCP server is healthy.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111"
+     ],
+     "detected": [],
+     "missing": [
+      "111"
+     ],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": false,
+       "expected": true,
+       "excluded": false,
+       "ip": null,
+       "link_speed_mbps": null,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": true,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "warn",
+       "code": "camera_unreachable",
+       "message": "Camera 111 is not reachable. Check its ethernet cable and power.",
+       "details": {
+        "serial": "111"
+       },
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": false,
+     "carrier_up": null,
+     "mtu": null,
+     "expected_mtu": 9000,
+     "rmem_max": 212992,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "error",
+       "code": "host_iface_missing",
+       "message": "Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.",
+       "details": {
+        "interface": "enp5s0"
+       },
+       "remediation": null
+      },
+      {
+       "level": "error",
+       "code": "host_rmem_too_low",
+       "message": "Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000",
+       "details": {
+        "actual": 212992,
+        "expected": 10000000
+       },
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "error",
+      "code": "host_iface_missing",
+      "message": "Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.",
+      "details": {
+       "interface": "enp5s0"
+      },
+      "remediation": null
+     },
+     {
+      "level": "error",
+      "code": "host_rmem_too_low",
+      "message": "Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000",
+      "details": {
+       "actual": 212992,
+       "expected": 10000000
+      },
+      "remediation": null
+     },
+     {
+      "level": "warn",
+      "code": "camera_unreachable",
+      "message": "Camera 111 is not reachable. Check its ethernet cable and power.",
+      "details": {
+       "serial": "111"
+      },
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestRunHealthCheck::test_serializes_to_json#0",
+   "test": "test_health_cameras.py::TestRunHealthCheck::test_serializes_to_json",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "network",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_serializes_to_json0/never-read",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 2.0,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-04-22T12:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "recording_state",
+    "include_unexpected_cameras",
+    "skip_camera_enumeration"
+   ],
+   "now_passed": true,
+   "recorder": null,
+   "lease_file": {
+    "path": "<tmp>/test_serializes_to_json0/never-read",
+    "kind": "missing"
+   },
+   "sources": {
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": {
+       "present": false,
+       "carrier": null,
+       "mtu": null
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "canonical_default": true,
+      "returns": 212992
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [],
+   "result": {
+    "generated_at": "2026-04-22T12:00:00Z",
+    "deployment_mode": "network",
+    "overall": "error",
+    "dhcp": {
+     "applicable": false,
+     "service_active": null,
+     "lease_file_path": "<tmp>/test_serializes_to_json0/never-read",
+     "lease_count": 0,
+     "interface_ip": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_not_applicable",
+       "message": "Running in network mode — DHCP is managed upstream.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [],
+     "detected": [],
+     "missing": [],
+     "extra": [],
+     "cameras": [],
+     "enumerated": false,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "ok",
+       "code": "cameras_not_configured",
+       "message": "No camera config loaded — select a config to enable camera reachability checks.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": false,
+     "carrier_up": null,
+     "mtu": null,
+     "expected_mtu": 9000,
+     "rmem_max": 212992,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "error",
+       "code": "host_iface_missing",
+       "message": "Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.",
+       "details": {
+        "interface": "enp5s0"
+       },
+       "remediation": null
+      },
+      {
+       "level": "error",
+       "code": "host_rmem_too_low",
+       "message": "Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000",
+       "details": {
+        "actual": 212992,
+        "expected": 10000000
+       },
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "error",
+      "code": "host_iface_missing",
+      "message": "Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.",
+      "details": {
+       "interface": "enp5s0"
+      },
+      "remediation": null
+     },
+     {
+      "level": "error",
+      "code": "host_rmem_too_low",
+      "message": "Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000",
+      "details": {
+       "actual": 212992,
+       "expected": 10000000
+      },
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_not_applicable",
+      "message": "Running in network mode — DHCP is managed upstream.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_not_configured",
+      "message": "No camera config loaded — select a config to enable camera reachability checks.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestRunHealthCheck::test_completes_quickly_with_recorder#0",
+   "test": "test_health_cameras.py::TestRunHealthCheck::test_completes_quickly_with_recorder",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_completes_quickly_with_re0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 2.0,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "recording_state",
+    "include_unexpected_cameras",
+    "skip_camera_enumeration"
+   ],
+   "now_passed": false,
+   "recorder": {
+    "cams": [
+     {
+      "DeviceSerialNumber": {
+       "str": "111"
+      },
+      "GevCurrentIPAddress": {
+       "int": 3232235826
+      },
+      "GevLinkSpeed": {
+       "int": 1000000000
+      },
+      "DeviceLinkThroughputLimit": {
+       "unreadable": "AttributeError"
+      }
+     }
+    ]
+   },
+   "lease_file": {
+    "path": "<tmp>/test_completes_quickly_with_re0/dhcpd.leases",
+    "kind": "file",
+    "text": "",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": {
+       "present": false,
+       "carrier": null,
+       "mtu": null
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "canonical_default": true,
+      "returns": 212992
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "ip_addr_runner"
+   ],
+   "result": {
+    "generated_at": "2026-12-09T00:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "error",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_completes_quickly_with_re0/dhcpd.leases",
+     "lease_count": 0,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "warn",
+       "code": "dhcp_no_leases",
+       "message": "DHCP server is running but no cameras have leases. Cameras may be unplugged or still booting.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111"
+     ],
+     "detected": [
+      "111"
+     ],
+     "missing": [],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.50",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": false,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "ok",
+       "code": "cameras_ok",
+       "message": "All 1 expected cameras are reachable.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": false,
+     "carrier_up": null,
+     "mtu": null,
+     "expected_mtu": 9000,
+     "rmem_max": 212992,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "error",
+       "code": "host_iface_missing",
+       "message": "Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.",
+       "details": {
+        "interface": "enp5s0"
+       },
+       "remediation": null
+      },
+      {
+       "level": "error",
+       "code": "host_rmem_too_low",
+       "message": "Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000",
+       "details": {
+        "actual": 212992,
+        "expected": 10000000
+       },
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "error",
+      "code": "host_iface_missing",
+      "message": "Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.",
+      "details": {
+       "interface": "enp5s0"
+      },
+      "remediation": null
+     },
+     {
+      "level": "error",
+      "code": "host_rmem_too_low",
+      "message": "Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000",
+      "details": {
+       "actual": 212992,
+       "expected": 10000000
+      },
+      "remediation": null
+     },
+     {
+      "level": "warn",
+      "code": "dhcp_no_leases",
+      "message": "DHCP server is running but no cameras have leases. Cameras may be unplugged or still booting.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 1 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestRunHealthCheck::test_skip_camera_enumeration_does_not_call_enumerator#0",
+   "test": "test_health_cameras.py::TestRunHealthCheck::test_skip_camera_enumeration_does_not_call_enumerator",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_skip_camera_enumeration_d0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 2.0,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "recording_state": "Recording",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": true,
+    "now": {
+     "$datetime": "2026-04-22T12:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "include_unexpected_cameras"
+   ],
+   "now_passed": true,
+   "recorder": null,
+   "lease_file": {
+    "path": "<tmp>/test_skip_camera_enumeration_d0/dhcpd.leases",
+    "kind": "file",
+    "text": "",
+    "mtime": "2026-04-22T11:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": {
+       "present": false,
+       "carrier": null,
+       "mtu": null
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "canonical_default": true,
+      "returns": 212992
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "ip_addr_runner"
+   ],
+   "result": {
+    "generated_at": "2026-04-22T12:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "error",
+    "dhcp": {
+     "applicable": true,
+     "service_active": false,
+     "lease_file_path": "<tmp>/test_skip_camera_enumeration_d0/dhcpd.leases",
+     "lease_count": 0,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "error",
+       "code": "dhcp_service_down",
+       "message": "The camera DHCP server appears to be down (no recent lease activity). Run `make health-fix` to restart it, or `make run` to restart the acquisition stack.",
+       "details": {
+        "lease_file": "<tmp>/test_skip_camera_enumeration_d0/dhcpd.leases",
+        "lease_count": 0,
+        "lease_file_mtime": "2026-04-22T11:00:00+00:00"
+       },
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111",
+      "222"
+     ],
+     "detected": [
+      "111",
+      "222"
+     ],
+     "missing": [],
+     "extra": [],
+     "cameras": [],
+     "enumerated": false,
+     "wrong_subnet": [],
+     "findings": []
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": false,
+     "carrier_up": null,
+     "mtu": null,
+     "expected_mtu": 9000,
+     "rmem_max": 212992,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "error",
+       "code": "host_iface_missing",
+       "message": "Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.",
+       "details": {
+        "interface": "enp5s0"
+       },
+       "remediation": null
+      },
+      {
+       "level": "error",
+       "code": "host_rmem_too_low",
+       "message": "Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000",
+       "details": {
+        "actual": 212992,
+        "expected": 10000000
+       },
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Recording",
+    "findings": [
+     {
+      "level": "error",
+      "code": "host_iface_missing",
+      "message": "Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.",
+      "details": {
+       "interface": "enp5s0"
+      },
+      "remediation": null
+     },
+     {
+      "level": "error",
+      "code": "host_rmem_too_low",
+      "message": "Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000",
+      "details": {
+       "actual": 212992,
+       "expected": 10000000
+      },
+      "remediation": null
+     },
+     {
+      "level": "error",
+      "code": "dhcp_service_down",
+      "message": "The camera DHCP server appears to be down (no recent lease activity). Run `make health-fix` to restart it, or `make run` to restart the acquisition stack.",
+      "details": {
+       "lease_file": "<tmp>/test_skip_camera_enumeration_d0/dhcpd.leases",
+       "lease_count": 0,
+       "lease_file_mtime": "2026-04-22T11:00:00+00:00"
+      },
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestHealthConfigFromEnv::test_reads_common_env_vars#0",
+   "test": "test_health_cameras.py::TestHealthConfigFromEnv::test_reads_common_env_vars",
+   "function": "HealthConfig.from_env",
+   "args": {
+    "env": {
+     "DEPLOYMENT_MODE": "network",
+     "NETWORK_INTERFACE": "eth0",
+     "HEALTH_IDLE_POLL_S": "15.0"
+    }
+   },
+   "env_passed": true,
+   "sources": {},
+   "injected": [],
+   "result": {
+    "deployment_mode": "network",
+    "network_interface": "eth0",
+    "dhcp_lease_file": "/var/lib/dhcp/dhcpd.leases",
+    "dhcp_expected_interface_ip": "192.168.1.1",
+    "cache_ttl_s": 2.0,
+    "dhcp_timeout_s": 1.0,
+    "camera_timeout_s": 8.0,
+    "host_network_timeout_s": 1.0,
+    "total_timeout_s": 10.0,
+    "idle_poll_s": 15.0,
+    "inter_trial_health_check": true,
+    "preflight_camera_check": true,
+    "minimum_link_speed_mbps": 1000
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestHealthConfigFromEnv::test_bad_interval_falls_back_to_default#0",
+   "test": "test_health_cameras.py::TestHealthConfigFromEnv::test_bad_interval_falls_back_to_default",
+   "function": "HealthConfig.from_env",
+   "args": {
+    "env": {
+     "HEALTH_IDLE_POLL_S": "not a number"
+    }
+   },
+   "env_passed": true,
+   "sources": {},
+   "injected": [],
+   "result": {
+    "deployment_mode": "laptop",
+    "network_interface": "enp5s0",
+    "dhcp_lease_file": "/var/lib/dhcp/dhcpd.leases",
+    "dhcp_expected_interface_ip": "192.168.1.1",
+    "cache_ttl_s": 2.0,
+    "dhcp_timeout_s": 1.0,
+    "camera_timeout_s": 8.0,
+    "host_network_timeout_s": 1.0,
+    "total_timeout_s": 10.0,
+    "idle_poll_s": 30.0,
+    "inter_trial_health_check": true,
+    "preflight_camera_check": true,
+    "minimum_link_speed_mbps": 1000
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestHealthConfigFromEnv::test_empty_env_uses_defaults#0",
+   "test": "test_health_cameras.py::TestHealthConfigFromEnv::test_empty_env_uses_defaults",
+   "function": "HealthConfig.from_env",
+   "args": {
+    "env": {}
+   },
+   "env_passed": true,
+   "sources": {},
+   "injected": [],
+   "result": {
+    "deployment_mode": "laptop",
+    "network_interface": "enp5s0",
+    "dhcp_lease_file": "/var/lib/dhcp/dhcpd.leases",
+    "dhcp_expected_interface_ip": "192.168.1.1",
+    "cache_ttl_s": 2.0,
+    "dhcp_timeout_s": 1.0,
+    "camera_timeout_s": 8.0,
+    "host_network_timeout_s": 1.0,
+    "total_timeout_s": 10.0,
+    "idle_poll_s": 30.0,
+    "inter_trial_health_check": true,
+    "preflight_camera_check": true,
+    "minimum_link_speed_mbps": 1000
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_off_subnet_camera_produces_error_finding#0",
+   "test": "test_health_cameras.py::TestCameraOffSubnet::test_off_subnet_camera_produces_error_finding",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": "192.168.1.0/24"
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": "169.254.172.46",
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111",
+     "222"
+    ],
+    "detected": [
+     "111",
+     "222"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "192.168.1.51",
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "222",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "169.254.172.46",
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "error",
+      "code": "camera_off_subnet",
+      "message": "Camera 222 has IP 169.254.172.46, not on the host subnet 192.168.1.0/24. Init() will fail with 'wrong subnet'.",
+      "details": {
+       "serial": "222",
+       "camera_ip": "169.254.172.46",
+       "host_subnet": "192.168.1.0/24"
+      },
+      "remediation": [
+       "Run `python3 scripts/acquisition/force_camera_ips.py` inside the test container to ForceIP affected cameras.",
+       "Power-cycle the camera so it re-requests a DHCP lease.",
+       "If this happens repeatedly, the camera's DHCP request is racing the switch link-up; investigate dhcpd start order."
+      ]
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_all_on_subnet_emits_no_off_subnet_finding#0",
+   "test": "test_health_cameras.py::TestCameraOffSubnet::test_all_on_subnet_emits_no_off_subnet_finding",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": "192.168.1.0/24"
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": "192.168.1.52",
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111",
+     "222"
+    ],
+    "detected": [
+     "111",
+     "222"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "192.168.1.51",
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "222",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "192.168.1.52",
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_unknown_subnet_skips_check#0",
+   "test": "test_health_cameras.py::TestCameraOffSubnet::test_unknown_subnet_skips_check",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "169.254.1.1",
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111"
+    ],
+    "detected": [
+     "111"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "169.254.1.1",
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 1 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_camera_without_ip_is_skipped#0",
+   "test": "test_health_cameras.py::TestCameraOffSubnet::test_camera_without_ip_is_skipped",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": "192.168.1.0/24"
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": null,
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111"
+    ],
+    "detected": [
+     "111"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 1 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_multiple_off_subnet_each_get_their_own_finding#0",
+   "test": "test_health_cameras.py::TestCameraOffSubnet::test_multiple_off_subnet_each_get_their_own_finding",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "aaa",
+     "bbb",
+     "ccc"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": "192.168.1.0/24"
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "aaa",
+        "ip": "169.254.1.1",
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "bbb",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "ccc",
+        "ip": "10.0.0.5",
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "aaa",
+     "bbb",
+     "ccc"
+    ],
+    "detected": [
+     "aaa",
+     "bbb",
+     "ccc"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "aaa",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "169.254.1.1",
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "bbb",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "192.168.1.51",
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     },
+     {
+      "serial": "ccc",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "10.0.0.5",
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "error",
+      "code": "camera_off_subnet",
+      "message": "Camera aaa has IP 169.254.1.1, not on the host subnet 192.168.1.0/24. Init() will fail with 'wrong subnet'.",
+      "details": {
+       "serial": "aaa",
+       "camera_ip": "169.254.1.1",
+       "host_subnet": "192.168.1.0/24"
+      },
+      "remediation": [
+       "Run `python3 scripts/acquisition/force_camera_ips.py` inside the test container to ForceIP affected cameras.",
+       "Power-cycle the camera so it re-requests a DHCP lease.",
+       "If this happens repeatedly, the camera's DHCP request is racing the switch link-up; investigate dhcpd start order."
+      ]
+     },
+     {
+      "level": "error",
+      "code": "camera_off_subnet",
+      "message": "Camera ccc has IP 10.0.0.5, not on the host subnet 192.168.1.0/24. Init() will fail with 'wrong subnet'.",
+      "details": {
+       "serial": "ccc",
+       "camera_ip": "10.0.0.5",
+       "host_subnet": "192.168.1.0/24"
+      },
+      "remediation": [
+       "Run `python3 scripts/acquisition/force_camera_ips.py` inside the test container to ForceIP affected cameras.",
+       "Power-cycle the camera so it re-requests a DHCP lease.",
+       "If this happens repeatedly, the camera's DHCP request is racing the switch link-up; investigate dhcpd start order."
+      ]
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 3 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_severity_becomes_error_when_off_subnet_present#0",
+   "test": "test_health_cameras.py::TestCameraOffSubnet::test_severity_becomes_error_when_off_subnet_present",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": "192.168.1.0/24"
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "169.254.1.1",
+        "link_speed_mbps": null,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111"
+    ],
+    "detected": [
+     "111"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": "169.254.1.1",
+      "link_speed_mbps": null,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "error",
+      "code": "camera_off_subnet",
+      "message": "Camera 111 has IP 169.254.1.1, not on the host subnet 192.168.1.0/24. Init() will fail with 'wrong subnet'.",
+      "details": {
+       "serial": "111",
+       "camera_ip": "169.254.1.1",
+       "host_subnet": "192.168.1.0/24"
+      },
+      "remediation": [
+       "Run `python3 scripts/acquisition/force_camera_ips.py` inside the test container to ForceIP affected cameras.",
+       "Power-cycle the camera so it re-requests a DHCP lease.",
+       "If this happens repeatedly, the camera's DHCP request is racing the switch link-up; investigate dhcpd start order."
+      ]
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 1 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestWrongSubnetDetection::test_wrong_subnet_camera_emits_finding#0",
+   "test": "test_health_cameras.py::TestWrongSubnetDetection::test_wrong_subnet_camera_emits_finding",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "mac": "aa:bb:cc:dd:ee:ff",
+        "current_ip": "10.0.0.42",
+        "model": "Blackfly S"
+       }
+      ]
+     }
+    ]
+   },
+   "injected": [
+    "wrong_subnet_enumerator"
+   ],
+   "result": {
+    "expected": [],
+    "detected": [],
+    "missing": [],
+    "extra": [],
+    "cameras": [],
+    "enumerated": false,
+    "wrong_subnet": [
+     {
+      "mac": "aa:bb:cc:dd:ee:ff",
+      "current_ip": "10.0.0.42",
+      "model": "Blackfly S"
+     }
+    ],
+    "findings": [
+     {
+      "level": "error",
+      "code": "camera_wrong_subnet",
+      "message": "Camera aa:bb:cc:dd:ee:ff is visible to the GigE interface but on the wrong subnet (current IP 10.0.0.42).",
+      "details": {
+       "mac": "aa:bb:cc:dd:ee:ff",
+       "current_ip": "10.0.0.42",
+       "model": "Blackfly S"
+      },
+      "remediation": [
+       "Click 'Force IP' on this camera's row to re-IP it onto the camera subnet.",
+       "If Force IP fails, run `make reset` to power-cycle the camera."
+      ]
+     },
+     {
+      "level": "ok",
+      "code": "cameras_not_configured",
+      "message": "No camera config loaded — select a config to enable camera reachability checks.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestWrongSubnetDetection::test_no_wrong_subnet_no_finding#0",
+   "test": "test_health_cameras.py::TestWrongSubnetDetection::test_no_wrong_subnet_no_finding",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": null,
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "returns": []
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "wrong_subnet_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111"
+    ],
+    "detected": [
+     "111"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 1 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_cameras.py::TestWrongSubnetDetection::test_enumerator_raising_does_not_break_check#0",
+   "test": "test_health_cameras.py::TestWrongSubnetDetection::test_enumerator_raising_does_not_break_check",
+   "function": "check_camera_reachability",
+   "args": {
+    "expected_serials": [
+     "111"
+    ],
+    "minimum_link_speed_mbps": 1000,
+    "include_unexpected": false,
+    "excluded_serials": null,
+    "host_interface_subnet": null
+   },
+   "defaulted": [
+    "minimum_link_speed_mbps",
+    "include_unexpected",
+    "excluded_serials",
+    "host_interface_subnet"
+   ],
+   "recorder": null,
+   "sources": {
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": null,
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "RuntimeError",
+       "text": "PySpin exploded"
+      }
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "wrong_subnet_enumerator"
+   ],
+   "result": {
+    "expected": [
+     "111"
+    ],
+    "detected": [
+     "111"
+    ],
+    "missing": [],
+    "extra": [],
+    "cameras": [
+     {
+      "serial": "111",
+      "detected": true,
+      "expected": true,
+      "excluded": false,
+      "ip": null,
+      "link_speed_mbps": 1000,
+      "link_throughput_bytes_per_sec": null,
+      "locked_by_other_process": false,
+      "last_error": null
+     }
+    ],
+    "enumerated": true,
+    "wrong_subnet": [],
+    "findings": [
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 1 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_counts_active_leases#0",
+   "test": "test_health_dhcp.py::TestLeaseFileParsing::test_counts_active_leases",
+   "function": "_parse_lease_file",
+   "args": {
+    "lease_file_text": "\n        lease 192.168.1.50 {\n          starts 1 2026/04/20 12:00:00;\n          ends 1 2027/04/20 12:00:00;\n          hardware ethernet 00:11:22:33:44:55;\n        }\n        lease 192.168.1.51 {\n          starts 1 2026/04/21 12:00:00;\n          ends 1 2027/04/21 12:00:00;\n        }\n        ",
+    "now": {
+     "$datetime": "2026-04-22T12:00:00+00:00"
+    }
+   },
+   "now_passed": true,
+   "sources": {},
+   "injected": [],
+   "result": 2
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_skips_expired_leases#0",
+   "test": "test_health_dhcp.py::TestLeaseFileParsing::test_skips_expired_leases",
+   "function": "_parse_lease_file",
+   "args": {
+    "lease_file_text": "\n        lease 192.168.1.50 {\n          ends 1 2025/01/01 12:00:00;\n        }\n        lease 192.168.1.51 {\n          ends 1 2099/01/01 12:00:00;\n        }\n        ",
+    "now": {
+     "$datetime": "2026-04-22T12:00:00+00:00"
+    }
+   },
+   "now_passed": true,
+   "sources": {},
+   "injected": [],
+   "result": 1
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_skips_abandoned_leases#0",
+   "test": "test_health_dhcp.py::TestLeaseFileParsing::test_skips_abandoned_leases",
+   "function": "_parse_lease_file",
+   "args": {
+    "lease_file_text": "\n        lease 192.168.1.50 {\n          ends 1 2099/01/01 12:00:00;\n          abandoned;\n        }\n        ",
+    "now": {
+     "$datetime": "2026-04-22T12:00:00+00:00"
+    }
+   },
+   "now_passed": true,
+   "sources": {},
+   "injected": [],
+   "result": 0
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_empty_file_returns_zero#0",
+   "test": "test_health_dhcp.py::TestLeaseFileParsing::test_empty_file_returns_zero",
+   "function": "_parse_lease_file",
+   "args": {
+    "lease_file_text": "",
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "now_passed": true,
+   "sources": {},
+   "injected": [],
+   "result": 0
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_handles_ends_never#0",
+   "test": "test_health_dhcp.py::TestLeaseFileParsing::test_handles_ends_never",
+   "function": "_parse_lease_file",
+   "args": {
+    "lease_file_text": "\n        lease 192.168.1.50 {\n          ends never;\n        }\n        ",
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "now_passed": true,
+   "sources": {},
+   "injected": [],
+   "result": 1
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_handles_malformed_gracefully#0",
+   "test": "test_health_dhcp.py::TestLeaseFileParsing::test_handles_malformed_gracefully",
+   "function": "_parse_lease_file",
+   "args": {
+    "lease_file_text": "garbage { not a real lease }",
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "now_passed": true,
+   "sources": {},
+   "injected": [],
+   "result": 0
+  },
+  {
+   "id": "test_health_dhcp.py::TestInterfaceIpParsing::test_extracts_first_ipv4#0",
+   "test": "test_health_dhcp.py::TestInterfaceIpParsing::test_extracts_first_ipv4",
+   "function": "_parse_interface_ipv4",
+   "args": {
+    "ip_addr_output": "3: enp5s0: <...> mtu 9000 ...\n    inet 192.168.1.1/24 brd 192.168.1.255 scope global enp5s0\n"
+   },
+   "sources": {},
+   "injected": [],
+   "result": "192.168.1.1"
+  },
+  {
+   "id": "test_health_dhcp.py::TestInterfaceIpParsing::test_returns_none_if_no_ipv4#0",
+   "test": "test_health_dhcp.py::TestInterfaceIpParsing::test_returns_none_if_no_ipv4",
+   "function": "_parse_interface_ipv4",
+   "args": {
+    "ip_addr_output": "3: enp5s0: <...> mtu 9000 ...\n"
+   },
+   "sources": {},
+   "injected": [],
+   "result": null
+  },
+  {
+   "id": "test_health_dhcp.py::TestDefaultIpAddrRunner::test_resolves_loopback_via_ioctl#0",
+   "test": "test_health_dhcp.py::TestDefaultIpAddrRunner::test_resolves_loopback_via_ioctl",
+   "function": "_parse_interface_ipv4",
+   "args": {
+    "ip_addr_output": "    inet 127.0.0.1/0"
+   },
+   "sources": {},
+   "injected": [],
+   "result": "127.0.0.1"
+  },
+  {
+   "id": "test_health_dhcp.py::TestNetworkMode::test_short_circuits_in_network_mode#0",
+   "test": "test_health_dhcp.py::TestNetworkMode::test_short_circuits_in_network_mode",
+   "function": "check_dhcp_server",
+   "args": {
+    "mode": "network",
+    "lease_file": "/nonexistent",
+    "interface": "fake",
+    "expected_interface_ip": "192.168.1.1",
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "expected_interface_ip"
+   ],
+   "now_passed": false,
+   "lease_file": {
+    "path": "/nonexistent",
+    "kind": "missing"
+   },
+   "sources": {},
+   "injected": [],
+   "result": {
+    "applicable": false,
+    "service_active": null,
+    "lease_file_path": "/nonexistent",
+    "lease_count": 0,
+    "interface_ip": null,
+    "findings": [
+     {
+      "level": "ok",
+      "code": "dhcp_not_applicable",
+      "message": "Running in network mode — DHCP is managed upstream.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeHappyPath::test_all_green_with_active_lease#0",
+   "test": "test_health_dhcp.py::TestLaptopModeHappyPath::test_all_green_with_active_lease",
+   "function": "check_dhcp_server",
+   "args": {
+    "mode": "laptop",
+    "lease_file": "<tmp>/test_all_green_with_active_lea0/dhcpd.leases",
+    "interface": "enp5s0",
+    "expected_interface_ip": "192.168.1.1",
+    "now": {
+     "$datetime": "2026-04-22T12:00:00+00:00"
+    }
+   },
+   "now_passed": true,
+   "lease_file": {
+    "path": "<tmp>/test_all_green_with_active_lea0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24 brd 192.168.1.255"
+     }
+    ]
+   },
+   "injected": [
+    "ip_addr_runner"
+   ],
+   "result": {
+    "applicable": true,
+    "service_active": true,
+    "lease_file_path": "<tmp>/test_all_green_with_active_lea0/dhcpd.leases",
+    "lease_count": 1,
+    "interface_ip": "192.168.1.1",
+    "findings": [
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeFailures::test_service_down_stale_empty_lease_file#0",
+   "test": "test_health_dhcp.py::TestLaptopModeFailures::test_service_down_stale_empty_lease_file",
+   "function": "check_dhcp_server",
+   "args": {
+    "mode": "laptop",
+    "lease_file": "<tmp>/test_service_down_stale_empty_0/dhcpd.leases",
+    "interface": "enp5s0",
+    "expected_interface_ip": "192.168.1.1",
+    "now": {
+     "$datetime": "2026-04-22T12:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "expected_interface_ip"
+   ],
+   "now_passed": true,
+   "lease_file": {
+    "path": "<tmp>/test_service_down_stale_empty_0/dhcpd.leases",
+    "kind": "file",
+    "text": "",
+    "mtime": "2026-04-22T11:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ]
+   },
+   "injected": [
+    "ip_addr_runner"
+   ],
+   "result": {
+    "applicable": true,
+    "service_active": false,
+    "lease_file_path": "<tmp>/test_service_down_stale_empty_0/dhcpd.leases",
+    "lease_count": 0,
+    "interface_ip": "192.168.1.1",
+    "findings": [
+     {
+      "level": "error",
+      "code": "dhcp_service_down",
+      "message": "The camera DHCP server appears to be down (no recent lease activity). Run `make health-fix` to restart it, or `make run` to restart the acquisition stack.",
+      "details": {
+       "lease_file": "<tmp>/test_service_down_stale_empty_0/dhcpd.leases",
+       "lease_count": 0,
+       "lease_file_mtime": "2026-04-22T11:00:00+00:00"
+      },
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeFailures::test_interface_has_wrong_ip#0",
+   "test": "test_health_dhcp.py::TestLaptopModeFailures::test_interface_has_wrong_ip",
+   "function": "check_dhcp_server",
+   "args": {
+    "mode": "laptop",
+    "lease_file": "<tmp>/test_interface_has_wrong_ip0/dhcpd.leases",
+    "interface": "enp5s0",
+    "expected_interface_ip": "192.168.1.1",
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "now_passed": false,
+   "lease_file": {
+    "path": "<tmp>/test_interface_has_wrong_ip0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 10.0.0.5/24"
+     }
+    ]
+   },
+   "injected": [
+    "ip_addr_runner"
+   ],
+   "result": {
+    "applicable": true,
+    "service_active": true,
+    "lease_file_path": "<tmp>/test_interface_has_wrong_ip0/dhcpd.leases",
+    "lease_count": 1,
+    "interface_ip": "10.0.0.5",
+    "findings": [
+     {
+      "level": "error",
+      "code": "dhcp_interface_ip_unexpected",
+      "message": "Network interface enp5s0 has IP 10.0.0.5 (expected 192.168.1.1). The DHCP server won't bind to the camera subnet at this address — cameras will not receive leases. Activate the DHCP-Server nmcli profile, or check that the cable is in the configured network port.",
+      "details": {
+       "actual": "10.0.0.5",
+       "expected": "192.168.1.1"
+      },
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeFailures::test_interface_has_no_ip#0",
+   "test": "test_health_dhcp.py::TestLaptopModeFailures::test_interface_has_no_ip",
+   "function": "check_dhcp_server",
+   "args": {
+    "mode": "laptop",
+    "lease_file": "<tmp>/test_interface_has_no_ip0/dhcpd.leases",
+    "interface": "enp5s0",
+    "expected_interface_ip": "192.168.1.1",
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "expected_interface_ip"
+   ],
+   "now_passed": false,
+   "lease_file": {
+    "path": "<tmp>/test_interface_has_no_ip0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": ""
+     }
+    ]
+   },
+   "injected": [
+    "ip_addr_runner"
+   ],
+   "result": {
+    "applicable": true,
+    "service_active": true,
+    "lease_file_path": "<tmp>/test_interface_has_no_ip0/dhcpd.leases",
+    "lease_count": 1,
+    "interface_ip": null,
+    "findings": [
+     {
+      "level": "error",
+      "code": "dhcp_interface_no_ip",
+      "message": "Network interface enp5s0 has no IPv4 address.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeFailures::test_lease_file_missing#0",
+   "test": "test_health_dhcp.py::TestLaptopModeFailures::test_lease_file_missing",
+   "function": "check_dhcp_server",
+   "args": {
+    "mode": "laptop",
+    "lease_file": "<tmp>/test_lease_file_missing0/does_not_exist.leases",
+    "interface": null,
+    "expected_interface_ip": "192.168.1.1",
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "expected_interface_ip"
+   ],
+   "now_passed": false,
+   "lease_file": {
+    "path": "<tmp>/test_lease_file_missing0/does_not_exist.leases",
+    "kind": "missing"
+   },
+   "sources": {},
+   "injected": [],
+   "result": {
+    "applicable": true,
+    "service_active": null,
+    "lease_file_path": "<tmp>/test_lease_file_missing0/does_not_exist.leases",
+    "lease_count": 0,
+    "interface_ip": null,
+    "findings": [
+     {
+      "level": "warn",
+      "code": "dhcp_lease_file_missing",
+      "message": "DHCP lease file not found at <tmp>/test_lease_file_missing0/does_not_exist.leases. If the acquisition stack is running in Docker, confirm that /var/lib/dhcp is bind-mounted from the host.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeFailures::test_active_but_no_leases#0",
+   "test": "test_health_dhcp.py::TestLaptopModeFailures::test_active_but_no_leases",
+   "function": "check_dhcp_server",
+   "args": {
+    "mode": "laptop",
+    "lease_file": "<tmp>/test_active_but_no_leases0/dhcpd.leases",
+    "interface": null,
+    "expected_interface_ip": "192.168.1.1",
+    "now": {
+     "$datetime": "2026-04-22T12:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "expected_interface_ip"
+   ],
+   "now_passed": true,
+   "lease_file": {
+    "path": "<tmp>/test_active_but_no_leases0/dhcpd.leases",
+    "kind": "file",
+    "text": "",
+    "mtime": "2026-04-22T11:59:30+00:00"
+   },
+   "sources": {},
+   "injected": [],
+   "result": {
+    "applicable": true,
+    "service_active": true,
+    "lease_file_path": "<tmp>/test_active_but_no_leases0/dhcpd.leases",
+    "lease_count": 0,
+    "interface_ip": null,
+    "findings": [
+     {
+      "level": "warn",
+      "code": "dhcp_no_leases",
+      "message": "DHCP server is running but no cameras have leases. Cameras may be unplugged or still booting.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_dhcp.py::TestDhcpServerStatusShape::test_serializes_to_json#0",
+   "test": "test_health_dhcp.py::TestDhcpServerStatusShape::test_serializes_to_json",
+   "function": "check_dhcp_server",
+   "args": {
+    "mode": "network",
+    "lease_file": "<tmp>/test_serializes_to_json1/dhcpd.leases",
+    "interface": null,
+    "expected_interface_ip": "192.168.1.1",
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "expected_interface_ip"
+   ],
+   "now_passed": false,
+   "lease_file": {
+    "path": "<tmp>/test_serializes_to_json1/dhcpd.leases",
+    "kind": "file",
+    "text": "",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {},
+   "injected": [],
+   "result": {
+    "applicable": false,
+    "service_active": null,
+    "lease_file_path": "<tmp>/test_serializes_to_json1/dhcpd.leases",
+    "lease_count": 0,
+    "interface_ip": null,
+    "findings": [
+     {
+      "level": "ok",
+      "code": "dhcp_not_applicable",
+      "message": "Running in network mode — DHCP is managed upstream.",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_returns_ok_when_all_green#0",
+   "test": "test_health_integration.py::test_get_health_returns_ok_when_all_green",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Idle"
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_returns_ok_when_all_green#1",
+   "test": "test_health_integration.py::test_get_health_returns_ok_when_all_green",
+   "function": "_no_cameras_to_enumerate",
+   "args": {},
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_returns_ok_when_all_green#2",
+   "test": "test_health_integration.py::test_get_health_returns_ok_when_all_green",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_get_health_returns_ok_whe0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 0.5,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "include_unexpected_cameras"
+   ],
+   "now_passed": false,
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "lease_file": {
+    "path": "<tmp>/test_get_health_returns_ok_whe0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": "192.168.1.52",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": {
+       "present": true,
+       "carrier": true,
+       "mtu": 9000
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "returns": 10000000
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "ip_addr_runner",
+    "link_state",
+    "sysctl_int"
+   ],
+   "result": {
+    "generated_at": "2026-12-09T00:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "ok",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_get_health_returns_ok_whe0/dhcpd.leases",
+     "lease_count": 1,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_ok",
+       "message": "DHCP server is healthy.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111",
+      "222"
+     ],
+     "detected": [
+      "111",
+      "222"
+     ],
+     "missing": [],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.51",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      },
+      {
+       "serial": "222",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.52",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": true,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "ok",
+       "code": "cameras_ok",
+       "message": "All 2 expected cameras are reachable.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": true,
+     "carrier_up": true,
+     "mtu": 9000,
+     "expected_mtu": 9000,
+     "rmem_max": 10000000,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "host_network_ok",
+       "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "ok",
+      "code": "host_network_ok",
+      "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_dhcp_narrow#0",
+   "test": "test_health_integration.py::test_get_health_dhcp_narrow",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Idle"
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_dhcp_narrow#1",
+   "test": "test_health_integration.py::test_get_health_dhcp_narrow",
+   "function": "_no_cameras_to_enumerate",
+   "args": {},
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_dhcp_narrow#2",
+   "test": "test_health_integration.py::test_get_health_dhcp_narrow",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_get_health_dhcp_narrow0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 0.5,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "include_unexpected_cameras"
+   ],
+   "now_passed": false,
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "lease_file": {
+    "path": "<tmp>/test_get_health_dhcp_narrow0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": "192.168.1.52",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": {
+       "present": true,
+       "carrier": true,
+       "mtu": 9000
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "returns": 10000000
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "ip_addr_runner",
+    "link_state",
+    "sysctl_int"
+   ],
+   "result": {
+    "generated_at": "2026-12-09T00:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "ok",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_get_health_dhcp_narrow0/dhcpd.leases",
+     "lease_count": 1,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_ok",
+       "message": "DHCP server is healthy.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111",
+      "222"
+     ],
+     "detected": [
+      "111",
+      "222"
+     ],
+     "missing": [],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.51",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      },
+      {
+       "serial": "222",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.52",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": true,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "ok",
+       "code": "cameras_ok",
+       "message": "All 2 expected cameras are reachable.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": true,
+     "carrier_up": true,
+     "mtu": 9000,
+     "expected_mtu": 9000,
+     "rmem_max": 10000000,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "host_network_ok",
+       "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "ok",
+      "code": "host_network_ok",
+      "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_cameras_narrow#0",
+   "test": "test_health_integration.py::test_get_health_cameras_narrow",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Idle"
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_cameras_narrow#1",
+   "test": "test_health_integration.py::test_get_health_cameras_narrow",
+   "function": "_no_cameras_to_enumerate",
+   "args": {},
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_cameras_narrow#2",
+   "test": "test_health_integration.py::test_get_health_cameras_narrow",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_get_health_cameras_narrow0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 0.5,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "include_unexpected_cameras"
+   ],
+   "now_passed": false,
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "lease_file": {
+    "path": "<tmp>/test_get_health_cameras_narrow0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": "192.168.1.52",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": {
+       "present": true,
+       "carrier": true,
+       "mtu": 9000
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "returns": 10000000
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "ip_addr_runner",
+    "link_state",
+    "sysctl_int"
+   ],
+   "result": {
+    "generated_at": "2026-12-09T00:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "ok",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_get_health_cameras_narrow0/dhcpd.leases",
+     "lease_count": 1,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_ok",
+       "message": "DHCP server is healthy.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111",
+      "222"
+     ],
+     "detected": [
+      "111",
+      "222"
+     ],
+     "missing": [],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.51",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      },
+      {
+       "serial": "222",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.52",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": true,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "ok",
+       "code": "cameras_ok",
+       "message": "All 2 expected cameras are reachable.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": true,
+     "carrier_up": true,
+     "mtu": 9000,
+     "expected_mtu": 9000,
+     "rmem_max": 10000000,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "host_network_ok",
+       "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "ok",
+      "code": "host_network_ok",
+      "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_integration.py::test_cache_returns_identical_report_within_ttl#0",
+   "test": "test_health_integration.py::test_cache_returns_identical_report_within_ttl",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Idle"
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_cache_returns_identical_report_within_ttl#1",
+   "test": "test_health_integration.py::test_cache_returns_identical_report_within_ttl",
+   "function": "_no_cameras_to_enumerate",
+   "args": {},
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_cache_returns_identical_report_within_ttl#2",
+   "test": "test_health_integration.py::test_cache_returns_identical_report_within_ttl",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_cache_returns_identical_r0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 0.5,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "include_unexpected_cameras"
+   ],
+   "now_passed": false,
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "lease_file": {
+    "path": "<tmp>/test_cache_returns_identical_r0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": "192.168.1.52",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": {
+       "present": true,
+       "carrier": true,
+       "mtu": 9000
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "returns": 10000000
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "ip_addr_runner",
+    "link_state",
+    "sysctl_int"
+   ],
+   "result": {
+    "generated_at": "2026-12-09T00:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "ok",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_cache_returns_identical_r0/dhcpd.leases",
+     "lease_count": 1,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_ok",
+       "message": "DHCP server is healthy.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111",
+      "222"
+     ],
+     "detected": [
+      "111",
+      "222"
+     ],
+     "missing": [],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.51",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      },
+      {
+       "serial": "222",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.52",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": true,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "ok",
+       "code": "cameras_ok",
+       "message": "All 2 expected cameras are reachable.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": true,
+     "carrier_up": true,
+     "mtu": 9000,
+     "expected_mtu": 9000,
+     "rmem_max": 10000000,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "host_network_ok",
+       "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "ok",
+      "code": "host_network_ok",
+      "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_integration.py::test_refresh_bypasses_cache#0",
+   "test": "test_health_integration.py::test_refresh_bypasses_cache",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Idle"
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_refresh_bypasses_cache#1",
+   "test": "test_health_integration.py::test_refresh_bypasses_cache",
+   "function": "_no_cameras_to_enumerate",
+   "args": {},
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_refresh_bypasses_cache#2",
+   "test": "test_health_integration.py::test_refresh_bypasses_cache",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_refresh_bypasses_cache0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 0.5,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "include_unexpected_cameras"
+   ],
+   "now_passed": false,
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "lease_file": {
+    "path": "<tmp>/test_refresh_bypasses_cache0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": "192.168.1.52",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": {
+       "present": true,
+       "carrier": true,
+       "mtu": 9000
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "returns": 10000000
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "ip_addr_runner",
+    "link_state",
+    "sysctl_int"
+   ],
+   "result": {
+    "generated_at": "2026-12-09T00:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "ok",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_refresh_bypasses_cache0/dhcpd.leases",
+     "lease_count": 1,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_ok",
+       "message": "DHCP server is healthy.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111",
+      "222"
+     ],
+     "detected": [
+      "111",
+      "222"
+     ],
+     "missing": [],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.51",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      },
+      {
+       "serial": "222",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.52",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": true,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "ok",
+       "code": "cameras_ok",
+       "message": "All 2 expected cameras are reachable.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": true,
+     "carrier_up": true,
+     "mtu": 9000,
+     "expected_mtu": 9000,
+     "rmem_max": 10000000,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "host_network_ok",
+       "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "ok",
+      "code": "host_network_ok",
+      "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_integration.py::test_refresh_bypasses_cache#3",
+   "test": "test_health_integration.py::test_refresh_bypasses_cache",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Idle"
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_refresh_bypasses_cache#4",
+   "test": "test_health_integration.py::test_refresh_bypasses_cache",
+   "function": "_no_cameras_to_enumerate",
+   "args": {},
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_refresh_bypasses_cache#5",
+   "test": "test_health_integration.py::test_refresh_bypasses_cache",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_refresh_bypasses_cache0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 0.5,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "include_unexpected_cameras"
+   ],
+   "now_passed": false,
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "lease_file": {
+    "path": "<tmp>/test_refresh_bypasses_cache0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": {
+       "present": true,
+       "carrier": true,
+       "mtu": 9000
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "returns": 10000000
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "ip_addr_runner",
+    "link_state",
+    "sysctl_int"
+   ],
+   "result": {
+    "generated_at": "2026-12-09T00:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "warn",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_refresh_bypasses_cache0/dhcpd.leases",
+     "lease_count": 1,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_ok",
+       "message": "DHCP server is healthy.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111",
+      "222"
+     ],
+     "detected": [
+      "111"
+     ],
+     "missing": [
+      "222"
+     ],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.51",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      },
+      {
+       "serial": "222",
+       "detected": false,
+       "expected": true,
+       "excluded": false,
+       "ip": null,
+       "link_speed_mbps": null,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": true,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "warn",
+       "code": "camera_unreachable",
+       "message": "Camera 222 is not reachable. Check its ethernet cable and power.",
+       "details": {
+        "serial": "222"
+       },
+       "remediation": null
+      },
+      {
+       "level": "ok",
+       "code": "camera_reachable",
+       "message": "Camera 111 is reachable at 1000 Mbps.",
+       "details": {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": 1000
+       },
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": true,
+     "carrier_up": true,
+     "mtu": 9000,
+     "expected_mtu": 9000,
+     "rmem_max": 10000000,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "host_network_ok",
+       "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "warn",
+      "code": "camera_unreachable",
+      "message": "Camera 222 is not reachable. Check its ethernet cable and power.",
+      "details": {
+       "serial": "222"
+      },
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "host_network_ok",
+      "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "camera_reachable",
+      "message": "Camera 111 is reachable at 1000 Mbps.",
+      "details": {
+       "serial": "111",
+       "ip": "192.168.1.51",
+       "link_speed_mbps": 1000
+      },
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_integration.py::test_cache_expires_after_ttl#0",
+   "test": "test_health_integration.py::test_cache_expires_after_ttl",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Idle"
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_cache_expires_after_ttl#1",
+   "test": "test_health_integration.py::test_cache_expires_after_ttl",
+   "function": "_no_cameras_to_enumerate",
+   "args": {},
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_cache_expires_after_ttl#2",
+   "test": "test_health_integration.py::test_cache_expires_after_ttl",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_cache_expires_after_ttl0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 0.5,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "include_unexpected_cameras"
+   ],
+   "now_passed": false,
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "lease_file": {
+    "path": "<tmp>/test_cache_expires_after_ttl0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": "192.168.1.52",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": {
+       "present": true,
+       "carrier": true,
+       "mtu": 9000
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "returns": 10000000
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "ip_addr_runner",
+    "link_state",
+    "sysctl_int"
+   ],
+   "result": {
+    "generated_at": "2026-12-09T00:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "ok",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_cache_expires_after_ttl0/dhcpd.leases",
+     "lease_count": 1,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_ok",
+       "message": "DHCP server is healthy.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111",
+      "222"
+     ],
+     "detected": [
+      "111",
+      "222"
+     ],
+     "missing": [],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.51",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      },
+      {
+       "serial": "222",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.52",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": true,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "ok",
+       "code": "cameras_ok",
+       "message": "All 2 expected cameras are reachable.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": true,
+     "carrier_up": true,
+     "mtu": 9000,
+     "expected_mtu": 9000,
+     "rmem_max": 10000000,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "host_network_ok",
+       "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "ok",
+      "code": "host_network_ok",
+      "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_integration.py::test_cache_expires_after_ttl#3",
+   "test": "test_health_integration.py::test_cache_expires_after_ttl",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Idle"
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_cache_expires_after_ttl#4",
+   "test": "test_health_integration.py::test_cache_expires_after_ttl",
+   "function": "_no_cameras_to_enumerate",
+   "args": {},
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_integration.py::test_cache_expires_after_ttl#5",
+   "test": "test_health_integration.py::test_cache_expires_after_ttl",
+   "function": "run_health_check",
+   "args": {
+    "config": {
+     "deployment_mode": "laptop",
+     "network_interface": "enp5s0",
+     "dhcp_lease_file": "<tmp>/test_cache_expires_after_ttl0/dhcpd.leases",
+     "dhcp_expected_interface_ip": "192.168.1.1",
+     "cache_ttl_s": 0.5,
+     "dhcp_timeout_s": 1.0,
+     "camera_timeout_s": 8.0,
+     "host_network_timeout_s": 1.0,
+     "total_timeout_s": 10.0,
+     "idle_poll_s": 30.0,
+     "inter_trial_health_check": true,
+     "preflight_camera_check": true,
+     "minimum_link_speed_mbps": 1000
+    },
+    "expected_serials": [
+     "111",
+     "222"
+    ],
+    "recording_state": "Idle",
+    "include_unexpected_cameras": false,
+    "skip_camera_enumeration": false,
+    "now": {
+     "$datetime": "2026-12-09T00:00:00+00:00"
+    }
+   },
+   "defaulted": [
+    "include_unexpected_cameras"
+   ],
+   "now_passed": false,
+   "recorder": {
+    "cams": [],
+    "camera_config_ids": [
+     "111",
+     "222"
+    ]
+   },
+   "lease_file": {
+    "path": "<tmp>/test_cache_expires_after_ttl0/dhcpd.leases",
+    "kind": "file",
+    "text": "lease 192.168.1.50 {\n  ends 1 2099/01/01 12:00:00;\n}\n",
+    "mtime": "2026-12-09T00:00:00+00:00"
+   },
+   "sources": {
+    "ip_addr_runner": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": "    inet 192.168.1.1/24"
+     }
+    ],
+    "camera_enumerator": [
+     {
+      "args": [],
+      "returns": [
+       {
+        "serial": "111",
+        "ip": "192.168.1.51",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       },
+       {
+        "serial": "222",
+        "ip": "192.168.1.52",
+        "link_speed_mbps": 1000,
+        "link_throughput_bytes_per_sec": null
+       }
+      ]
+     }
+    ],
+    "wrong_subnet_enumerator": [
+     {
+      "args": [],
+      "raises": {
+       "class": "AttributeError",
+       "text": "module 'PySpin' has no attribute 'System'"
+      }
+     }
+    ],
+    "host_interface_network": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "link_state": [
+     {
+      "args": [
+       "enp5s0"
+      ],
+      "returns": {
+       "present": true,
+       "carrier": true,
+       "mtu": 9000
+      }
+     }
+    ],
+    "sysctl_int": [
+     {
+      "args": [
+       "net.core.rmem_max"
+      ],
+      "returns": 10000000
+     }
+    ],
+    "ac_online": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "battery_percent": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ],
+    "power_profile": [
+     {
+      "args": [],
+      "canonical_default": true,
+      "returns": null
+     }
+    ]
+   },
+   "injected": [
+    "camera_enumerator",
+    "ip_addr_runner",
+    "link_state",
+    "sysctl_int"
+   ],
+   "result": {
+    "generated_at": "2026-12-09T00:00:00Z",
+    "deployment_mode": "laptop",
+    "overall": "ok",
+    "dhcp": {
+     "applicable": true,
+     "service_active": true,
+     "lease_file_path": "<tmp>/test_cache_expires_after_ttl0/dhcpd.leases",
+     "lease_count": 1,
+     "interface_ip": "192.168.1.1",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "dhcp_ok",
+       "message": "DHCP server is healthy.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "cameras": {
+     "expected": [
+      "111",
+      "222"
+     ],
+     "detected": [
+      "111",
+      "222"
+     ],
+     "missing": [],
+     "extra": [],
+     "cameras": [
+      {
+       "serial": "111",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.51",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      },
+      {
+       "serial": "222",
+       "detected": true,
+       "expected": true,
+       "excluded": false,
+       "ip": "192.168.1.52",
+       "link_speed_mbps": 1000,
+       "link_throughput_bytes_per_sec": null,
+       "locked_by_other_process": false,
+       "last_error": null
+      }
+     ],
+     "enumerated": true,
+     "wrong_subnet": [],
+     "findings": [
+      {
+       "level": "ok",
+       "code": "cameras_ok",
+       "message": "All 2 expected cameras are reachable.",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "host_network": {
+     "interface": "enp5s0",
+     "interface_present": true,
+     "carrier_up": true,
+     "mtu": 9000,
+     "expected_mtu": 9000,
+     "rmem_max": 10000000,
+     "expected_rmem_max": 10000000,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "host_network_ok",
+       "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "power": {
+     "ac_online": null,
+     "battery_percent": null,
+     "power_profile": null,
+     "findings": [
+      {
+       "level": "ok",
+       "code": "power_check_skipped",
+       "message": "Power status not available (desktop or no sysfs).",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "recording_state": "Idle",
+    "findings": [
+     {
+      "level": "ok",
+      "code": "host_network_ok",
+      "message": "Host network is configured correctly (MTU 9000, rmem_max 10,000,000).",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "dhcp_ok",
+      "message": "DHCP server is healthy.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "cameras_ok",
+      "message": "All 2 expected cameras are reachable.",
+      "details": {},
+      "remediation": null
+     },
+     {
+      "level": "ok",
+      "code": "power_check_skipped",
+      "message": "Power status not available (desktop or no sysfs).",
+      "details": {},
+      "remediation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_health_poller.py::TestSeverityChanged::test_new_report_with_ok_and_no_previous_is_unchanged#0",
+   "test": "test_health_poller.py::TestSeverityChanged::test_new_report_with_ok_and_no_previous_is_unchanged",
+   "function": "severity_changed",
+   "args": {
+    "new_report": {
+     "generated_at": "2026-12-09T00:00:00Z",
+     "deployment_mode": "laptop",
+     "overall": "ok",
+     "dhcp": {
+      "applicable": true,
+      "service_active": null,
+      "lease_file_path": null,
+      "lease_count": 0,
+      "interface_ip": null,
+      "findings": []
+     },
+     "cameras": {
+      "expected": [],
+      "detected": [],
+      "missing": [],
+      "extra": [],
+      "cameras": [],
+      "enumerated": true,
+      "wrong_subnet": [],
+      "findings": []
+     },
+     "host_network": {
+      "interface": "enp5s0",
+      "interface_present": true,
+      "carrier_up": null,
+      "mtu": null,
+      "expected_mtu": 9000,
+      "rmem_max": null,
+      "expected_rmem_max": 10000000,
+      "findings": []
+     },
+     "power": {
+      "ac_online": null,
+      "battery_percent": null,
+      "power_profile": null,
+      "findings": []
+     },
+     "recording_state": "Idle",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "x",
+       "message": "x",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "previous": null
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_poller.py::TestSeverityChanged::test_new_report_non_ok_and_no_previous_is_changed#0",
+   "test": "test_health_poller.py::TestSeverityChanged::test_new_report_non_ok_and_no_previous_is_changed",
+   "function": "severity_changed",
+   "args": {
+    "new_report": {
+     "generated_at": "2026-12-09T00:00:00Z",
+     "deployment_mode": "laptop",
+     "overall": "error",
+     "dhcp": {
+      "applicable": true,
+      "service_active": null,
+      "lease_file_path": null,
+      "lease_count": 0,
+      "interface_ip": null,
+      "findings": []
+     },
+     "cameras": {
+      "expected": [],
+      "detected": [],
+      "missing": [],
+      "extra": [],
+      "cameras": [],
+      "enumerated": true,
+      "wrong_subnet": [],
+      "findings": []
+     },
+     "host_network": {
+      "interface": "enp5s0",
+      "interface_present": true,
+      "carrier_up": null,
+      "mtu": null,
+      "expected_mtu": 9000,
+      "rmem_max": null,
+      "expected_rmem_max": 10000000,
+      "findings": []
+     },
+     "power": {
+      "ac_online": null,
+      "battery_percent": null,
+      "power_profile": null,
+      "findings": []
+     },
+     "recording_state": "Idle",
+     "findings": [
+      {
+       "level": "error",
+       "code": "x",
+       "message": "x",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "previous": null
+   },
+   "sources": {},
+   "injected": [],
+   "result": true
+  },
+  {
+   "id": "test_health_poller.py::TestSeverityChanged::test_same_severity_unchanged#0",
+   "test": "test_health_poller.py::TestSeverityChanged::test_same_severity_unchanged",
+   "function": "severity_changed",
+   "args": {
+    "new_report": {
+     "generated_at": "2026-12-09T00:00:00Z",
+     "deployment_mode": "laptop",
+     "overall": "warn",
+     "dhcp": {
+      "applicable": true,
+      "service_active": null,
+      "lease_file_path": null,
+      "lease_count": 0,
+      "interface_ip": null,
+      "findings": []
+     },
+     "cameras": {
+      "expected": [],
+      "detected": [],
+      "missing": [],
+      "extra": [],
+      "cameras": [],
+      "enumerated": true,
+      "wrong_subnet": [],
+      "findings": []
+     },
+     "host_network": {
+      "interface": "enp5s0",
+      "interface_present": true,
+      "carrier_up": null,
+      "mtu": null,
+      "expected_mtu": 9000,
+      "rmem_max": null,
+      "expected_rmem_max": 10000000,
+      "findings": []
+     },
+     "power": {
+      "ac_online": null,
+      "battery_percent": null,
+      "power_profile": null,
+      "findings": []
+     },
+     "recording_state": "Idle",
+     "findings": [
+      {
+       "level": "warn",
+       "code": "x",
+       "message": "x",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "previous": {
+     "generated_at": "2026-12-09T00:00:00Z",
+     "deployment_mode": "laptop",
+     "overall": "warn",
+     "dhcp": {
+      "applicable": true,
+      "service_active": null,
+      "lease_file_path": null,
+      "lease_count": 0,
+      "interface_ip": null,
+      "findings": []
+     },
+     "cameras": {
+      "expected": [],
+      "detected": [],
+      "missing": [],
+      "extra": [],
+      "cameras": [],
+      "enumerated": true,
+      "wrong_subnet": [],
+      "findings": []
+     },
+     "host_network": {
+      "interface": "enp5s0",
+      "interface_present": true,
+      "carrier_up": null,
+      "mtu": null,
+      "expected_mtu": 9000,
+      "rmem_max": null,
+      "expected_rmem_max": 10000000,
+      "findings": []
+     },
+     "power": {
+      "ac_online": null,
+      "battery_percent": null,
+      "power_profile": null,
+      "findings": []
+     },
+     "recording_state": "Idle",
+     "findings": [
+      {
+       "level": "warn",
+       "code": "x",
+       "message": "x",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    }
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_poller.py::TestSeverityChanged::test_different_severity_changed#0",
+   "test": "test_health_poller.py::TestSeverityChanged::test_different_severity_changed",
+   "function": "severity_changed",
+   "args": {
+    "new_report": {
+     "generated_at": "2026-12-09T00:00:00Z",
+     "deployment_mode": "laptop",
+     "overall": "error",
+     "dhcp": {
+      "applicable": true,
+      "service_active": null,
+      "lease_file_path": null,
+      "lease_count": 0,
+      "interface_ip": null,
+      "findings": []
+     },
+     "cameras": {
+      "expected": [],
+      "detected": [],
+      "missing": [],
+      "extra": [],
+      "cameras": [],
+      "enumerated": true,
+      "wrong_subnet": [],
+      "findings": []
+     },
+     "host_network": {
+      "interface": "enp5s0",
+      "interface_present": true,
+      "carrier_up": null,
+      "mtu": null,
+      "expected_mtu": 9000,
+      "rmem_max": null,
+      "expected_rmem_max": 10000000,
+      "findings": []
+     },
+     "power": {
+      "ac_online": null,
+      "battery_percent": null,
+      "power_profile": null,
+      "findings": []
+     },
+     "recording_state": "Idle",
+     "findings": [
+      {
+       "level": "error",
+       "code": "x",
+       "message": "x",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    },
+    "previous": {
+     "generated_at": "2026-12-09T00:00:00Z",
+     "deployment_mode": "laptop",
+     "overall": "ok",
+     "dhcp": {
+      "applicable": true,
+      "service_active": null,
+      "lease_file_path": null,
+      "lease_count": 0,
+      "interface_ip": null,
+      "findings": []
+     },
+     "cameras": {
+      "expected": [],
+      "detected": [],
+      "missing": [],
+      "extra": [],
+      "cameras": [],
+      "enumerated": true,
+      "wrong_subnet": [],
+      "findings": []
+     },
+     "host_network": {
+      "interface": "enp5s0",
+      "interface_present": true,
+      "carrier_up": null,
+      "mtu": null,
+      "expected_mtu": 9000,
+      "rmem_max": null,
+      "expected_rmem_max": 10000000,
+      "findings": []
+     },
+     "power": {
+      "ac_online": null,
+      "battery_percent": null,
+      "power_profile": null,
+      "findings": []
+     },
+     "recording_state": "Idle",
+     "findings": [
+      {
+       "level": "ok",
+       "code": "x",
+       "message": "x",
+       "details": {},
+       "remediation": null
+      }
+     ]
+    }
+   },
+   "sources": {},
+   "injected": [],
+   "result": true
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Configuring]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Configuring]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Configuring"
+   },
+   "sources": {},
+   "injected": [],
+   "result": true
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Synchronizing]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Synchronizing]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Synchronizing"
+   },
+   "sources": {},
+   "injected": [],
+   "result": true
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Synchronized]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Synchronized]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Synchronized"
+   },
+   "sources": {},
+   "injected": [],
+   "result": true
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Starting]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Starting]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Starting"
+   },
+   "sources": {},
+   "injected": [],
+   "result": true
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Recording]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Recording]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Recording"
+   },
+   "sources": {},
+   "injected": [],
+   "result": true
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Resetting]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Resetting]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Resetting"
+   },
+   "sources": {},
+   "injected": [],
+   "result": true
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Reset complete. Waiting to reconfigure.]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Reset complete. Waiting to reconfigure.]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Reset complete. Waiting to reconfigure."
+   },
+   "sources": {},
+   "injected": [],
+   "result": true
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[Idle]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[Idle]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Idle"
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[Uninitialized]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[Uninitialized]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": "Uninitialized"
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[None]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[None]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": null
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[]#0",
+   "test": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[]",
+   "function": "_should_skip_camera_enumeration",
+   "args": {
+    "recording_status": ""
+   },
+   "sources": {},
+   "injected": [],
+   "result": false
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+[package]
+name = "hwprobe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Read-only camera enumeration probe (no Init, no writes)."
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "hwprobe"
+path = "src/main.rs"
+
+[dependencies]
+spinnaker.workspace = true
+spin-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[features]
+default = []
+# Without this feature the binary only reports that it was built without the SDK.
+link-spinnaker = ["spinnaker/link-spinnaker"]

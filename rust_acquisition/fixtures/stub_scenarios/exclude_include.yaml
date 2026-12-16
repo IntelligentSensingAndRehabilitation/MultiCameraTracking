@@ -1,0 +1,40 @@
+schema: 1
+id: exclude_include
+title: POST /cameras/{serial}/exclude and /include - sorted exclusion list, reconfigure, reconfigure_failed 500
+refs: ["B:/cameras/{serial}/exclude", "B:/cameras/{serial}/include", "C.4 camera_excluded/camera_included/reconfigure_failed", "fa:1426-1530"]
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    configure_cameras:
+      calls:
+        - &cfg_one
+          - {status: Configuring}
+          - {set: {config_file: "$config_file", camera_config: "@camera_configs.two"}}
+          - {status: Synchronized}
+          - {set: {cams: "@cams.one"}}
+          - {status: Idle}
+        - *cfg_one
+        - [{use: configure_two}]
+        - - {status: Configuring}
+          - {set: {config_file: "$config_file"}}
+          - {raise: {class: RuntimeError, text: "No cameras found"}}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/cameras/20000002/exclude", covers: "exclude:200"}
+  - {ws_collect: diag, until: {code: post_configure_refresh}, covers: "ws_diagnostics:sequence"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "GET /api/v1/health/cameras", note: "the excluded camera is flagged, not missing"}
+  - {http: "POST /api/v1/cameras/100/exclude", note: "unknown serial is accepted; list is sorted as strings"}
+  - {ws_collect: diag, until: {code: post_configure_refresh}}
+  - {http: "POST /api/v1/cameras/20000002/include", covers: "include:200"}
+  - {ws_collect: diag, until: {code: post_configure_refresh}}
+  - {http: "POST /api/v1/cameras/20000001/exclude", covers: "exclude:500", note: "reconfigure fails"}
+  - {ws_collect: diag, until: {code: reconfigure_failed}, covers: "insight:reconfigure_failed"}
+  - {ws_collect: status, until: {status: Configuring}}
+  - {http: "POST /api/v1/cameras/20000001/include", note: "status was left at Configuring: 409"}
+  - {control: {state: {recording_status: Idle}}}
+  - {http: "POST /api/v1/current_config", json: {config: ""}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/cameras/20000001/include", note: "no saved config: reset only"}
+  - {ws_collect: diag, until: {code: post_configure_refresh}}

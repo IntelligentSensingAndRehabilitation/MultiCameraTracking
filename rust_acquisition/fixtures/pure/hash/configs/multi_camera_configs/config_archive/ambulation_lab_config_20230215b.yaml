@@ -1,0 +1,31 @@
+---
+ camera-info:
+   21182016:
+     lens_info: "F1.4/6mm"
+   22343864:
+     lens_info: "F1.6/4.4-11mm"
+   22343863:
+     lens_info: "F1.4/6mm"
+   22047081:
+     lens_info: "F1.4/6mm"
+   #20150966:
+   #  lens_info: "F1.4/6mm"
+   #22487760:
+   #  lens_info: "F1.4/6mm"
+   22421980:
+     lens_info: "F1.4/6mm"
+   #22487761:
+   #  lens_info: "F1.4/6mm"
+   22421819:
+     lens_info: "F1.4/6mm"
+   #22421983:
+   #  lens_info: "F1.6/4.4-11mm"
+   #22421978:
+   #  lens_info: "F1.6/4.4-11mm"
+   22421979:
+     lens_info: "F1.6/4.4-11mm"
+   22421975:
+     lens_info: "F1.6/4.4-11mm"
+ meta-info:
+   environment: "Ambulation Lab"
+   

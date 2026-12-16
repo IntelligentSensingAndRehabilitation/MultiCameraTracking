@@ -1,0 +1,71 @@
+diff --git a/multi_camera/acquisition/flir_recording_api.py b/multi_camera/acquisition/flir_recording_api.py
+index e8eaca813c38f00b39bb086570748b3ba3ed9e66..502e1c0007516bb4c8f39b141edaa41e0d2cb489 100644
+--- a/multi_camera/acquisition/flir_recording_api.py
++++ b/multi_camera/acquisition/flir_recording_api.py
+@@ -1518,6 +1518,12 @@ class FlirRecorder:
+         disk_device: str | None = None,
+         frame_skip_recovery: bool = True,
+     ):
++        # A Stop pressed while nothing was recording (e.g. during configure)
++        # sets the latch with no trial to end. Clear it so it cannot cut the
++        # next trial short after ~cleanup_frames rows.
++        self.stop_frame_set.clear()
++        self.stop_recording.clear()
++
+         self.set_status("Recording")
+         with self._diagnostics_fired_lock:
+             self._diagnostics_fired.clear()
+diff --git a/tests/acquisition/test_stale_stop_latch.py b/tests/acquisition/test_stale_stop_latch.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..77ab2650b6d7209d0573f33a015245737d3f2b5c
+--- /dev/null
++++ b/tests/acquisition/test_stale_stop_latch.py
+@@ -0,0 +1,48 @@
++"""A Stop pressed while idle must not end the next trial (no hardware needed).
++
++Regression test: stop_acquisition() only sets the stop latch, and the latch was
++cleared only when a recording finished. A Stop pressed while nothing was
++recording left it set, so the next trial stopped after ~10 frames.
++"""
++
++from __future__ import annotations
++
++import pytest
++
++from multi_camera.acquisition.flir_recording_api import FlirRecorder
++
++
++class _Abort(Exception):
++    pass
++
++
++@pytest.fixture
++def recorder(monkeypatch):
++    # Never touch the Spinnaker system or cameras in this test.
++    monkeypatch.setattr(FlirRecorder, "_get_pyspin_system", lambda self: None)
++    return FlirRecorder()
++
++
++def test_start_clears_stop_latch_left_by_idle_stop(recorder, monkeypatch):
++    recorder.stop_acquisition()  # operator pressed Stop with no trial running
++    recorder.stop_frame_set.set()
++    assert recorder.stop_recording.is_set()
++
++    seen = {}
++
++    def capture_latch_then_abort(status):
++        # set_status("Recording") is the first thing a trial does after setup.
++        seen["stop_recording"] = recorder.stop_recording.is_set()
++        seen["stop_frame_set"] = recorder.stop_frame_set.is_set()
++        raise _Abort
++
++    monkeypatch.setattr(recorder, "set_status", capture_latch_then_abort)
++    with pytest.raises(_Abort):
++        recorder.start_acquisition(max_frames=1000)
++
++    assert seen == {"stop_recording": False, "stop_frame_set": False}
++
++
++def test_stop_during_trial_still_sets_latch(recorder):
++    recorder.stop_acquisition()
++    assert recorder.stop_recording.is_set()

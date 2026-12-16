@@ -1,0 +1,29 @@
+[
+ {
+  "step": 0,
+  "op": "configure",
+  "waits_requested_s": [],
+  "returned": null
+ },
+ {
+  "step": 1,
+  "op": "start",
+  "trial": 0,
+  "returned": {
+   "records": [
+    {
+     "filename": "/mct-fixture/rec/trial0_20260101_120000",
+     "timestamp_spread": 0.001000000000001,
+     "recording_timestamp": "2026-12-09T02:41:03.162831",
+     "duration": 0.000409,
+     "frame_skip_count": 0
+    }
+   ]
+  }
+ },
+ {
+  "step": 2,
+  "op": "close",
+  "returned": null
+ }
+]

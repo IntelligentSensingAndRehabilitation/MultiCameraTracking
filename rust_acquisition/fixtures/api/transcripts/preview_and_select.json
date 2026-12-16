@@ -1,0 +1,876 @@
+{
+ "schema": 1,
+ "id": "preview_and_select",
+ "title": "POST /preview returns after the preview ends (K22), clears selected_camera; /select_camera; /video_ws frames",
+ "refs": [
+  "B:/preview",
+  "B:/select_camera",
+  "B:/video_ws",
+  "K22",
+  "7.10 /video_ws preview"
+ ],
+ "scenario_file": "stub_scenarios/preview_and_select.yaml",
+ "scenario_sha256": "ecf784be328a9537c6852ac6c378e36f751dbffa379e6d1889a0b13ed7d9c58c",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/select_camera",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"camera_index\":1}"
+   },
+   "covers": "select_camera:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "21"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"selected_camera\":1}"
+   }
+  },
+  {
+   "step": 1,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/select_camera",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "21"
+     ]
+    ],
+    "body": "{\"camera_index\":null}"
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "24"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"selected_camera\":null}"
+   }
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/select_camera",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "24"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"selected_camera\":null}"
+   }
+  },
+  {
+   "step": 3,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/select_camera",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "20"
+     ]
+    ],
+    "body": "{\"camera_index\":\"2\"}"
+   },
+   "note": "lax int",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "21"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"selected_camera\":2}"
+   }
+  },
+  {
+   "step": 4,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/select_camera",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "20"
+     ]
+    ],
+    "body": "{\"camera_index\":1.5}"
+   },
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "350"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"1 validation error: {'type': 'int_from_float', 'loc': ('body', 'camera_index'), 'msg': 'Input should be a valid integer, got a number with a fractional part', 'input': 1.5}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1851, in select_camera   POST /api/v1/select_camera\",\"data\":null}"
+   }
+  },
+  {
+   "step": 5,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/select_camera",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "19"
+     ]
+    ],
+    "body": "{\"camera_index\":-1}"
+   },
+   "note": "out of range is stored as is",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "22"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"selected_camera\":-1}"
+   }
+  },
+  {
+   "step": 6,
+   "kind": "ws_open",
+   "name": "status",
+   "path": "/api/v1/ws",
+   "subprotocol": null
+  },
+  {
+   "step": 7,
+   "kind": "ws_open",
+   "name": "video",
+   "path": "/api/v1/video_ws",
+   "subprotocol": null
+  },
+  {
+   "step": 8,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "17"
+     ]
+    ],
+    "body": "{\"max_frames\":50}"
+   },
+   "covers": "preview:200",
+   "note": "grid mode; response only after Idle",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 9,
+   "kind": "snapshot",
+   "id": "after_grid_preview",
+   "state": {
+    "recording_status": "Idle",
+    "current_session": null,
+    "selected_camera": null,
+    "last_session_insights": []
+   },
+   "recorder": {
+    "config_file": "/configs/rig2.yaml",
+    "cams": [
+     "20000001",
+     "20000002"
+    ],
+    "excluded_serials": [],
+    "salt": "",
+    "stop_latch": false
+   },
+   "recorder_calls": [
+    {
+     "method": "start_acquisition",
+     "args": {
+      "recording_path": null,
+      "max_frames": 50,
+      "diagnostics_level": 1,
+      "frame_skip_recovery": true,
+      "preview": true
+     }
+    }
+   ],
+   "dj_calls": [],
+   "bridge_insight_calls": [],
+   "db": {
+    "exists": true,
+    "schema": [
+     "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+     "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE INDEX ix_imported_id ON imported (id)",
+     "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+     "CREATE INDEX ix_participants_id ON participants (id)",
+     "CREATE INDEX ix_photos_id ON photos (id)",
+     "CREATE INDEX ix_recordings_id ON recordings (id)",
+     "CREATE INDEX ix_sessions_id ON sessions (id)"
+    ],
+    "tables": {
+     "imported": [],
+     "participant_fin": [],
+     "participants": [],
+     "photos": [],
+     "recordings": [],
+     "sessions": []
+    }
+   },
+   "tree": [
+    {
+     "path": "data/recordings.db",
+     "type": "file",
+     "content": "sqlite (see db)"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "ws_collect",
+   "name": "video",
+   "messages": [
+    {
+     "binary_sha256": "b620ee95d3c619a0417a55ee3064176383bdab969847587418de05f44c47484e",
+     "binary_length": 263974,
+     "jpeg": {
+      "width": 2880,
+      "height": 1080,
+      "mean_bgr": [
+       133.1,
+       133.9,
+       132.9
+      ]
+     }
+    }
+   ],
+   "covers": "video_ws:frames",
+   "note": "2x1 grid, 2880x1080"
+  },
+  {
+   "step": 11,
+   "kind": "ws_collect",
+   "name": "status",
+   "messages": [
+    {
+     "text": "{\"status\":\"Recording\"}"
+    },
+    {
+     "text": "{\"status\":\"Idle\"}"
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "17"
+     ]
+    ],
+    "body": "{\"max_frames\":50}"
+   },
+   "id": "p2",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 14,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/select_camera",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"camera_index\":1}"
+   },
+   "note": "during the preview",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "21"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"selected_camera\":1}"
+   }
+  },
+  {
+   "step": 15,
+   "kind": "join",
+   "ids": [
+    "p2"
+   ]
+  },
+  {
+   "step": 16,
+   "kind": "ws_collect",
+   "name": "video",
+   "messages": [
+    {
+     "binary_sha256": "84a5357e78bd943b4a376f136ddabd16e7dafea07bd992db50c32c1f0462b876",
+     "binary_length": 70443,
+     "jpeg": {
+      "width": 1080,
+      "height": 810,
+      "mean_bgr": [
+       129.0,
+       127.6,
+       128.8
+      ]
+     }
+    }
+   ],
+   "note": "single-camera mode, 1080 wide"
+  },
+  {
+   "step": 17,
+   "kind": "ws_collect",
+   "name": "status",
+   "messages": [
+    {
+     "text": "{\"status\":\"Recording\"}"
+    },
+    {
+     "text": "{\"status\":\"Idle\"}"
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "274"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"1 validation error: {'type': 'missing', 'loc': ('body', 'max_frames'), 'msg': 'Field required', 'input': {}}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1181, in preview   POST /api/v1/preview\",\"data\":null}"
+   }
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Idle",
+   "current_session": null,
+   "selected_camera": 1,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": "/configs/rig2.yaml",
+   "cams": [
+    "20000001",
+    "20000002"
+   ],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [
+   {
+    "method": "start_acquisition",
+    "args": {
+     "recording_path": null,
+     "max_frames": 50,
+     "diagnostics_level": 1,
+     "frame_skip_recovery": true,
+     "preview": true
+    }
+   },
+   {
+    "method": "start_acquisition",
+    "args": {
+     "recording_path": null,
+     "max_frames": 50,
+     "diagnostics_level": 1,
+     "frame_skip_recovery": true,
+     "preview": true
+    }
+   }
+  ],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {
+   "status": [],
+   "video": []
+  }
+ }
+}

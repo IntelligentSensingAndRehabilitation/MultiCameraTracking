@@ -1,0 +1,7 @@
+# K28: camera-info keys are YAML *strings*; init_camera looks them up with int(serial).
+meta-info: {setup: synthetic, note: K28 string keys}
+acquisition-type: max_frames
+acquisition-settings: {exposure_time: 15000, frame_rate: 30, chunk_data: [], video_segment_len: 0}
+gpio-settings: {line0: 'Off', line2: 'Off', line3: 'Off'}
+camera-info:
+  '24000001': {lens_info: synthetic}

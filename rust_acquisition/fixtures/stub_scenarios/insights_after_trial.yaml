@@ -1,0 +1,53 @@
+schema: 1
+id: insights_after_trial
+title: camera_missing preflight insight, post-trial insights set-diffed across trials, reset by POST /session
+refs: ["C.4 camera_missing", "C.4 trial_symptom_detected/session_pattern_detected", "C.1 layer 2", "fa:737-795", "5.1 /internal/session_insights"]
+recorder:
+  initial:
+    config_file: /configs/rig2.yaml
+    camera_config: "@camera_configs.two"
+    cams: "@cams.one"
+  methods:
+    start_acquisition:
+      calls:
+        - - {status: Recording}
+          - {write_sidecar: {path: "${recording_path}.json", serials: ["20000001", "20000002"], n_frames: 30,
+                             frame_id_offsets: [{frame: 10, cam: 1, add: 3}]}}
+          - {status: Idle}
+          - return:
+              - {filename: "$recording_path", timestamp_spread: 0.05, recording_timestamp: {$datetime: "2026-03-07T14:05:10"}, duration: 1.0, frame_skip_count: 0}
+        - - {status: Recording}
+          - {write_sidecar: {path: "${recording_path}.json", serials: ["20000001", "20000002"], n_frames: 30,
+                             frame_id_offsets: [{frame: 5, cam: 1, add: 2}, {frame: 20, cam: 0, add: 1}]}}
+          - {status: Idle}
+          - return:
+              - {filename: "$recording_path", timestamp_spread: 0.05, recording_timestamp: {$datetime: "2026-03-07T14:06:10"}, duration: 1.0, frame_skip_count: 0}
+bridge:
+  # What POST /internal/session_insights returns after trial 1 and after trial 2.
+  session_insights:
+    - found: true
+      n_trials: 1
+      session: []
+      per_trial:
+        - "Repeat offender cameras: cam 20000002: 1/1 trials"
+        - "Per-camera drift frequency:\n    cam 20000002: 1 / 1 drift trials"
+    - found: true
+      n_trials: 2
+      session: []
+      per_trial:
+        - "Repeat offender cameras: cam 20000002: 2/2 trials"
+        - "Per-camera drift frequency:\n    cam 20000002: 2 / 2 drift trials"
+steps:
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body"}
+  - {wait_status: Idle}
+  - {ws_collect: diag, until: {code: camera_missing}, settle: 0.4, id: trial1,
+     covers: ["insight:camera_missing", "insight:trial_symptom_or_session_pattern", "ws_diagnostics:sequence"]}
+  - {control: {clock: "2026-03-07T14:06:09"}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body"}
+  - {wait_status: Idle}
+  - {ws_collect: diag, until: {code: camera_missing}, settle: 0.4, id: trial2, note: "only findings not broadcast before"}
+  - {snapshot: after_two_trials}
+  - {http: "POST /api/v1/session?subject_id=p1", note: "resets last_session_insights"}
+  - {snapshot: after_session_reset}

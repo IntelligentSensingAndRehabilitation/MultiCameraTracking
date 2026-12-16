@@ -1,0 +1,41 @@
+schema: 1
+id: preview_and_select
+title: POST /preview returns after the preview ends (K22), clears selected_camera; /select_camera; /video_ws frames
+refs: ["B:/preview", "B:/select_camera", "B:/video_ws", "K22", "7.10 /video_ws preview"]
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    start_acquisition:
+      calls:
+        - - {status: Recording}
+          - {preview: {serials: ["20000001", "20000002"], width: 64, height: 48, pixel_format: BayerRG8}}
+          - {block: 1.2}
+          - {status: Idle}
+          - {return: []}
+        - - {status: Recording}
+          - {block: 0.6}
+          - {preview: {serials: ["20000001", "20000002"], width: 64, height: 48, pixel_format: BayerRG8, value: 7}}
+          - {block: 1.2}
+          - {preview: null}
+          - {status: Idle}
+          - {return: []}
+steps:
+  - {http: "POST /api/v1/select_camera", json: {camera_index: 1}, covers: "select_camera:200"}
+  - {http: "POST /api/v1/select_camera", json: {camera_index: null}}
+  - {http: "POST /api/v1/select_camera", json: {}}
+  - {http: "POST /api/v1/select_camera", json: {camera_index: "2"}, note: "lax int"}
+  - {http: "POST /api/v1/select_camera", json: {camera_index: 1.5}}
+  - {http: "POST /api/v1/select_camera", json: {camera_index: -1}, note: "out of range is stored as is"}
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: video, path: /api/v1/video_ws}
+  - {http: "POST /api/v1/preview", json: {max_frames: 50}, covers: "preview:200", note: "grid mode; response only after Idle"}
+  - {snapshot: after_grid_preview}
+  - {ws_collect: video, count: 1, covers: "video_ws:frames", note: "2x1 grid, 2880x1080"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "POST /api/v1/preview", json: {max_frames: 50}, background: true, id: p2}
+  - {sleep: 0.3}
+  - {http: "POST /api/v1/select_camera", json: {camera_index: 1}, note: "during the preview"}
+  - {join: [p2]}
+  - {ws_collect: video, count: 1, note: "single-camera mode, 1080 wide"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "POST /api/v1/preview", json: {}}

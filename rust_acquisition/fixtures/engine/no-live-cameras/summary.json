@@ -1,0 +1,136 @@
+{
+ "scenario": "no-live-cameras",
+ "outcome": {
+  "kind": "raise",
+  "step": 3,
+  "op": "start",
+  "exception": {
+   "type": "RuntimeError",
+   "message": "No live camera handles at start of trial — every configured camera appears disconnected."
+  }
+ },
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle",
+  "Recording"
+ ],
+ "diag": [
+  "camera_handle_invalid"
+ ],
+ "steps": [
+  {
+   "step": 0,
+   "op": "configure",
+   "waits_requested_s": [],
+   "returned": null
+  },
+  {
+   "step": 1,
+   "op": "kill_camera",
+   "returned": null
+  },
+  {
+   "step": 2,
+   "op": "kill_camera",
+   "returned": null
+  },
+  {
+   "step": 3,
+   "op": "start",
+   "trial": 0,
+   "raised": {
+    "type": "RuntimeError",
+    "message": "No live camera handles at start of trial — every configured camera appears disconnected."
+   }
+  },
+  {
+   "step": 4,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "Clear": 4,
+  "DeInit": 2,
+  "GetBySerial": 4,
+  "GetInstance": 1,
+  "GetInterfaces": 1,
+  "GetNodeMap": 2,
+  "GetNodes": 2,
+  "Init": 2,
+  "IsCameraInUse": 1,
+  "IsValid": 2,
+  "ReleaseInstance": 1,
+  "UpdateCameras": 1,
+  "discover": 4,
+  "is_readable": 18,
+  "is_writable": 40,
+  "read": 14,
+  "write": 43
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": [
+  {
+   "trial": 0,
+   "op": "start",
+   "recording": true,
+   "stop_raced": false,
+   "ended_by": "return",
+   "stop_fired": false,
+   "during": [],
+   "during_results": [],
+   "cam_serials": [],
+   "rows": 0,
+   "n_sidecars": 0,
+   "sidecar_rows": [],
+   "records": null,
+   "n_records": 0,
+   "record_names": [],
+   "final_keys": [],
+   "rollover_keys": [],
+   "all_keys": [],
+   "config_hash": null,
+   "exposure_times": null,
+   "frame_rates_requested": null,
+   "counters": {},
+   "total_acquired": {},
+   "extra_after_put": {},
+   "skip_events": [],
+   "ptp_jump_events": [],
+   "timespread_alerts": {},
+   "n_sync_timeouts": 0,
+   "stream_stats": {},
+   "stream_stats_keys": {},
+   "max_sync_wait_cycles": 0,
+   "max_queue_depth": {},
+   "cross_delta_max": {},
+   "bottleneck_cameras": [],
+   "orphan_video_bases": [],
+   "image_queue": {},
+   "placeholders": {},
+   "meta_placeholders": {},
+   "lane_puts": {},
+   "n_skip_events_trace": 0,
+   "n_videos": 0,
+   "files_per_serial": {},
+   "frames_per_file": {},
+   "decoded": {},
+   "video_first_ids": {},
+   "video_bases": {},
+   "preview_calls": 0,
+   "preview_empty": 0,
+   "preview_last_is_none": false,
+   "discover_ops": 0,
+   "model": "not_applicable",
+   "trace_ok": false,
+   "trace_absent_before_start": true,
+   "trace_events": null
+  }
+ ]
+}

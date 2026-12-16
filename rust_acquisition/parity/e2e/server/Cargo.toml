@@ -1,0 +1,41 @@
+# `mct-acq-e2e`: the Rust server of the L2.5 scripted end-to-end twin (WP48).
+#
+# A package of its own, outside the acquisition workspace, because WP48 owns
+# `parity/e2e/**` only: `crates/api-server/src/main.rs` (`mct-acq`) has no
+# `--backend scripted` option yet. The server code is the workspace's; this
+# package only wires `engine_bridge::scripted` into the same start-up as
+# `mct-acq`. `Cargo.lock` is a copy of the workspace lockfile, so every
+# dependency resolves to the workspace's release.
+[package]
+name = "mct-acq-e2e"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "mct-acq-e2e"
+path = "src/main.rs"
+
+[dependencies]
+api-server = { path = "../../../crates/api-server", features = ["test-control"] }
+acquisition-core = { path = "../../../crates/acquisition-core" }
+encoder = { path = "../../../crates/encoder" }
+axum = { version = "0.7", features = ["ws", "multipart", "macros"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "signal", "io-util", "fs"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+parking_lot = "0.12"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[features]
+default = ["x265"]
+# Real MKV/H.265 files from in-process libx265 (plan section 8, L2.5: "libx265 by
+# default"). Needs `source rust_acquisition/env.sh` (libclang, FFmpeg 4.4).
+x265 = ["api-server/ffmpeg-nvenc", "acquisition-core/ffmpeg-nvenc", "encoder/ffmpeg-nvenc"]
+
+[profile.dev]
+debug = "line-tables-only"

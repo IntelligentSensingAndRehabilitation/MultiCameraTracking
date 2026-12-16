@@ -1,0 +1,143 @@
+-- mct sqldump v1
+-- pragma
+journal_mode=delete
+user_version=0
+application_id=0
+encoding=UTF-8
+foreign_keys=0
+-- schema
+index|ix_imported_id|imported|CREATE INDEX ix_imported_id ON imported (id)
+index|ix_participant_fin_id|participant_fin|CREATE INDEX ix_participant_fin_id ON participant_fin (id)
+index|ix_participants_id|participants|CREATE INDEX ix_participants_id ON participants (id)
+index|ix_photos_id|photos|CREATE INDEX ix_photos_id ON photos (id)
+index|ix_recordings_id|recordings|CREATE INDEX ix_recordings_id ON recordings (id)
+index|ix_sessions_id|sessions|CREATE INDEX ix_sessions_id ON sessions (id)
+index|sqlite_autoindex_participant_fin_1|participant_fin|NULL
+table|imported|imported|CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|participant_fin|participant_fin|CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+table|participants|participants|CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+)
+table|photos|photos|CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|recordings|recordings|CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, 
+	recording_metadata JSON, 
+	duration FLOAT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|sessions|sessions|CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, 
+	fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+-- iterdump
+BEGIN TRANSACTION;
+CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+);
+CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, 
+	recording_metadata JSON, 
+	duration FLOAT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, 
+	fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+CREATE INDEX ix_participants_id ON participants (id);
+CREATE INDEX ix_sessions_id ON sessions (id);
+CREATE INDEX ix_participant_fin_id ON participant_fin (id);
+CREATE INDEX ix_recordings_id ON recordings (id);
+CREATE INDEX ix_imported_id ON imported (id);
+CREATE INDEX ix_photos_id ON photos (id);
+COMMIT;
+-- typeof
+table imported (id, session_id)
+table participant_fin (id, participant_id, fin, created_at, updated_at)
+table participants (id, name)
+table photos (id, session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp)
+table recordings (id, session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration)
+table sessions (id, session_date, session_path, participant_id, fin)

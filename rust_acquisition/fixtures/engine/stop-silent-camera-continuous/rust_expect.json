@@ -1,0 +1,69 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "stop-silent-camera-continuous",
+ "python_oracle": {
+  "outcome_kind": "hang",
+  "hang_site": "fra:2153",
+  "hang_function": "start_acquisition",
+  "blocked_threads": {
+   "ThreadPoolExecutor-2_0": {
+    "function": "get_camera_image",
+    "site": "fra:1972"
+   },
+   "ThreadPoolExecutor-2_1": {
+    "function": "get_camera_image",
+    "site": "fra:1775"
+   },
+   "ThreadPoolExecutor-3_0": {
+    "function": "process_synchronized_metadata",
+    "site": "fra:2040"
+   },
+   "system_monitor": {
+    "function": null,
+    "site": "threading.py:324 wait"
+   },
+   "write_image_24000001": {
+    "function": "write_image_queue",
+    "site": "O:532"
+   },
+   "write_image_24000002": {
+    "function": "write_image_queue",
+    "site": "O:532"
+   },
+   "write_metadata": {
+    "function": "write_metadata_queue",
+    "site": "fra:771"
+   }
+  },
+  "statuses": [
+   "Uninitialized",
+   "Configuring",
+   "Synchronized",
+   "Idle",
+   "Recording"
+  ]
+ },
+ "deviation": "DV25",
+ "quirks": [
+  "K45"
+ ],
+ "decision": "D26",
+ "decision_status": "provisional: council recommendation applied, owner sign-off pending",
+ "rust": {
+  "outcome": "return",
+  "hang": false,
+  "stop": "after stop_liveness_s (5 s) without a completed grab on the silent camera the aligner sets cam_abort for that camera only, exits and drops its receivers",
+  "aborted_cameras": [
+   "24000002"
+  ],
+  "sidecars": "written (the rows aligned before the camera went silent)",
+  "records": "normal",
+  "final_status": "Idle",
+  "videos": "all finalized; the healthy lane decodes its total_acquired"
+ },
+ "notes": [
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

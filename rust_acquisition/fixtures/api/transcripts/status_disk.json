@@ -1,0 +1,438 @@
+{
+ "schema": 1,
+ "id": "status_disk",
+ "title": "GET /status disk-space arithmetic, the 50 GB warning boundary and the error fallback",
+ "refs": [
+  "B:/status",
+  "fa:363-392"
+ ],
+ "scenario_file": "stub_scenarios/status_disk.yaml",
+ "scenario_sha256": "5ce02a55a283d781dd8d85bd421c1dd7b0f71f79d844a70dc4f7121eb2d96c92",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "covers": "status:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "126"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"disk_space_gb_remaining\":372.53,\"disk_space_percent_remaining\":40.0,\"disk_space_warning\":false,\"disk_space_total_gb\":931.32}"
+   }
+  },
+  {
+   "step": 1,
+   "kind": "control",
+   "control": {
+    "disk": {
+     "total": 500107862016,
+     "free": 53687091199
+    }
+   }
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "one byte under 50 GiB: warning true",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "124"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"disk_space_gb_remaining\":50.0,\"disk_space_percent_remaining\":10.74,\"disk_space_warning\":true,\"disk_space_total_gb\":465.76}"
+   }
+  },
+  {
+   "step": 3,
+   "kind": "control",
+   "control": {
+    "disk": {
+     "total": 500107862016,
+     "free": 53687091200
+    }
+   }
+  },
+  {
+   "step": 4,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "exactly 50 GiB: warning false",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "125"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"disk_space_gb_remaining\":50.0,\"disk_space_percent_remaining\":10.74,\"disk_space_warning\":false,\"disk_space_total_gb\":465.76}"
+   }
+  },
+  {
+   "step": 5,
+   "kind": "control",
+   "control": {
+    "disk": {
+     "total": 3000592982016,
+     "free": 1234567890123
+    }
+   }
+  },
+  {
+   "step": 6,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "rounding to 2 decimals",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "129"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"disk_space_gb_remaining\":1149.78,\"disk_space_percent_remaining\":41.14,\"disk_space_warning\":false,\"disk_space_total_gb\":2794.52}"
+   }
+  },
+  {
+   "step": 7,
+   "kind": "control",
+   "control": {
+    "disk": {
+     "total": 0,
+     "free": 0
+    }
+   }
+  },
+  {
+   "step": 8,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "total 0: percent 0 (int)",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "116"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"disk_space_gb_remaining\":0.0,\"disk_space_percent_remaining\":0,\"disk_space_warning\":true,\"disk_space_total_gb\":0.0}"
+   }
+  },
+  {
+   "step": 9,
+   "kind": "control",
+   "control": {
+    "disk": {
+     "error": "[Errno 2] No such file or directory: '/data'"
+    }
+   }
+  },
+  {
+   "step": 10,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "covers": "status:200_error_zeros",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "112"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"disk_space_gb_remaining\":0,\"disk_space_percent_remaining\":0,\"disk_space_warning\":true,\"disk_space_total_gb\":0}"
+   }
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Uninitialized",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": null,
+   "cams": [],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {}
+ }
+}

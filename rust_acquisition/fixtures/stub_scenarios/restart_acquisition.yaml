@@ -1,0 +1,29 @@
+schema: 1
+id: restart_acquisition
+title: POST /restart_acquisition - reset then reconfigure, reconfigure failure 500, no saved config
+refs: ["B:/restart_acquisition", "C.4 restart_started/restart_complete/reconfigure_failed", "F.2 test_restart_acquisition"]
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    reset: [{block: 0.1}]
+    configure_cameras:
+      calls:
+        - [{use: configure_two}]
+        - - {status: Configuring}
+          - {set: {config_file: "$config_file"}}
+          - {raise: {class: CameraError, text: "Camera 20000002 failed to initialize"}}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/restart_acquisition", covers: "restart_acquisition:200"}
+  - {ws_collect: diag, until: {code: restart_complete}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "POST /api/v1/restart_acquisition", covers: "restart_acquisition:500"}
+  - {ws_collect: diag, until: {code: reconfigure_failed}}
+  - {ws_collect: status, until: {status: Configuring}}
+  - {control: {state: {recording_status: Idle}}}
+  - {http: "POST /api/v1/current_config", json: {config: ""}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/restart_acquisition", note: "no saved config: reset only, config null"}
+  - {ws_collect: diag, until: {code: restart_complete}}
+  - {snapshot: end}

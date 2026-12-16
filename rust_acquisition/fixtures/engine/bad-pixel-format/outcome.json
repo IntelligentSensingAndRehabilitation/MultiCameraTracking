@@ -1,0 +1,9 @@
+{
+ "kind": "raise",
+ "step": 0,
+ "op": "configure",
+ "exception": {
+  "type": "AssertionError",
+  "message": "Unrecognized pixel format(s): ['BayerRG16']"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": 1,
+ "transcript": "dv10_k21_during_trial",
+ "comment": "Hand-written (plan DV10, the only sanctioned non-oracle expectation). Each entry states what the responsive Rust server returns for one event of the Python transcript and cites the DV10 clause. Every event, header and byte that is not listed, and every entry with rust.same_as_python, must equal the Python transcript. See ../README.md for the schema.",
+ "expect": [
+  {
+   "event": "k21_empty_config",
+   "dv10": "strictly_better",
+   "python": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"config\":\"\"}"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "after the trial's done-callback (queued on ctl)",
+   "why": "Python's loop was free during the threadpool trial, so reset() ran under the running engine; Rust holds ctl for the engine run and runs the K21 route afterwards with the same response"
+  },
+  {
+   "event": "mid_status",
+   "dv10": "unchanged",
+   "python": {
+    "status": 200,
+    "body": "\"Recording\""
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "read during the trial"
+  },
+  {
+   "event": "mid_config",
+   "dv10": "strictly_better",
+   "python": {
+    "status": 200,
+    "body": "\"\""
+   },
+   "rust": {
+    "status": 200,
+    "body": "\"rig2.yaml\""
+   },
+   "why": "consequence of k21_empty_config: at this point Rust has not yet run the queued reset, so the config is still loaded"
+  },
+  {
+   "ws": "status",
+   "dv10": "c",
+   "rust": {
+    "same_as_python": true
+   },
+   "delivery": "live",
+   "why": "the trial's sequence; reset() publishes no status"
+  },
+  {
+   "ws": "diag",
+   "dv10": "strictly_better",
+   "delivery": "live",
+   "rust": {
+    "messages": [
+     "{\"type\":\"health_report\",\"level\":\"warn\",\"code\":\"post_configure_refresh\",\"message\":\"Health report updated after camera reconfigure.\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    ]
+   },
+   "why": "consequence of k21_empty_config: the forced health refresh runs after the trial (status Idle, no handles, expected cameras still known), which is the state of transcript dv10_current_config_empty, whose envelope has level warn; Python refreshed while Recording (camera arm skipped) and reported ok"
+  },
+  {
+   "final": true,
+   "dv10": "unchanged",
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "same recorder calls in the same order (set_salt, start_acquisition, reset), same row, same files"
+  }
+ ]
+}

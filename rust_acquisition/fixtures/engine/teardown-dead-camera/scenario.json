@@ -1,0 +1,96 @@
+{
+ "name": "teardown-dead-camera",
+ "description": "K32: a camera disconnects (-1002, handle dead) at frame 6 of a 20-frame trial. Its grab thread ends, the aligner dies (K6), the healthy camera records to max_frames (K46), and the unguarded teardown read raises out of start_acquisition: no sidecar, no records, and the writer threads stay blocked on get(), so the process cannot exit.",
+ "deadline_s": 30,
+ "rig": {
+  "pacing": {
+   "mode": "realtime",
+   "rate_hz": 100.0
+  },
+  "cameras": [
+   {
+    "serial": "24000002",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 1000,
+    "ptp_offsets_ns": [
+     11,
+     21
+    ],
+    "temperatures_c": [
+     41.0,
+     42.5
+    ],
+    "events": [
+     {
+      "kind": "disconnect",
+      "frame": 6
+     }
+    ]
+   },
+   {
+    "serial": "24000001",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 0,
+    "ptp_offsets_ns": [
+     10,
+     20
+    ],
+    "temperatures_c": [
+     40.0,
+     41.5
+    ]
+   }
+  ]
+ },
+ "config": {
+  "meta-info": {
+   "setup": "synthetic",
+   "note": "WP05 engine scenario"
+  },
+  "acquisition-type": "max_frames",
+  "acquisition-settings": {
+   "exposure_time": 15000,
+   "frame_rate": 30,
+   "chunk_data": [],
+   "video_segment_len": 0
+  },
+  "gpio-settings": {
+   "line0": "Off",
+   "line2": "Off",
+   "line3": "Off"
+  },
+  "camera-info": {
+   "24000001": {
+    "lens_info": "synthetic"
+   },
+   "24000002": {
+    "lens_info": "synthetic"
+   }
+  }
+ },
+ "steps": [
+  {
+   "op": "configure"
+  },
+  {
+   "op": "start",
+   "max_frames": 20,
+   "record": true,
+   "continue_on_error": true
+  },
+  {
+   "op": "camera_status",
+   "continue_on_error": true
+  },
+  {
+   "op": "close",
+   "continue_on_error": true
+  }
+ ]
+}

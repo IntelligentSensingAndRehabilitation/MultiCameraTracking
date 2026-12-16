@@ -1,0 +1,49 @@
+{
+ "scenario": "k28-no-interface-match",
+ "outcome": {
+  "kind": "raise",
+  "step": 0,
+  "op": "configure",
+  "exception": {
+   "type": "TypeError",
+   "message": "'NoneType' object is not iterable"
+  }
+ },
+ "statuses": [
+  "Uninitialized",
+  "Configuring"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "configure",
+   "raised": {
+    "type": "TypeError",
+    "message": "'NoneType' object is not iterable"
+   }
+  },
+  {
+   "step": 1,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "Clear": 2,
+  "GetBySerial": 2,
+  "GetInstance": 1,
+  "GetInterfaces": 1,
+  "IsCameraInUse": 1,
+  "ReleaseInstance": 1,
+  "UpdateCameras": 1,
+  "discover": 2,
+  "write": 3
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": []
+}

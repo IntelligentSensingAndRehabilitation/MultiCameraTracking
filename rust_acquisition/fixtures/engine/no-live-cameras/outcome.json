@@ -1,0 +1,9 @@
+{
+ "kind": "raise",
+ "step": 3,
+ "op": "start",
+ "exception": {
+  "type": "RuntimeError",
+  "message": "No live camera handles at start of trial — every configured camera appears disconnected."
+ }
+}

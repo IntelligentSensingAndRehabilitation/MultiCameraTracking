@@ -1,0 +1,142 @@
+{
+ "kind": "hang",
+ "reason": "deadline of 10 s expired",
+ "site": "fra:2153",
+ "step": 1,
+ "threads": [
+  {
+   "name": "MainThread",
+   "site": "fra:2153",
+   "daemon": false,
+   "function": "start_acquisition",
+   "stack": [
+    "threading.py:1116 _wait_for_tstate_lock",
+    "threading.py:1096 join",
+    "thread.py:235 shutdown",
+    "_base.py:649 __exit__",
+    "flir_recording_api.py:2128 start_acquisition",
+    "scenario_runner.py:624 step_start",
+    "scenario_runner.py:482 run",
+    "scenario_runner.py:805 child_main",
+    "gen_engine.py:1548 child_main",
+    "gen_engine.py:2663 main",
+    "gen_engine.py:2725 <module>"
+   ]
+  },
+  {
+   "name": "write_image_24000001",
+   "site": "O:532",
+   "daemon": false,
+   "function": "write_image_queue",
+   "stack": [
+    "threading.py:320 wait",
+    "queue.py:171 get",
+    "flir_recording_api.py:532 write_image_queue",
+    "threading.py:953 run",
+    "threading.py:1016 _bootstrap_inner",
+    "threading.py:973 _bootstrap"
+   ]
+  },
+  {
+   "name": "write_image_24000002",
+   "site": "O:532",
+   "daemon": false,
+   "function": "write_image_queue",
+   "stack": [
+    "threading.py:320 wait",
+    "queue.py:171 get",
+    "flir_recording_api.py:532 write_image_queue",
+    "threading.py:953 run",
+    "threading.py:1016 _bootstrap_inner",
+    "threading.py:973 _bootstrap"
+   ]
+  },
+  {
+   "name": "write_metadata",
+   "site": "fra:771",
+   "daemon": false,
+   "function": "write_metadata_queue",
+   "stack": [
+    "threading.py:320 wait",
+    "queue.py:171 get",
+    "flir_recording_api.py:740 write_metadata_queue",
+    "threading.py:953 run",
+    "threading.py:1016 _bootstrap_inner",
+    "threading.py:973 _bootstrap"
+   ]
+  },
+  {
+   "name": "ThreadPoolExecutor-2_0",
+   "site": "thread.py:81 _worker",
+   "daemon": false,
+   "stack": [
+    "thread.py:81 _worker",
+    "threading.py:953 run",
+    "threading.py:1016 _bootstrap_inner",
+    "threading.py:973 _bootstrap"
+   ]
+  },
+  {
+   "name": "ThreadPoolExecutor-2_1",
+   "site": "fra:1775",
+   "daemon": false,
+   "function": "get_camera_image",
+   "stack": [
+    "threading.py:320 wait",
+    "fake_pyspin.py:1189 _wait",
+    "fake_pyspin.py:1216 next_image",
+    "fake_pyspin.py:1423 GetNextImage",
+    "__init__.py:202 get_image",
+    "flir_recording_api.py:1750 get_camera_image",
+    "thread.py:58 run",
+    "thread.py:83 _worker",
+    "threading.py:953 run",
+    "threading.py:1016 _bootstrap_inner",
+    "threading.py:973 _bootstrap"
+   ]
+  },
+  {
+   "name": "ThreadPoolExecutor-3_0",
+   "site": "fra:2040",
+   "daemon": false,
+   "function": "process_synchronized_metadata",
+   "stack": [
+    "flir_recording_api.py:2015 process_synchronized_metadata",
+    "thread.py:58 run",
+    "thread.py:83 _worker",
+    "threading.py:953 run",
+    "threading.py:1016 _bootstrap_inner",
+    "threading.py:973 _bootstrap"
+   ]
+  }
+ ],
+ "files_written": [
+  "rec/trial0_20260101_120000.24000001.mp4",
+  "rec/trial0_20260101_120000.24000002.mp4"
+ ],
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle",
+  "Recording"
+ ],
+ "diagnostics": [],
+ "stdout_tail": [
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400",
+  "cleaning_up 4 14 400"
+ ]
+}

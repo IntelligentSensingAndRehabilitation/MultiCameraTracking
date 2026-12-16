@@ -1,0 +1,21 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "validate-sync-continuous",
+ "python_oracle": {
+  "outcome_kind": "return"
+ },
+ "deviation": "DV4 (default: replicate)",
+ "quirks": [],
+ "decision": "D6",
+ "decision_status": "provisional: council recommendation applied, owner sign-off pending",
+ "rust": {
+  "outcome": "return",
+  "behaviour": "no cap at n_frames in continuous mode; ends on Stop, as O does"
+ },
+ "notes": [
+  "Option DV4-cap (stop at n_frames) is adopted only if James approves it.",
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

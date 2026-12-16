@@ -1,0 +1,123 @@
+{
+ "counts": {
+  "fromisoformat": 4074,
+  "metadata_validate": 3274,
+  "scenarios": 20,
+  "wrap_legacy_comment": 12051
+ },
+ "files": {
+  "fromisoformat.jsonl": "bf4409452a219eb4a02bf1b578c7e47cae1a03f34c5c2c2bc00a352bf4d9e2e3",
+  "legacy/pre15.db": "745b7fea5e5871e55eade8069889248f9a25611f584d24f9e00d7a394a01660f",
+  "legacy/pre15_no_fin_table.db": "4eb4ff3c00645355ef8ecb7ddf433a9bc00931a96cd3e7d50c6b033490d5a5e3",
+  "legacy/pre28.db": "2a2a7c4e79daaeecd6c503a92530e2afedf892b523ab8a4df8daca7be0a2030a",
+  "legacy/pre28_duration_only.db": "8824631de83face6bf63977e5bca160aa4d9da2d61001777907f6c0475eb1c41",
+  "legacy/pre28_metadata_only.db": "745169f2ae0466109db8465819f24ccb33002e5e3108761b9946be4b4e7c47aa",
+  "legacy/pre_photos.db": "4eba5d321df27dc3310d52761bf9c64ec90ff09c0757b0aa47fd4d188e36de4a",
+  "metadata_validate.jsonl": "c3cd52e874799d2c956c2d65b8b903601e3509eeb73055ffe3c67d85317c1368",
+  "scenarios/basic.json": "12ce9ff65fd740545c0a89fb324c405b2f1aaced552161496392ae1f7ba1f6fc",
+  "scenarios/basic.results.json": "3ef7c6e3cc95068c04f8b6c033bad84f05b066241a88e7029febc0d476f5572d",
+  "scenarios/basic.sqldump": "4b55a59e10b91059df9515ac7e8063d5584c6ac38d2280f9c1a41c7d5ef058df",
+  "scenarios/fresh.json": "1060830dfda14c974ef765cecd22778699b8e36a0f8480c8357668d74618d4fa",
+  "scenarios/fresh.results.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "scenarios/fresh.sqldump": "1ea5c3724b626922d236ccae70f331e579135762625866d2025e5276847fe8c2",
+  "scenarios/fresh_read.json": "f246b002f5bca87a72acf318cc90b32eaf4b6550891cbcbfad2759885e3783fa",
+  "scenarios/fresh_read.results.json": "efbb34d46c5aa22c0198a08af26a993bc292d303041f880c2121a6217a8ab560",
+  "scenarios/fresh_read.sqldump": "1ea5c3724b626922d236ccae70f331e579135762625866d2025e5276847fe8c2",
+  "scenarios/migrate_pre15.json": "4b6a5ca288ab6cf653a5f85987b5ad680539ded6e8cca6568223ef72ff420449",
+  "scenarios/migrate_pre15.results.json": "305e4fe4e94ae52aad59c3004b48b480fe6a68176d9c1f56f37a1ba7c6a9c79b",
+  "scenarios/migrate_pre15.sqldump": "7ac83fee281e095f57dfab1d07c9948ac27fff6365c1473e9a990c69c8229fb7",
+  "scenarios/migrate_pre15_no_fin_table.json": "edd8d2889dc530ebed6fa1b81d7792f09380562cf402dd59dd15e6f9a68075a9",
+  "scenarios/migrate_pre15_no_fin_table.results.json": "305e4fe4e94ae52aad59c3004b48b480fe6a68176d9c1f56f37a1ba7c6a9c79b",
+  "scenarios/migrate_pre15_no_fin_table.sqldump": "0da327015129d1a269ca5db046bd16d859eb2113a90f71d31b372824fa673865",
+  "scenarios/migrate_pre15_no_fin_table_then_use.json": "52c412b77098fe1db8706d7f1dbd0e7ddd3e99b81ff20de5466b168ec9fffc4b",
+  "scenarios/migrate_pre15_no_fin_table_then_use.results.json": "f0724592713462567082c8669c1868456253e4348917ceae040e782ae5c5fbef",
+  "scenarios/migrate_pre15_no_fin_table_then_use.sqldump": "10f05fbd7b0bb0039044536c33d0353e8f1f390fd5ac97c1bdb45f0acea9b8d9",
+  "scenarios/migrate_pre15_then_use.json": "4d452da88f488e7871140ea36c8f0807466a07017a4b6d88ec6f9027540efcc7",
+  "scenarios/migrate_pre15_then_use.results.json": "0eca027660725d2a8b4e93847fba0bef9e3f2923afbd5b19b2684e8f4c2d0889",
+  "scenarios/migrate_pre15_then_use.sqldump": "c83be627be4cc5e497dfdd00294e876596bfa34562b865f6896c95657756728e",
+  "scenarios/migrate_pre28.json": "44bb21a80aef8ca1896f48c718a65087e39b368b741e159cf761109f851662ab",
+  "scenarios/migrate_pre28.results.json": "305e4fe4e94ae52aad59c3004b48b480fe6a68176d9c1f56f37a1ba7c6a9c79b",
+  "scenarios/migrate_pre28.sqldump": "f9c2ea39fc1e15521f3403d17618b91ab4c4f42455e1051d8657a3d63f7bcf5a",
+  "scenarios/migrate_pre28_duration_only.json": "689f86e5013c85595e87c215925e6bd849a7f38621350f1de6f1473402989c9a",
+  "scenarios/migrate_pre28_duration_only.results.json": "305e4fe4e94ae52aad59c3004b48b480fe6a68176d9c1f56f37a1ba7c6a9c79b",
+  "scenarios/migrate_pre28_duration_only.sqldump": "7270ae32b1d7105b5d9f6d88c3251e25ed3b42aa0bb07399d27c4f034cb672b3",
+  "scenarios/migrate_pre28_duration_only_then_use.json": "d703d3bf3f8cc6390b5028fe5f41ffd2452bb5229f1a4cb488e49de2f50f0878",
+  "scenarios/migrate_pre28_duration_only_then_use.results.json": "ed1bfeda5ed4ff2398bb357c324b1af47ac5e63290718dd9ccab99ca0afead36",
+  "scenarios/migrate_pre28_duration_only_then_use.sqldump": "a69fbcaaa5eb1ff19e10d89c641c7b669bde8d97dccdbfa4b453c7c6ef933ee1",
+  "scenarios/migrate_pre28_metadata_only.json": "f4b0cc7ba1872fc83af8a98350e8e5730333cd53520814ab7fc1df2b86b705e6",
+  "scenarios/migrate_pre28_metadata_only.results.json": "305e4fe4e94ae52aad59c3004b48b480fe6a68176d9c1f56f37a1ba7c6a9c79b",
+  "scenarios/migrate_pre28_metadata_only.sqldump": "449011f6bcb32ba2ae461581449504b71a16691e98f59ad66e62de7ea2885452",
+  "scenarios/migrate_pre28_metadata_only_then_use.json": "769c9aaffb97b41370e46fd191e39a972c7eeb18dfd6dc1d9b4ff4f33991d066",
+  "scenarios/migrate_pre28_metadata_only_then_use.results.json": "82ba3fe99d7d2a44a5195beedd9303d7d03dc07716cf655f3e0cb03671cc5958",
+  "scenarios/migrate_pre28_metadata_only_then_use.sqldump": "0ce59cb26ff74535ac99bec41c067acb339300e8b141f53fa6c91d074da611fc",
+  "scenarios/migrate_pre28_then_use.json": "792242bc167bfbcdf63043cdc04a7d10da2777837cd2030dab71c01aed98f07f",
+  "scenarios/migrate_pre28_then_use.results.json": "043b31f17e7cfc0c558eb438327c53b0fd1a32acb2b9dd982ec884d50e9a6412",
+  "scenarios/migrate_pre28_then_use.sqldump": "b4383c59d96ba5703b117a5b7135ca3782c1511fda0fae4bb4505ca84ff55809",
+  "scenarios/migrate_pre_photos.json": "1629ad79ed90e0d6d08062a6102f0ecfe891ee157b65750a097605491701c097",
+  "scenarios/migrate_pre_photos.results.json": "305e4fe4e94ae52aad59c3004b48b480fe6a68176d9c1f56f37a1ba7c6a9c79b",
+  "scenarios/migrate_pre_photos.sqldump": "b075bad956c030c313f62654feb5f8dc31b6ddac0923961e9c816af9f524e6e1",
+  "scenarios/migrate_pre_photos_then_use.json": "705d06bf2f841ea18b3e776174d4fc0f9deb8d6d46ad2af9ad9372c1683088a5",
+  "scenarios/migrate_pre_photos_then_use.results.json": "c3e49ef75db50a649b7dfa82cd76274f1b53626dcd56e0231197e79789a2e5aa",
+  "scenarios/migrate_pre_photos_then_use.sqldump": "731fc44d61bf9704ac5088e9d275e3dcfd42f46af780d6ad24672efab0c4f09f",
+  "scenarios/odd_rows.json": "93c66c543b0a4faa035672bc06dc8b52c47c579fbf8596d29f7416ff6af86752",
+  "scenarios/odd_rows.results.json": "b62bc81a4e76e6c70216bb49d371d6b2184c1e32dfeef0ceed12a354c9360849",
+  "scenarios/odd_rows.sqldump": "c177310daf810aa911edd426a7829845644b5b02449fe7d85b9d1dde27d5cdda",
+  "scenarios/random_a.json": "79ec1bef6a5aa8eb526ca098ba0a2b1cd38e737d6cb4880ea7957b6a83ca3c48",
+  "scenarios/random_a.results.json": "a9503b35a0272497417262515042ae11e7f75ddf525e5ca211f8dd6a84d5e440",
+  "scenarios/random_a.sqldump": "2786fbec9e1a5b5addc1a1017305d873d994909430e7d7e5a7d30b4eb8c78f10",
+  "scenarios/random_b.json": "8ba1474060c45009b1bef49bc7cd00685c08fec811c69d3e2746feb6f9ea57cd",
+  "scenarios/random_b.results.json": "bbcde4c75b29745a41b6f5acfc1ce437102781ba7227de7def0b4d90a8d5cedc",
+  "scenarios/random_b.sqldump": "6d8bed1d9d0d69420b635d040ec71429aaf20273adeabcc75cb5f97991b004fd",
+  "scenarios/random_c.json": "dd486e5d54260e73e3c630f88509d52d7703bec1e7089fcbb82a8dfa9a3ccdf9",
+  "scenarios/random_c.results.json": "505ff4cfc9fc419ae25a1f5c54a3df77c64a9113313676ef84dda79f88f1fdc7",
+  "scenarios/random_c.sqldump": "71edf5c94de1a62fc99479ce45e0ce0bc473658907c74cad1c81c8387997970a",
+  "scenarios/rename.json": "8d6bdd7c9ffdfe45b277c4fc5d146f2a8432aa0c112d6dff0bf992b98b8610cc",
+  "scenarios/rename.results.json": "913f7f5aea2059b2c5918f64e11d33d3655fbd7e3f981a397b1984aa7c352105",
+  "scenarios/rename.sqldump": "8b29d751056444e0b3abcd6555b789d8ec1871a6eb136f6ed86b04798434bb14",
+  "schema.json": "20bbe9f13dde08395ee759b2d16a543d74a072254238565333c0fa60c90c63c8",
+  "unicode_tables.json": "3c5b80a7747fd267e8cca77198ff12ccca3e569db274f837063f0c5fe7a719e8",
+  "wrap_legacy_comment.jsonl": "1c4cd522a7e48b8e2f550f955c5f8d096c4c6de95259a76867ac833ef1fd3e04"
+ },
+ "generators": {
+  "gen_fixtures.py": "4533f29e9824bcb79dfec92237732c40d775e978e42cc2563a8c27cd70c40f10",
+  "oracle_ops.py": "eb3703e09dcd04c17406ffd06bf877207bf45acab40994b485f0f4fb1c075718",
+  "sqldump.py": "f353a659028eaa81dfc807a13a85faaf4eb2adc2e24af3db4be16d3db913fc89"
+ },
+ "legacy_sources": {
+  "pre15": {
+   "commit": "81f90f1",
+   "lacks": "participant_fin table but no sessions.fin (pre-#15), no metadata/duration",
+   "recording_db_sha256": "82727cdf4caa854bc6abd68c5316c8f2566415643a88b0a5e97b961d5d139284"
+  },
+  "pre15_no_fin_table": {
+   "commit": "3853038",
+   "lacks": "no participant_fin table, no sessions.fin, no metadata/duration",
+   "recording_db_sha256": "fc235da0acaf7719502424f25f1d9c521e3d0c91a6b49829f84c2b6f37ce2b71"
+  },
+  "pre28": {
+   "commit": "39b84c8",
+   "lacks": "sessions.fin present; no recording_metadata/duration (pre-#28/#25)",
+   "recording_db_sha256": "76179b68e281af4830f604bc0936c57f802aeebfe56da6c992d29e44d8bce2c6"
+  },
+  "pre_photos": {
+   "commit": "e9caf3a",
+   "lacks": "no photos table, no FIN, no metadata/duration",
+   "recording_db_sha256": "44453cb39c4d3e5b7ee74525f79140fb625b229eb8f4eee2716a2105f74c62ab"
+  }
+ },
+ "oracle": {
+  "base_commit": "4e91529",
+  "note": "the two oracle fixes (plan 2.1) do not touch recording_db.py",
+  "recording_db_sha256": "1ac52bfa35857600ea544b18cad98cd48f9adff72595c75ba60136c8af8ffc7a"
+ },
+ "provisional": "library versions are the dev container's until the production pip freeze is known (D11)",
+ "schema": "mct-recdb-fixtures",
+ "version": 1,
+ "versions": {
+  "pydantic": "2.14.3",
+  "python": "3.10.12",
+  "sqlalchemy": "2.0.57",
+  "sqlite": "3.37.2",
+  "unidata": "13.0.0"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "schema": "mct-sidecar-expected",
+ "version": 1,
+ "name": "meta_scalar_string",
+ "outcome": "ok",
+ "exception": null,
+ "json_queue_unfinished_tasks": 0,
+ "files": [
+  {"filename": "fixture_trial_20260716_143000", "path": "files/fixture_trial_20260716_143000.json", "sha256": "7a7aacd8a26a5a1cfa2a5a30d119e19241e62e65e70d545602cd9973f3b9b65d", "size": 1741, "rows": 3, "keys": ["real_times", "timestamps", "frame_id", "queue_depths", "serials", "camera_config_hash", "camera_info", "meta_info", "system_info", "exposure_times", "frame_rates_requested", "frame_rates_binning", "diagnostics_version", "camera_error_summary", "camera_stream_stats", "frame_skip_events", "ptp_jump_events"], "live_config": {"file_index": 0, "present": ["camera_stream_stats"], "frame_skip_events": 0, "ptp_jump_events": 0, "camera_error_counters": {"21990101": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 3, "frame_id_gaps": 0}, "21990118": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 3, "frame_id_gaps": 0}, "21990135": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 3, "frame_id_gaps": 0}}}}
+ ],
+ "records": [
+  {"filename": "fixture_trial_20260716_143000", "timestamp_spread": {"$f64": "3f6df97aaac12500", "repr": "0.0036590000000030765"}, "timestamp_spread_type": "float", "recording_timestamp": {"$datetime": "2026-07-16T14:30:00.284635"}, "duration": {"$f64": "3fb1c725c3dee782", "repr": "0.069445"}, "frame_skip_count": 0}
+ ],
+ "stdout_sha256": "09f128b9d9adea871d38e375c36d57b5e109fe4852ad72956031f981738ff986"
+}

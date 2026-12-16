@@ -1,0 +1,160 @@
+{
+ "comment": "The three JSON serialization profiles of the Python server, measured through Starlette and FastAPI. Which REST profile a route uses is in fixtures/golden/routes.json (wire_profile). NOTE: plan 7.10 describes one REST profile ('pyjson-compact-strict'); with the recorded FastAPI version, routes that declare a response model or return annotation use rest-pydantic instead. Which holds in production depends on its FastAPI version (D11).",
+ "profiles": {
+  "ws": {
+   "used_by": "WebSocket.send_json: /ws, /ws/diagnostics",
+   "definition": "json.dumps(data, separators=(\",\", \":\"), ensure_ascii=False)",
+   "floats": "Python repr (shortest round-trip; exponent form below 1e-4 and from 1e16, written like 1e-07, 1e+16)",
+   "nan_inf": "NaN, Infinity, -Infinity literals (K36)",
+   "measured": {
+    "sample": "{\"f\":5.555555555555556e-05,\"g\":123.0,\"s\":\"Zoë\",\"n\":null}",
+    "nan": "NaN"
+   }
+  },
+  "rest-jsonable": {
+   "used_by": "routes without a response model",
+   "definition": "jsonable_encoder(value), then json.dumps(ensure_ascii=False, allow_nan=False, indent=None, separators=(\",\", \":\")).encode(\"utf-8\")",
+   "floats": "as ws",
+   "nan_inf": "ValueError: unhandled -> 500 text/plain 'Internal Server Error' without CORS (K20)",
+   "datetime": "datetime.isoformat() (microseconds only when non-zero)",
+   "measured": {
+    "sample": "{\"f\":5.555555555555556e-05,\"g\":123.0,\"s\":\"Zoë\",\"n\":null}",
+    "nan": {
+     "status": 500,
+     "body": "Internal Server Error",
+     "k20_text_500": true
+    }
+   }
+  },
+  "rest-pydantic": {
+   "used_by": "routes with a response model or return annotation",
+   "definition": "the response value validated into the model, then serialised by pydantic-core to JSON bytes (compact, UTF-8, no ASCII escaping)",
+   "floats": "pydantic-core formatting: integral values keep '.0'; no exponent for small magnitudes that repr writes with one (0.00005555555555555556); see floats.json",
+   "nan_inf": "null, status 200",
+   "datetime": "ISO 8601; UTC offset rendered as 'Z'",
+   "measured": {
+    "sample": "{\"f\":0.00005555555555555556,\"g\":123.0,\"s\":\"Zoë\",\"n\":null}",
+    "nan": {
+     "status": 200,
+     "body": "null"
+    }
+   }
+  }
+ },
+ "plan_7_10_golden_cases": [
+  {
+   "case": "ws_progress_1_over_18000",
+   "transcript": "api/transcripts/ws_sequences.json",
+   "contains": "{\"status\":\"Recording\",\"progress\":5.555555555555556e-05}",
+   "step": 9,
+   "websocket": "status_a"
+  },
+  {
+   "case": "ws_progress_1_over_3",
+   "transcript": "api/transcripts/ws_sequences.json",
+   "contains": "{\"status\":\"Recording\",\"progress\":0.3333333333333333}",
+   "step": 9,
+   "websocket": "status_a"
+  },
+  {
+   "case": "ws_progress_0.0",
+   "transcript": "api/transcripts/ws_sequences.json",
+   "contains": "{\"status\":\"Recording\",\"progress\":0.0}",
+   "step": 9,
+   "websocket": "status_a"
+  },
+  {
+   "case": "ws_progress_1.0",
+   "transcript": "api/transcripts/ws_sequences.json",
+   "contains": "{\"status\":\"Recording\",\"progress\":1.0}",
+   "step": 9,
+   "websocket": "status_a"
+  },
+  {
+   "case": "ws_progress_int_1",
+   "transcript": "api/transcripts/ws_sequences.json",
+   "contains": "{\"status\":\"Recording\",\"progress\":1}",
+   "step": 9,
+   "websocket": "status_a"
+  },
+  {
+   "case": "ws_progress_nan_k36",
+   "transcript": "api/transcripts/ws_sequences.json",
+   "contains": "{\"status\":\"Recording\",\"progress\":NaN}",
+   "step": 9,
+   "websocket": "status_a"
+  },
+  {
+   "case": "sync_offset_int_to_123.0",
+   "transcript": "api/transcripts/camera_status.json",
+   "contains": "\"SyncOffset\":123.0",
+   "step": 1,
+   "request": "GET /api/v1/camera_status",
+   "status": 200
+  },
+  {
+   "case": "sync_offset_negative_large",
+   "transcript": "api/transcripts/camera_status.json",
+   "contains": "\"SyncOffset\":-123456789012.0",
+   "step": 1,
+   "request": "GET /api/v1/camera_status",
+   "status": 200
+  },
+  {
+   "case": "rest_pydantic_small_float",
+   "transcript": "api/transcripts/camera_status.json",
+   "contains": "\"SyncOffset\":0.00005555555555555556",
+   "step": 1,
+   "request": "GET /api/v1/camera_status",
+   "status": 200
+  },
+  {
+   "case": "rest_pydantic_nan_is_null",
+   "transcript": "api/transcripts/camera_status.json",
+   "contains": "\"SyncOffset\":null",
+   "step": 1,
+   "request": "GET /api/v1/camera_status",
+   "status": 200
+  },
+  {
+   "case": "rest_jsonable_small_float",
+   "transcript": "api/transcripts/validate_sync.json",
+   "contains": "\"max_timespread_ms\":5.555555555555556e-05",
+   "step": 2,
+   "request": "POST /api/v1/validate_sync",
+   "status": 200
+  },
+  {
+   "case": "rest_jsonable_nan_is_500",
+   "transcript": "api/transcripts/validate_sync.json",
+   "contains": "Internal Server Error",
+   "step": 3,
+   "request": "POST /api/v1/validate_sync",
+   "status": 500
+  },
+  {
+   "case": "datetime_with_microseconds",
+   "transcript": "api/transcripts/recordings_routes.json",
+   "contains": "\"recording_timestamp\":\"2026-03-07T14:05:10.250000\"",
+   "step": 8,
+   "request": "GET /api/v1/prior_recordings",
+   "status": 200
+  },
+  {
+   "case": "datetime_without_microseconds",
+   "transcript": "api/transcripts/recordings_routes.json",
+   "contains": "\"recording_timestamp\":\"2026-03-07T14:10:00\"",
+   "step": 8,
+   "request": "GET /api/v1/prior_recordings",
+   "status": 200
+  },
+  {
+   "case": "non_ascii_participant",
+   "transcript": "api/transcripts/session_routes.json",
+   "contains": "Zoë",
+   "step": 12,
+   "request": "POST /api/v1/session?subject_id=Zo%C3%AB%20%E2%80%94%20%E6%B5%8B%E8%AF%95&fin=FIN-7",
+   "status": 200
+  }
+ ]
+}

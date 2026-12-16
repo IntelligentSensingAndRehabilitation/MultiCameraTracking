@@ -1,0 +1,9 @@
+schema: 1
+id: lifespan_sync_failure
+title: Startup with synchronize_to_datajoint raising - logged, the server still starts (DV7 background sync in Rust)
+refs: ["DV7", "fa:505-512", "5.1 /internal/synchronize_to_datajoint"]
+sync_dj: {raise: {class: ConnectionError, text: "(2003, \"Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)\")"}}
+steps:
+  - {http: "GET /api/v1/recording_status"}
+  - {http: "GET /api/v1/recording_db"}
+  - {http: "GET /api/v1/session"}

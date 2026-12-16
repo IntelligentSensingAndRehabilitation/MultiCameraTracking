@@ -1,0 +1,697 @@
+{
+ "schema": 1,
+ "id": "force_ip",
+ "title": "POST /cameras/{mac}/force_ip - auto and override, 404, JSON 500 with force_ip_failed, mode 409",
+ "refs": [
+  "B:/cameras/{mac}/force_ip",
+  "C.4 force_ip_started/failed/complete",
+  "F.2 test_force_ip_endpoint",
+  "fa:1651-1735"
+ ],
+ "scenario_file": "stub_scenarios/force_ip.yaml",
+ "scenario_sha256": "2cf6d702b3e0a62f8ce0436e3a350838459612bea9e6c66c2acb0ded3c3c9003",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "ws_open",
+   "name": "diag",
+   "path": "/api/v1/ws/diagnostics",
+   "subprotocol": null
+  },
+  {
+   "step": 1,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/health/cameras",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "no config and no handles: camera enumeration is skipped, so the wrong-subnet camera is not reported",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "117"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"expected\":[],\"detected\":[],\"missing\":[],\"extra\":[],\"cameras\":[],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[]}"
+   }
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "covers": "force_ip:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "67"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status\":\"success\",\"mac\":\"00:11:22:33:44:55\",\"ip\":\"192.168.1.240\"}"
+   }
+  },
+  {
+   "step": 3,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"warn\",\"code\":\"force_ip_started\",\"message\":\"Forcing IP on camera 00:11:22:33:44:55…\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    },
+    {
+     "text": "{\"type\":\"health_report\",\"level\":\"ok\",\"code\":\"post_configure_refresh\",\"message\":\"Health report updated after camera reconfigure.\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    },
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"ok\",\"code\":\"force_ip_complete\",\"message\":\"Camera 00:11:22:33:44:55 is being re-IP'd; it should reappear in the Diagnostics tab within a few seconds.\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00%3A11%3A22%3A33%3A44%3A55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "68"
+     ]
+    ],
+    "body": "{\"ip\":\"192.168.1.77\",\"mask\":\"255.255.255.0\",\"gateway\":\"192.168.1.1\"}"
+   },
+   "note": "percent-encoded MAC; explicit target",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "66"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status\":\"success\",\"mac\":\"00:11:22:33:44:55\",\"ip\":\"192.168.1.77\"}"
+   }
+  },
+  {
+   "step": 5,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"warn\",\"code\":\"force_ip_started\",\"message\":\"Forcing IP on camera 00:11:22:33:44:55…\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    },
+    {
+     "text": "{\"type\":\"health_report\",\"level\":\"ok\",\"code\":\"post_configure_refresh\",\"message\":\"Health report updated after camera reconfigure.\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    },
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"ok\",\"code\":\"force_ip_complete\",\"message\":\"Camera 00:11:22:33:44:55 is being re-IP'd; it should reappear in the Diagnostics tab within a few seconds.\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:66/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "11"
+     ]
+    ],
+    "body": "{\"ip\":null}"
+   },
+   "covers": "force_ip:404",
+   "response": {
+    "status": 404,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "73"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"No camera with MAC 00:11:22:33:44:66 found on re-enumeration\"}"
+   }
+  },
+  {
+   "step": 7,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"warn\",\"code\":\"force_ip_started\",\"message\":\"Forcing IP on camera 00:11:22:33:44:66…\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "covers": "force_ip:500",
+   "response": {
+    "status": 500,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "225"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Camera 00:11:22:33:44:55 still off-subnet 5.0s after ForceIP. The camera is ignoring GVCP (stale switch ARP or dormant state). Try `sudo service isc-dhcp-server restart`, then retry; power-cycle as a last resort.\"}"
+   }
+  },
+  {
+   "step": 9,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"warn\",\"code\":\"force_ip_started\",\"message\":\"Forcing IP on camera 00:11:22:33:44:55…\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    },
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"error\",\"code\":\"force_ip_failed\",\"message\":\"Force IP on 00:11:22:33:44:55 failed: Camera 00:11:22:33:44:55 still off-subnet 5.0s after ForceIP. The camera is ignoring GVCP (stale switch ARP or dormant state). Try `sudo service isc-dhcp-server restart`, then retry; power-cycle as a last resort.\",\"details\":{\"remediation\":[\"Check that the camera is on a directly-connected interface.\",\"Run `make reset` to power-cycle the camera.\"]},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ],
+   "covers": "insight:force_ip_failed"
+  },
+  {
+   "step": 10,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "8"
+     ]
+    ],
+    "body": "{\"ip\":5}"
+   },
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "308"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"1 validation error: {'type': 'string_type', 'loc': ('body', 'ip'), 'msg': 'Input should be a valid string', 'input': 5}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1651, in force_camera_ip   POST /api/v1/cameras/{mac}/force_ip\",\"data\":null}"
+   }
+  },
+  {
+   "step": 11,
+   "kind": "control",
+   "control": {
+    "state": {
+     "deployment_mode": "network"
+    }
+   }
+  },
+  {
+   "step": 12,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "181"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Force IP is only available in laptop deployment mode (current: network). In network mode, fix the upstream DHCP server so the camera receives a lease on its own subnet.\"}"
+   }
+  },
+  {
+   "step": 13,
+   "kind": "snapshot",
+   "id": "end",
+   "state": {
+    "recording_status": "Uninitialized",
+    "current_session": null,
+    "selected_camera": null,
+    "last_session_insights": []
+   },
+   "recorder": {
+    "config_file": null,
+    "cams": [],
+    "excluded_serials": [],
+    "salt": "",
+    "stop_latch": false
+   },
+   "recorder_calls": [
+    {
+     "method": "force_camera_ip",
+     "args": {
+      "mac": "00:11:22:33:44:55",
+      "ip": null,
+      "mask": null,
+      "gateway": "0.0.0.0"
+     }
+    },
+    {
+     "method": "force_camera_ip",
+     "args": {
+      "mac": "00:11:22:33:44:55",
+      "ip": "192.168.1.77",
+      "mask": "255.255.255.0",
+      "gateway": "192.168.1.1"
+     }
+    },
+    {
+     "method": "force_camera_ip",
+     "args": {
+      "mac": "00:11:22:33:44:66",
+      "ip": null,
+      "mask": null,
+      "gateway": "0.0.0.0"
+     }
+    },
+    {
+     "method": "force_camera_ip",
+     "args": {
+      "mac": "00:11:22:33:44:55",
+      "ip": null,
+      "mask": null,
+      "gateway": "0.0.0.0"
+     }
+    }
+   ],
+   "dj_calls": [],
+   "bridge_insight_calls": [],
+   "db": {
+    "exists": true,
+    "schema": [
+     "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+     "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE INDEX ix_imported_id ON imported (id)",
+     "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+     "CREATE INDEX ix_participants_id ON participants (id)",
+     "CREATE INDEX ix_photos_id ON photos (id)",
+     "CREATE INDEX ix_recordings_id ON recordings (id)",
+     "CREATE INDEX ix_sessions_id ON sessions (id)"
+    ],
+    "tables": {
+     "imported": [],
+     "participant_fin": [],
+     "participants": [],
+     "photos": [],
+     "recordings": [],
+     "sessions": []
+    }
+   },
+   "tree": [
+    {
+     "path": "data/recordings.db",
+     "type": "file",
+     "content": "sqlite (see db)"
+    }
+   ]
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Uninitialized",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": null,
+   "cams": [],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [
+   {
+    "method": "force_camera_ip",
+    "args": {
+     "mac": "00:11:22:33:44:55",
+     "ip": null,
+     "mask": null,
+     "gateway": "0.0.0.0"
+    }
+   },
+   {
+    "method": "force_camera_ip",
+    "args": {
+     "mac": "00:11:22:33:44:55",
+     "ip": "192.168.1.77",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.1.1"
+    }
+   },
+   {
+    "method": "force_camera_ip",
+    "args": {
+     "mac": "00:11:22:33:44:66",
+     "ip": null,
+     "mask": null,
+     "gateway": "0.0.0.0"
+    }
+   },
+   {
+    "method": "force_camera_ip",
+    "args": {
+     "mac": "00:11:22:33:44:55",
+     "ip": null,
+     "mask": null,
+     "gateway": "0.0.0.0"
+    }
+   }
+  ],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {
+   "diag": []
+  }
+ }
+}

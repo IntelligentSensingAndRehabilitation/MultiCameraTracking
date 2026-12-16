@@ -1,0 +1,621 @@
+{
+ "schema": 1,
+ "id": "dv10_dj_reads_slow",
+ "title": "DV10 round 2 - status reads issued while /mesh, /smpl_trials, /smpl and the /calibrate import block the Python loop",
+ "refs": [
+  "DV10 (b)",
+  "B:/mesh F",
+  "B:/smpl_trials F",
+  "B:/smpl F",
+  "B:/calibrate F (import phase)",
+  "L2 round-2 additions"
+ ],
+ "scenario_file": "stub_scenarios/dv10_dj_reads_slow.yaml",
+ "scenario_sha256": "03d88b639069ffc7d4b8e4c6d399c856136ddbd06ff8b955c3967d3519f2eac2",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/mesh?filename=walk",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "mesh",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "70"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"ids\":[0],\"frames\":1,\"type\":\"smpl\",\"faces\":[[0,1,2]],\"meshes\":\"QQ==\"}"
+   }
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/recording_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "r_during_mesh",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "15"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "\"Uninitialized\""
+   }
+  },
+  {
+   "step": 4,
+   "kind": "expect_pending",
+   "ids": [
+    "mesh",
+    "r_during_mesh"
+   ],
+   "pending": true
+  },
+  {
+   "step": 5,
+   "kind": "join",
+   "ids": [
+    "mesh",
+    "r_during_mesh"
+   ]
+  },
+  {
+   "step": 6,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/smpl_trials",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "trials",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[]"
+   }
+  },
+  {
+   "step": 8,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/recording_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "r_during_trials",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "15"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "\"Uninitialized\""
+   }
+  },
+  {
+   "step": 10,
+   "kind": "expect_pending",
+   "ids": [
+    "trials",
+    "r_during_trials"
+   ],
+   "pending": true
+  },
+  {
+   "step": 11,
+   "kind": "join",
+   "ids": [
+    "trials",
+    "r_during_trials"
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/smpl?filename=walk",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "smpl",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "71"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"ids\":[0],\"frames\":-1,\"type\":\"smpl\",\"faces\":[[0,1,2]],\"meshes\":\"QQ==\"}"
+   }
+  },
+  {
+   "step": 14,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/recording_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "r_during_smpl",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "15"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "\"Uninitialized\""
+   }
+  },
+  {
+   "step": 16,
+   "kind": "expect_pending",
+   "ids": [
+    "smpl",
+    "r_during_smpl"
+   ],
+   "pending": true
+  },
+  {
+   "step": 17,
+   "kind": "join",
+   "ids": [
+    "smpl",
+    "r_during_smpl"
+   ]
+  },
+  {
+   "step": 18,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/calibrate?charuco_flag=true",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "234"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"calibration\"},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":0.0481}"
+   },
+   "id": "calibrate",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 20,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/recording_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "r_during_calibrate",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "15"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "\"Uninitialized\""
+   }
+  },
+  {
+   "step": 22,
+   "kind": "expect_pending",
+   "ids": [
+    "calibrate",
+    "r_during_calibrate"
+   ],
+   "pending": true
+  },
+  {
+   "step": 23,
+   "kind": "join",
+   "ids": [
+    "calibrate",
+    "r_during_calibrate"
+   ]
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Uninitialized",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": null,
+   "cams": [],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [],
+  "dj_calls": [
+   {
+    "fn": "get_mesh",
+    "args": [
+     "walk",
+     5
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "get_smpl_trials",
+    "args": [
+     "smpl"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "get_smpl_trajectory",
+    "args": [
+     "walk",
+     "smpl"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "run_calibration",
+    "args": {
+     "vid_base": "calib_20260307_140509",
+     "vid_path": "data/p1/20260307",
+     "checkerboard_size": 109.0,
+     "checkerboard_dim": [
+      5,
+      7
+     ],
+     "charuco": true
+    }
+   }
+  ],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {}
+ }
+}

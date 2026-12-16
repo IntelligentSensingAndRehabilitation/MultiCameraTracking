@@ -1,0 +1,47 @@
+schema: 1
+id: configs_routes
+title: /configs listing, GET/POST /current_config - configure, PTP wait, reset on "", failure leaves Configuring (K19)
+refs: ["B:/configs", "B:/current_config", "K19", "K21", "7.10 /configs listing", "C.4 post_configure_refresh"]
+configs_dir: [rig2.yaml, notes.yml, archive, b_rig.yaml, "ünï rig.yaml", a_rig.yaml, README.yaml.bak]
+recorder:
+  methods:
+    configure_cameras:
+      calls:
+        - [{use: configure_two}]
+        # Cameras not yet PTP-synchronised: the 10 s sleep (fra:1106-1116) frees the loop.
+        - - {status: Configuring}
+          - {set: {config_file: "$config_file", camera_config: "@camera_configs.two"}}
+          - {status: Synchronizing}
+          - {yield: 0.2}
+          - {status: Synchronized}
+          - {set: {cams: "@cams.two"}}
+          - {status: Idle}
+        - - {status: Configuring}
+          - {set: {config_file: "$config_file"}}
+          - {raise: {class: AssertionError, text: "Unrecognized pixel format(s): ['RGB8']"}}
+steps:
+  - {http: "GET /api/v1/configs", covers: "configs:200", note: "listdir order, only *.yaml, leading empty entry"}
+  - {http: "GET /api/v1/current_config", covers: "current_config_get:200"}
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/current_config", json: {config: rig2.yaml}}
+  - {http: "GET /api/v1/current_config"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/current_config", json: {config: ""}, covers: "current_config_post:200_empty"}
+  - {ws_collect: diag, count: 1, note: "the refresh broadcast follows the reset branch too"}
+  - {snapshot: after_empty_config}
+  - {http: "GET /api/v1/current_config"}
+  - {http: "POST /api/v1/current_config", json: {config: "ünï rig.yaml"}, note: "PTP wait path"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "GET /api/v1/current_config"}
+  - {http: "POST /api/v1/current_config", json: {config: a_rig.yaml}, covers: "current_config_post:500"}
+  - {http: "GET /api/v1/recording_status", note: "K19: stays Configuring"}
+  - {http: "GET /api/v1/current_config"}
+  - {ws_collect: status, count: 1}
+  - {http: "POST /api/v1/current_config", json: {}}
+  - {http: "POST /api/v1/current_config", json: {config: 5}}
+  - {http: "POST /api/v1/current_config", json: {config: null}}
+  - {control: {configs_dir: []}}
+  - {http: "GET /api/v1/configs"}

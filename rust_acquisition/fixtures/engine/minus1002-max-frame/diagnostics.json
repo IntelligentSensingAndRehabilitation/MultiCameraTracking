@@ -1,0 +1,11 @@
+[
+ {
+  "level": "error",
+  "code": "camera_disconnected",
+  "message": "Camera 24000003 disconnected during recording. Check the cable and power.",
+  "details": {
+   "serial": "24000003",
+   "spinnaker_error": "Spinnaker: Camera is no longer valid. [-1002]"
+  }
+ }
+]

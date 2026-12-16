@@ -1,0 +1,269 @@
+{
+ "schema": 1,
+ "id": "health_poller",
+ "title": "Idle health poller - starts after the first non-empty configure, broadcasts only on a severity change",
+ "refs": [
+  "7.11 poller",
+  "C.1 layer 2",
+  "C.4 health_report",
+  "fa:300-326",
+  "h:1510-1582"
+ ],
+ "scenario_file": "stub_scenarios/health_poller.yaml",
+ "scenario_sha256": "13ae41e6c095a4e917c6000a2df5edcd6cedea706abaa9309a862985be1f15d6",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "ws_open",
+   "name": "diag",
+   "path": "/api/v1/ws/diagnostics",
+   "subprotocol": null
+  },
+  {
+   "step": 2,
+   "kind": "snapshot",
+   "id": "before_configure",
+   "state": {
+    "recording_status": "Uninitialized",
+    "current_session": null,
+    "selected_camera": null,
+    "last_session_insights": []
+   },
+   "recorder": {
+    "config_file": null,
+    "cams": [],
+    "excluded_serials": [],
+    "salt": "",
+    "stop_latch": false
+   },
+   "recorder_calls": [],
+   "dj_calls": [],
+   "bridge_insight_calls": [],
+   "db": {
+    "exists": true,
+    "schema": [
+     "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+     "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE INDEX ix_imported_id ON imported (id)",
+     "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+     "CREATE INDEX ix_participants_id ON participants (id)",
+     "CREATE INDEX ix_photos_id ON photos (id)",
+     "CREATE INDEX ix_recordings_id ON recordings (id)",
+     "CREATE INDEX ix_sessions_id ON sessions (id)"
+    ],
+    "tables": {
+     "imported": [],
+     "participant_fin": [],
+     "participants": [],
+     "photos": [],
+     "recordings": [],
+     "sessions": []
+    }
+   },
+   "tree": [
+    {
+     "path": "data/recordings.db",
+     "type": "file",
+     "content": "sqlite (see db)"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/current_config",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "22"
+     ]
+    ],
+    "body": "{\"config\":\"rig2.yaml\"}"
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "41"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status\":\"success\",\"config\":\"rig2.yaml\"}"
+   }
+  },
+  {
+   "step": 4,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"health_report\",\"level\":\"error\",\"code\":\"post_configure_refresh\",\"message\":\"Health report updated after camera reconfigure.\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    },
+    {
+     "text": "{\"type\":\"health_report\",\"level\":\"error\",\"code\":\"host_iface_no_carrier\",\"message\":\"Network interface enp5s0 has no link. Check the ethernet cable from the laptop to the network switch, and verify the switch is powered on.\",\"details\":{\"overall\":\"error\",\"missing_cameras\":[],\"dhcp_applicable\":true,\"dhcp_service_active\":true},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ],
+   "covers": "health_report:poller_severity_change",
+   "note": "post_configure_refresh (error), then the first poll: broadcast because it is not ok; later polls are silent"
+  },
+  {
+   "step": 5,
+   "kind": "control",
+   "control": {
+    "health": {
+     "link_state": {
+      "present": true,
+      "carrier": true,
+      "mtu": 9000
+     }
+    }
+   }
+  },
+  {
+   "step": 6,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"health_report\",\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{\"overall\":\"ok\",\"missing_cameras\":[],\"dhcp_applicable\":true,\"dhcp_service_active\":true},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ],
+   "note": "error -> ok: the top finding of an all-ok report"
+  },
+  {
+   "step": 7,
+   "kind": "control",
+   "control": {
+    "health": {
+     "power": {
+      "ac_online": false,
+      "battery_percent": 12,
+      "power_profile": "performance"
+     }
+    }
+   }
+  },
+  {
+   "step": 8,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"health_report\",\"level\":\"error\",\"code\":\"power_on_battery\",\"message\":\"Running on battery (12%). Plug in AC power for full acquisition performance.\",\"details\":{\"overall\":\"error\",\"missing_cameras\":[],\"dhcp_applicable\":true,\"dhcp_service_active\":true},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ]
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Idle",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": "/configs/rig2.yaml",
+   "cams": [
+    "20000001",
+    "20000002"
+   ],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [
+   {
+    "method": "configure_cameras",
+    "args": {
+     "config_file": "/configs/rig2.yaml"
+    }
+   }
+  ],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {
+   "diag": []
+  }
+ }
+}

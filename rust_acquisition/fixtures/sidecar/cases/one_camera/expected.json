@@ -1,0 +1,15 @@
+{
+ "schema": "mct-sidecar-expected",
+ "version": 1,
+ "name": "one_camera",
+ "outcome": "ok",
+ "exception": null,
+ "json_queue_unfinished_tasks": 0,
+ "files": [
+  {"filename": "fixture_trial_20260716_143000", "path": "files/fixture_trial_20260716_143000.json", "sha256": "095eb949137e392a9f76843867c4b6cbe2ed55438add19e6f9f58f6aa5a33fba", "size": 1790, "rows": 5, "keys": ["real_times", "timestamps", "frame_id", "queue_depths", "serials", "camera_config_hash", "camera_info", "meta_info", "system_info", "exposure_times", "frame_rates_requested", "frame_rates_binning", "diagnostics_version", "camera_error_summary", "camera_stream_stats", "system_snapshots", "ptp_offset_start", "ptp_offset_end", "camera_temperature_start", "camera_temperature_end", "frame_skip_events", "ptp_jump_events"], "live_config": {"file_index": 0, "present": ["camera_stream_stats", "system_snapshots", "ptp_offset_end", "camera_temperature_end"], "frame_skip_events": 0, "ptp_jump_events": 0, "camera_error_counters": {"21990101": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 5, "frame_id_gaps": 0}}}}
+ ],
+ "records": [
+  {"filename": "fixture_trial_20260716_143000", "timestamp_spread": {"$f64": "0000000000000000", "repr": "0.0"}, "timestamp_spread_type": "float", "recording_timestamp": {"$datetime": "2026-07-16T14:30:00.284524"}, "duration": {"$f64": "3fc1d102bc72e276", "repr": "0.139191"}, "frame_skip_count": 0}
+ ],
+ "stdout_sha256": "6915f5089153c55d7af98006cdf04b13475eb92b0807906ea9ec84ad225f926b"
+}

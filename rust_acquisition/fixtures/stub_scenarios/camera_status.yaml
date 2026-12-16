@@ -1,0 +1,25 @@
+schema: 1
+id: camera_status
+title: GET /camera_status - sorted list, SyncOffset float coercion, unreadable handle skipped once, latch failure
+refs: ["B:/camera_status", "K17", "C.2 camera_status_unreadable", "7.10 wire: SyncOffset int -> 123.0, negative large offset", "fra:1286-1330"]
+recorder:
+  initial:
+    config_file: /configs/rig7.yaml
+    camera_config: null
+    cams:
+      - {serial: "20000005", pixel_format: Mono8, binning_horizontal: 2, binning_vertical: 2, width: 1024, height: 768, sync_offset: 123}
+      - {serial: "20000001", pixel_format: BayerRG8, binning_horizontal: 1, binning_vertical: 1, width: 2048, height: 1536, sync_offset: -123456789012}
+      - {serial: "20000003", pixel_format: BayerRG8, binning_horizontal: 1, binning_vertical: 1, width: 2048, height: 1536, sync_offset: 0,
+         read_error: {class: CameraError, text: "Could not read attribute 'PixelFormat'", attrs: [PixelFormat]}}
+      - {serial: "20000004", pixel_format: BayerBG8, binning_horizontal: 1, binning_vertical: 1, width: 2048, height: 1536, sync_offset: 55,
+         latch_error: {class: SpinnakerException, text: "Spinnaker: GevIEEE1588DataSetLatch is not writable [-2006]"}}
+      - {serial: "20000002", pixel_format: BayerRG8, binning_horizontal: 1, binning_vertical: 1, width: 2048, height: 1536, sync_offset: 5.555555555555556e-05}
+      - {serial: "20000006", pixel_format: BayerRG8, binning_horizontal: 1, binning_vertical: 1, width: 2048, height: 1536, sync_offset: 1.0e+16}
+      - {serial: "20000007", pixel_format: BayerRG8, binning_horizontal: 1, binning_vertical: 1, width: 2048, height: 1536, sync_offset: .nan}
+steps:
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "GET /api/v1/camera_status", covers: "camera_status:200"}
+  - {ws_collect: diag, count: 1, covers: "insight:camera_status_unreadable"}
+  - {http: "GET /api/v1/camera_status", note: "the diagnostic is deduplicated until the next trial"}
+  - {control: {recorder: {cams: []}}}
+  - {http: "GET /api/v1/camera_status", note: "no cameras"}

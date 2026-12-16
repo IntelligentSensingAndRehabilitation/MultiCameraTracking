@@ -1,0 +1,81 @@
+{
+ "set": "Mono8 -> YUV 4:2:0: Y = LUT[raw], U = V = 128",
+ "lut_file": "mono_lut.npy",
+ "lut_sha256": "a73ff4dd73bef9ae868e296156fe346929f045a57bfffdf606f7151166cd48b7",
+ "color_range": "tv",
+ "i420": "swscale GRAY8 -> YUV420P output on the stored input (equal to LUT[raw], checked)",
+ "cases": [
+  {
+   "id": "m00_256x2_ramp",
+   "width": 256,
+   "height": 2,
+   "content": "ramp",
+   "mono_file": "mono/m00_256x2_ramp.mono.npy",
+   "i420_file": "mono/m00_256x2_ramp.i420.npy",
+   "i420_sha256": "34773d058886a5a48332c94861775df9541af3199fffce5f77693264077b5535"
+  },
+  {
+   "id": "m01_16x16_uniform",
+   "width": 16,
+   "height": 16,
+   "content": "uniform",
+   "mono_file": "mono/m01_16x16_uniform.mono.npy",
+   "i420_file": "mono/m01_16x16_uniform.i420.npy",
+   "i420_sha256": "2b5afd11fec747a262f6d59e3620bf07a28025a9d121b7866630f7ef0d16c2eb"
+  },
+  {
+   "id": "m02_17x9_uniform",
+   "width": 17,
+   "height": 9,
+   "content": "uniform",
+   "mono_file": "mono/m02_17x9_uniform.mono.npy",
+   "i420_file": "mono/m02_17x9_uniform.i420.npy",
+   "i420_sha256": "dd982abce318dd426a36ebb677adc3b866fed9526657c7a48bd58423d05b7638"
+  },
+  {
+   "id": "m03_64x48_extremes",
+   "width": 64,
+   "height": 48,
+   "content": "extremes",
+   "mono_file": "mono/m03_64x48_extremes.mono.npy",
+   "i420_file": "mono/m03_64x48_extremes.i420.npy",
+   "i420_sha256": "355eeec04e4def2a05bd45c78636513dabc32c0c15e23ef4a809bf36ce9d1dd0"
+  },
+  {
+   "id": "m04_33x32_gradient",
+   "width": 33,
+   "height": 32,
+   "content": "gradient",
+   "mono_file": "mono/m04_33x32_gradient.mono.npy",
+   "i420_file": "mono/m04_33x32_gradient.i420.npy",
+   "i420_sha256": "b1f085f22a94f495ac1748154a40ba3b05240b122b72288480582f059def0f08"
+  },
+  {
+   "id": "m05_255x3_uniform",
+   "width": 255,
+   "height": 3,
+   "content": "uniform",
+   "mono_file": "mono/m05_255x3_uniform.mono.npy",
+   "i420_file": "mono/m05_255x3_uniform.i420.npy",
+   "i420_sha256": "4dd5172bb160be0bac307c72004846c7ab0051ec089814b6406345e8190d60d8"
+  },
+  {
+   "id": "m06_1x1_uniform",
+   "width": 1,
+   "height": 1,
+   "content": "uniform",
+   "mono_file": "mono/m06_1x1_uniform.mono.npy",
+   "i420_file": "mono/m06_1x1_uniform.i420.npy",
+   "i420_sha256": "62971ca3301c4a910891406d8fbc7f07268c57d8b4719b8c3494d5518ec32ed5"
+  },
+  {
+   "id": "m07_160x121_uniform",
+   "width": 160,
+   "height": 121,
+   "content": "uniform",
+   "mono_file": "mono/m07_160x121_uniform.mono.npy",
+   "i420_file": "mono/m07_160x121_uniform.i420.npy",
+   "i420_sha256": "443b0eb3b383e741793a6f1f91f3fc7b1a3100883497978645e4c5fac26d0805"
+  }
+ ]
+}

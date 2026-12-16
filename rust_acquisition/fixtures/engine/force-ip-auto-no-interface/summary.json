@@ -1,0 +1,42 @@
+{
+ "scenario": "force-ip-auto-no-interface",
+ "outcome": {
+  "kind": "raise",
+  "step": 0,
+  "op": "force_ip",
+  "exception": {
+   "type": "RuntimeError",
+   "message": "Cannot auto-pick an IP: $NETWORK_INTERFACE not set. Pass an explicit ip=... or set NETWORK_INTERFACE."
+  }
+ },
+ "statuses": [
+  "Uninitialized"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "force_ip",
+   "raised": {
+    "type": "RuntimeError",
+    "message": "Cannot auto-pick an IP: $NETWORK_INTERFACE not set. Pass an explicit ip=... or set NETWORK_INTERFACE."
+   }
+  },
+  {
+   "step": 1,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "GetInstance": 1,
+  "ReleaseInstance": 1,
+  "discover": 1
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": []
+}

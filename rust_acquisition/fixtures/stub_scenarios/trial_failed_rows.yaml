@@ -1,0 +1,59 @@
+schema: 1
+id: trial_failed_rows
+title: Every trial_failed row of plan 7.10 (DV11) - exception_type, str(e), Idle before the envelope
+refs: ["DV11", "K23", "K32", "7.10 trial_failed table", "fa:1131-1178", "C.4 trial_failed"]
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    start_acquisition:
+      calls:
+        # 1: no session (K23): the engine succeeds, the callback dies on current_session=None.
+        - [{use: trial_one_record}]
+        # 2: no live cameras at start (fra:1543).
+        - - {status: Recording}
+          - {raise: {class: RuntimeError, text: "No live camera handles at start of trial — every configured camera appears disconnected."}}
+        # 3: teardown read on a dead camera (K32), simple_pyspin.CameraError.
+        - - {status: Recording}
+          - {progress: 0.5}
+          - {raise: {class: CameraError, text: "Could not read attribute 'ChunkModeActive': node is not readable"}}
+        # 4: the same with a PySpin.SpinnakerException, raised before any status (state is the silent Starting).
+        - - {raise: {class: SpinnakerException, text: "Spinnaker: Camera is not connected. [-1010]"}}
+        # 5: two records with the same filename hit a unique index: IntegrityError in the callback.
+        - - {status: Recording}
+          - {status: Idle}
+          - return:
+              - {filename: "$recording_path", timestamp_spread: 0.05, recording_timestamp: {$datetime: "2026-03-07T14:05:10"}, duration: 1.0, frame_skip_count: 0}
+              - {filename: "$recording_path", timestamp_spread: 0.05, recording_timestamp: {$datetime: "2026-03-07T14:05:11"}, duration: 1.0, frame_skip_count: 0}
+        # 6: the recordings table disappears while the trial runs: OperationalError in the callback.
+        - - {status: Recording}
+          - {block: 0.8}
+          - {use: trial_one_record}
+bridge:
+  session_insights: []
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", note: "1: no session"}
+  - {ws_collect: diag, until: {code: trial_failed}, covers: "trial_failed:AttributeError"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", note: "2: no live cameras"}
+  - {ws_collect: diag, until: {code: trial_failed}, covers: "trial_failed:RuntimeError"}
+  - {ws_collect: status, until: {status: Idle}, note: "Recording, then the callback's Idle"}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", note: "3: CameraError"}
+  - {ws_collect: diag, until: {code: trial_failed}, covers: "trial_failed:CameraError"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", note: "4: SpinnakerException from Starting"}
+  - {ws_collect: diag, until: {code: trial_failed}, covers: "trial_failed:SpinnakerException"}
+  - {ws_collect: status, until: {status: Idle}, note: "only the callback's Idle: Starting was silent"}
+  - {control: {db_exec: "CREATE UNIQUE INDEX wp06_unique_filename ON recordings(filename);"}}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", note: "5: IntegrityError"}
+  - {ws_collect: diag, until: {code: trial_failed}, covers: "trial_failed:IntegrityError"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_integrity_error}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", note: "6: OperationalError"}
+  - {sleep: 0.2}
+  - {control: {db_exec: "DROP TABLE recordings;"}}
+  - {ws_collect: diag, until: {code: trial_failed}, covers: "trial_failed:OperationalError"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "GET /api/v1/recording_status"}

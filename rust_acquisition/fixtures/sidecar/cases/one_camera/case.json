@@ -1,0 +1,28 @@
+{
+ "schema": "mct-sidecar-case",
+ "version": 1,
+ "name": "one_camera",
+ "description": "A single camera: one column; the spread is 0.0.",
+ "covers": ["A.1"],
+ "aligner_reachable": true,
+ "cam_serials": ["21990101"],
+ "camera_config_yaml": "camera-info:\n  21990101:\n    lens_info: F1.4/6mm\nacquisition-type: max-frame\nacquisition-settings:\n  exposure_time: 15000\n  frame_rate: 30\n  video_segment_len: 15\n  chunk_data: []\ngpio-settings:\n  line0: 'Off'\n  line1: 'Off'\n  line2: 3V3_Enable\n  line3: 'Off'\nmeta-info:\n  system: Fixture-Rig\n  location: Test Lab\n",
+ "config_hash_salt": "",
+ "diagnostics_level": 1,
+ "json_file": "fixture_trial_20260716_143000",
+ "config_metadata": {"meta_info": {"system": "Fixture-Rig", "location": "Test Lab"}, "camera_info": {"$intkeys": {"21990101": {"lens_info": "F1.4/6mm"}}}, "camera_config_hash": "a13f8b41e6", "acquisition_type": "max-frame", "video_segment_len": 5, "system_info": {"system": "Linux", "hostname": "acq-fixture-host", "release": "6.8.0-139-generic", "version": "#149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 2 12:00:00 UTC 2026", "architecture": "x86_64", "processor": "Intel(R) Core(TM) i9-14900K"}, "chunk_data": [], "serial_enabled": false, "frame_skip_events": [], "ptp_jump_events": [], "camera_error_counters": {"21990101": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 0, "frame_id_gaps": 0}}, "ptp_offset_start": {"21990101": 0}, "camera_temperature_start": {"21990101": {"$f64": "4048f00000000000", "repr": "49.875"}}},
+ "events": [
+  {"kind": "mutate", "at": "before_get", "ops": [{"op": "add", "path": ["camera_error_counters", "21990101", "total_acquired"], "delta": 1}]},
+  {"kind": "json_get", "item": {"real_times": "2026-07-16 19:30:00.284", "local_times": {"$datetime": "2026-07-16T14:30:00.284524"}, "timestamps": [84740823605720], "frame_id": [1], "camera_serials": ["21990101"], "exposure_times": [15000], "frame_rates_requested": [30], "frame_rates_binning": [30], "sync_wait_cycles": 0, "sync_bottleneck_cameras": [], "queue_depths": {"21990101": 2}, "frame_id_cross_delta": {"21990101": 0}, "base_filename": "fixture_trial_20260716_143000"}},
+  {"kind": "mutate", "at": "before_get", "ops": [{"op": "add", "path": ["camera_error_counters", "21990101", "total_acquired"], "delta": 1}]},
+  {"kind": "json_get", "item": {"real_times": "2026-07-16 19:30:00.319", "local_times": {"$datetime": "2026-07-16T14:30:00.319182"}, "timestamps": [84740857993489], "frame_id": [2], "camera_serials": ["21990101"], "exposure_times": [15000], "frame_rates_requested": [30], "frame_rates_binning": [30], "sync_wait_cycles": 0, "sync_bottleneck_cameras": [], "queue_depths": {"21990101": 2}, "frame_id_cross_delta": {"21990101": 0}, "base_filename": "fixture_trial_20260716_143000"}},
+  {"kind": "mutate", "at": "before_get", "ops": [{"op": "add", "path": ["camera_error_counters", "21990101", "total_acquired"], "delta": 1}]},
+  {"kind": "json_get", "item": {"real_times": "2026-07-16 19:30:00.354", "local_times": {"$datetime": "2026-07-16T14:30:00.354230"}, "timestamps": [84740892381429], "frame_id": [3], "camera_serials": ["21990101"], "exposure_times": [15000], "frame_rates_requested": [30], "frame_rates_binning": [30], "sync_wait_cycles": 0, "sync_bottleneck_cameras": [], "queue_depths": {"21990101": 1}, "frame_id_cross_delta": {"21990101": 0}, "base_filename": "fixture_trial_20260716_143000"}},
+  {"kind": "mutate", "at": "before_get", "ops": [{"op": "add", "path": ["camera_error_counters", "21990101", "total_acquired"], "delta": 1}]},
+  {"kind": "json_get", "item": {"real_times": "2026-07-16 19:30:00.388", "local_times": {"$datetime": "2026-07-16T14:30:00.388922"}, "timestamps": [84740926769760], "frame_id": [4], "camera_serials": ["21990101"], "exposure_times": [15000], "frame_rates_requested": [30], "frame_rates_binning": [30], "sync_wait_cycles": 0, "sync_bottleneck_cameras": [], "queue_depths": {"21990101": 3}, "frame_id_cross_delta": {"21990101": 0}, "base_filename": "fixture_trial_20260716_143000"}},
+  {"kind": "mutate", "at": "before_get", "ops": [{"op": "add", "path": ["camera_error_counters", "21990101", "total_acquired"], "delta": 1}]},
+  {"kind": "json_get", "item": {"real_times": "2026-07-16 19:30:00.423", "local_times": {"$datetime": "2026-07-16T14:30:00.423715"}, "timestamps": [84740961157737], "frame_id": [5], "camera_serials": ["21990101"], "exposure_times": [15000], "frame_rates_requested": [30], "frame_rates_binning": [30], "sync_wait_cycles": 0, "sync_bottleneck_cameras": [], "queue_depths": {"21990101": 3}, "frame_id_cross_delta": {"21990101": 0}, "base_filename": "fixture_trial_20260716_143000"}},
+  {"kind": "mutate", "at": "before_get", "ops": [{"op": "set", "path": ["camera_stream_stats"], "value": {"21990101": {"TransferQueueOverflowCount": 0}}}, {"op": "set", "path": ["ptp_offset_end"], "value": {"21990101": -24}}, {"op": "set", "path": ["camera_temperature_end"], "value": {"21990101": {"$f64": "4049a00000000000", "repr": "51.25"}}}, {"op": "set", "path": ["system_snapshots"], "value": [{"wall_clock": {"$f64": "41324738f2e89e31", "repr": "1197880.948861968"}, "nic": {"rx_dropped": 0, "rx_errors": 0, "rx_crc_errors": 0, "rx_missed_errors": 0, "rx_packets": 435874, "tx_packets": 1370652}}, {"wall_clock": {"$f64": "41324742f2f693bd", "repr": "1197890.949074968"}, "nic": {"rx_dropped": 0, "rx_errors": 0, "rx_crc_errors": 0, "rx_missed_errors": 0, "rx_packets": 540107, "tx_packets": 1370669}, "cpu": {"cpu_percent": {"$f64": "404f99999999999a", "repr": "63.2"}, "iowait_percent": {"$f64": "3fb999999999999a", "repr": "0.1"}}}]}]},
+  {"kind": "json_get", "item": null}
+ ]
+}

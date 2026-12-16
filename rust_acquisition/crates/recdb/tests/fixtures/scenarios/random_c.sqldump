@@ -1,0 +1,625 @@
+-- mct sqldump v1
+-- pragma
+journal_mode=delete
+user_version=0
+application_id=0
+encoding=UTF-8
+foreign_keys=0
+-- schema
+index|ix_imported_id|imported|CREATE INDEX ix_imported_id ON imported (id)
+index|ix_participant_fin_id|participant_fin|CREATE INDEX ix_participant_fin_id ON participant_fin (id)
+index|ix_participants_id|participants|CREATE INDEX ix_participants_id ON participants (id)
+index|ix_photos_id|photos|CREATE INDEX ix_photos_id ON photos (id)
+index|ix_recordings_id|recordings|CREATE INDEX ix_recordings_id ON recordings (id)
+index|ix_sessions_id|sessions|CREATE INDEX ix_sessions_id ON sessions (id)
+index|sqlite_autoindex_participant_fin_1|participant_fin|NULL
+table|imported|imported|CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|participant_fin|participant_fin|CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+table|participants|participants|CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+)
+table|photos|photos|CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|recordings|recordings|CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, 
+	recording_metadata JSON, 
+	duration FLOAT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|sessions|sessions|CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, 
+	fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+-- iterdump
+BEGIN TRANSACTION;
+CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "imported" VALUES(1,3);
+INSERT INTO "imported" VALUES(2,6);
+INSERT INTO "imported" VALUES(3,5);
+INSERT INTO "imported" VALUES(4,3);
+INSERT INTO "imported" VALUES(5,5);
+INSERT INTO "imported" VALUES(6,3);
+INSERT INTO "imported" VALUES(7,7);
+INSERT INTO "imported" VALUES(8,8);
+INSERT INTO "imported" VALUES(9,5);
+CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+);
+INSERT INTO "participants" VALUES(1,'TF47');
+INSERT INTO "participants" VALUES(2,'x''y"z');
+INSERT INTO "participants" VALUES(3,'Zoë');
+INSERT INTO "participants" VALUES(4,'p101');
+INSERT INTO "participants" VALUES(5,'p 5');
+INSERT INTO "participants" VALUES(6,'t7');
+CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "photos" VALUES(1,7,'13_photo.jpg','IMG 13.JPG','data/Zoë/20260402/images/13_photo.jpg','',0.0,'2026-04-01 13:00:48.250001');
+INSERT INTO "photos" VALUES(2,5,'38_photo.jpg','IMG 38.JPG','data/p101/20251231/images/38_photo.jpg','',9.999,'2026-04-01 17:26:20.999998');
+INSERT INTO "photos" VALUES(3,14,'41_photo.jpg','IMG 41.JPG','data/t7/20251231/images/41_photo.jpg',NULL,5.0,'2026-04-01 18:53:35.249997');
+INSERT INTO "photos" VALUES(4,7,'58_photo.jpg','IMG 58.JPG','data/Zoë/20260402/images/58_photo.jpg',NULL,9.999,'2026-04-01 22:36:54.249999');
+INSERT INTO "photos" VALUES(5,20,'97_photo.jpg','IMG 97.JPG','data/p 5/20260402/images/97_photo.jpg','wristband',0.001,'2026-04-02 08:27:01.749995');
+INSERT INTO "photos" VALUES(6,19,'98_photo.jpg','IMG 98.JPG','data/t7/20260402/images/98_photo.jpg',NULL,5.0,'2026-04-02 08:27:02.749995');
+INSERT INTO "photos" VALUES(7,19,'121_photo.jpg','IMG 121.JPG','data/t7/20260402/images/121_photo.jpg','wristband',1.234,'2026-04-02 14:14:57.249995');
+INSERT INTO "photos" VALUES(8,24,'137_photo.jpg','IMG 137.JPG','data/x''y"z/20260402/images/137_photo.jpg','',0.001,'2026-04-02 18:02:12.749997');
+INSERT INTO "photos" VALUES(9,16,'158_photo.jpg','IMG 158.JPG','data/TF47/20251231/images/158_photo.jpg','',9.999,'2026-04-02 22:17:32.249995');
+INSERT INTO "photos" VALUES(10,19,'160_photo.jpg','IMG 160.JPG','data/t7/20260402/images/160_photo.jpg','wristband',9.999,'2026-04-02 22:17:34.249995');
+INSERT INTO "photos" VALUES(11,11,'173_photo.jpg','IMG 173.JPG','data/t7/20260408/images/173_photo.jpg','wristband',5.0,'2026-04-03 02:20:18.499996');
+INSERT INTO "photos" VALUES(12,20,'181_photo.jpg','IMG 181.JPG','data/p 5/20260402/images/181_photo.jpg','',5.0,'2026-04-03 03:04:03.499997');
+INSERT INTO "photos" VALUES(13,14,'183_photo.jpg','IMG 183.JPG','data/t7/20251231/images/183_photo.jpg',NULL,0.0,'2026-04-03 03:31:27.749997');
+INSERT INTO "photos" VALUES(14,18,'193_photo.jpg','IMG 193.JPG','data/p 5/20260401/images/193_photo.jpg','wristband',0.0,'2026-04-03 05:05:08.749995');
+INSERT INTO "photos" VALUES(15,16,'211_photo.jpg','IMG 211.JPG','data/TF47/20251231/images/211_photo.jpg',NULL,0.001,'2026-04-03 07:04:49.749995');
+INSERT INTO "photos" VALUES(16,10,'229_photo.jpg','IMG 229.JPG','data/p 5/20251231/images/229_photo.jpg','wristband',1.234,'2026-04-03 11:58:38.999994');
+INSERT INTO "photos" VALUES(17,14,'254_photo.jpg','IMG 254.JPG','data/t7/20251231/images/254_photo.jpg','wristband',9.999,'2026-04-03 19:50:56.749997');
+INSERT INTO "photos" VALUES(18,4,'255_photo.jpg','IMG 255.JPG','data/Zoë/20260401/images/255_photo.jpg',NULL,1.234,'2026-04-03 19:50:57.749997');
+INSERT INTO "photos" VALUES(19,11,'268_photo.jpg','IMG 268.JPG','data/t7/20260408/images/268_photo.jpg',NULL,1.234,'2026-04-03 22:58:48.499999');
+INSERT INTO "photos" VALUES(20,19,'302_photo.jpg','IMG 302.JPG','data/t7/20260402/images/302_photo.jpg','wristband',9.999,'2026-04-04 07:20:55.000002');
+INSERT INTO "photos" VALUES(21,7,'328_photo.jpg','IMG 328.JPG','data/Zoë/20260402/images/328_photo.jpg',NULL,9.999,'2026-04-04 16:11:49.750004');
+INSERT INTO "photos" VALUES(22,21,'339_photo.jpg','IMG 339.JPG','data/p 5/20260408/images/339_photo.jpg',NULL,0.0,'2026-04-04 18:04:24.750003');
+INSERT INTO "photos" VALUES(23,12,'353_photo.jpg','IMG 353.JPG','data/Zoë/20260408/images/353_photo.jpg','wristband',0.001,'2026-04-04 21:23:02.750002');
+INSERT INTO "photos" VALUES(24,9,'373_photo.jpg','IMG 373.JPG','data/x''y"z/20251231/images/373_photo.jpg','wristband',0.001,'2026-04-05 02:55:25.000002');
+INSERT INTO "photos" VALUES(25,22,'376_photo.jpg','IMG 376.JPG','data/p101/20260408/images/376_photo.jpg',NULL,5.0,'2026-04-05 03:28:00.000002');
+INSERT INTO "photos" VALUES(26,19,'392_photo.jpg','IMG 392.JPG','data/t7/20260402/images/392_photo.jpg','wristband',1.234,'2026-04-05 07:20:57.750001');
+INSERT INTO "photos" VALUES(27,17,'396_photo.jpg','IMG 396.JPG','data/x''y"z/20260401/images/396_photo.jpg','',5.0,'2026-04-05 08:55:46.000002');
+CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, 
+	recording_metadata JSON, 
+	duration FLOAT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "recordings" VALUES(1,1,'data/TF47/20260402/renamed34','2026-04-01 08:12:55.000000',NULL,'',1,1.0e-09,'{"comment": "Zo\u00eb", "10mwt_time": null, "\u00e9": 1.5, "big": 18446744073709551616}',1.0e-07);
+INSERT INTO "recordings" VALUES(2,2,'data/x''y"z/20260408/renamed305','2026-04-01 08:53:39.000001',NULL,'cotton_lab_config_12_cam.yaml',1,1,'{"comment": "Zo\u00eb", "10mwt_time": null, "\u00e9": 1.5, "big": 18446744073709551616}',0.0);
+INSERT INTO "recordings" VALUES(3,3,'data/Zoë/20251231/trial4_20260401_095628','2026-04-01 09:56:28.000001',NULL,'',0,123456.789,'{"comment": "", "10mwt_time": null}',3600.5);
+INSERT INTO "recordings" VALUES(4,4,'data/Zoë/20260401/trial5_20260401_102913','2026-04-01 10:29:13.000001',NULL,'cotton_lab_config_12_cam.yaml',1,0.001,'{"comment": "k", "10mwt_time": null, "trial_type": "TUG", "extra": [1, {"a": null}]}',0.0);
+INSERT INTO "recordings" VALUES(5,5,'data/p101/20251231/trial6_20260401_105957','2026-04-01 10:59:57.000001',NULL,'cotton_lab_config_12_cam.yaml',1,NULL,'{"comment": "q\"uote"}',3600.5);
+INSERT INTO "recordings" VALUES(6,2,'data/x''y"z/20260408/trial7_20260401_111843','2026-04-01 11:18:43.000001',NULL,'configs/a b.yaml',1,1,'{"comment": "q\"uote"}',3600.5);
+INSERT INTO "recordings" VALUES(7,6,'data/p101/20260402/trial8_20260401_120021','2026-04-01 12:00:21.000001',NULL,NULL,1,1,'{"comment": "charuco"}',3.0);
+INSERT INTO "recordings" VALUES(8,7,'data/Zoë/20260402/renamed14','2026-04-01 12:58:17.250001',NULL,'',1,1,'{"comment": "Zo\u00eb \ud83d\ude00"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(9,7,'data/Zoë/20260402/renamed161','2026-04-01 13:00:35.250001',NULL,NULL,1,12,'{"comment": "edited", "10mwt_time": null}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(10,8,'data/p101/20260401/trial15_20260401_135228','2026-04-01 13:52:28.250000',NULL,'configs/a b.yaml',0,12,'{"comment": "edited", "10mwt_time": null}',14.2);
+INSERT INTO "recordings" VALUES(11,9,'data/x''y"z/20251231/trial16_20260401_142934','2026-04-01 14:29:34.500000',NULL,NULL,1,0,'{"comment": "line\nbreak"}',NULL);
+INSERT INTO "recordings" VALUES(12,10,'data/p 5/20251231/trial20_20260401_143424','2026-04-01 14:34:24.499999',NULL,'',1,-1,'{"comment": "  padded  "}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(13,11,'data/t7/20260408/trial23_20260401_152500','2026-04-01 15:25:00.749999',NULL,'cotton_lab_config_12_cam.yaml',0,1099511627776,'{"comment": "calibration aruco"}',0.0);
+INSERT INTO "recordings" VALUES(14,9,'data/x''y"z/20251231/renamed196','2026-04-01 15:54:57.749998',NULL,'',1,NULL,'{"comment": ""}',59.999999);
+INSERT INTO "recordings" VALUES(15,12,'data/Zoë/20260408/renamed50','2026-04-01 16:19:38.999998',NULL,'configs/a b.yaml',0,NULL,'{"comment": "walk"}',3.0);
+INSERT INTO "recordings" VALUES(16,5,'data/p101/20251231/trial29_20260401_162329','2026-04-01 16:23:29.999998',NULL,'',1,NULL,'{"comment": "charuco"}',3600.5);
+INSERT INTO "recordings" VALUES(17,4,'data/Zoë/20260401/trial33_20260401_172542','2026-04-01 17:25:42.999998',NULL,'cotton_lab_config_12_cam.yaml',1,9.5e+18,'{"comment": "", "10mwt_time": 1.0}',59.999999);
+INSERT INTO "recordings" VALUES(18,9,'data/x''y"z/20251231/trial39_20260401_175033','2026-04-01 17:50:33.249998',NULL,'configs/a b.yaml',0,NULL,'{"comment": "", "10mwt_time": 1.0}',3.0);
+INSERT INTO "recordings" VALUES(19,13,'data/TF47/20260408/trial40_20260401_185254','2026-04-01 18:52:54.249997',NULL,'',1,0,'{"comment": "edited", "10mwt_time": null}',3600.5);
+INSERT INTO "recordings" VALUES(20,2,'data/x''y"z/20260408/trial44_20260401_190734','2026-04-01 19:07:34.249998',NULL,'',0,3.25,'{"comment": "q\"uote"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(21,3,'data/Zoë/20251231/renamed114','2026-04-01 19:39:12.249998',NULL,'configs/a b.yaml',0,-1,'{"comment": "calibration aruco"}',0.0);
+INSERT INTO "recordings" VALUES(22,14,'data/t7/20251231/trial48_20260401_203713','2026-04-01 20:37:13.249998',NULL,'cotton_lab_config_12_cam.yaml',1,1099511627776,'{"comment": "10MWT: 12.34s"}',14.2);
+INSERT INTO "recordings" VALUES(23,15,'data/TF47/20260401/trial49_20260401_210625','2026-04-01 21:06:25.249999',NULL,NULL,1,1.0e+19,'{"comment": "back\\slash"}',3.0);
+INSERT INTO "recordings" VALUES(24,16,'data/TF47/20251231/trial51_20260401_213642','2026-04-01 21:36:42.249998',NULL,'',1,-1,'{"comment": "  padded  "}',14.2);
+INSERT INTO "recordings" VALUES(25,6,'data/p101/20260402/renamed257','2026-04-01 21:43:41.249999',NULL,'configs/a b.yaml',1,1099511627776,'{"comment": "", "10mwt_time": 1.0}',0.0);
+INSERT INTO "recordings" VALUES(26,14,'data/t7/20251231/trial53_20260401_220028','2026-04-01 22:00:28.249999',NULL,'cotton_lab_config_12_cam.yaml',0,NULL,'{"comment": ""}',0.0);
+INSERT INTO "recordings" VALUES(27,17,'data/x''y"z/20260401/renamed203','2026-04-01 22:07:52.249999',NULL,'configs/a b.yaml',1,3.25,'{"comment": "walk"}',3.0);
+INSERT INTO "recordings" VALUES(28,1,'data/TF47/20260402/trial57_20260401_223556','2026-04-01 22:35:56.249999',NULL,NULL,1,NULL,'{"comment": "", "10mwt_time": 3.0}',59.999999);
+INSERT INTO "recordings" VALUES(29,17,'data/x''y"z/20260401/trial61_20260401_231321','2026-04-01 23:13:21.250000',NULL,NULL,0,12,'{"comment": "", "10mwt_time": 3.0}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(30,3,'data/Zoë/20251231/trial63_20260401_233001','2026-04-01 23:30:01.500000',NULL,'cotton_lab_config_12_cam.yaml',1,0,'{"comment": "back\\slash"}',59.999999);
+INSERT INTO "recordings" VALUES(31,7,'data/Zoë/20260402/trial64_20260401_235021','2026-04-01 23:50:21.500000',NULL,'configs/a b.yaml',1,NULL,'{"comment": "q\"uote"}',NULL);
+INSERT INTO "recordings" VALUES(32,4,'data/Zoë/20260401/trial68_20260401_235736','2026-04-01 23:57:36.500001',NULL,NULL,0,-1,'{"comment": "edited", "10mwt_time": null}',3600.5);
+INSERT INTO "recordings" VALUES(33,3,'data/Zoë/20251231/trial69_20260402_002011','2026-04-02 00:20:11.500001',NULL,NULL,1,-1,'{"comment": "calibration aruco"}',59.999999);
+INSERT INTO "recordings" VALUES(34,18,'data/p 5/20260401/trial70_20260402_005511','2026-04-02 00:55:11.750001',NULL,NULL,1,1099511627776,'{"comment": "10MWT: 12.34s"}',14.2);
+INSERT INTO "recordings" VALUES(35,9,'data/x''y"z/20251231/trial72_20260402_011015','2026-04-02 01:10:15.000001',NULL,'cotton_lab_config_12_cam.yaml',0,1,'{"comment": "back\\slash"}',1.0e-07);
+INSERT INTO "recordings" VALUES(36,8,'data/p101/20260401/trial74_20260402_012110','2026-04-02 01:21:10.250001',NULL,'',1,-1,'{"comment": "walk"}',3.0);
+INSERT INTO "recordings" VALUES(37,13,'data/TF47/20260408/renamed174','2026-04-02 01:49:17.500001',NULL,NULL,1,9.5e+18,'{"comment": "Zo\u00eb \ud83d\ude00"}',0.0);
+INSERT INTO "recordings" VALUES(38,2,'data/x''y"z/20260408/renamed170','2026-04-02 02:55:34.500000',NULL,'',1,0,'{"comment": "", "10mwt_time": 7.5}',NULL);
+INSERT INTO "recordings" VALUES(39,7,'data/Zoë/20260402/trial78_20260402_034343','2026-04-02 03:43:43.750000',NULL,'',0,NULL,'{"comment": "Zo\u00eb", "10mwt_time": null, "\u00e9": 1.5, "big": 18446744073709551616}',3.0);
+INSERT INTO "recordings" VALUES(40,19,'data/t7/20260402/renamed238','2026-04-02 03:46:44.749999',NULL,'cotton_lab_config_12_cam.yaml',1,123456.789,'{"comment": "  padded  "}',1.0e-07);
+INSERT INTO "recordings" VALUES(41,11,'data/t7/20260408/trial84_20260402_040920','2026-04-02 04:09:20.749998',NULL,'configs/a b.yaml',1,0,'{"comment": ""}',3600.5);
+INSERT INTO "recordings" VALUES(42,15,'data/TF47/20260401/trial86_20260402_045206','2026-04-02 04:52:06.749998',NULL,NULL,1,-1,'{"comment": "back\\slash"}',1.0e-07);
+INSERT INTO "recordings" VALUES(43,8,'data/p101/20260401/trial87_20260402_050534','2026-04-02 05:05:34.749998',NULL,'',1,1.0e+19,'{"comment": "back\\slash"}',3600.5);
+INSERT INTO "recordings" VALUES(44,20,'data/p 5/20260402/trial88_20260402_055239','2026-04-02 05:52:39.749998',NULL,'cotton_lab_config_12_cam.yaml',0,12,'{"comment": "calibration aruco"}',3600.5);
+INSERT INTO "recordings" VALUES(45,8,'data/p101/20260401/trial90_20260402_065244','2026-04-02 06:52:44.749998',NULL,'',1,1099511627776,'{"comment": ""}',0.0);
+INSERT INTO "recordings" VALUES(46,16,'data/TF47/20251231/trial91_20260402_070025','2026-04-02 07:00:25.749997',NULL,NULL,1,0,'{"comment": ""}',3.0);
+INSERT INTO "recordings" VALUES(47,12,'data/Zoë/20260408/trial92_20260402_072501','2026-04-02 07:25:01.749996',NULL,'configs/a b.yaml',1,-1,'{"comment": "k", "10mwt_time": null, "trial_type": "TUG", "extra": [1, {"a": null}]}',3.0);
+INSERT INTO "recordings" VALUES(48,9,'data/x''y"z/20251231/trial94_20260402_082524','2026-04-02 08:25:24.749995',NULL,NULL,0,NULL,'{"comment": "c", "10mwt_time": 12.34}',0.0);
+INSERT INTO "recordings" VALUES(49,17,'data/x''y"z/20260401/trial102_20260402_091828','2026-04-02 09:18:28.749995',NULL,'',0,12,'{"comment": ""}',3.0);
+INSERT INTO "recordings" VALUES(50,15,'data/TF47/20260401/trial103_20260402_100258','2026-04-02 10:02:58.999995',NULL,'configs/a b.yaml',0,12,'{"comment": ""}',59.999999);
+INSERT INTO "recordings" VALUES(51,15,'data/TF47/20260401/trial104_20260402_110331','2026-04-02 11:03:31.249995',NULL,NULL,1,-1,'{"comment": "  padded  "}',0.0);
+INSERT INTO "recordings" VALUES(52,4,'data/Zoë/20260401/trial105_20260402_115837','2026-04-02 11:58:37.249995',NULL,'',0,9.5e+18,'{"comment": "Zo\u00eb \ud83d\ude00"}',3600.5);
+INSERT INTO "recordings" VALUES(53,16,'data/TF47/20251231/trial106_20260402_120256','2026-04-02 12:02:56.249994',NULL,NULL,0,123456.789,'{"comment": "back\\slash"}',59.999999);
+INSERT INTO "recordings" VALUES(54,2,'data/x''y"z/20260408/trial107_20260402_121841','2026-04-02 12:18:41.249994',NULL,NULL,0,123456.789,'{"comment": "charuco"}',0.0);
+INSERT INTO "recordings" VALUES(55,1,'data/TF47/20260402/trial108_20260402_131511','2026-04-02 13:15:11.249995',NULL,'cotton_lab_config_12_cam.yaml',1,-1,'{"comment": "10MWT: 12.34s"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(56,17,'data/x''y"z/20260401/renamed372','2026-04-02 13:41:52.249994',NULL,NULL,1,-1,'{"comment": "walk"}',59.999999);
+INSERT INTO "recordings" VALUES(57,8,'data/p101/20260401/trial111_20260402_134642','2026-04-02 13:46:42.249994',NULL,'configs/a b.yaml',1,1099511627776,'{"comment": "back\\slash"}',3.0);
+INSERT INTO "recordings" VALUES(58,21,'data/p 5/20260408/trial112_20260402_140723','2026-04-02 14:07:23.249994',NULL,NULL,1,123456.789,'{"comment": "charuco"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(59,11,'data/t7/20260408/trial113_20260402_141256','2026-04-02 14:12:56.249995',NULL,'cotton_lab_config_12_cam.yaml',0,-1,'{"comment": "charuco"}',0.0);
+INSERT INTO "recordings" VALUES(60,7,'data/Zoë/20260402/trial122_20260402_150544','2026-04-02 15:05:44.249996',NULL,'cotton_lab_config_12_cam.yaml',1,1,'{"comment": ""}',0.0);
+INSERT INTO "recordings" VALUES(61,19,'data/t7/20260402/trial124_20260402_161223','2026-04-02 16:12:23.499996',NULL,'configs/a b.yaml',0,0,'{"comment": "", "10mwt_time": 3.0}',0.0);
+INSERT INTO "recordings" VALUES(62,22,'data/p101/20260408/trial125_20260402_170545','2026-04-02 17:05:45.749996',NULL,'cotton_lab_config_12_cam.yaml',0,NULL,'{"comment": "  padded  "}',3.0);
+INSERT INTO "recordings" VALUES(63,21,'data/p 5/20260408/renamed191','2026-04-02 17:09:56.749997',NULL,'cotton_lab_config_12_cam.yaml',1,-1,'{"comment": "q\"uote"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(64,6,'data/p101/20260402/trial133_20260402_175955','2026-04-02 17:59:55.749997',NULL,NULL,1,NULL,'{"comment": ""}',NULL);
+INSERT INTO "recordings" VALUES(65,21,'data/p 5/20260408/trial138_20260402_180305','2026-04-02 18:03:05.749996',NULL,NULL,1,-1,'{"comment": "walk"}',0.0);
+INSERT INTO "recordings" VALUES(66,5,'data/p101/20251231/trial140_20260402_182546','2026-04-02 18:25:46.749995',NULL,'cotton_lab_config_12_cam.yaml',1,3.25,'{"comment": "  padded  "}',59.999999);
+INSERT INTO "recordings" VALUES(67,4,'data/Zoë/20260401/trial143_20260402_182707','2026-04-02 18:27:07.749995',NULL,'cotton_lab_config_12_cam.yaml',1,-1,'{"comment": "10MWT: 12.34s"}',0.0);
+INSERT INTO "recordings" VALUES(68,16,'data/TF47/20251231/trial149_20260402_192437','2026-04-02 19:24:37.749995',NULL,'cotton_lab_config_12_cam.yaml',1,1,'{"comment": "  padded  "}',0.0);
+INSERT INTO "recordings" VALUES(69,12,'data/Zoë/20260408/trial151_20260402_193419','2026-04-02 19:34:19.749994',NULL,'configs/a b.yaml',1,1.0e+19,'{"comment": "Zo\u00eb \ud83d\ude00"}',0.0);
+INSERT INTO "recordings" VALUES(70,14,'data/t7/20251231/trial152_20260402_202023','2026-04-02 20:20:23.999994',NULL,'cotton_lab_config_12_cam.yaml',1,9.5e+18,'{"comment": "q\"uote"}',0.0);
+INSERT INTO "recordings" VALUES(71,24,'data/x''y"z/20260402/trial154_20260402_205639','2026-04-02 20:56:39.999995',NULL,NULL,0,1.0e+19,'{"comment": ""}',14.2);
+INSERT INTO "recordings" VALUES(72,20,'data/p 5/20260402/trial155_20260402_210238','2026-04-02 21:02:38.999995',NULL,'configs/a b.yaml',1,123456.789,'{"comment": "q\"uote"}',0.0);
+INSERT INTO "recordings" VALUES(73,1,'data/TF47/20260402/trial156_20260402_213505','2026-04-02 21:35:05.999995',NULL,NULL,1,12,'{"comment": "charuco"}',3600.5);
+INSERT INTO "recordings" VALUES(74,3,'data/Zoë/20251231/trial157_20260402_221454','2026-04-02 22:14:54.249995',NULL,'cotton_lab_config_12_cam.yaml',1,3.25,'{"comment": "calibration aruco"}',NULL);
+INSERT INTO "recordings" VALUES(75,19,'data/t7/20260402/trial163_20260402_230804','2026-04-02 23:08:04.249995',NULL,NULL,0,0.001,'{"comment": "calibration aruco"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(76,24,'data/x''y"z/20260402/renamed242','2026-04-02 23:53:59.499995',NULL,'',1,123456.789,'{"comment": "walk"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(77,23,'data/t7/20260401/trial165_20260403_003332','2026-04-03 00:33:32.499996',NULL,NULL,0,-1,'{"comment": "c", "10mwt_time": 12.34}',0.0);
+INSERT INTO "recordings" VALUES(78,18,'data/p 5/20260401/trial166_20260403_012053','2026-04-03 01:20:53.499996',NULL,'cotton_lab_config_12_cam.yaml',1,0,'{"comment": "charuco"}',14.2);
+INSERT INTO "recordings" VALUES(79,13,'data/TF47/20260408/trial167_20260403_021725','2026-04-03 02:17:25.499996',NULL,'',1,9.5e+18,'{"comment": "", "10mwt_time": 3.0}',59.999999);
+INSERT INTO "recordings" VALUES(80,1,'data/TF47/20260402/trial179_20260403_024414','2026-04-03 02:44:14.499997',NULL,'configs/a b.yaml',1,-1,'{"comment": "calibration aruco"}',3.0);
+INSERT INTO "recordings" VALUES(81,15,'data/TF47/20260401/trial180_20260403_030102','2026-04-03 03:01:02.499997',NULL,NULL,1,123456.789,'{"comment": "line\nbreak"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(82,20,'data/p 5/20260402/trial182_20260403_032824','2026-04-03 03:28:24.749997',NULL,'cotton_lab_config_12_cam.yaml',1,3.25,'{"comment": "charuco"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(83,23,'data/t7/20260401/trial184_20260403_033714','2026-04-03 03:37:14.749997',NULL,'cotton_lab_config_12_cam.yaml',0,1.0e-09,'{"comment": "calibration aruco"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(84,20,'data/p 5/20260402/trial186_20260403_040845','2026-04-03 04:08:45.749996',NULL,'',1,123456.789,'{"comment": "calibration aruco"}',3.0);
+INSERT INTO "recordings" VALUES(85,23,'data/t7/20260401/trial188_20260403_042459','2026-04-03 04:24:59.749996',NULL,'cotton_lab_config_12_cam.yaml',1,NULL,'{"comment": "  padded  "}',0.0);
+INSERT INTO "recordings" VALUES(86,5,'data/p101/20251231/trial192_20260403_050155','2026-04-03 05:01:55.749995',NULL,'configs/a b.yaml',1,123456.789,'{"comment": "  padded  "}',0.0);
+INSERT INTO "recordings" VALUES(87,11,'data/t7/20260408/trial197_20260403_053231','2026-04-03 05:32:31.749994',NULL,NULL,1,-1,'{"comment": "calibration aruco"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(88,15,'data/TF47/20260401/trial199_20260403_062851','2026-04-03 06:28:51.749993',NULL,'configs/a b.yaml',1,1.0e+19,'{"comment": "k", "10mwt_time": null, "trial_type": "TUG", "extra": [1, {"a": null}]}',3600.5);
+INSERT INTO "recordings" VALUES(89,18,'data/p 5/20260401/trial202_20260403_063352','2026-04-03 06:33:52.749994',NULL,'configs/a b.yaml',1,1.0e-09,'{"comment": ""}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(90,2,'data/x''y"z/20260408/trial209_20260403_065610','2026-04-03 06:56:10.749995',NULL,'configs/a b.yaml',1,9.5e+18,'{"comment": ""}',0.0);
+INSERT INTO "recordings" VALUES(91,2,'data/x''y"z/20260408/trial210_20260403_070118','2026-04-03 07:01:18.749995',NULL,NULL,1,-1,'{"comment": "back\\slash"}',NULL);
+INSERT INTO "recordings" VALUES(92,17,'data/x''y"z/20260401/renamed351','2026-04-03 07:13:52.749994',NULL,'cotton_lab_config_12_cam.yaml',1,1.0e+19,'{"comment": ""}',1.0e-07);
+INSERT INTO "recordings" VALUES(93,18,'data/p 5/20260401/trial214_20260403_081354','2026-04-03 08:13:54.749994',NULL,NULL,1,NULL,'{"comment": "Zo\u00eb \ud83d\ude00"}',3600.5);
+INSERT INTO "recordings" VALUES(94,1,'data/TF47/20260402/trial215_20260403_091542','2026-04-03 09:15:42.999994',NULL,'cotton_lab_config_12_cam.yaml',1,-1,'{"comment": "charuco"}',3600.5);
+INSERT INTO "recordings" VALUES(95,17,'data/x''y"z/20260401/trial217_20260403_101344','2026-04-03 10:13:44.999994',NULL,'cotton_lab_config_12_cam.yaml',1,1.0e+19,'{"comment": "line\nbreak"}',0.0);
+INSERT INTO "recordings" VALUES(96,13,'data/TF47/20260408/trial223_20260403_105504','2026-04-03 10:55:04.999995',NULL,'cotton_lab_config_12_cam.yaml',1,9.5e+18,'{"comment": "line\nbreak"}',14.2);
+INSERT INTO "recordings" VALUES(97,24,'data/x''y"z/20260402/trial224_20260403_113125','2026-04-03 11:31:25.999994',NULL,'cotton_lab_config_12_cam.yaml',1,0,'{"comment": "charuco"}',0.0);
+INSERT INTO "recordings" VALUES(98,3,'data/Zoë/20251231/trial227_20260403_115449','2026-04-03 11:54:49.999994',NULL,NULL,0,1.0e-09,'{"comment": "back\\slash"}',0.0);
+INSERT INTO "recordings" VALUES(99,19,'data/t7/20260402/trial230_20260403_120629','2026-04-03 12:06:29.999994',NULL,'cotton_lab_config_12_cam.yaml',1,12,'{"comment": "10MWT: 12.34s"}',1.0e-07);
+INSERT INTO "recordings" VALUES(100,5,'data/p101/20251231/trial231_20260403_125624','2026-04-03 12:56:24.999995',NULL,'configs/a b.yaml',0,0.001,'{"comment": ""}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(101,17,'data/x''y"z/20260401/trial232_20260403_130400','2026-04-03 13:04:00.999995',NULL,'configs/a b.yaml',0,NULL,'{"comment": "c", "10mwt_time": 12.34}',59.999999);
+INSERT INTO "recordings" VALUES(102,17,'data/x''y"z/20260401/trial234_20260403_132330','2026-04-03 13:23:30.999996',NULL,NULL,0,NULL,'{"comment": "charuco"}',NULL);
+INSERT INTO "recordings" VALUES(103,23,'data/t7/20260401/trial236_20260403_142655','2026-04-03 14:26:55.999997',NULL,NULL,1,1099511627776,'{"comment": ""}',1.0e-07);
+INSERT INTO "recordings" VALUES(104,10,'data/p 5/20251231/trial237_20260403_150118','2026-04-03 15:01:18.249997',NULL,'cotton_lab_config_12_cam.yaml',0,0.001,'{"comment": "calibration aruco"}',1.0e-07);
+INSERT INTO "recordings" VALUES(105,11,'data/t7/20260408/trial239_20260403_155242','2026-04-03 15:52:42.249998',NULL,'configs/a b.yaml',1,3.25,'{"comment": "line\nbreak"}',NULL);
+INSERT INTO "recordings" VALUES(106,10,'data/p 5/20251231/trial241_20260403_164751','2026-04-03 16:47:51.249997',NULL,'configs/a b.yaml',1,1.0e+19,'{"comment": "calibration aruco"}',3600.5);
+INSERT INTO "recordings" VALUES(107,3,'data/Zoë/20251231/trial244_20260403_175250','2026-04-03 17:52:50.249997',NULL,'',1,9.5e+18,'{"comment": "q\"uote"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(108,13,'data/TF47/20260408/trial245_20260403_175828','2026-04-03 17:58:28.499997',NULL,'',1,NULL,'{"comment": "walk"}',0.0);
+INSERT INTO "recordings" VALUES(109,3,'data/Zoë/20251231/trial246_20260403_175835','2026-04-03 17:58:35.499996',NULL,NULL,1,-1,'{"comment": ""}',3600.5);
+INSERT INTO "recordings" VALUES(110,13,'data/TF47/20260408/trial247_20260403_185532','2026-04-03 18:55:32.749996',NULL,'cotton_lab_config_12_cam.yaml',1,0.001,'{"comment": ""}',59.999999);
+INSERT INTO "recordings" VALUES(111,14,'data/t7/20251231/trial248_20260403_190742','2026-04-03 19:07:42.749996',NULL,'',1,1.0e-09,'{"comment": "back\\slash"}',14.2);
+INSERT INTO "recordings" VALUES(112,19,'data/t7/20260402/trial249_20260403_194642','2026-04-03 19:46:42.749997',NULL,NULL,0,9.5e+18,'{"comment": "Zo\u00eb \ud83d\ude00"}',1.0e-07);
+INSERT INTO "recordings" VALUES(113,22,'data/p101/20260408/trial256_20260403_205319','2026-04-03 20:53:19.749998',NULL,NULL,0,0,'{"comment": "Zo\u00eb \ud83d\ude00"}',1.0e-07);
+INSERT INTO "recordings" VALUES(114,16,'data/TF47/20251231/trial258_20260403_212730','2026-04-03 21:27:30.749998',NULL,'cotton_lab_config_12_cam.yaml',1,-1,'{"comment": "walk"}',14.2);
+INSERT INTO "recordings" VALUES(115,20,'data/p 5/20260402/renamed266','2026-04-03 21:27:38.999998',NULL,'configs/a b.yaml',1,0.001,'{"comment": "10MWT: 12.34s"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(116,3,'data/Zoë/20251231/trial262_20260403_215316','2026-04-03 21:53:16.249998',NULL,'cotton_lab_config_12_cam.yaml',1,12,'{"comment": ""}',0.0);
+INSERT INTO "recordings" VALUES(117,11,'data/t7/20260408/trial263_20260403_223439','2026-04-03 22:34:39.499998',NULL,'',1,-1,'{"comment": "Zo\u00eb \ud83d\ude00"}',1.0e-07);
+INSERT INTO "recordings" VALUES(118,18,'data/p 5/20260401/trial264_20260403_225420','2026-04-03 22:54:20.499999',NULL,'configs/a b.yaml',1,-1,'{"comment": "Zo\u00eb \ud83d\ude00"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(119,9,'data/x''y"z/20251231/trial270_20260403_235128','2026-04-03 23:51:28.499999',NULL,'cotton_lab_config_12_cam.yaml',0,-1,'{"comment": "Zo\u00eb \ud83d\ude00"}',0.0);
+INSERT INTO "recordings" VALUES(120,12,'data/Zoë/20260408/trial272_20260404_005623','2026-04-04 00:56:23.499999',NULL,'',1,1.0e+19,'{"comment": "walk"}',3.0);
+INSERT INTO "recordings" VALUES(121,16,'data/TF47/20251231/trial275_20260404_011226','2026-04-04 01:12:26.499998',NULL,'configs/a b.yaml',1,3.25,'{"comment": "10MWT: 12.34s"}',NULL);
+INSERT INTO "recordings" VALUES(122,23,'data/t7/20260401/trial276_20260404_011816','2026-04-04 01:18:16.499998',NULL,'',1,0,'{"comment": "c", "10mwt_time": 12.34}',NULL);
+INSERT INTO "recordings" VALUES(123,6,'data/p101/20260402/trial280_20260404_022135','2026-04-04 02:21:35.499998',NULL,'',0,0.001,'{"comment": "line\nbreak"}',59.999999);
+INSERT INTO "recordings" VALUES(124,17,'data/x''y"z/20260401/trial285_20260404_032121','2026-04-04 03:21:21.499999',NULL,NULL,1,0,'{"comment": "  padded  "}',0.0);
+INSERT INTO "recordings" VALUES(125,16,'data/TF47/20251231/trial286_20260404_040950','2026-04-04 04:09:50.499999',NULL,'',1,9.5e+18,'{"comment": "  padded  "}',14.2);
+INSERT INTO "recordings" VALUES(126,6,'data/p101/20260402/trial290_20260404_044625','2026-04-04 04:46:25.499999',NULL,'configs/a b.yaml',1,123456.789,'{"comment": "walk"}',NULL);
+INSERT INTO "recordings" VALUES(127,15,'data/TF47/20260401/trial291_20260404_045131','2026-04-04 04:51:31.500000',NULL,'configs/a b.yaml',1,0,'{"comment": "calibration aruco"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(128,23,'data/t7/20260401/trial294_20260404_050044','2026-04-04 05:00:44.750000',NULL,NULL,1,1.0e+19,'{"comment": "calibration aruco"}',0.0);
+INSERT INTO "recordings" VALUES(129,9,'data/x''y"z/20251231/trial295_20260404_053536','2026-04-04 05:35:36.750001',NULL,'cotton_lab_config_12_cam.yaml',1,NULL,'{"comment": "q\"uote"}',0.0);
+INSERT INTO "recordings" VALUES(130,7,'data/Zoë/20260402/trial296_20260404_060506','2026-04-04 06:05:06.000001',NULL,NULL,1,0,'{"comment": "Zo\u00eb \ud83d\ude00"}',NULL);
+INSERT INTO "recordings" VALUES(131,5,'data/p101/20251231/trial299_20260404_063305','2026-04-04 06:33:05.000002',NULL,'',1,3.25,'{"comment": "charuco"}',1.0e-07);
+INSERT INTO "recordings" VALUES(132,15,'data/TF47/20260401/trial300_20260404_071553','2026-04-04 07:15:53.000002',NULL,'',1,0,'{"comment": ""}',0.0);
+INSERT INTO "recordings" VALUES(133,22,'data/p101/20260408/trial304_20260404_074818','2026-04-04 07:48:18.000001',NULL,'configs/a b.yaml',1,9.5e+18,'{"comment": "walk"}',3.0);
+INSERT INTO "recordings" VALUES(134,3,'data/Zoë/20251231/trial308_20260404_084126','2026-04-04 08:41:26.000001',NULL,NULL,1,1.0e+19,'{"comment": "  padded  "}',59.999999);
+INSERT INTO "recordings" VALUES(135,14,'data/t7/20251231/trial311_20260404_090224','2026-04-04 09:02:24.000001',NULL,'',0,NULL,'{"comment": "  padded  "}',0.0);
+INSERT INTO "recordings" VALUES(136,24,'data/x''y"z/20260402/trial312_20260404_090543','2026-04-04 09:05:43.000002',NULL,NULL,1,-1,'{"comment": "line\nbreak"}',3600.5);
+INSERT INTO "recordings" VALUES(137,3,'data/Zoë/20251231/trial313_20260404_101147','2026-04-04 10:11:47.000002',NULL,'cotton_lab_config_12_cam.yaml',1,0.001,'{"comment": "walk"}',0.0);
+INSERT INTO "recordings" VALUES(138,3,'data/Zoë/20251231/trial314_20260404_102222','2026-04-04 10:22:22.250002',NULL,NULL,1,1099511627776,'{"comment": ""}',3600.5);
+INSERT INTO "recordings" VALUES(139,1,'data/TF47/20260402/trial315_20260404_111322','2026-04-04 11:13:22.250002',NULL,'configs/a b.yaml',1,-1,'{"comment": "back\\slash"}',14.2);
+INSERT INTO "recordings" VALUES(140,13,'data/TF47/20260408/trial316_20260404_114417','2026-04-04 11:44:17.250002',NULL,'',1,1.0e-09,'{"comment": ""}',NULL);
+INSERT INTO "recordings" VALUES(141,14,'data/t7/20251231/trial317_20260404_115646','2026-04-04 11:56:46.250003',NULL,'configs/a b.yaml',0,12,'{"comment": "10MWT: 12.34s"}',3.0);
+INSERT INTO "recordings" VALUES(142,17,'data/x''y"z/20260401/trial318_20260404_130129','2026-04-04 13:01:29.250003',NULL,'cotton_lab_config_12_cam.yaml',1,-1,'{"comment": ""}',0.0);
+INSERT INTO "recordings" VALUES(143,9,'data/x''y"z/20251231/trial323_20260404_140608','2026-04-04 14:06:08.250003',NULL,'configs/a b.yaml',1,12,'{"comment": "walk"}',NULL);
+INSERT INTO "recordings" VALUES(144,2,'data/x''y"z/20260408/trial324_20260404_151125','2026-04-04 15:11:25.250004',NULL,'configs/a b.yaml',1,1,'{"comment": "Zo\u00eb \ud83d\ude00"}',0.0);
+INSERT INTO "recordings" VALUES(145,14,'data/t7/20251231/trial325_20260404_152450','2026-04-04 15:24:50.500004',NULL,NULL,0,12,'{"comment": "edited", "10mwt_time": null}',0.0);
+INSERT INTO "recordings" VALUES(146,17,'data/x''y"z/20260401/trial326_20260404_160621','2026-04-04 16:06:21.750004',NULL,'configs/a b.yaml',0,3.25,'{"comment": "back\\slash"}',3.0);
+INSERT INTO "recordings" VALUES(147,10,'data/p 5/20251231/trial330_20260404_160806','2026-04-04 16:08:06.750004',NULL,NULL,0,NULL,'{"comment": "", "10mwt_time": null, "10mwt_time_unit": "s"}',NULL);
+INSERT INTO "recordings" VALUES(148,18,'data/p 5/20260401/trial331_20260404_160939','2026-04-04 16:09:39.750004',NULL,'cotton_lab_config_12_cam.yaml',1,-1,'{"comment": "back\\slash"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(149,10,'data/p 5/20251231/trial332_20260404_170101','2026-04-04 17:01:01.750004',NULL,'configs/a b.yaml',0,1.0e-09,'{"comment": "back\\slash"}',3.0);
+INSERT INTO "recordings" VALUES(150,10,'data/p 5/20251231/trial338_20260404_175845','2026-04-04 17:58:45.750003',NULL,'cotton_lab_config_12_cam.yaml',1,1.0e-09,'{"comment": "q\"uote"}',0.0);
+INSERT INTO "recordings" VALUES(151,7,'data/Zoë/20260402/trial340_20260404_183402','2026-04-04 18:34:02.750003',NULL,'configs/a b.yaml',0,123456.789,'{"comment": "charuco"}',3.0);
+INSERT INTO "recordings" VALUES(152,20,'data/p 5/20260402/trial342_20260404_184218','2026-04-04 18:42:18.750004',NULL,NULL,1,0.001,'{"comment": "Zo\u00eb \ud83d\ude00"}',0.0);
+INSERT INTO "recordings" VALUES(153,1,'data/TF47/20260402/trial346_20260404_192442','2026-04-04 19:24:42.750004',NULL,'',0,1,'{"comment": "10MWT: 12.34s"}',3600.5);
+INSERT INTO "recordings" VALUES(154,13,'data/TF47/20260408/trial347_20260404_195935','2026-04-04 19:59:35.750004',NULL,'configs/a b.yaml',1,1,'{"comment": "  padded  "}',3600.5);
+INSERT INTO "recordings" VALUES(155,12,'data/Zoë/20260408/trial348_20260404_203612','2026-04-04 20:36:12.750003',NULL,NULL,1,123456.789,'{"comment": "back\\slash"}',1.0e-07);
+INSERT INTO "recordings" VALUES(156,23,'data/t7/20260401/trial350_20260404_211709','2026-04-04 21:17:09.750002',NULL,'cotton_lab_config_12_cam.yaml',1,NULL,'{"comment": "charuco"}',1.0e-07);
+INSERT INTO "recordings" VALUES(157,22,'data/p101/20260408/trial356_20260404_214834','2026-04-04 21:48:34.750003',NULL,NULL,1,1.0e+19,'{"comment": ""}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(158,7,'data/Zoë/20260402/trial357_20260404_224514','2026-04-04 22:45:14.000003',NULL,NULL,1,NULL,'{"comment": "charuco"}',0.0);
+INSERT INTO "recordings" VALUES(159,20,'data/p 5/20260402/trial361_20260404_232426','2026-04-04 23:24:26.000003',NULL,'',1,0.001,'{"comment": ""}',3.0);
+INSERT INTO "recordings" VALUES(160,2,'data/x''y"z/20260408/trial365_20260405_002357','2026-04-05 00:23:57.000004',NULL,'configs/a b.yaml',1,0.001,'{"comment": "charuco"}',NULL);
+INSERT INTO "recordings" VALUES(161,16,'data/TF47/20251231/trial366_20260405_012210','2026-04-05 01:22:10.000003',NULL,NULL,0,1099511627776,'{"comment": "charuco"}',NULL);
+INSERT INTO "recordings" VALUES(162,20,'data/p 5/20260402/trial368_20260405_014509','2026-04-05 01:45:09.000002',NULL,NULL,1,1.0e+19,'{"comment": "Zo\u00eb \ud83d\ude00"}',0.0);
+INSERT INTO "recordings" VALUES(163,23,'data/t7/20260401/trial371_20260405_024912','2026-04-05 02:49:12.000002',NULL,'configs/a b.yaml',1,0,'{"comment": ""}',14.2);
+INSERT INTO "recordings" VALUES(164,22,'data/p101/20260408/trial374_20260405_032144','2026-04-05 03:21:44.000002',NULL,'',1,NULL,'{"comment": "back\\slash"}',NULL);
+INSERT INTO "recordings" VALUES(165,21,'data/p 5/20260408/trial379_20260405_040400','2026-04-05 04:04:00.000002',NULL,'configs/a b.yaml',1,1.0e-09,'{"comment": "  padded  "}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(166,13,'data/TF47/20260408/trial381_20260405_041941','2026-04-05 04:19:41.250002',NULL,'configs/a b.yaml',1,0,'{"comment": "line\nbreak"}',0.0);
+INSERT INTO "recordings" VALUES(167,7,'data/Zoë/20260402/trial382_20260405_052554','2026-04-05 05:25:54.500002',NULL,'cotton_lab_config_12_cam.yaml',1,123456.789,'{"comment": "Zo\u00eb \ud83d\ude00"}',0.0);
+INSERT INTO "recordings" VALUES(168,1,'data/TF47/20260402/trial384_20260405_060432','2026-04-05 06:04:32.750002',NULL,'',0,0,'{"comment": "walk"}',3600.5);
+INSERT INTO "recordings" VALUES(169,21,'data/p 5/20260408/trial385_20260405_063319','2026-04-05 06:33:19.750001',NULL,'configs/a b.yaml',1,-1,'{"comment": "q\"uote"}',3600.5);
+INSERT INTO "recordings" VALUES(170,17,'data/x''y"z/20260401/trial389_20260405_063601','2026-04-05 06:36:01.750001',NULL,NULL,1,-1,'{"comment": "charuco"}',59.999999);
+INSERT INTO "recordings" VALUES(171,1,'data/TF47/20260402/trial390_20260405_070148','2026-04-05 07:01:48.750002',NULL,'cotton_lab_config_12_cam.yaml',0,123456.789,'{"comment": "10MWT: 12.34s"}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(172,14,'data/t7/20251231/trial391_20260405_071425','2026-04-05 07:14:25.750001',NULL,'configs/a b.yaml',1,0,'{"comment": "charuco"}',3600.5);
+INSERT INTO "recordings" VALUES(173,5,'data/p101/20251231/trial393_20260405_081354','2026-04-05 08:13:54.750002',NULL,'configs/a b.yaml',1,12,'{"comment": "back\\slash"}',3.0);
+INSERT INTO "recordings" VALUES(174,11,'data/t7/20260408/trial394_20260405_084910','2026-04-05 08:49:10.000002',NULL,'cotton_lab_config_12_cam.yaml',1,0.001,'{"comment": "back\\slash"}',14.2);
+INSERT INTO "recordings" VALUES(175,24,'data/x''y"z/20260402/trial398_20260405_090306','2026-04-05 09:03:06.000002',NULL,NULL,1,12,'{"comment": "line\nbreak"}',59.999999);
+CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, 
+	fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+INSERT INTO "sessions" VALUES(1,'2026-04-02','data/TF47/20260402',1,'F2');
+INSERT INTO "sessions" VALUES(2,'2026-04-08','data/x''y"z/20260408',2,NULL);
+INSERT INTO "sessions" VALUES(3,'2025-12-31','data/Zoë/20251231',3,'12345678901234567890');
+INSERT INTO "sessions" VALUES(4,'2026-04-01','data/Zoë/20260401',3,'12345678901234567890');
+INSERT INTO "sessions" VALUES(5,'2025-12-31','data/p101/20251231',4,'f1');
+INSERT INTO "sessions" VALUES(6,'2026-04-02','data/p101/20260402',4,'F1');
+INSERT INTO "sessions" VALUES(7,'2026-04-02','data/Zoë/20260402',3,'f1');
+INSERT INTO "sessions" VALUES(8,'2026-04-01','data/p101/20260401',4,'F2');
+INSERT INTO "sessions" VALUES(9,'2025-12-31','data/x''y"z/20251231',2,NULL);
+INSERT INTO "sessions" VALUES(10,'2025-12-31','data/p 5/20251231',5,'');
+INSERT INTO "sessions" VALUES(11,'2026-04-08','data/t7/20260408',6,'12345678901234567890');
+INSERT INTO "sessions" VALUES(12,'2026-04-08','data/Zoë/20260408',3,NULL);
+INSERT INTO "sessions" VALUES(13,'2026-04-08','data/TF47/20260408',1,'f1');
+INSERT INTO "sessions" VALUES(14,'2025-12-31','data/t7/20251231',6,NULL);
+INSERT INTO "sessions" VALUES(15,'2026-04-01','data/TF47/20260401',1,'12345678901234567890');
+INSERT INTO "sessions" VALUES(16,'2025-12-31','data/TF47/20251231',1,'');
+INSERT INTO "sessions" VALUES(17,'2026-04-01','data/x''y"z/20260401',2,'F2');
+INSERT INTO "sessions" VALUES(18,'2026-04-01','data/p 5/20260401',5,NULL);
+INSERT INTO "sessions" VALUES(19,'2026-04-02','data/t7/20260402',6,'F1');
+INSERT INTO "sessions" VALUES(20,'2026-04-02','data/p 5/20260402',5,NULL);
+INSERT INTO "sessions" VALUES(21,'2026-04-08','data/p 5/20260408',5,NULL);
+INSERT INTO "sessions" VALUES(22,'2026-04-08','data/p101/20260408',4,'');
+INSERT INTO "sessions" VALUES(23,'2026-04-01','data/t7/20260401',6,'');
+INSERT INTO "sessions" VALUES(24,'2026-04-02','data/x''y"z/20260402',2,NULL);
+CREATE INDEX ix_participants_id ON participants (id);
+CREATE INDEX ix_sessions_id ON sessions (id);
+CREATE INDEX ix_participant_fin_id ON participant_fin (id);
+CREATE INDEX ix_recordings_id ON recordings (id);
+CREATE INDEX ix_imported_id ON imported (id);
+CREATE INDEX ix_photos_id ON photos (id);
+COMMIT;
+-- typeof
+table imported (id, session_id)
+  integer:1 | integer:3
+  integer:2 | integer:6
+  integer:3 | integer:5
+  integer:4 | integer:3
+  integer:5 | integer:5
+  integer:6 | integer:3
+  integer:7 | integer:7
+  integer:8 | integer:8
+  integer:9 | integer:5
+table participant_fin (id, participant_id, fin, created_at, updated_at)
+table participants (id, name)
+  integer:1 | text:'TF47'
+  integer:2 | text:'x''y"z'
+  integer:3 | text:'Zoë'
+  integer:4 | text:'p101'
+  integer:5 | text:'p 5'
+  integer:6 | text:'t7'
+table photos (id, session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp)
+  integer:1 | integer:7 | text:'13_photo.jpg' | text:'IMG 13.JPG' | text:'data/Zoë/20260402/images/13_photo.jpg' | text:'' | real:0.0 | text:'2026-04-01 13:00:48.250001'
+  integer:2 | integer:5 | text:'38_photo.jpg' | text:'IMG 38.JPG' | text:'data/p101/20251231/images/38_photo.jpg' | text:'' | real:9.999 | text:'2026-04-01 17:26:20.999998'
+  integer:3 | integer:14 | text:'41_photo.jpg' | text:'IMG 41.JPG' | text:'data/t7/20251231/images/41_photo.jpg' | null:NULL | real:5.0 | text:'2026-04-01 18:53:35.249997'
+  integer:4 | integer:7 | text:'58_photo.jpg' | text:'IMG 58.JPG' | text:'data/Zoë/20260402/images/58_photo.jpg' | null:NULL | real:9.999 | text:'2026-04-01 22:36:54.249999'
+  integer:5 | integer:20 | text:'97_photo.jpg' | text:'IMG 97.JPG' | text:'data/p 5/20260402/images/97_photo.jpg' | text:'wristband' | real:0.001 | text:'2026-04-02 08:27:01.749995'
+  integer:6 | integer:19 | text:'98_photo.jpg' | text:'IMG 98.JPG' | text:'data/t7/20260402/images/98_photo.jpg' | null:NULL | real:5.0 | text:'2026-04-02 08:27:02.749995'
+  integer:7 | integer:19 | text:'121_photo.jpg' | text:'IMG 121.JPG' | text:'data/t7/20260402/images/121_photo.jpg' | text:'wristband' | real:1.234 | text:'2026-04-02 14:14:57.249995'
+  integer:8 | integer:24 | text:'137_photo.jpg' | text:'IMG 137.JPG' | text:'data/x''y"z/20260402/images/137_photo.jpg' | text:'' | real:0.001 | text:'2026-04-02 18:02:12.749997'
+  integer:9 | integer:16 | text:'158_photo.jpg' | text:'IMG 158.JPG' | text:'data/TF47/20251231/images/158_photo.jpg' | text:'' | real:9.999 | text:'2026-04-02 22:17:32.249995'
+  integer:10 | integer:19 | text:'160_photo.jpg' | text:'IMG 160.JPG' | text:'data/t7/20260402/images/160_photo.jpg' | text:'wristband' | real:9.999 | text:'2026-04-02 22:17:34.249995'
+  integer:11 | integer:11 | text:'173_photo.jpg' | text:'IMG 173.JPG' | text:'data/t7/20260408/images/173_photo.jpg' | text:'wristband' | real:5.0 | text:'2026-04-03 02:20:18.499996'
+  integer:12 | integer:20 | text:'181_photo.jpg' | text:'IMG 181.JPG' | text:'data/p 5/20260402/images/181_photo.jpg' | text:'' | real:5.0 | text:'2026-04-03 03:04:03.499997'
+  integer:13 | integer:14 | text:'183_photo.jpg' | text:'IMG 183.JPG' | text:'data/t7/20251231/images/183_photo.jpg' | null:NULL | real:0.0 | text:'2026-04-03 03:31:27.749997'
+  integer:14 | integer:18 | text:'193_photo.jpg' | text:'IMG 193.JPG' | text:'data/p 5/20260401/images/193_photo.jpg' | text:'wristband' | real:0.0 | text:'2026-04-03 05:05:08.749995'
+  integer:15 | integer:16 | text:'211_photo.jpg' | text:'IMG 211.JPG' | text:'data/TF47/20251231/images/211_photo.jpg' | null:NULL | real:0.001 | text:'2026-04-03 07:04:49.749995'
+  integer:16 | integer:10 | text:'229_photo.jpg' | text:'IMG 229.JPG' | text:'data/p 5/20251231/images/229_photo.jpg' | text:'wristband' | real:1.234 | text:'2026-04-03 11:58:38.999994'
+  integer:17 | integer:14 | text:'254_photo.jpg' | text:'IMG 254.JPG' | text:'data/t7/20251231/images/254_photo.jpg' | text:'wristband' | real:9.999 | text:'2026-04-03 19:50:56.749997'
+  integer:18 | integer:4 | text:'255_photo.jpg' | text:'IMG 255.JPG' | text:'data/Zoë/20260401/images/255_photo.jpg' | null:NULL | real:1.234 | text:'2026-04-03 19:50:57.749997'
+  integer:19 | integer:11 | text:'268_photo.jpg' | text:'IMG 268.JPG' | text:'data/t7/20260408/images/268_photo.jpg' | null:NULL | real:1.234 | text:'2026-04-03 22:58:48.499999'
+  integer:20 | integer:19 | text:'302_photo.jpg' | text:'IMG 302.JPG' | text:'data/t7/20260402/images/302_photo.jpg' | text:'wristband' | real:9.999 | text:'2026-04-04 07:20:55.000002'
+  integer:21 | integer:7 | text:'328_photo.jpg' | text:'IMG 328.JPG' | text:'data/Zoë/20260402/images/328_photo.jpg' | null:NULL | real:9.999 | text:'2026-04-04 16:11:49.750004'
+  integer:22 | integer:21 | text:'339_photo.jpg' | text:'IMG 339.JPG' | text:'data/p 5/20260408/images/339_photo.jpg' | null:NULL | real:0.0 | text:'2026-04-04 18:04:24.750003'
+  integer:23 | integer:12 | text:'353_photo.jpg' | text:'IMG 353.JPG' | text:'data/Zoë/20260408/images/353_photo.jpg' | text:'wristband' | real:0.001 | text:'2026-04-04 21:23:02.750002'
+  integer:24 | integer:9 | text:'373_photo.jpg' | text:'IMG 373.JPG' | text:'data/x''y"z/20251231/images/373_photo.jpg' | text:'wristband' | real:0.001 | text:'2026-04-05 02:55:25.000002'
+  integer:25 | integer:22 | text:'376_photo.jpg' | text:'IMG 376.JPG' | text:'data/p101/20260408/images/376_photo.jpg' | null:NULL | real:5.0 | text:'2026-04-05 03:28:00.000002'
+  integer:26 | integer:19 | text:'392_photo.jpg' | text:'IMG 392.JPG' | text:'data/t7/20260402/images/392_photo.jpg' | text:'wristband' | real:1.234 | text:'2026-04-05 07:20:57.750001'
+  integer:27 | integer:17 | text:'396_photo.jpg' | text:'IMG 396.JPG' | text:'data/x''y"z/20260401/images/396_photo.jpg' | text:'' | real:5.0 | text:'2026-04-05 08:55:46.000002'
+table recordings (id, session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration)
+  integer:1 | integer:1 | text:'data/TF47/20260402/renamed34' | text:'2026-04-01 08:12:55.000000' | null:NULL | text:'' | integer:1 | real:1.0e-09 | text:'{"comment": "Zo\u00eb", "10mwt_time": null, "\u00e9": 1.5, "big": 18446744073709551616}' | real:1.0e-07
+  integer:2 | integer:2 | text:'data/x''y"z/20260408/renamed305' | text:'2026-04-01 08:53:39.000001' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:1 | text:'{"comment": "Zo\u00eb", "10mwt_time": null, "\u00e9": 1.5, "big": 18446744073709551616}' | real:0.0
+  integer:3 | integer:3 | text:'data/Zoë/20251231/trial4_20260401_095628' | text:'2026-04-01 09:56:28.000001' | null:NULL | text:'' | integer:0 | real:123456.789 | text:'{"comment": "", "10mwt_time": null}' | real:3600.5
+  integer:4 | integer:4 | text:'data/Zoë/20260401/trial5_20260401_102913' | text:'2026-04-01 10:29:13.000001' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:0.001 | text:'{"comment": "k", "10mwt_time": null, "trial_type": "TUG", "extra": [1, {"a": null}]}' | real:0.0
+  integer:5 | integer:5 | text:'data/p101/20251231/trial6_20260401_105957' | text:'2026-04-01 10:59:57.000001' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | null:NULL | text:'{"comment": "q\"uote"}' | real:3600.5
+  integer:6 | integer:2 | text:'data/x''y"z/20260408/trial7_20260401_111843' | text:'2026-04-01 11:18:43.000001' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:1 | text:'{"comment": "q\"uote"}' | real:3600.5
+  integer:7 | integer:6 | text:'data/p101/20260402/trial8_20260401_120021' | text:'2026-04-01 12:00:21.000001' | null:NULL | null:NULL | integer:1 | integer:1 | text:'{"comment": "charuco"}' | real:3.0
+  integer:8 | integer:7 | text:'data/Zoë/20260402/renamed14' | text:'2026-04-01 12:58:17.250001' | null:NULL | text:'' | integer:1 | integer:1 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:3.00000000000000044408e-01
+  integer:9 | integer:7 | text:'data/Zoë/20260402/renamed161' | text:'2026-04-01 13:00:35.250001' | null:NULL | null:NULL | integer:1 | integer:12 | text:'{"comment": "edited", "10mwt_time": null}' | real:3.00000000000000044408e-01
+  integer:10 | integer:8 | text:'data/p101/20260401/trial15_20260401_135228' | text:'2026-04-01 13:52:28.250000' | null:NULL | text:'configs/a b.yaml' | integer:0 | integer:12 | text:'{"comment": "edited", "10mwt_time": null}' | real:14.2
+  integer:11 | integer:9 | text:'data/x''y"z/20251231/trial16_20260401_142934' | text:'2026-04-01 14:29:34.500000' | null:NULL | null:NULL | integer:1 | integer:0 | text:'{"comment": "line\nbreak"}' | null:NULL
+  integer:12 | integer:10 | text:'data/p 5/20251231/trial20_20260401_143424' | text:'2026-04-01 14:34:24.499999' | null:NULL | text:'' | integer:1 | integer:-1 | text:'{"comment": "  padded  "}' | real:3.00000000000000044408e-01
+  integer:13 | integer:11 | text:'data/t7/20260408/trial23_20260401_152500' | text:'2026-04-01 15:25:00.749999' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:0 | integer:1099511627776 | text:'{"comment": "calibration aruco"}' | real:0.0
+  integer:14 | integer:9 | text:'data/x''y"z/20251231/renamed196' | text:'2026-04-01 15:54:57.749998' | null:NULL | text:'' | integer:1 | null:NULL | text:'{"comment": ""}' | real:59.999999
+  integer:15 | integer:12 | text:'data/Zoë/20260408/renamed50' | text:'2026-04-01 16:19:38.999998' | null:NULL | text:'configs/a b.yaml' | integer:0 | null:NULL | text:'{"comment": "walk"}' | real:3.0
+  integer:16 | integer:5 | text:'data/p101/20251231/trial29_20260401_162329' | text:'2026-04-01 16:23:29.999998' | null:NULL | text:'' | integer:1 | null:NULL | text:'{"comment": "charuco"}' | real:3600.5
+  integer:17 | integer:4 | text:'data/Zoë/20260401/trial33_20260401_172542' | text:'2026-04-01 17:25:42.999998' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:9.5e+18 | text:'{"comment": "", "10mwt_time": 1.0}' | real:59.999999
+  integer:18 | integer:9 | text:'data/x''y"z/20251231/trial39_20260401_175033' | text:'2026-04-01 17:50:33.249998' | null:NULL | text:'configs/a b.yaml' | integer:0 | null:NULL | text:'{"comment": "", "10mwt_time": 1.0}' | real:3.0
+  integer:19 | integer:13 | text:'data/TF47/20260408/trial40_20260401_185254' | text:'2026-04-01 18:52:54.249997' | null:NULL | text:'' | integer:1 | integer:0 | text:'{"comment": "edited", "10mwt_time": null}' | real:3600.5
+  integer:20 | integer:2 | text:'data/x''y"z/20260408/trial44_20260401_190734' | text:'2026-04-01 19:07:34.249998' | null:NULL | text:'' | integer:0 | real:3.25 | text:'{"comment": "q\"uote"}' | real:3.00000000000000044408e-01
+  integer:21 | integer:3 | text:'data/Zoë/20251231/renamed114' | text:'2026-04-01 19:39:12.249998' | null:NULL | text:'configs/a b.yaml' | integer:0 | integer:-1 | text:'{"comment": "calibration aruco"}' | real:0.0
+  integer:22 | integer:14 | text:'data/t7/20251231/trial48_20260401_203713' | text:'2026-04-01 20:37:13.249998' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:1099511627776 | text:'{"comment": "10MWT: 12.34s"}' | real:14.2
+  integer:23 | integer:15 | text:'data/TF47/20260401/trial49_20260401_210625' | text:'2026-04-01 21:06:25.249999' | null:NULL | null:NULL | integer:1 | real:1.0e+19 | text:'{"comment": "back\\slash"}' | real:3.0
+  integer:24 | integer:16 | text:'data/TF47/20251231/trial51_20260401_213642' | text:'2026-04-01 21:36:42.249998' | null:NULL | text:'' | integer:1 | integer:-1 | text:'{"comment": "  padded  "}' | real:14.2
+  integer:25 | integer:6 | text:'data/p101/20260402/renamed257' | text:'2026-04-01 21:43:41.249999' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:1099511627776 | text:'{"comment": "", "10mwt_time": 1.0}' | real:0.0
+  integer:26 | integer:14 | text:'data/t7/20251231/trial53_20260401_220028' | text:'2026-04-01 22:00:28.249999' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:0 | null:NULL | text:'{"comment": ""}' | real:0.0
+  integer:27 | integer:17 | text:'data/x''y"z/20260401/renamed203' | text:'2026-04-01 22:07:52.249999' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:3.25 | text:'{"comment": "walk"}' | real:3.0
+  integer:28 | integer:1 | text:'data/TF47/20260402/trial57_20260401_223556' | text:'2026-04-01 22:35:56.249999' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "", "10mwt_time": 3.0}' | real:59.999999
+  integer:29 | integer:17 | text:'data/x''y"z/20260401/trial61_20260401_231321' | text:'2026-04-01 23:13:21.250000' | null:NULL | null:NULL | integer:0 | integer:12 | text:'{"comment": "", "10mwt_time": 3.0}' | real:3.00000000000000044408e-01
+  integer:30 | integer:3 | text:'data/Zoë/20251231/trial63_20260401_233001' | text:'2026-04-01 23:30:01.500000' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:0 | text:'{"comment": "back\\slash"}' | real:59.999999
+  integer:31 | integer:7 | text:'data/Zoë/20260402/trial64_20260401_235021' | text:'2026-04-01 23:50:21.500000' | null:NULL | text:'configs/a b.yaml' | integer:1 | null:NULL | text:'{"comment": "q\"uote"}' | null:NULL
+  integer:32 | integer:4 | text:'data/Zoë/20260401/trial68_20260401_235736' | text:'2026-04-01 23:57:36.500001' | null:NULL | null:NULL | integer:0 | integer:-1 | text:'{"comment": "edited", "10mwt_time": null}' | real:3600.5
+  integer:33 | integer:3 | text:'data/Zoë/20251231/trial69_20260402_002011' | text:'2026-04-02 00:20:11.500001' | null:NULL | null:NULL | integer:1 | integer:-1 | text:'{"comment": "calibration aruco"}' | real:59.999999
+  integer:34 | integer:18 | text:'data/p 5/20260401/trial70_20260402_005511' | text:'2026-04-02 00:55:11.750001' | null:NULL | null:NULL | integer:1 | integer:1099511627776 | text:'{"comment": "10MWT: 12.34s"}' | real:14.2
+  integer:35 | integer:9 | text:'data/x''y"z/20251231/trial72_20260402_011015' | text:'2026-04-02 01:10:15.000001' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:0 | integer:1 | text:'{"comment": "back\\slash"}' | real:1.0e-07
+  integer:36 | integer:8 | text:'data/p101/20260401/trial74_20260402_012110' | text:'2026-04-02 01:21:10.250001' | null:NULL | text:'' | integer:1 | integer:-1 | text:'{"comment": "walk"}' | real:3.0
+  integer:37 | integer:13 | text:'data/TF47/20260408/renamed174' | text:'2026-04-02 01:49:17.500001' | null:NULL | null:NULL | integer:1 | real:9.5e+18 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:0.0
+  integer:38 | integer:2 | text:'data/x''y"z/20260408/renamed170' | text:'2026-04-02 02:55:34.500000' | null:NULL | text:'' | integer:1 | integer:0 | text:'{"comment": "", "10mwt_time": 7.5}' | null:NULL
+  integer:39 | integer:7 | text:'data/Zoë/20260402/trial78_20260402_034343' | text:'2026-04-02 03:43:43.750000' | null:NULL | text:'' | integer:0 | null:NULL | text:'{"comment": "Zo\u00eb", "10mwt_time": null, "\u00e9": 1.5, "big": 18446744073709551616}' | real:3.0
+  integer:40 | integer:19 | text:'data/t7/20260402/renamed238' | text:'2026-04-02 03:46:44.749999' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:123456.789 | text:'{"comment": "  padded  "}' | real:1.0e-07
+  integer:41 | integer:11 | text:'data/t7/20260408/trial84_20260402_040920' | text:'2026-04-02 04:09:20.749998' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:0 | text:'{"comment": ""}' | real:3600.5
+  integer:42 | integer:15 | text:'data/TF47/20260401/trial86_20260402_045206' | text:'2026-04-02 04:52:06.749998' | null:NULL | null:NULL | integer:1 | integer:-1 | text:'{"comment": "back\\slash"}' | real:1.0e-07
+  integer:43 | integer:8 | text:'data/p101/20260401/trial87_20260402_050534' | text:'2026-04-02 05:05:34.749998' | null:NULL | text:'' | integer:1 | real:1.0e+19 | text:'{"comment": "back\\slash"}' | real:3600.5
+  integer:44 | integer:20 | text:'data/p 5/20260402/trial88_20260402_055239' | text:'2026-04-02 05:52:39.749998' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:0 | integer:12 | text:'{"comment": "calibration aruco"}' | real:3600.5
+  integer:45 | integer:8 | text:'data/p101/20260401/trial90_20260402_065244' | text:'2026-04-02 06:52:44.749998' | null:NULL | text:'' | integer:1 | integer:1099511627776 | text:'{"comment": ""}' | real:0.0
+  integer:46 | integer:16 | text:'data/TF47/20251231/trial91_20260402_070025' | text:'2026-04-02 07:00:25.749997' | null:NULL | null:NULL | integer:1 | integer:0 | text:'{"comment": ""}' | real:3.0
+  integer:47 | integer:12 | text:'data/Zoë/20260408/trial92_20260402_072501' | text:'2026-04-02 07:25:01.749996' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:-1 | text:'{"comment": "k", "10mwt_time": null, "trial_type": "TUG", "extra": [1, {"a": null}]}' | real:3.0
+  integer:48 | integer:9 | text:'data/x''y"z/20251231/trial94_20260402_082524' | text:'2026-04-02 08:25:24.749995' | null:NULL | null:NULL | integer:0 | null:NULL | text:'{"comment": "c", "10mwt_time": 12.34}' | real:0.0
+  integer:49 | integer:17 | text:'data/x''y"z/20260401/trial102_20260402_091828' | text:'2026-04-02 09:18:28.749995' | null:NULL | text:'' | integer:0 | integer:12 | text:'{"comment": ""}' | real:3.0
+  integer:50 | integer:15 | text:'data/TF47/20260401/trial103_20260402_100258' | text:'2026-04-02 10:02:58.999995' | null:NULL | text:'configs/a b.yaml' | integer:0 | integer:12 | text:'{"comment": ""}' | real:59.999999
+  integer:51 | integer:15 | text:'data/TF47/20260401/trial104_20260402_110331' | text:'2026-04-02 11:03:31.249995' | null:NULL | null:NULL | integer:1 | integer:-1 | text:'{"comment": "  padded  "}' | real:0.0
+  integer:52 | integer:4 | text:'data/Zoë/20260401/trial105_20260402_115837' | text:'2026-04-02 11:58:37.249995' | null:NULL | text:'' | integer:0 | real:9.5e+18 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:3600.5
+  integer:53 | integer:16 | text:'data/TF47/20251231/trial106_20260402_120256' | text:'2026-04-02 12:02:56.249994' | null:NULL | null:NULL | integer:0 | real:123456.789 | text:'{"comment": "back\\slash"}' | real:59.999999
+  integer:54 | integer:2 | text:'data/x''y"z/20260408/trial107_20260402_121841' | text:'2026-04-02 12:18:41.249994' | null:NULL | null:NULL | integer:0 | real:123456.789 | text:'{"comment": "charuco"}' | real:0.0
+  integer:55 | integer:1 | text:'data/TF47/20260402/trial108_20260402_131511' | text:'2026-04-02 13:15:11.249995' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:-1 | text:'{"comment": "10MWT: 12.34s"}' | real:3.00000000000000044408e-01
+  integer:56 | integer:17 | text:'data/x''y"z/20260401/renamed372' | text:'2026-04-02 13:41:52.249994' | null:NULL | null:NULL | integer:1 | integer:-1 | text:'{"comment": "walk"}' | real:59.999999
+  integer:57 | integer:8 | text:'data/p101/20260401/trial111_20260402_134642' | text:'2026-04-02 13:46:42.249994' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:1099511627776 | text:'{"comment": "back\\slash"}' | real:3.0
+  integer:58 | integer:21 | text:'data/p 5/20260408/trial112_20260402_140723' | text:'2026-04-02 14:07:23.249994' | null:NULL | null:NULL | integer:1 | real:123456.789 | text:'{"comment": "charuco"}' | real:3.00000000000000044408e-01
+  integer:59 | integer:11 | text:'data/t7/20260408/trial113_20260402_141256' | text:'2026-04-02 14:12:56.249995' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:0 | integer:-1 | text:'{"comment": "charuco"}' | real:0.0
+  integer:60 | integer:7 | text:'data/Zoë/20260402/trial122_20260402_150544' | text:'2026-04-02 15:05:44.249996' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:1 | text:'{"comment": ""}' | real:0.0
+  integer:61 | integer:19 | text:'data/t7/20260402/trial124_20260402_161223' | text:'2026-04-02 16:12:23.499996' | null:NULL | text:'configs/a b.yaml' | integer:0 | integer:0 | text:'{"comment": "", "10mwt_time": 3.0}' | real:0.0
+  integer:62 | integer:22 | text:'data/p101/20260408/trial125_20260402_170545' | text:'2026-04-02 17:05:45.749996' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:0 | null:NULL | text:'{"comment": "  padded  "}' | real:3.0
+  integer:63 | integer:21 | text:'data/p 5/20260408/renamed191' | text:'2026-04-02 17:09:56.749997' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:-1 | text:'{"comment": "q\"uote"}' | real:3.00000000000000044408e-01
+  integer:64 | integer:6 | text:'data/p101/20260402/trial133_20260402_175955' | text:'2026-04-02 17:59:55.749997' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": ""}' | null:NULL
+  integer:65 | integer:21 | text:'data/p 5/20260408/trial138_20260402_180305' | text:'2026-04-02 18:03:05.749996' | null:NULL | null:NULL | integer:1 | integer:-1 | text:'{"comment": "walk"}' | real:0.0
+  integer:66 | integer:5 | text:'data/p101/20251231/trial140_20260402_182546' | text:'2026-04-02 18:25:46.749995' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:3.25 | text:'{"comment": "  padded  "}' | real:59.999999
+  integer:67 | integer:4 | text:'data/Zoë/20260401/trial143_20260402_182707' | text:'2026-04-02 18:27:07.749995' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:-1 | text:'{"comment": "10MWT: 12.34s"}' | real:0.0
+  integer:68 | integer:16 | text:'data/TF47/20251231/trial149_20260402_192437' | text:'2026-04-02 19:24:37.749995' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:1 | text:'{"comment": "  padded  "}' | real:0.0
+  integer:69 | integer:12 | text:'data/Zoë/20260408/trial151_20260402_193419' | text:'2026-04-02 19:34:19.749994' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:1.0e+19 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:0.0
+  integer:70 | integer:14 | text:'data/t7/20251231/trial152_20260402_202023' | text:'2026-04-02 20:20:23.999994' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:9.5e+18 | text:'{"comment": "q\"uote"}' | real:0.0
+  integer:71 | integer:24 | text:'data/x''y"z/20260402/trial154_20260402_205639' | text:'2026-04-02 20:56:39.999995' | null:NULL | null:NULL | integer:0 | real:1.0e+19 | text:'{"comment": ""}' | real:14.2
+  integer:72 | integer:20 | text:'data/p 5/20260402/trial155_20260402_210238' | text:'2026-04-02 21:02:38.999995' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:123456.789 | text:'{"comment": "q\"uote"}' | real:0.0
+  integer:73 | integer:1 | text:'data/TF47/20260402/trial156_20260402_213505' | text:'2026-04-02 21:35:05.999995' | null:NULL | null:NULL | integer:1 | integer:12 | text:'{"comment": "charuco"}' | real:3600.5
+  integer:74 | integer:3 | text:'data/Zoë/20251231/trial157_20260402_221454' | text:'2026-04-02 22:14:54.249995' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:3.25 | text:'{"comment": "calibration aruco"}' | null:NULL
+  integer:75 | integer:19 | text:'data/t7/20260402/trial163_20260402_230804' | text:'2026-04-02 23:08:04.249995' | null:NULL | null:NULL | integer:0 | real:0.001 | text:'{"comment": "calibration aruco"}' | real:3.00000000000000044408e-01
+  integer:76 | integer:24 | text:'data/x''y"z/20260402/renamed242' | text:'2026-04-02 23:53:59.499995' | null:NULL | text:'' | integer:1 | real:123456.789 | text:'{"comment": "walk"}' | real:3.00000000000000044408e-01
+  integer:77 | integer:23 | text:'data/t7/20260401/trial165_20260403_003332' | text:'2026-04-03 00:33:32.499996' | null:NULL | null:NULL | integer:0 | integer:-1 | text:'{"comment": "c", "10mwt_time": 12.34}' | real:0.0
+  integer:78 | integer:18 | text:'data/p 5/20260401/trial166_20260403_012053' | text:'2026-04-03 01:20:53.499996' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:0 | text:'{"comment": "charuco"}' | real:14.2
+  integer:79 | integer:13 | text:'data/TF47/20260408/trial167_20260403_021725' | text:'2026-04-03 02:17:25.499996' | null:NULL | text:'' | integer:1 | real:9.5e+18 | text:'{"comment": "", "10mwt_time": 3.0}' | real:59.999999
+  integer:80 | integer:1 | text:'data/TF47/20260402/trial179_20260403_024414' | text:'2026-04-03 02:44:14.499997' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:-1 | text:'{"comment": "calibration aruco"}' | real:3.0
+  integer:81 | integer:15 | text:'data/TF47/20260401/trial180_20260403_030102' | text:'2026-04-03 03:01:02.499997' | null:NULL | null:NULL | integer:1 | real:123456.789 | text:'{"comment": "line\nbreak"}' | real:3.00000000000000044408e-01
+  integer:82 | integer:20 | text:'data/p 5/20260402/trial182_20260403_032824' | text:'2026-04-03 03:28:24.749997' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:3.25 | text:'{"comment": "charuco"}' | real:3.00000000000000044408e-01
+  integer:83 | integer:23 | text:'data/t7/20260401/trial184_20260403_033714' | text:'2026-04-03 03:37:14.749997' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:0 | real:1.0e-09 | text:'{"comment": "calibration aruco"}' | real:3.00000000000000044408e-01
+  integer:84 | integer:20 | text:'data/p 5/20260402/trial186_20260403_040845' | text:'2026-04-03 04:08:45.749996' | null:NULL | text:'' | integer:1 | real:123456.789 | text:'{"comment": "calibration aruco"}' | real:3.0
+  integer:85 | integer:23 | text:'data/t7/20260401/trial188_20260403_042459' | text:'2026-04-03 04:24:59.749996' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | null:NULL | text:'{"comment": "  padded  "}' | real:0.0
+  integer:86 | integer:5 | text:'data/p101/20251231/trial192_20260403_050155' | text:'2026-04-03 05:01:55.749995' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:123456.789 | text:'{"comment": "  padded  "}' | real:0.0
+  integer:87 | integer:11 | text:'data/t7/20260408/trial197_20260403_053231' | text:'2026-04-03 05:32:31.749994' | null:NULL | null:NULL | integer:1 | integer:-1 | text:'{"comment": "calibration aruco"}' | real:3.00000000000000044408e-01
+  integer:88 | integer:15 | text:'data/TF47/20260401/trial199_20260403_062851' | text:'2026-04-03 06:28:51.749993' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:1.0e+19 | text:'{"comment": "k", "10mwt_time": null, "trial_type": "TUG", "extra": [1, {"a": null}]}' | real:3600.5
+  integer:89 | integer:18 | text:'data/p 5/20260401/trial202_20260403_063352' | text:'2026-04-03 06:33:52.749994' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:1.0e-09 | text:'{"comment": ""}' | real:3.00000000000000044408e-01
+  integer:90 | integer:2 | text:'data/x''y"z/20260408/trial209_20260403_065610' | text:'2026-04-03 06:56:10.749995' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:9.5e+18 | text:'{"comment": ""}' | real:0.0
+  integer:91 | integer:2 | text:'data/x''y"z/20260408/trial210_20260403_070118' | text:'2026-04-03 07:01:18.749995' | null:NULL | null:NULL | integer:1 | integer:-1 | text:'{"comment": "back\\slash"}' | null:NULL
+  integer:92 | integer:17 | text:'data/x''y"z/20260401/renamed351' | text:'2026-04-03 07:13:52.749994' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:1.0e+19 | text:'{"comment": ""}' | real:1.0e-07
+  integer:93 | integer:18 | text:'data/p 5/20260401/trial214_20260403_081354' | text:'2026-04-03 08:13:54.749994' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:3600.5
+  integer:94 | integer:1 | text:'data/TF47/20260402/trial215_20260403_091542' | text:'2026-04-03 09:15:42.999994' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:-1 | text:'{"comment": "charuco"}' | real:3600.5
+  integer:95 | integer:17 | text:'data/x''y"z/20260401/trial217_20260403_101344' | text:'2026-04-03 10:13:44.999994' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:1.0e+19 | text:'{"comment": "line\nbreak"}' | real:0.0
+  integer:96 | integer:13 | text:'data/TF47/20260408/trial223_20260403_105504' | text:'2026-04-03 10:55:04.999995' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:9.5e+18 | text:'{"comment": "line\nbreak"}' | real:14.2
+  integer:97 | integer:24 | text:'data/x''y"z/20260402/trial224_20260403_113125' | text:'2026-04-03 11:31:25.999994' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:0 | text:'{"comment": "charuco"}' | real:0.0
+  integer:98 | integer:3 | text:'data/Zoë/20251231/trial227_20260403_115449' | text:'2026-04-03 11:54:49.999994' | null:NULL | null:NULL | integer:0 | real:1.0e-09 | text:'{"comment": "back\\slash"}' | real:0.0
+  integer:99 | integer:19 | text:'data/t7/20260402/trial230_20260403_120629' | text:'2026-04-03 12:06:29.999994' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:12 | text:'{"comment": "10MWT: 12.34s"}' | real:1.0e-07
+  integer:100 | integer:5 | text:'data/p101/20251231/trial231_20260403_125624' | text:'2026-04-03 12:56:24.999995' | null:NULL | text:'configs/a b.yaml' | integer:0 | real:0.001 | text:'{"comment": ""}' | real:3.00000000000000044408e-01
+  integer:101 | integer:17 | text:'data/x''y"z/20260401/trial232_20260403_130400' | text:'2026-04-03 13:04:00.999995' | null:NULL | text:'configs/a b.yaml' | integer:0 | null:NULL | text:'{"comment": "c", "10mwt_time": 12.34}' | real:59.999999
+  integer:102 | integer:17 | text:'data/x''y"z/20260401/trial234_20260403_132330' | text:'2026-04-03 13:23:30.999996' | null:NULL | null:NULL | integer:0 | null:NULL | text:'{"comment": "charuco"}' | null:NULL
+  integer:103 | integer:23 | text:'data/t7/20260401/trial236_20260403_142655' | text:'2026-04-03 14:26:55.999997' | null:NULL | null:NULL | integer:1 | integer:1099511627776 | text:'{"comment": ""}' | real:1.0e-07
+  integer:104 | integer:10 | text:'data/p 5/20251231/trial237_20260403_150118' | text:'2026-04-03 15:01:18.249997' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:0 | real:0.001 | text:'{"comment": "calibration aruco"}' | real:1.0e-07
+  integer:105 | integer:11 | text:'data/t7/20260408/trial239_20260403_155242' | text:'2026-04-03 15:52:42.249998' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:3.25 | text:'{"comment": "line\nbreak"}' | null:NULL
+  integer:106 | integer:10 | text:'data/p 5/20251231/trial241_20260403_164751' | text:'2026-04-03 16:47:51.249997' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:1.0e+19 | text:'{"comment": "calibration aruco"}' | real:3600.5
+  integer:107 | integer:3 | text:'data/Zoë/20251231/trial244_20260403_175250' | text:'2026-04-03 17:52:50.249997' | null:NULL | text:'' | integer:1 | real:9.5e+18 | text:'{"comment": "q\"uote"}' | real:3.00000000000000044408e-01
+  integer:108 | integer:13 | text:'data/TF47/20260408/trial245_20260403_175828' | text:'2026-04-03 17:58:28.499997' | null:NULL | text:'' | integer:1 | null:NULL | text:'{"comment": "walk"}' | real:0.0
+  integer:109 | integer:3 | text:'data/Zoë/20251231/trial246_20260403_175835' | text:'2026-04-03 17:58:35.499996' | null:NULL | null:NULL | integer:1 | integer:-1 | text:'{"comment": ""}' | real:3600.5
+  integer:110 | integer:13 | text:'data/TF47/20260408/trial247_20260403_185532' | text:'2026-04-03 18:55:32.749996' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:0.001 | text:'{"comment": ""}' | real:59.999999
+  integer:111 | integer:14 | text:'data/t7/20251231/trial248_20260403_190742' | text:'2026-04-03 19:07:42.749996' | null:NULL | text:'' | integer:1 | real:1.0e-09 | text:'{"comment": "back\\slash"}' | real:14.2
+  integer:112 | integer:19 | text:'data/t7/20260402/trial249_20260403_194642' | text:'2026-04-03 19:46:42.749997' | null:NULL | null:NULL | integer:0 | real:9.5e+18 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:1.0e-07
+  integer:113 | integer:22 | text:'data/p101/20260408/trial256_20260403_205319' | text:'2026-04-03 20:53:19.749998' | null:NULL | null:NULL | integer:0 | integer:0 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:1.0e-07
+  integer:114 | integer:16 | text:'data/TF47/20251231/trial258_20260403_212730' | text:'2026-04-03 21:27:30.749998' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:-1 | text:'{"comment": "walk"}' | real:14.2
+  integer:115 | integer:20 | text:'data/p 5/20260402/renamed266' | text:'2026-04-03 21:27:38.999998' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:0.001 | text:'{"comment": "10MWT: 12.34s"}' | real:3.00000000000000044408e-01
+  integer:116 | integer:3 | text:'data/Zoë/20251231/trial262_20260403_215316' | text:'2026-04-03 21:53:16.249998' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:12 | text:'{"comment": ""}' | real:0.0
+  integer:117 | integer:11 | text:'data/t7/20260408/trial263_20260403_223439' | text:'2026-04-03 22:34:39.499998' | null:NULL | text:'' | integer:1 | integer:-1 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:1.0e-07
+  integer:118 | integer:18 | text:'data/p 5/20260401/trial264_20260403_225420' | text:'2026-04-03 22:54:20.499999' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:-1 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:3.00000000000000044408e-01
+  integer:119 | integer:9 | text:'data/x''y"z/20251231/trial270_20260403_235128' | text:'2026-04-03 23:51:28.499999' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:0 | integer:-1 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:0.0
+  integer:120 | integer:12 | text:'data/Zoë/20260408/trial272_20260404_005623' | text:'2026-04-04 00:56:23.499999' | null:NULL | text:'' | integer:1 | real:1.0e+19 | text:'{"comment": "walk"}' | real:3.0
+  integer:121 | integer:16 | text:'data/TF47/20251231/trial275_20260404_011226' | text:'2026-04-04 01:12:26.499998' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:3.25 | text:'{"comment": "10MWT: 12.34s"}' | null:NULL
+  integer:122 | integer:23 | text:'data/t7/20260401/trial276_20260404_011816' | text:'2026-04-04 01:18:16.499998' | null:NULL | text:'' | integer:1 | integer:0 | text:'{"comment": "c", "10mwt_time": 12.34}' | null:NULL
+  integer:123 | integer:6 | text:'data/p101/20260402/trial280_20260404_022135' | text:'2026-04-04 02:21:35.499998' | null:NULL | text:'' | integer:0 | real:0.001 | text:'{"comment": "line\nbreak"}' | real:59.999999
+  integer:124 | integer:17 | text:'data/x''y"z/20260401/trial285_20260404_032121' | text:'2026-04-04 03:21:21.499999' | null:NULL | null:NULL | integer:1 | integer:0 | text:'{"comment": "  padded  "}' | real:0.0
+  integer:125 | integer:16 | text:'data/TF47/20251231/trial286_20260404_040950' | text:'2026-04-04 04:09:50.499999' | null:NULL | text:'' | integer:1 | real:9.5e+18 | text:'{"comment": "  padded  "}' | real:14.2
+  integer:126 | integer:6 | text:'data/p101/20260402/trial290_20260404_044625' | text:'2026-04-04 04:46:25.499999' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:123456.789 | text:'{"comment": "walk"}' | null:NULL
+  integer:127 | integer:15 | text:'data/TF47/20260401/trial291_20260404_045131' | text:'2026-04-04 04:51:31.500000' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:0 | text:'{"comment": "calibration aruco"}' | real:3.00000000000000044408e-01
+  integer:128 | integer:23 | text:'data/t7/20260401/trial294_20260404_050044' | text:'2026-04-04 05:00:44.750000' | null:NULL | null:NULL | integer:1 | real:1.0e+19 | text:'{"comment": "calibration aruco"}' | real:0.0
+  integer:129 | integer:9 | text:'data/x''y"z/20251231/trial295_20260404_053536' | text:'2026-04-04 05:35:36.750001' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | null:NULL | text:'{"comment": "q\"uote"}' | real:0.0
+  integer:130 | integer:7 | text:'data/Zoë/20260402/trial296_20260404_060506' | text:'2026-04-04 06:05:06.000001' | null:NULL | null:NULL | integer:1 | integer:0 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | null:NULL
+  integer:131 | integer:5 | text:'data/p101/20251231/trial299_20260404_063305' | text:'2026-04-04 06:33:05.000002' | null:NULL | text:'' | integer:1 | real:3.25 | text:'{"comment": "charuco"}' | real:1.0e-07
+  integer:132 | integer:15 | text:'data/TF47/20260401/trial300_20260404_071553' | text:'2026-04-04 07:15:53.000002' | null:NULL | text:'' | integer:1 | integer:0 | text:'{"comment": ""}' | real:0.0
+  integer:133 | integer:22 | text:'data/p101/20260408/trial304_20260404_074818' | text:'2026-04-04 07:48:18.000001' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:9.5e+18 | text:'{"comment": "walk"}' | real:3.0
+  integer:134 | integer:3 | text:'data/Zoë/20251231/trial308_20260404_084126' | text:'2026-04-04 08:41:26.000001' | null:NULL | null:NULL | integer:1 | real:1.0e+19 | text:'{"comment": "  padded  "}' | real:59.999999
+  integer:135 | integer:14 | text:'data/t7/20251231/trial311_20260404_090224' | text:'2026-04-04 09:02:24.000001' | null:NULL | text:'' | integer:0 | null:NULL | text:'{"comment": "  padded  "}' | real:0.0
+  integer:136 | integer:24 | text:'data/x''y"z/20260402/trial312_20260404_090543' | text:'2026-04-04 09:05:43.000002' | null:NULL | null:NULL | integer:1 | integer:-1 | text:'{"comment": "line\nbreak"}' | real:3600.5
+  integer:137 | integer:3 | text:'data/Zoë/20251231/trial313_20260404_101147' | text:'2026-04-04 10:11:47.000002' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:0.001 | text:'{"comment": "walk"}' | real:0.0
+  integer:138 | integer:3 | text:'data/Zoë/20251231/trial314_20260404_102222' | text:'2026-04-04 10:22:22.250002' | null:NULL | null:NULL | integer:1 | integer:1099511627776 | text:'{"comment": ""}' | real:3600.5
+  integer:139 | integer:1 | text:'data/TF47/20260402/trial315_20260404_111322' | text:'2026-04-04 11:13:22.250002' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:-1 | text:'{"comment": "back\\slash"}' | real:14.2
+  integer:140 | integer:13 | text:'data/TF47/20260408/trial316_20260404_114417' | text:'2026-04-04 11:44:17.250002' | null:NULL | text:'' | integer:1 | real:1.0e-09 | text:'{"comment": ""}' | null:NULL
+  integer:141 | integer:14 | text:'data/t7/20251231/trial317_20260404_115646' | text:'2026-04-04 11:56:46.250003' | null:NULL | text:'configs/a b.yaml' | integer:0 | integer:12 | text:'{"comment": "10MWT: 12.34s"}' | real:3.0
+  integer:142 | integer:17 | text:'data/x''y"z/20260401/trial318_20260404_130129' | text:'2026-04-04 13:01:29.250003' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:-1 | text:'{"comment": ""}' | real:0.0
+  integer:143 | integer:9 | text:'data/x''y"z/20251231/trial323_20260404_140608' | text:'2026-04-04 14:06:08.250003' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:12 | text:'{"comment": "walk"}' | null:NULL
+  integer:144 | integer:2 | text:'data/x''y"z/20260408/trial324_20260404_151125' | text:'2026-04-04 15:11:25.250004' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:1 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:0.0
+  integer:145 | integer:14 | text:'data/t7/20251231/trial325_20260404_152450' | text:'2026-04-04 15:24:50.500004' | null:NULL | null:NULL | integer:0 | integer:12 | text:'{"comment": "edited", "10mwt_time": null}' | real:0.0
+  integer:146 | integer:17 | text:'data/x''y"z/20260401/trial326_20260404_160621' | text:'2026-04-04 16:06:21.750004' | null:NULL | text:'configs/a b.yaml' | integer:0 | real:3.25 | text:'{"comment": "back\\slash"}' | real:3.0
+  integer:147 | integer:10 | text:'data/p 5/20251231/trial330_20260404_160806' | text:'2026-04-04 16:08:06.750004' | null:NULL | null:NULL | integer:0 | null:NULL | text:'{"comment": "", "10mwt_time": null, "10mwt_time_unit": "s"}' | null:NULL
+  integer:148 | integer:18 | text:'data/p 5/20260401/trial331_20260404_160939' | text:'2026-04-04 16:09:39.750004' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:-1 | text:'{"comment": "back\\slash"}' | real:3.00000000000000044408e-01
+  integer:149 | integer:10 | text:'data/p 5/20251231/trial332_20260404_170101' | text:'2026-04-04 17:01:01.750004' | null:NULL | text:'configs/a b.yaml' | integer:0 | real:1.0e-09 | text:'{"comment": "back\\slash"}' | real:3.0
+  integer:150 | integer:10 | text:'data/p 5/20251231/trial338_20260404_175845' | text:'2026-04-04 17:58:45.750003' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:1.0e-09 | text:'{"comment": "q\"uote"}' | real:0.0
+  integer:151 | integer:7 | text:'data/Zoë/20260402/trial340_20260404_183402' | text:'2026-04-04 18:34:02.750003' | null:NULL | text:'configs/a b.yaml' | integer:0 | real:123456.789 | text:'{"comment": "charuco"}' | real:3.0
+  integer:152 | integer:20 | text:'data/p 5/20260402/trial342_20260404_184218' | text:'2026-04-04 18:42:18.750004' | null:NULL | null:NULL | integer:1 | real:0.001 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:0.0
+  integer:153 | integer:1 | text:'data/TF47/20260402/trial346_20260404_192442' | text:'2026-04-04 19:24:42.750004' | null:NULL | text:'' | integer:0 | integer:1 | text:'{"comment": "10MWT: 12.34s"}' | real:3600.5
+  integer:154 | integer:13 | text:'data/TF47/20260408/trial347_20260404_195935' | text:'2026-04-04 19:59:35.750004' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:1 | text:'{"comment": "  padded  "}' | real:3600.5
+  integer:155 | integer:12 | text:'data/Zoë/20260408/trial348_20260404_203612' | text:'2026-04-04 20:36:12.750003' | null:NULL | null:NULL | integer:1 | real:123456.789 | text:'{"comment": "back\\slash"}' | real:1.0e-07
+  integer:156 | integer:23 | text:'data/t7/20260401/trial350_20260404_211709' | text:'2026-04-04 21:17:09.750002' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | null:NULL | text:'{"comment": "charuco"}' | real:1.0e-07
+  integer:157 | integer:22 | text:'data/p101/20260408/trial356_20260404_214834' | text:'2026-04-04 21:48:34.750003' | null:NULL | null:NULL | integer:1 | real:1.0e+19 | text:'{"comment": ""}' | real:3.00000000000000044408e-01
+  integer:158 | integer:7 | text:'data/Zoë/20260402/trial357_20260404_224514' | text:'2026-04-04 22:45:14.000003' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "charuco"}' | real:0.0
+  integer:159 | integer:20 | text:'data/p 5/20260402/trial361_20260404_232426' | text:'2026-04-04 23:24:26.000003' | null:NULL | text:'' | integer:1 | real:0.001 | text:'{"comment": ""}' | real:3.0
+  integer:160 | integer:2 | text:'data/x''y"z/20260408/trial365_20260405_002357' | text:'2026-04-05 00:23:57.000004' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:0.001 | text:'{"comment": "charuco"}' | null:NULL
+  integer:161 | integer:16 | text:'data/TF47/20251231/trial366_20260405_012210' | text:'2026-04-05 01:22:10.000003' | null:NULL | null:NULL | integer:0 | integer:1099511627776 | text:'{"comment": "charuco"}' | null:NULL
+  integer:162 | integer:20 | text:'data/p 5/20260402/trial368_20260405_014509' | text:'2026-04-05 01:45:09.000002' | null:NULL | null:NULL | integer:1 | real:1.0e+19 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:0.0
+  integer:163 | integer:23 | text:'data/t7/20260401/trial371_20260405_024912' | text:'2026-04-05 02:49:12.000002' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:0 | text:'{"comment": ""}' | real:14.2
+  integer:164 | integer:22 | text:'data/p101/20260408/trial374_20260405_032144' | text:'2026-04-05 03:21:44.000002' | null:NULL | text:'' | integer:1 | null:NULL | text:'{"comment": "back\\slash"}' | null:NULL
+  integer:165 | integer:21 | text:'data/p 5/20260408/trial379_20260405_040400' | text:'2026-04-05 04:04:00.000002' | null:NULL | text:'configs/a b.yaml' | integer:1 | real:1.0e-09 | text:'{"comment": "  padded  "}' | real:3.00000000000000044408e-01
+  integer:166 | integer:13 | text:'data/TF47/20260408/trial381_20260405_041941' | text:'2026-04-05 04:19:41.250002' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:0 | text:'{"comment": "line\nbreak"}' | real:0.0
+  integer:167 | integer:7 | text:'data/Zoë/20260402/trial382_20260405_052554' | text:'2026-04-05 05:25:54.500002' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:123456.789 | text:'{"comment": "Zo\u00eb \ud83d\ude00"}' | real:0.0
+  integer:168 | integer:1 | text:'data/TF47/20260402/trial384_20260405_060432' | text:'2026-04-05 06:04:32.750002' | null:NULL | text:'' | integer:0 | integer:0 | text:'{"comment": "walk"}' | real:3600.5
+  integer:169 | integer:21 | text:'data/p 5/20260408/trial385_20260405_063319' | text:'2026-04-05 06:33:19.750001' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:-1 | text:'{"comment": "q\"uote"}' | real:3600.5
+  integer:170 | integer:17 | text:'data/x''y"z/20260401/trial389_20260405_063601' | text:'2026-04-05 06:36:01.750001' | null:NULL | null:NULL | integer:1 | integer:-1 | text:'{"comment": "charuco"}' | real:59.999999
+  integer:171 | integer:1 | text:'data/TF47/20260402/trial390_20260405_070148' | text:'2026-04-05 07:01:48.750002' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:0 | real:123456.789 | text:'{"comment": "10MWT: 12.34s"}' | real:3.00000000000000044408e-01
+  integer:172 | integer:14 | text:'data/t7/20251231/trial391_20260405_071425' | text:'2026-04-05 07:14:25.750001' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:0 | text:'{"comment": "charuco"}' | real:3600.5
+  integer:173 | integer:5 | text:'data/p101/20251231/trial393_20260405_081354' | text:'2026-04-05 08:13:54.750002' | null:NULL | text:'configs/a b.yaml' | integer:1 | integer:12 | text:'{"comment": "back\\slash"}' | real:3.0
+  integer:174 | integer:11 | text:'data/t7/20260408/trial394_20260405_084910' | text:'2026-04-05 08:49:10.000002' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | real:0.001 | text:'{"comment": "back\\slash"}' | real:14.2
+  integer:175 | integer:24 | text:'data/x''y"z/20260402/trial398_20260405_090306' | text:'2026-04-05 09:03:06.000002' | null:NULL | null:NULL | integer:1 | integer:12 | text:'{"comment": "line\nbreak"}' | real:59.999999
+table sessions (id, session_date, session_path, participant_id, fin)
+  integer:1 | text:'2026-04-02' | text:'data/TF47/20260402' | integer:1 | text:'F2'
+  integer:2 | text:'2026-04-08' | text:'data/x''y"z/20260408' | integer:2 | null:NULL
+  integer:3 | text:'2025-12-31' | text:'data/Zoë/20251231' | integer:3 | text:'12345678901234567890'
+  integer:4 | text:'2026-04-01' | text:'data/Zoë/20260401' | integer:3 | text:'12345678901234567890'
+  integer:5 | text:'2025-12-31' | text:'data/p101/20251231' | integer:4 | text:'f1'
+  integer:6 | text:'2026-04-02' | text:'data/p101/20260402' | integer:4 | text:'F1'
+  integer:7 | text:'2026-04-02' | text:'data/Zoë/20260402' | integer:3 | text:'f1'
+  integer:8 | text:'2026-04-01' | text:'data/p101/20260401' | integer:4 | text:'F2'
+  integer:9 | text:'2025-12-31' | text:'data/x''y"z/20251231' | integer:2 | null:NULL
+  integer:10 | text:'2025-12-31' | text:'data/p 5/20251231' | integer:5 | text:''
+  integer:11 | text:'2026-04-08' | text:'data/t7/20260408' | integer:6 | text:'12345678901234567890'
+  integer:12 | text:'2026-04-08' | text:'data/Zoë/20260408' | integer:3 | null:NULL
+  integer:13 | text:'2026-04-08' | text:'data/TF47/20260408' | integer:1 | text:'f1'
+  integer:14 | text:'2025-12-31' | text:'data/t7/20251231' | integer:6 | null:NULL
+  integer:15 | text:'2026-04-01' | text:'data/TF47/20260401' | integer:1 | text:'12345678901234567890'
+  integer:16 | text:'2025-12-31' | text:'data/TF47/20251231' | integer:1 | text:''
+  integer:17 | text:'2026-04-01' | text:'data/x''y"z/20260401' | integer:2 | text:'F2'
+  integer:18 | text:'2026-04-01' | text:'data/p 5/20260401' | integer:5 | null:NULL
+  integer:19 | text:'2026-04-02' | text:'data/t7/20260402' | integer:6 | text:'F1'
+  integer:20 | text:'2026-04-02' | text:'data/p 5/20260402' | integer:5 | null:NULL
+  integer:21 | text:'2026-04-08' | text:'data/p 5/20260408' | integer:5 | null:NULL
+  integer:22 | text:'2026-04-08' | text:'data/p101/20260408' | integer:4 | text:''
+  integer:23 | text:'2026-04-01' | text:'data/t7/20260401' | integer:6 | text:''
+  integer:24 | text:'2026-04-02' | text:'data/x''y"z/20260402' | integer:2 | null:NULL

@@ -1,0 +1,22 @@
+schema: 1
+id: health_poller
+title: Idle health poller - starts after the first non-empty configure, broadcasts only on a severity change
+refs: ["7.11 poller", "C.1 layer 2", "C.4 health_report", "fa:300-326", "h:1510-1582"]
+env: {HEALTH_IDLE_POLL_S: "0.4"}
+configs_dir: [rig2.yaml]
+health:
+  link_state: {present: true, carrier: false, mtu: 9000}
+recorder:
+  methods:
+    configure_cameras: [{use: configure_two}]
+steps:
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {sleep: 1.0}
+  - {snapshot: before_configure, note: "no poll has run: the poller is not started by the lifespan"}
+  - {http: "POST /api/v1/current_config", json: {config: rig2.yaml}}
+  - {ws_collect: diag, until: {code: host_iface_no_carrier}, settle: 1.0, covers: "health_report:poller_severity_change",
+     note: "post_configure_refresh (error), then the first poll: broadcast because it is not ok; later polls are silent"}
+  - {control: {health: {link_state: {present: true, carrier: true, mtu: 9000}}}}
+  - {ws_collect: diag, until: {level: ok}, settle: 1.0, note: "error -> ok: the top finding of an all-ok report"}
+  - {control: {health: {power: {ac_online: false, battery_percent: 12, power_profile: performance}}}}
+  - {ws_collect: diag, until: {level: error}, settle: 1.0}

@@ -1,0 +1,2054 @@
+{
+ "what": "layout and output size of O's receive_frames, read back from the JPEG it queued",
+ "mode": "single = selected-camera branch; grid = grid branch; none = nothing queued (python_exception names what the task died of)",
+ "cases": [
+  {
+   "n": 1,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 1,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 1,
+   "width": 2048,
+   "height": 1536,
+   "selected": 1,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2880,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 2,
+   "width": 2048,
+   "height": 1536,
+   "selected": 1,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 2,
+   "width": 2048,
+   "height": 1536,
+   "selected": 2,
+   "mode": "grid",
+   "out_width": 2880,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 2880,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 2880,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 3,
+   "width": 2048,
+   "height": 1536,
+   "selected": 2,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 3,
+   "width": 2048,
+   "height": 1536,
+   "selected": 3,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 4,
+   "width": 2048,
+   "height": 1536,
+   "selected": 3,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 4,
+   "width": 2048,
+   "height": 1536,
+   "selected": 4,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 5,
+   "width": 2048,
+   "height": 1536,
+   "selected": 4,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 5,
+   "width": 2048,
+   "height": 1536,
+   "selected": 5,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 6,
+   "width": 2048,
+   "height": 1536,
+   "selected": 5,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 6,
+   "width": 2048,
+   "height": 1536,
+   "selected": 6,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 7,
+   "width": 2048,
+   "height": 1536,
+   "selected": 6,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 7,
+   "width": 2048,
+   "height": 1536,
+   "selected": 7,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 8,
+   "width": 2048,
+   "height": 1536,
+   "selected": 7,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 8,
+   "width": 2048,
+   "height": 1536,
+   "selected": 8,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 9,
+   "width": 2048,
+   "height": 1536,
+   "selected": 8,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 9,
+   "width": 2048,
+   "height": 1536,
+   "selected": 9,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 10,
+   "width": 2048,
+   "height": 1536,
+   "selected": 9,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 10,
+   "width": 2048,
+   "height": 1536,
+   "selected": 10,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 11,
+   "width": 2048,
+   "height": 1536,
+   "selected": 10,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 11,
+   "width": 2048,
+   "height": 1536,
+   "selected": 11,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 12,
+   "width": 2048,
+   "height": 1536,
+   "selected": 11,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 12,
+   "width": 2048,
+   "height": 1536,
+   "selected": 12,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 2048,
+   "height": 1536,
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 3456,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2592,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2592,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2304,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2304,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2304,
+   "out_height": 1080
+  },
+  {
+   "n": 13,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 14,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 15,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 16,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 17,
+   "width": 1920,
+   "height": 1200,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 1920,
+   "height": 1200,
+   "selected": 1,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 675
+  },
+  {
+   "n": 3,
+   "width": 1920,
+   "height": 1200,
+   "selected": 3,
+   "mode": "grid",
+   "out_width": 1728,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2880,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 13,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 14,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 15,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 16,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 17,
+   "width": 1440,
+   "height": 1080,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1799,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 1440,
+   "height": 1080,
+   "selected": 1,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 3,
+   "width": 1440,
+   "height": 1080,
+   "selected": 3,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2581,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1936,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1936,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1721,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1721,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1721,
+   "out_height": 1080
+  },
+  {
+   "n": 13,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 14,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 15,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 16,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 17,
+   "width": 2448,
+   "height": 2048,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1613,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 2448,
+   "height": 2048,
+   "selected": 1,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 903
+  },
+  {
+   "n": 3,
+   "width": 2448,
+   "height": 2048,
+   "selected": 3,
+   "mode": "grid",
+   "out_width": 1290,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2880,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 13,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 14,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 15,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 16,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 17,
+   "width": 720,
+   "height": 540,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1799,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 720,
+   "height": 540,
+   "selected": 1,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 3,
+   "width": 720,
+   "height": 540,
+   "selected": 3,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2880,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 13,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 14,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 15,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 16,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 17,
+   "width": 1000,
+   "height": 750,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1799,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 1000,
+   "height": 750,
+   "selected": 1,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 3,
+   "width": 1000,
+   "height": 750,
+   "selected": 3,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2890,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2167,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2167,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1927,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1927,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1927,
+   "out_height": 1080
+  },
+  {
+   "n": 13,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 14,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 15,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 16,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 17,
+   "width": 641,
+   "height": 479,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1806,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 641,
+   "height": 479,
+   "selected": 1,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 807
+  },
+  {
+   "n": 3,
+   "width": 641,
+   "height": 479,
+   "selected": 3,
+   "mode": "grid",
+   "out_width": 1445,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2880,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080
+  },
+  {
+   "n": 13,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 14,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 15,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 16,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 17,
+   "width": 64,
+   "height": 48,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1799,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 64,
+   "height": 48,
+   "selected": 1,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810
+  },
+  {
+   "n": 3,
+   "width": 64,
+   "height": 48,
+   "selected": 3,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080
+  },
+  {
+   "n": 1,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 2,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1620,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 4,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 5,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1215,
+   "out_height": 1080
+  },
+  {
+   "n": 6,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1215,
+   "out_height": 1080
+  },
+  {
+   "n": 7,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 8,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 9,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 10,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1080,
+   "out_height": 1080
+  },
+  {
+   "n": 11,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1080,
+   "out_height": 1080
+  },
+  {
+   "n": 12,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1080,
+   "out_height": 1080
+  },
+  {
+   "n": 13,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 14,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 15,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 16,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 17,
+   "width": 48,
+   "height": 64,
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1012,
+   "out_height": 1080
+  },
+  {
+   "n": 3,
+   "width": 48,
+   "height": 64,
+   "selected": 1,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 1440
+  },
+  {
+   "n": 3,
+   "width": 48,
+   "height": 64,
+   "selected": 3,
+   "mode": "grid",
+   "out_width": 810,
+   "out_height": 1080
+  },
+  {
+   "n": 0,
+   "width": 2048,
+   "height": 1536,
+   "selected": null,
+   "mode": "none",
+   "python_exception": "ZeroDivisionError"
+  },
+  {
+   "n": 0,
+   "width": 2048,
+   "height": 1536,
+   "selected": 0,
+   "mode": "none",
+   "python_exception": "ZeroDivisionError"
+  },
+  {
+   "n": 0,
+   "width": 2048,
+   "height": 1536,
+   "selected": 3,
+   "mode": "none",
+   "python_exception": "ZeroDivisionError"
+  },
+  {
+   "n": 0,
+   "width": 2048,
+   "height": 1536,
+   "selected": -1,
+   "mode": "none",
+   "python_exception": "ZeroDivisionError"
+  }
+ ]
+}

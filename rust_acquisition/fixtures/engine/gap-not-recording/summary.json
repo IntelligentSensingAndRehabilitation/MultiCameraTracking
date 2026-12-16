@@ -1,0 +1,148 @@
+{
+ "scenario": "gap-not-recording",
+ "outcome": {
+  "kind": "return"
+ },
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle",
+  "Recording",
+  "Idle"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "configure",
+   "waits_requested_s": [],
+   "returned": null
+  },
+  {
+   "step": 1,
+   "op": "start",
+   "trial": 0,
+   "returned": {
+    "records": []
+   }
+  },
+  {
+   "step": 2,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "BeginAcquisition": 2,
+  "Clear": 4,
+  "DeInit": 2,
+  "EndAcquisition": 2,
+  "GetBySerial": 4,
+  "GetInstance": 1,
+  "GetInterfaces": 1,
+  "GetNextImage": 24,
+  "GetNodeMap": 2,
+  "GetNodes": 2,
+  "Init": 2,
+  "IsCameraInUse": 1,
+  "IsValid": 2,
+  "Release": 24,
+  "ReleaseInstance": 1,
+  "UpdateCameras": 1,
+  "discover": 4,
+  "exec": 6,
+  "is_readable": 87,
+  "is_writable": 40,
+  "read": 87,
+  "write": 47
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": [
+  {
+   "trial": 0,
+   "op": "start",
+   "recording": false,
+   "stop_raced": false,
+   "ended_by": "return",
+   "stop_fired": false,
+   "during": [],
+   "during_results": [],
+   "cam_serials": [
+    "24000001",
+    "24000002"
+   ],
+   "rows": 12,
+   "n_sidecars": 0,
+   "sidecar_rows": [],
+   "records": [],
+   "n_records": 0,
+   "record_names": [],
+   "final_keys": [],
+   "rollover_keys": [],
+   "all_keys": [],
+   "config_hash": null,
+   "exposure_times": null,
+   "frame_rates_requested": null,
+   "counters": {
+    "24000001": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 12,
+     "frame_id_gaps": 0
+    },
+    "24000002": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 12,
+     "frame_id_gaps": 3
+    }
+   },
+   "total_acquired": {},
+   "extra_after_put": {},
+   "skip_events": [],
+   "ptp_jump_events": [],
+   "timespread_alerts": {
+    "count": 8,
+    "first_frame": 4,
+    "last_frame": 11,
+    "max_spread_ms": 103.165
+   },
+   "n_sync_timeouts": 0,
+   "stream_stats": {},
+   "stream_stats_keys": {},
+   "max_sync_wait_cycles": 0,
+   "max_queue_depth": {},
+   "cross_delta_max": {},
+   "bottleneck_cameras": [],
+   "orphan_video_bases": [],
+   "image_queue": {},
+   "placeholders": {},
+   "meta_placeholders": {},
+   "lane_puts": {},
+   "n_skip_events_trace": 1,
+   "n_videos": 0,
+   "files_per_serial": {},
+   "frames_per_file": {},
+   "decoded": {},
+   "video_first_ids": {},
+   "video_bases": {},
+   "preview_calls": 13,
+   "preview_empty": 0,
+   "preview_last_is_none": true,
+   "discover_ops": 0,
+   "model": "not_applicable",
+   "trace_ok": true,
+   "trace_absent_before_start": false,
+   "trace_events": 136
+  }
+ ]
+}

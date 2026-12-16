@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "comment": "Differences between the Rust server and the Python app that L2.5 finds and whose root cause is outside rust_acquisition/parity/e2e. Each entry pins exactly the difference keys it explains (regular expressions over '<step>:<field>' keys, and over the difference text); test_l25.py fails on any difference that no entry explains, and on any entry that no longer fires (so a fix must delete its pin). Nothing here is a golden: the expectation stays Python's.",
+ "gaps": [
+  {
+   "id": "G1-health-recorder-view",
+   "owner": "api-server (WP45b engine bridge / WP44 health)",
+   "where": "rust_acquisition/crates/api-server/src/engine_bridge.rs (attach/install) and routes/health.rs::recorder_view",
+   "difference": "With an engine attached the health checks fall back to SerialsOnlyView: per-camera ip, link_speed_mbps and link_throughput_bytes_per_sec are null. Python reads them off the held handles (health.py::_snapshot_from_recorder), so on a rig whose cameras report a link speed below 1000 Mbps (fake_pyspin and ScriptedSpin report 0) Python's report has camera_link_speed_low findings and overall 'warn', Rust's is 'ok'. Visible as the level of the post_configure_refresh envelope.",
+   "change": "install a RecorderViewService backed by the engine's held handles (GevCurrentIPAddress, GevLinkSpeed, DeviceLinkThroughputLimit as _snapshot_from_recorder reads them) when engine_bridge attaches an engine",
+   "scenarios": [
+    "clean_trial",
+    "continuous_rollover",
+    "stop_mid_trial",
+    "no_session",
+    "validate_sync",
+    "minus1002_mid_trial",
+    "minus1012_max_frame",
+    "restart_exclude_include",
+    "dv10_configure_concurrent",
+    "hang_zero_rows",
+    "hang_teardown_dead_camera",
+    "hang_continuous_disconnect_stop",
+    "hang_sidecar_io_failure"
+   ],
+   "keys": [
+    "^\\d+:ws:diag:health_report/post_configure_refresh$"
+   ],
+   "text": "\"level\":\"warn\".*!= rust frame.*\"level\":\"ok\""
+  },
+  {
+   "id": "G2-excluded-serial-expected",
+   "owner": "acquisition-core / api-server (WP45b engine bridge)",
+   "where": "rust_acquisition/crates/api-server/src/engine_bridge.rs::EngineRecorder::camera_config (view.camera_config), fed by acquisition-core configure",
+   "difference": "After POST /cameras/{serial}/exclude the recorder's camera_config still lists the excluded serial under camera-info. O drops it (flir_recording_api.py:1111-1119), so _expected_serials() no longer names it and the /new_trial preflight is silent; Rust broadcasts session_insight camera_missing for the excluded camera on every trial.",
+   "change": "drop the excluded serials from camera-info in the camera_config the recorder view publishes after configure (as fra:1114-1119)",
+   "scenarios": [
+    "restart_exclude_include"
+   ],
+   "keys": [
+    "^\\d+:ws:diag:session_insight/camera_missing$"
+   ],
+   "text": "Rust frame .*camera_missing.*24000002.* has no Python counterpart"
+  }
+ ]
+}

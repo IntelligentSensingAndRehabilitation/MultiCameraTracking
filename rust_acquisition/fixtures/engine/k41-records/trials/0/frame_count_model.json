@@ -1,0 +1,26 @@
+{
+ "status": "not_applicable",
+ "model": "decoded = total_acquired + extra_after_put (plan §6.5, round 3)",
+ "cameras": {
+  "24000001": {
+   "lane_puts": 13,
+   "total_acquired": 10,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 3,
+   "files": 7,
+   "decoded": 12,
+   "expected_decoded": 13,
+   "decoded_per_file": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0
+   ],
+   "status": "not_applicable",
+   "reason": "the trial never sent the end marker: write_image_24000001 is still blocked on get(), so its mp4 is not finalized and cannot be decoded"
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "configs": "rust_acquisition/fixtures/pure/hash/configs",
+ "counts": {
+  "config_meta": 474,
+  "configure_parse": 584,
+  "cpuinfo": 25,
+  "names": 84
+ },
+ "files": {
+  "config_meta.jsonl": "c3d49c706dcf14cc7b653dff92713b967f0546b088f9be102f253089546ba8cf",
+  "configure_parse.jsonl": "ebc44f98ba2d9af3d4b447184b49196da4571232fcbf350cbd13ac349720b777",
+  "cpuinfo.jsonl": "0f4246db7ba2933bb5241a5ff95d0c469c53bd997afd08d2a58c507e48d0cbc0",
+  "names.jsonl": "1f28b686ca0f99edc1c3432191ebf5be6b9ba23472224da60372409a706cc0a4"
+ },
+ "function_source_sha256": {
+  "_prepare_config_metadata": "c5a345e75f53f3a55f1b8bffdb6b60c9534f781f41cb0ce576cd86aaf4764cdd",
+  "get_config_hash": "ef09bb913c70fbd5df3ad873d353759f80d003d8e22be31aec9e64aaff7efd06",
+  "get_detailed_processor_info": "bcd3e18f097aafb5e0f7201b5ddf3bdc10f109e47888bcd6881debfaabd6f1a2",
+  "get_system_info": "203ef217c6aea373e0831c5cb2d7f28e6b6a23facda198542a590e62a92ca0c5"
+ },
+ "generator": "rust_acquisition/crates/acquisition-core/tests/wp11/gen_goldens.py",
+ "generator_sha256": "64757488f88ec72790d9daee961debdbc7e45e27c62ede59d6fe0f3ef1bff58e",
+ "oracle": {
+  "base_commit": "4e915291d884c1b8752725721feb5a589822b4c3",
+  "definition": "O = base_commit + patches, otherwise unmodified (plan 2.1)",
+  "patches": [
+   {
+    "fixes": "K1",
+    "id": "0001",
+    "sha256": "6a5cb16b498c17d561d731650d7c266ecdd67b94f2ae191cd088bdb7a3e28d8a",
+    "source": "rust_acquisition/oracle/patches/0001-first-segment-dropped-frame.patch"
+   },
+   {
+    "fixes": "K31",
+    "id": "0002",
+    "sha256": "276779082b3359339b0401ee81c0f8e105bdaea0291d179efdd84994ac416af5",
+    "source": "rust_acquisition/oracle/patches/0002-stale-stop-latch.patch"
+   }
+  ],
+  "sources": {
+   "multi_camera/acquisition/diagnostics/system_monitor.py": {
+    "sha256": "33ca7e13211c555c553e34c475d9ebeed2c449dadde5c7e7219724d6e0e4c70f",
+    "sha256_at_base": "33ca7e13211c555c553e34c475d9ebeed2c449dadde5c7e7219724d6e0e4c70f"
+   },
+   "multi_camera/acquisition/flir_recording_api.py": {
+    "sha256": "ca25d4e36b4fc2aff3c063f011dd9409f684837430c27c5afe57de4a2293e96b",
+    "sha256_at_base": "199d4800035e644559109a40925abf55d5ca662f2ef60340a36765ae400b6efb"
+   }
+  }
+ },
+ "provisional": "D11 (production pip freeze) not provided; exception texts depend on the CPython version, the loaded values on the PyYAML version",
+ "python": "3.10.12",
+ "pyyaml": "6.0.3",
+ "schema": "mct-wp11-goldens/1",
+ "system_info": {
+  "architecture": "x86_64",
+  "hostname": "acq-wp11-host",
+  "processor": "Intel(R) Core(TM) i9-12900K",
+  "release": "6.8.0-139-generic",
+  "system": "Linux",
+  "version": "#149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 2 12:00:00 UTC 2026"
+ }
+}

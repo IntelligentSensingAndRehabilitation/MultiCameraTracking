@@ -1,0 +1,84 @@
+{"kind":"trial_base","now":"2026-12-09T12:00:00.000000","recording_dir":"data/p123/20261209","recording_filename":"trial","recording_path":"data/p123/20261209/trial_20261209_120000"}
+{"kind":"trial_base","now":"2026-12-09T12:00:00.000000","recording_dir":"data/p123/20261209/","recording_filename":"trial","recording_path":"data/p123/20261209/trial_20261209_120000"}
+{"kind":"trial_base","now":"2026-12-09T12:00:00.000000","recording_dir":"data/TF47/20260102","recording_filename":"my_long_trial_name","recording_path":"data/TF47/20260102/my_long_trial_name_20261209_120000"}
+{"kind":"trial_base","now":"2026-12-09T12:00:00.000000","recording_dir":"","recording_filename":"trial","recording_path":"trial_20261209_120000"}
+{"kind":"trial_base","now":"2026-12-09T12:00:00.000000","recording_dir":"data/x","recording_filename":"","recording_path":"data/x/_20261209_120000"}
+{"kind":"trial_base","now":"2026-12-09T12:00:00.000000","recording_dir":"data/x","recording_filename":"/absolute","recording_path":"/absolute_20261209_120000"}
+{"kind":"trial_base","now":"2026-12-09T12:00:00.000000","recording_dir":"data/p 1/2026","recording_filename":"pr\u00fcfung \u2713","recording_path":"data/p 1/2026/pr\u00fcfung \u2713_20261209_120000"}
+{"kind":"trial_base","now":"2026-12-09T12:00:00.000000","recording_dir":"/data/p123/20261209","recording_filename":"walk_1","recording_path":"/data/p123/20261209/walk_1_20261209_120000"}
+{"kind":"session_dir","date":"2026-12-09","recording_base":"data","subject_id":"p123","session_dir":"data/p123/20261209"}
+{"kind":"session_dir","date":"2026-12-09","recording_base":"data","subject_id":"TF47","session_dir":"data/TF47/20261209"}
+{"kind":"session_dir","date":"2026-12-09","recording_base":"data","subject_id":"","session_dir":"data/20261209"}
+{"kind":"session_dir","date":"2026-12-09","recording_base":"data","subject_id":"a/b","session_dir":"data/a/b/20261209"}
+{"kind":"session_dir","date":"2026-12-09","recording_base":"data","subject_id":"/abs","session_dir":"/abs/20261209"}
+{"kind":"session_dir","date":"2026-12-09","recording_base":"data","subject_id":"pr\u00fc f","session_dir":"data/pr\u00fc f/20261209"}
+{"kind":"trial_base","now":"2026-01-02T03:04:05.999999","recording_dir":"data/p123/20261209","recording_filename":"trial","recording_path":"data/p123/20261209/trial_20260102_030405"}
+{"kind":"trial_base","now":"2026-01-02T03:04:05.999999","recording_dir":"data/p123/20261209/","recording_filename":"trial","recording_path":"data/p123/20261209/trial_20260102_030405"}
+{"kind":"trial_base","now":"2026-01-02T03:04:05.999999","recording_dir":"data/TF47/20260102","recording_filename":"my_long_trial_name","recording_path":"data/TF47/20260102/my_long_trial_name_20260102_030405"}
+{"kind":"trial_base","now":"2026-01-02T03:04:05.999999","recording_dir":"","recording_filename":"trial","recording_path":"trial_20260102_030405"}
+{"kind":"trial_base","now":"2026-01-02T03:04:05.999999","recording_dir":"data/x","recording_filename":"","recording_path":"data/x/_20260102_030405"}
+{"kind":"trial_base","now":"2026-01-02T03:04:05.999999","recording_dir":"data/x","recording_filename":"/absolute","recording_path":"/absolute_20260102_030405"}
+{"kind":"trial_base","now":"2026-01-02T03:04:05.999999","recording_dir":"data/p 1/2026","recording_filename":"pr\u00fcfung \u2713","recording_path":"data/p 1/2026/pr\u00fcfung \u2713_20260102_030405"}
+{"kind":"trial_base","now":"2026-01-02T03:04:05.999999","recording_dir":"/data/p123/20261209","recording_filename":"walk_1","recording_path":"/data/p123/20261209/walk_1_20260102_030405"}
+{"kind":"session_dir","date":"2026-01-02","recording_base":"data","subject_id":"p123","session_dir":"data/p123/20260102"}
+{"kind":"session_dir","date":"2026-01-02","recording_base":"data","subject_id":"TF47","session_dir":"data/TF47/20260102"}
+{"kind":"session_dir","date":"2026-01-02","recording_base":"data","subject_id":"","session_dir":"data/20260102"}
+{"kind":"session_dir","date":"2026-01-02","recording_base":"data","subject_id":"a/b","session_dir":"data/a/b/20260102"}
+{"kind":"session_dir","date":"2026-01-02","recording_base":"data","subject_id":"/abs","session_dir":"/abs/20260102"}
+{"kind":"session_dir","date":"2026-01-02","recording_base":"data","subject_id":"pr\u00fc f","session_dir":"data/pr\u00fc f/20260102"}
+{"kind":"trial_base","now":"2024-02-29T23:59:59.000000","recording_dir":"data/p123/20261209","recording_filename":"trial","recording_path":"data/p123/20261209/trial_20240229_235959"}
+{"kind":"trial_base","now":"2024-02-29T23:59:59.000000","recording_dir":"data/p123/20261209/","recording_filename":"trial","recording_path":"data/p123/20261209/trial_20240229_235959"}
+{"kind":"trial_base","now":"2024-02-29T23:59:59.000000","recording_dir":"data/TF47/20260102","recording_filename":"my_long_trial_name","recording_path":"data/TF47/20260102/my_long_trial_name_20240229_235959"}
+{"kind":"trial_base","now":"2024-02-29T23:59:59.000000","recording_dir":"","recording_filename":"trial","recording_path":"trial_20240229_235959"}
+{"kind":"trial_base","now":"2024-02-29T23:59:59.000000","recording_dir":"data/x","recording_filename":"","recording_path":"data/x/_20240229_235959"}
+{"kind":"trial_base","now":"2024-02-29T23:59:59.000000","recording_dir":"data/x","recording_filename":"/absolute","recording_path":"/absolute_20240229_235959"}
+{"kind":"trial_base","now":"2024-02-29T23:59:59.000000","recording_dir":"data/p 1/2026","recording_filename":"pr\u00fcfung \u2713","recording_path":"data/p 1/2026/pr\u00fcfung \u2713_20240229_235959"}
+{"kind":"trial_base","now":"2024-02-29T23:59:59.000000","recording_dir":"/data/p123/20261209","recording_filename":"walk_1","recording_path":"/data/p123/20261209/walk_1_20240229_235959"}
+{"kind":"session_dir","date":"2024-02-29","recording_base":"data","subject_id":"p123","session_dir":"data/p123/20240229"}
+{"kind":"session_dir","date":"2024-02-29","recording_base":"data","subject_id":"TF47","session_dir":"data/TF47/20240229"}
+{"kind":"session_dir","date":"2024-02-29","recording_base":"data","subject_id":"","session_dir":"data/20240229"}
+{"kind":"session_dir","date":"2024-02-29","recording_base":"data","subject_id":"a/b","session_dir":"data/a/b/20240229"}
+{"kind":"session_dir","date":"2024-02-29","recording_base":"data","subject_id":"/abs","session_dir":"/abs/20240229"}
+{"kind":"session_dir","date":"2024-02-29","recording_base":"data","subject_id":"pr\u00fc f","session_dir":"data/pr\u00fc f/20240229"}
+{"kind":"trial_base","now":"1999-12-31T00:00:00.000000","recording_dir":"data/p123/20261209","recording_filename":"trial","recording_path":"data/p123/20261209/trial_19991231_000000"}
+{"kind":"trial_base","now":"1999-12-31T00:00:00.000000","recording_dir":"data/p123/20261209/","recording_filename":"trial","recording_path":"data/p123/20261209/trial_19991231_000000"}
+{"kind":"trial_base","now":"1999-12-31T00:00:00.000000","recording_dir":"data/TF47/20260102","recording_filename":"my_long_trial_name","recording_path":"data/TF47/20260102/my_long_trial_name_19991231_000000"}
+{"kind":"trial_base","now":"1999-12-31T00:00:00.000000","recording_dir":"","recording_filename":"trial","recording_path":"trial_19991231_000000"}
+{"kind":"trial_base","now":"1999-12-31T00:00:00.000000","recording_dir":"data/x","recording_filename":"","recording_path":"data/x/_19991231_000000"}
+{"kind":"trial_base","now":"1999-12-31T00:00:00.000000","recording_dir":"data/x","recording_filename":"/absolute","recording_path":"/absolute_19991231_000000"}
+{"kind":"trial_base","now":"1999-12-31T00:00:00.000000","recording_dir":"data/p 1/2026","recording_filename":"pr\u00fcfung \u2713","recording_path":"data/p 1/2026/pr\u00fcfung \u2713_19991231_000000"}
+{"kind":"trial_base","now":"1999-12-31T00:00:00.000000","recording_dir":"/data/p123/20261209","recording_filename":"walk_1","recording_path":"/data/p123/20261209/walk_1_19991231_000000"}
+{"kind":"session_dir","date":"1999-12-31","recording_base":"data","subject_id":"p123","session_dir":"data/p123/19991231"}
+{"kind":"session_dir","date":"1999-12-31","recording_base":"data","subject_id":"TF47","session_dir":"data/TF47/19991231"}
+{"kind":"session_dir","date":"1999-12-31","recording_base":"data","subject_id":"","session_dir":"data/19991231"}
+{"kind":"session_dir","date":"1999-12-31","recording_base":"data","subject_id":"a/b","session_dir":"data/a/b/19991231"}
+{"kind":"session_dir","date":"1999-12-31","recording_base":"data","subject_id":"/abs","session_dir":"/abs/19991231"}
+{"kind":"session_dir","date":"1999-12-31","recording_base":"data","subject_id":"pr\u00fc f","session_dir":"data/pr\u00fc f/19991231"}
+{"kind":"trial_base","now":"0987-06-05T04:03:02.000000","recording_dir":"data/p123/20261209","recording_filename":"trial","recording_path":"data/p123/20261209/trial_9870605_040302"}
+{"kind":"trial_base","now":"0987-06-05T04:03:02.000000","recording_dir":"data/p123/20261209/","recording_filename":"trial","recording_path":"data/p123/20261209/trial_9870605_040302"}
+{"kind":"trial_base","now":"0987-06-05T04:03:02.000000","recording_dir":"data/TF47/20260102","recording_filename":"my_long_trial_name","recording_path":"data/TF47/20260102/my_long_trial_name_9870605_040302"}
+{"kind":"trial_base","now":"0987-06-05T04:03:02.000000","recording_dir":"","recording_filename":"trial","recording_path":"trial_9870605_040302"}
+{"kind":"trial_base","now":"0987-06-05T04:03:02.000000","recording_dir":"data/x","recording_filename":"","recording_path":"data/x/_9870605_040302"}
+{"kind":"trial_base","now":"0987-06-05T04:03:02.000000","recording_dir":"data/x","recording_filename":"/absolute","recording_path":"/absolute_9870605_040302"}
+{"kind":"trial_base","now":"0987-06-05T04:03:02.000000","recording_dir":"data/p 1/2026","recording_filename":"pr\u00fcfung \u2713","recording_path":"data/p 1/2026/pr\u00fcfung \u2713_9870605_040302"}
+{"kind":"trial_base","now":"0987-06-05T04:03:02.000000","recording_dir":"/data/p123/20261209","recording_filename":"walk_1","recording_path":"/data/p123/20261209/walk_1_9870605_040302"}
+{"kind":"session_dir","date":"0987-06-05","recording_base":"data","subject_id":"p123","session_dir":"data/p123/9870605"}
+{"kind":"session_dir","date":"0987-06-05","recording_base":"data","subject_id":"TF47","session_dir":"data/TF47/9870605"}
+{"kind":"session_dir","date":"0987-06-05","recording_base":"data","subject_id":"","session_dir":"data/9870605"}
+{"kind":"session_dir","date":"0987-06-05","recording_base":"data","subject_id":"a/b","session_dir":"data/a/b/9870605"}
+{"kind":"session_dir","date":"0987-06-05","recording_base":"data","subject_id":"/abs","session_dir":"/abs/9870605"}
+{"kind":"session_dir","date":"0987-06-05","recording_base":"data","subject_id":"pr\u00fc f","session_dir":"data/pr\u00fc f/9870605"}
+{"kind":"trial_base","now":"9999-12-31T23:59:59.000001","recording_dir":"data/p123/20261209","recording_filename":"trial","recording_path":"data/p123/20261209/trial_99991231_235959"}
+{"kind":"trial_base","now":"9999-12-31T23:59:59.000001","recording_dir":"data/p123/20261209/","recording_filename":"trial","recording_path":"data/p123/20261209/trial_99991231_235959"}
+{"kind":"trial_base","now":"9999-12-31T23:59:59.000001","recording_dir":"data/TF47/20260102","recording_filename":"my_long_trial_name","recording_path":"data/TF47/20260102/my_long_trial_name_99991231_235959"}
+{"kind":"trial_base","now":"9999-12-31T23:59:59.000001","recording_dir":"","recording_filename":"trial","recording_path":"trial_99991231_235959"}
+{"kind":"trial_base","now":"9999-12-31T23:59:59.000001","recording_dir":"data/x","recording_filename":"","recording_path":"data/x/_99991231_235959"}
+{"kind":"trial_base","now":"9999-12-31T23:59:59.000001","recording_dir":"data/x","recording_filename":"/absolute","recording_path":"/absolute_99991231_235959"}
+{"kind":"trial_base","now":"9999-12-31T23:59:59.000001","recording_dir":"data/p 1/2026","recording_filename":"pr\u00fcfung \u2713","recording_path":"data/p 1/2026/pr\u00fcfung \u2713_99991231_235959"}
+{"kind":"trial_base","now":"9999-12-31T23:59:59.000001","recording_dir":"/data/p123/20261209","recording_filename":"walk_1","recording_path":"/data/p123/20261209/walk_1_99991231_235959"}
+{"kind":"session_dir","date":"9999-12-31","recording_base":"data","subject_id":"p123","session_dir":"data/p123/99991231"}
+{"kind":"session_dir","date":"9999-12-31","recording_base":"data","subject_id":"TF47","session_dir":"data/TF47/99991231"}
+{"kind":"session_dir","date":"9999-12-31","recording_base":"data","subject_id":"","session_dir":"data/99991231"}
+{"kind":"session_dir","date":"9999-12-31","recording_base":"data","subject_id":"a/b","session_dir":"data/a/b/99991231"}
+{"kind":"session_dir","date":"9999-12-31","recording_base":"data","subject_id":"/abs","session_dir":"/abs/99991231"}
+{"kind":"session_dir","date":"9999-12-31","recording_base":"data","subject_id":"pr\u00fc f","session_dir":"data/pr\u00fc f/99991231"}

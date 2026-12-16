@@ -1,0 +1,52 @@
+[package]
+name = "acquisition-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Acquisition engine without FFI: configure, grab, skip recovery, aligner, sidecar, lanes, status bus."
+
+[lints]
+workspace = true
+
+[dependencies]
+pycompat.workspace = true
+spin-api.workspace = true
+encoder.workspace = true
+sysmon.workspace = true
+crossbeam-channel.workspace = true
+crossbeam-queue.workspace = true
+crossbeam-utils.workspace = true
+parking_lot.workspace = true
+arc-swap.workspace = true
+memmap2.workspace = true
+chrono.workspace = true
+sha2.workspace = true
+hex.workspace = true
+rand.workspace = true
+libc.workspace = true
+nix.workspace = true
+tracing.workspace = true
+# Fixtures, scenarios and traces only (sim_engine, replay tests); never output bytes.
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(loom)'.dependencies]
+loom.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+trybuild.workspace = true
+tempfile.workspace = true
+stats_alloc.workspace = true
+
+[features]
+default = []
+ffmpeg-nvenc = ["encoder/ffmpeg-nvenc"]
+
+# The S12 topology benchmark (plan WP33): SynthSpin through the engine and the
+# real libav lane sinks. Source: rust_acquisition/harness/topology_bench.rs.
+[[bin]]
+name = "topology_bench"
+path = "../../harness/topology_bench.rs"
+required-features = ["ffmpeg-nvenc"]

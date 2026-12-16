@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "transcript": "dv10_dj_reads_slow",
+ "comment": "Hand-written (plan DV10, the only sanctioned non-oracle expectation). Each entry states what the responsive Rust server returns for one event of the Python transcript and cites the DV10 clause. Every event, header and byte that is not listed, and every entry with rust.same_as_python, must equal the Python transcript. See ../README.md for the schema.",
+ "expect": [
+  {
+   "event": "mesh",
+   "dv10": "unchanged",
+   "python": {
+    "status": 200
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "proxied request"
+  },
+  {
+   "event": "r_during_mesh",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "\"Uninitialized\""
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "immediate",
+   "why": "answered without waiting for /mesh; the status did not change meanwhile"
+  },
+  {
+   "event": "trials",
+   "dv10": "unchanged",
+   "python": {
+    "status": 200,
+    "body": "[]"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "proxied request"
+  },
+  {
+   "event": "r_during_trials",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "\"Uninitialized\""
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "immediate",
+   "why": "answered without waiting for /smpl_trials"
+  },
+  {
+   "event": "smpl",
+   "dv10": "unchanged",
+   "python": {
+    "status": 200
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "proxied request"
+  },
+  {
+   "event": "r_during_smpl",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "\"Uninitialized\""
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "immediate",
+   "why": "answered without waiting for /smpl"
+  },
+  {
+   "event": "calibrate",
+   "dv10": "unchanged",
+   "python": {
+    "status": 200,
+    "body": "{}"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "proxied request"
+  },
+  {
+   "event": "r_during_calibrate",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "\"Uninitialized\""
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "immediate",
+   "why": "answered without waiting for the run_calibration import phase"
+  },
+  {
+   "final": true,
+   "dv10": "unchanged",
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "same DataJoint calls in the same order"
+  }
+ ]
+}

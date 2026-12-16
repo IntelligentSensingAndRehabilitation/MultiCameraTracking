@@ -1,0 +1,44 @@
+[package]
+name = "acquisition-hw"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Real SpinApi backend over the spinnaker crate and the rs_engine binary (feature link-spinnaker)."
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "rs_engine"
+path = "src/bin/rs_engine.rs"
+
+[dependencies]
+acquisition-core.workspace = true
+spinnaker.workspace = true
+spin-api.workspace = true
+encoder.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+# The counting C-level fake of `crates/spinnaker/tests/common` builds its
+# function table from the raw bindings.
+spinnaker-sys.workspace = true
+
+# `spin_real` on the C-level fake: the real wrapper `System`, the write log
+# fed by its event sink, the gate and the restore. No SDK, no hardware.
+[[test]]
+name = "gated_c_fake"
+path = "tests/c_fake/gated_c_fake.rs"
+
+[features]
+default = []
+# Without this feature the crate is an empty shell: nothing touches the SDK.
+link-spinnaker = ["spinnaker/link-spinnaker"]
+ffmpeg-nvenc = ["encoder/ffmpeg-nvenc", "acquisition-core/ffmpeg-nvenc"]

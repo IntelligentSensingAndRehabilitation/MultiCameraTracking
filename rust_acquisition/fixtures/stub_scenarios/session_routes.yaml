@@ -1,0 +1,24 @@
+schema: 1
+id: session_routes
+title: POST/GET /session and /participant_by_fin, happy paths and every documented error
+refs: ["B:/session", "B:/participant_by_fin", "7.10 wire: non-ASCII participant"]
+steps:
+  - {http: "GET /api/v1/session", covers: "session_get:404"}
+  - {http: "POST /api/v1/session", covers: ["session_post:422_validation", "validation_envelope:422"]}
+  - {http: "POST /api/v1/session?subject_id=p1&fin=123456789012345678901", covers: "session_post:422_fin_too_long"}
+  - {snapshot: after_rejected_fin}
+  - {http: "POST /api/v1/session?subject_id=p1", covers: "session_post:200"}
+  - {http: "GET /api/v1/session", covers: "session_get:200"}
+  - {http: "POST /api/v1/session?subject_id=p1&fin=%20%20FIN-0042%20"}
+  - {http: "GET /api/v1/participant_by_fin?fin=FIN-0042", covers: "participant_by_fin:200"}
+  - {http: "GET /api/v1/participant_by_fin?fin=%20%20", covers: "participant_by_fin:422_empty"}
+  - {http: "GET /api/v1/participant_by_fin?fin=123456789012345678901", covers: "participant_by_fin:422_too_long"}
+  - {http: "GET /api/v1/participant_by_fin?fin=unseen", covers: "participant_by_fin:404"}
+  - {http: "GET /api/v1/participant_by_fin"}
+  - {http: "POST /api/v1/session?subject_id=Zo%C3%AB%20%E2%80%94%20%E6%B5%8B%E8%AF%95&fin=FIN-7"}
+  - {http: "GET /api/v1/session"}
+  - {http: "GET /api/v1/participant_by_fin?fin=FIN-7"}
+  - {control: {clock: "2026-03-08T09:00:00"}}
+  - {http: "POST /api/v1/session?subject_id=p2&fin=FIN-0042"}
+  - {http: "GET /api/v1/participant_by_fin?fin=FIN-0042", note: "most recent session wins"}
+  - {http: "GET /api/v1/recording_db", covers: "recording_db:200"}

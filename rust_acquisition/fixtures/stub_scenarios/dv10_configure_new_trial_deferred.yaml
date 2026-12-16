@@ -1,0 +1,32 @@
+schema: 1
+id: dv10_configure_new_trial_deferred
+title: DV10 - /new_trial issued during a configure without PTP wait; Python defers it past the frozen span and starts a trial
+refs: ["DV10 (a)", "4.2 rule 3", "K35", "L2 round-1 additions"]
+dv10: true
+configs_dir: [rig2.yaml]
+recorder:
+  methods:
+    configure_cameras:
+      - {status: Configuring}
+      - {set: {config_file: "$config_file", camera_config: "@camera_configs.two"}}
+      - {block: 1.2}
+      - {status: Synchronized}
+      - {set: {cams: "@cams.two"}}
+      - {status: Idle}
+    start_acquisition: [{use: trial_one_record}]
+bridge:
+  session_insights: [{found: true, n_trials: 1, session: [], per_trial: []}]
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig2.yaml}, background: true, id: configure}
+  - {sleep: 0.3}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", background: true, id: g_new_trial}
+  - {sleep: 0.4}
+  - {expect_pending: [configure, g_new_trial], pending: true}
+  - {join: [configure, g_new_trial]}
+  - {wait_status: Idle}
+  - {ws_collect: status, until: {status: Idle}, count: 8, id: ws_status}
+  - {ws_collect: diag, count: 1}
+  - {snapshot: end}

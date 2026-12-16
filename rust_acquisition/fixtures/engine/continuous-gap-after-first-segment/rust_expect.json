@@ -1,0 +1,24 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "continuous-gap-after-first-segment",
+ "python_oracle": {
+  "outcome_kind": "return"
+ },
+ "deviation": "K44 replicated (DV24 deferred)",
+ "quirks": [
+  "K4",
+  "K44"
+ ],
+ "decision": "D25 (not needed for v1)",
+ "decision_status": "decided",
+ "rust": {
+  "outcome": "return",
+  "parity_mode": "identical to the oracle (one placeholder per gap after segment 1)",
+  "production_mode": "identical to the oracle in v1 (X3: K44 replicated in both modes)"
+ },
+ "notes": [
+  "DV24 (continuous-gap placeholder fill) is deferred by plan §14 X3; no expectation here requires it."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

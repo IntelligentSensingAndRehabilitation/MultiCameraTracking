@@ -1,0 +1,22 @@
+# Build output. Shared slots live outside the tree (/tmp/cargo-target/slotN).
+/target
+**/target/
+
+# Never committed (plan §11): recordings, databases and anything from /data.
+# ci/pre_commit_check.sh enforces the same rules on staged files.
+*.mkv
+*.mp4
+recordings.db
+/data/
+
+# Python caches of the oracle, gates, parity and harness trees.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local toolchain bootstrap, if MCT_TOOLCHAIN_DIR points into the tree.
+/.toolchain/
+
+# Derived from the proprietary Spinnaker SDK headers: generate with
+# crates/spinnaker-sys/regen.sh, never commit.
+/crates/spinnaker-sys/src/bindings_*.rs

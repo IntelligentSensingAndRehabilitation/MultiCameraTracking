@@ -1,0 +1,169 @@
+{
+ "status": "pass",
+ "model": "decoded = total_acquired + extra_after_put (plan §6.5, round 3)",
+ "cameras": {
+  "24000001": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000002": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000003": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000004": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000005": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000006": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000007": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000008": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000009": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000010": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000011": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  },
+  "24000012": {
+   "lane_puts": 18,
+   "total_acquired": 18,
+   "total_acquired_source": "final sidecar",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 18,
+   "expected_decoded": 18,
+   "decoded_per_file": [
+    18
+   ],
+   "status": "pass"
+  }
+ },
+ "tools_equiv_video_check": {
+  "ran": true,
+  "exit_code": 0,
+  "output_tail": [
+   "== video check /mct-fixture/rec/trial0_20260101_120000.json: PASS (0 failure(s), 5 rule(s) run)"
+  ]
+ }
+}

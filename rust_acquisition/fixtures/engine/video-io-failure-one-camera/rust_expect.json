@@ -1,0 +1,25 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "video-io-failure-one-camera",
+ "python_oracle": {
+  "outcome_kind": "return"
+ },
+ "deviation": "DV19 (video: parity)",
+ "quirks": [],
+ "decision": "D16",
+ "decision_status": "decided",
+ "rust": {
+  "outcome": "return",
+  "video": "the open error stops encoding for that camera only; its grab thread keeps grabbing and feeding the aligner; no WS envelope and no status change (Python sends none)",
+  "sidecars": "written, identical rows",
+  "records": "normal",
+  "final_status": "Idle",
+  "frame_count_model": "MCT_SINK_DROPPED / run log account for that camera's frames"
+ },
+ "notes": [
+  "Rust injects the failure through IoFaults (ENOENT, EACCES, ENOSPC, ENOTDIR).",
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

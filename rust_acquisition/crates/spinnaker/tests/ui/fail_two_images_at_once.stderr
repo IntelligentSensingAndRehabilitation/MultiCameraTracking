@@ -1,0 +1,10 @@
+error[E0499]: cannot borrow `streaming` as mutable more than once at a time
+  --> tests/ui/fail_two_images_at_once.rs:12:18
+   |
+10 |     let first = streaming.next_image(GrabTimeout::ENGINE).unwrap();
+   |                 --------- first mutable borrow occurs here
+11 |     // One outstanding image per stream.
+12 |     let second = streaming.next_image(GrabTimeout::ENGINE).unwrap();
+   |                  ^^^^^^^^^ second mutable borrow occurs here
+13 |     let _ = (first.frame_id(), second.frame_id());
+   |              ----- first borrow later used here

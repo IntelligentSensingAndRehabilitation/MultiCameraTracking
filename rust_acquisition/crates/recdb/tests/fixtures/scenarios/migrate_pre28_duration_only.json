@@ -1,0 +1,10 @@
+{
+"base": "legacy/pre28_duration_only.db",
+"ops": [
+{
+"op": "get_fin",
+"participant_name": "-",
+"session_date": "2000-01-01"
+}
+]
+}

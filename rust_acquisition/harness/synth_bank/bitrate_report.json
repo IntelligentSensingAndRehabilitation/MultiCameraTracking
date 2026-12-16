@@ -1,0 +1,190 @@
+{
+ "schema": "synth_bank_bitrate/1",
+ "tool": "rust_acquisition/harness/synth_bank/report_bitrate.py",
+ "ffmpeg": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers",
+ "frames_per_variant": 87,
+ "encoder_contract": "yuv420p, g=round(fps), bf=0, closed GOP; ffmpeg swscale demosaic of bayer_rggb8",
+ "provisional": true,
+ "default_variant": "gain 18 dB",
+ "results": [
+  {
+   "variant": "gain 12 dB",
+   "bank": {
+    "width": 2048,
+    "height": 1536,
+    "pixel_format": "BayerRG8",
+    "frames": 87,
+    "bank_frames": 32,
+    "frame_rate": 29.08,
+    "bank_sha256": "6d0a74ed1424a9cf9ec0b7ed7893c86d5d7c3e93a49f39fac66b76f31661e4b0",
+    "provenance": "rendered scene + modelled noise (gain 12 dB, full well 10700 e-, read noise 2.3 e-, seed 0x5eedba5e); provisional",
+    "provisional": true,
+    "gain_db": 12.0,
+    "sigma_dn_at_100": 3.0879149114684816
+   },
+   "encodes": [
+    {
+     "name": "x265 ultrafast",
+     "codec": "libx265",
+     "preset": "ultrafast",
+     "crf": 24.0,
+     "codec_name": "hevc",
+     "pix_fmt": "yuv420p",
+     "has_b_frames": 0,
+     "frames": 87,
+     "bytes": 164180,
+     "bytes_per_frame": 1887,
+     "kbps": 439.0
+    },
+    {
+     "name": "x264 ultrafast",
+     "codec": "libx264",
+     "preset": "ultrafast",
+     "crf": 28.0,
+     "codec_name": "h264",
+     "pix_fmt": "yuv420p",
+     "has_b_frames": 0,
+     "frames": 87,
+     "bytes": 242360,
+     "bytes_per_frame": 2786,
+     "kbps": 648.1
+    }
+   ]
+  },
+  {
+   "variant": "gain 18 dB",
+   "bank": {
+    "width": 2048,
+    "height": 1536,
+    "pixel_format": "BayerRG8",
+    "frames": 87,
+    "bank_frames": 32,
+    "frame_rate": 29.08,
+    "bank_sha256": "43e637e996279eedab38959dfddab21543f106295c823c51ea1f4ea83665c062",
+    "provenance": "rendered scene + modelled noise (gain 18 dB, full well 10700 e-, read noise 2.3 e-, seed 0x5eedba5e); provisional",
+    "provisional": true,
+    "gain_db": 18.0,
+    "sigma_dn_at_100": 4.372621848331884
+   },
+   "encodes": [
+    {
+     "name": "x265 ultrafast",
+     "codec": "libx265",
+     "preset": "ultrafast",
+     "crf": 24.0,
+     "codec_name": "hevc",
+     "pix_fmt": "yuv420p",
+     "has_b_frames": 0,
+     "frames": 87,
+     "bytes": 196720,
+     "bytes_per_frame": 2261,
+     "kbps": 526.0
+    },
+    {
+     "name": "x264 ultrafast",
+     "codec": "libx264",
+     "preset": "ultrafast",
+     "crf": 28.0,
+     "codec_name": "h264",
+     "pix_fmt": "yuv420p",
+     "has_b_frames": 0,
+     "frames": 87,
+     "bytes": 260947,
+     "bytes_per_frame": 2999,
+     "kbps": 697.8
+    }
+   ]
+  },
+  {
+   "variant": "gain 24 dB",
+   "bank": {
+    "width": 2048,
+    "height": 1536,
+    "pixel_format": "BayerRG8",
+    "frames": 87,
+    "bank_frames": 32,
+    "frame_rate": 29.08,
+    "bank_sha256": "50d0d27eb565a10690b4e5c351a3ccef152527471a9b7a9d18cc07f8077c97c0",
+    "provenance": "rendered scene + modelled noise (gain 24 dB, full well 10700 e-, read noise 2.3 e-, seed 0x5eedba5e); provisional",
+    "provisional": true,
+    "gain_db": 24.0,
+    "sigma_dn_at_100": 6.206892045767416
+   },
+   "encodes": [
+    {
+     "name": "x265 ultrafast",
+     "codec": "libx265",
+     "preset": "ultrafast",
+     "crf": 24.0,
+     "codec_name": "hevc",
+     "pix_fmt": "yuv420p",
+     "has_b_frames": 0,
+     "frames": 87,
+     "bytes": 401997,
+     "bytes_per_frame": 4621,
+     "kbps": 1074.9
+    },
+    {
+     "name": "x264 ultrafast",
+     "codec": "libx264",
+     "preset": "ultrafast",
+     "crf": 28.0,
+     "codec_name": "h264",
+     "pix_fmt": "yuv420p",
+     "has_b_frames": 0,
+     "frames": 87,
+     "bytes": 419953,
+     "bytes_per_frame": 4827,
+     "kbps": 1123.0
+    }
+   ]
+  },
+  {
+   "variant": "noise-free",
+   "bank": {
+    "width": 2048,
+    "height": 1536,
+    "pixel_format": "BayerRG8",
+    "frames": 87,
+    "bank_frames": 32,
+    "frame_rate": 29.08,
+    "bank_sha256": "7d3ee33422b034f7e7cbedb44f4b3bc86a8003400d5bd6bc0177c454ad5f2dff",
+    "provenance": "rendered scene, noise-free (seed 0x5eedba5e); provisional",
+    "provisional": true,
+    "gain_db": null,
+    "sigma_dn_at_100": null
+   },
+   "encodes": [
+    {
+     "name": "x265 ultrafast",
+     "codec": "libx265",
+     "preset": "ultrafast",
+     "crf": 24.0,
+     "codec_name": "hevc",
+     "pix_fmt": "yuv420p",
+     "has_b_frames": 0,
+     "frames": 87,
+     "bytes": 166595,
+     "bytes_per_frame": 1915,
+     "kbps": 445.5
+    },
+    {
+     "name": "x264 ultrafast",
+     "codec": "libx264",
+     "preset": "ultrafast",
+     "crf": 28.0,
+     "codec_name": "h264",
+     "pix_fmt": "yuv420p",
+     "has_b_frames": 0,
+     "frames": 87,
+     "bytes": 444666,
+     "bytes_per_frame": 5111,
+     "kbps": 1189.0
+    }
+   ]
+  }
+ ],
+ "g2_comparison": {
+  "status": "pending WP33 (gate G2 fixes the preset and measures its corpus bitrate)"
+ }
+}

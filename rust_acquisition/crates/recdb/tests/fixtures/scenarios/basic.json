@@ -1,0 +1,346 @@
+{
+"base": null,
+"ops": [
+{
+"op": "get_recordings"
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "get_recordings",
+"participant_name": "nobody"
+},
+{
+"op": "get_fin",
+"participant_name": "p1",
+"session_date": "2026-01-02"
+},
+{
+"op": "get_participant_by_fin",
+"fin": "F1"
+},
+{
+"op": "add_recording",
+"participant_name": "p1",
+"session_date": "2026-01-02",
+"session_path": "data/p1/20260102",
+"filename": "data/p1/20260102/t1_20260102_030405",
+"recording_timestamp": "2026-01-02T03:04:05",
+"config_file": "cfg.yaml",
+"comment": "hi",
+"timestamp_spread": 12.0,
+"duration": 3.5
+},
+{
+"op": "add_recording",
+"participant_name": "p1",
+"session_date": "2026-01-02",
+"session_path": "data/p1/20260102",
+"filename": "data/p1/20260102/t2_20260102_030505",
+"recording_timestamp": "2026-01-02T03:05:05.000007",
+"comment": null,
+"timestamp_spread": 0.25,
+"duration": 14.2
+},
+{
+"op": "add_recording",
+"participant_name": "p1",
+"session_date": "2026-01-02",
+"session_path": "data/p1/20260102",
+"filename": "data/p1/20260102/t3",
+"recording_timestamp": "2026-01-02T03:06:05.999999",
+"config_file": "",
+"comment": "",
+"should_process": false,
+"timestamp_spread": -1,
+"duration": 3
+},
+{
+"op": "add_recording",
+"participant_name": "p1",
+"session_date": "2026-01-09",
+"session_path": "data/p1/20260109",
+"filename": "data/p1/20260109/t1",
+"recording_timestamp": "2026-01-09T10:00:00",
+"comment": "Zo\u00eb \ud83d\ude00 \"q\" \\ \u007f\n\ttab",
+"timestamp_spread": null,
+"duration": null
+},
+{
+"op": "add_recording",
+"participant_name": "p2",
+"session_date": "2026-01-02",
+"session_path": "data/p2/20260102",
+"filename": "data/p2/20260102/t1",
+"recording_timestamp": "2026-01-02T11:00:00",
+"comment": "charuco",
+"timestamp_spread": 1e+19,
+"duration": 0.30000000000000004
+},
+{
+"op": "add_recording",
+"participant_name": "p2",
+"session_date": "2025-12-31",
+"session_path": "data/p2/20251231",
+"filename": "data/p2/20251231/t1",
+"recording_timestamp": "2025-12-31T23:59:59.500000",
+"comment": "walk 10MWT: 12.34s",
+"timestamp_spread": 4503599627370497,
+"duration": 1e-320
+},
+{
+"op": "add_recording",
+"participant_name": "",
+"session_date": "2026-01-02",
+"session_path": "data//20260102",
+"filename": "data//20260102/t1",
+"recording_timestamp": "2026-01-02T12:00:00",
+"comment": "empty participant name",
+"timestamp_spread": NaN,
+"duration": 2.5
+},
+{
+"op": "add_photo",
+"participant_name": "p1",
+"session_date": "2026-01-02",
+"session_path": "data/p1/20260102",
+"filename": "030405_a.jpg",
+"original_filename": "a b.jpg",
+"saved_path": "data/p1/20260102/images/030405_a.jpg",
+"file_size_mb": 1.234,
+"upload_timestamp": "2026-01-02T03:04:05.000007"
+},
+{
+"op": "add_photo",
+"participant_name": "p3",
+"session_date": "2026-01-03",
+"session_path": "data/p3/20260103",
+"filename": "x.png",
+"original_filename": "x.png",
+"saved_path": "data/p3/20260103/images/x.png",
+"file_size_mb": 2,
+"upload_timestamp": "2026-01-03T00:00:00",
+"description": "wristband \u2713"
+},
+{
+"op": "store_fin",
+"participant_name": "p1",
+"session_date": "2026-01-02",
+"session_path": "ignored/existing/session",
+"fin": "F1"
+},
+{
+"op": "store_fin",
+"participant_name": "p4",
+"session_date": "2026-01-05",
+"session_path": "data/p4/20260105",
+"fin": "F1"
+},
+{
+"op": "store_fin",
+"participant_name": "p2",
+"session_date": "2026-01-02",
+"session_path": "data/p2/20260102",
+"fin": ""
+},
+{
+"op": "get_fin",
+"participant_name": "p1",
+"session_date": "2026-01-02"
+},
+{
+"op": "get_fin",
+"participant_name": "p1",
+"session_date": "2026-01-09"
+},
+{
+"op": "get_fin",
+"participant_name": "p2",
+"session_date": "2026-01-02"
+},
+{
+"op": "get_fin",
+"participant_name": "nobody",
+"session_date": "2026-01-02"
+},
+{
+"op": "get_participant_by_fin",
+"fin": "F1"
+},
+{
+"op": "get_participant_by_fin",
+"fin": "f1"
+},
+{
+"op": "get_participant_by_fin",
+"fin": ""
+},
+{
+"op": "store_fin",
+"participant_name": "p5",
+"session_date": "2026-01-05",
+"session_path": "data/p5/20260105",
+"fin": "F1"
+},
+{
+"op": "get_participant_by_fin",
+"fin": "F1"
+},
+{
+"op": "get_recordings"
+},
+{
+"op": "get_recordings",
+"participant_name": "p1"
+},
+{
+"op": "get_recordings",
+"participant_name": "p1",
+"filter_by_session_date": "2026-01-09"
+},
+{
+"op": "get_recordings",
+"participant_name": "p1",
+"filter_by_session_date": "2030-01-01"
+},
+{
+"op": "get_recordings",
+"participant_name": ""
+},
+{
+"op": "get_recordings",
+"filter_by_session_date": "2026-01-02"
+},
+{
+"op": "get_recordings",
+"participant_name": "p2",
+"order_by_date": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260102/t1_20260102_030405",
+"metadata": {
+"comment": "edited",
+"10mwt_time": 12.34,
+"future_key": 1
+},
+"should_process": false
+},
+{
+"op": "modify_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260102/t3",
+"metadata": {
+"ten_mwt_time": "5",
+"z": {
+"nested": [
+1,
+2.5,
+null
+]
+},
+"10MWT_time": "\ud800"
+},
+"should_process": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "p1",
+"filename": "rec/nope",
+"metadata": {
+"comment": "x"
+},
+"should_process": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "p2",
+"filename": "data/p1/20260102/t3",
+"metadata": {},
+"should_process": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "p2",
+"filename": "data/p2/20260102/t1",
+"metadata": {
+"comment": 3,
+"10mwt_time": "abc"
+},
+"should_process": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "p2",
+"filename": "data/p2/20260102/t1",
+"metadata": {
+"comment": "nan time",
+"10mwt_time": NaN
+},
+"should_process": true
+},
+{
+"op": "get_recordings",
+"participant_name": "p2"
+},
+{
+"op": "modify_recording_entry",
+"participant": "p2",
+"filename": "data/p2/20260102/t1",
+"metadata": {
+"comment": "charuco",
+"10mwt_time": null
+},
+"should_process": true
+},
+{
+"op": "get_recordings",
+"participant_name": "p1"
+},
+{
+"op": "modify_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260102/t3",
+"metadata": {
+"ten_mwt_time": 5,
+"comment": "ok again"
+},
+"should_process": true
+},
+{
+"op": "reopen"
+},
+{
+"op": "get_recordings"
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "add_recording",
+"participant_name": "pinf",
+"session_date": "2026-01-02",
+"session_path": "data/pinf/20260102",
+"filename": "data/pinf/20260102/t1",
+"recording_timestamp": "2026-01-02T13:00:00",
+"comment": "inf",
+"timestamp_spread": 1.0,
+"duration": Infinity
+},
+{
+"op": "get_recordings",
+"participant_name": "pinf"
+},
+{
+"op": "get_recordings"
+},
+{
+"op": "get_recordings",
+"participant_name": "p1"
+}
+]
+}

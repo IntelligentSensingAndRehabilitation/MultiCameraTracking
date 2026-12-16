@@ -1,0 +1,57 @@
+{
+ "scenario": "k28-string-yaml-keys",
+ "outcome": {
+  "kind": "raise",
+  "step": 0,
+  "op": "configure",
+  "exception": {
+   "type": "KeyError",
+   "message": "24000001"
+  }
+ },
+ "statuses": [
+  "Uninitialized",
+  "Configuring"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "configure",
+   "raised": {
+    "type": "KeyError",
+    "message": "24000001"
+   }
+  },
+  {
+   "step": 1,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "Clear": 3,
+  "DeInit": 1,
+  "GetBySerial": 2,
+  "GetInstance": 1,
+  "GetInterfaces": 1,
+  "GetNodeMap": 1,
+  "GetNodes": 1,
+  "Init": 1,
+  "IsCameraInUse": 1,
+  "IsValid": 1,
+  "ReleaseInstance": 1,
+  "UpdateCameras": 1,
+  "discover": 3,
+  "is_readable": 5,
+  "is_writable": 6,
+  "read": 5,
+  "write": 9
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": []
+}

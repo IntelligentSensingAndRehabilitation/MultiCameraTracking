@@ -1,0 +1,23 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "reset-cameras",
+ "python_oracle": {
+  "outcome_kind": "return"
+ },
+ "deviation": "DV21",
+ "quirks": [
+  "K25"
+ ],
+ "decision": "D10",
+ "decision_status": "provisional: council recommendation applied, owner sign-off pending",
+ "rust": {
+  "reset_scope=all": "identical to the oracle: every visible camera is reset",
+  "reset_scope=auto": "only the two configured serials are reset; a stderr line lists the skipped serial; API response and WS sequence unchanged"
+ },
+ "notes": [
+  "Not hang-class. D10 (default scope on shared segments) is pending.",
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

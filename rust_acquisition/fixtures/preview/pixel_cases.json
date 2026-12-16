@@ -1,0 +1,594 @@
+{
+ "what": "whole renders of synthetic scenes: scene(k, width, height, pixel_format) per camera k (gen_preview.py)",
+ "oracle_jpeg": "the bytes O's receive_frames queued; oracle_image_sha256 is the array it encoded",
+ "d24_reference": "grid cases: the same pipeline from the superpixel half-resolution view (D24); *_image_sha256 is the array before JPEG",
+ "informative": "oracle_jpeg_loss and d24_reference_vs_oracle are measured here with cv2's decoder; the Rust tests measure with their own decoder",
+ "cases": [
+  {
+   "id": "single_rg_2048",
+   "width": 2048,
+   "height": 1536,
+   "cameras": [
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336091"
+    }
+   ],
+   "raw_sha256": [
+    "5afcc721efecbe05c19e1f1ec158a905dd6d2fc2e935862d786a844d23bf9be3"
+   ],
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810,
+   "red_patch": [
+    256,
+    960,
+    597,
+    1216
+   ],
+   "oracle_jpeg": "pixel/single_rg_2048.oracle.jpg",
+   "oracle_image_sha256": "498822abfd59fd251c9e82ea9d7763bf4f925ac229726b2d4b7aaa4d80f6d9ca",
+   "oracle_jpeg_loss": {
+    "mae": 1.2704,
+    "ssim": 0.98999
+   }
+  },
+  {
+   "id": "single_bg_of4_1440",
+   "width": 1440,
+   "height": 1080,
+   "cameras": [
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "A"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "B"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "24253445"
+    },
+    {
+     "pixel_format": "Mono8",
+     "serial": "D"
+    }
+   ],
+   "raw_sha256": [
+    "8750fc1247d65f59bb4c7b6ab5640f68f6d10dbe4fcba89ba4d61d8a7b148697",
+    "615a2d1b86cd5f9200da4d8c8f084c2f775d44f75cf6e532875939971929f036",
+    "4a907b8d4d9e5ae5c463ecf9fdab9a9fc4fdb930a460609fa64eba59a21b0f1b",
+    "d61207c6a626d91e623cc1839cfd15bb845102efc525dff7d0fefe83f7a2da91"
+   ],
+   "selected": 2,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810,
+   "red_patch": [
+    180,
+    675,
+    420,
+    855
+   ],
+   "oracle_jpeg": "pixel/single_bg_of4_1440.oracle.jpg",
+   "oracle_image_sha256": "fe14c844fec65bed1d654d06b3fdba80dde1cff6029db99cb2619d7e0db0f214",
+   "oracle_jpeg_loss": {
+    "mae": 1.1913,
+    "ssim": 0.992
+   }
+  },
+  {
+   "id": "single_mono_of2_720",
+   "width": 720,
+   "height": 540,
+   "cameras": [
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "A"
+    },
+    {
+     "pixel_format": "Mono8",
+     "serial": "22486193"
+    }
+   ],
+   "raw_sha256": [
+    "2ef617918cc1224061125d0befd2a4449a04370eb0ab4a7e576b6d9789578d59",
+    "30f97e93981dda2dc547a79e8ff72683b3041148b1d119f8fa9f4f59555e3ff2"
+   ],
+   "selected": 1,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810,
+   "red_patch": [
+    90,
+    337,
+    210,
+    427
+   ],
+   "oracle_jpeg": "pixel/single_mono_of2_720.oracle.jpg",
+   "oracle_image_sha256": "1cae663815415fde276841022a170d1f3a2f5eaf49789a5e9068bb3c2eef776c",
+   "oracle_jpeg_loss": {
+    "mae": 0.5037,
+    "ssim": 0.99153
+   }
+  },
+  {
+   "id": "single_rg_odd_1001",
+   "width": 1001,
+   "height": 751,
+   "cameras": [
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "odd-1001"
+    }
+   ],
+   "raw_sha256": [
+    "9131baf046801f71f26e473dc9386a3bb79935de79ba4f9b01eb39d5ef52d6b0"
+   ],
+   "selected": 0,
+   "mode": "single",
+   "out_width": 1080,
+   "out_height": 810,
+   "red_patch": [
+    125,
+    469,
+    291,
+    594
+   ],
+   "oracle_jpeg": "pixel/single_rg_odd_1001.oracle.jpg",
+   "oracle_image_sha256": "8bffa4b29f5db86b30c94a745b1d8413aea33e944aeacec7bc60853154a0281a",
+   "oracle_jpeg_loss": {
+    "mae": 1.0891,
+    "ssim": 0.99404
+   }
+  },
+  {
+   "id": "grid12_rg_2048",
+   "width": 2048,
+   "height": 1536,
+   "cameras": [
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336000"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336037"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336074"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336111"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336148"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336185"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336222"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336259"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336296"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336333"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336370"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336407"
+    }
+   ],
+   "raw_sha256": [
+    "5afcc721efecbe05c19e1f1ec158a905dd6d2fc2e935862d786a844d23bf9be3",
+    "eab556bdf78ffa5c041b4fe6e16cf8757081269649a94f90676b818e506b0837",
+    "47bf2068fd7425703f94c19405e2f0a3d7d6d792bf97ca2928f5609c167cc6a4",
+    "7bbd2f2231183dc79305566fbe7359ff1f813218735dc1be6c77ba88890e107f",
+    "fdadbe3aac0cb00b3e4d4efbe73e8e459aee495f62c0ce37d9f916ca3764bb33",
+    "c6fb2198743c1a4ef31767c30248ab1c3bb102206934f47da807e057b36af0af",
+    "3b766e9c874996c4602b36d4ffb600786025c2a3ddda9c33199a2a14faed0efe",
+    "802d539b40e4af156fcd22c81f27f963bc23886497beb44de983b1f0c9c1fa8f",
+    "5aa614dbcb6a2100881bd26403a1fec73c3738f7d95fc005001ce90591b1f2b0",
+    "7f16c995113f96f3c1bda648982d426234757660a1e9ac02ec6e9421f40bd2fe",
+    "0d728c1bf0c753f79460878cc0c15db8c2b10aa97226d1461c332d8da742c399",
+    "87c777a961799758a855039df21031cd9f1362de88a9668b6a1ea3a9eee2af60"
+   ],
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1920,
+   "out_height": 1080,
+   "red_patch": [
+    256,
+    960,
+    597,
+    1216
+   ],
+   "oracle_jpeg": "pixel/grid12_rg_2048.oracle.jpg",
+   "oracle_image_sha256": "afc3f0898c6a8e5725d2dcda1666365ac18bc8c62c45905fcb3fc3f59cc0c006",
+   "d24_reference_jpeg": "pixel/grid12_rg_2048.d24.jpg",
+   "d24_reference_image_sha256": "16129e24f99c6a8bd82ede4733714423a24d12c6cbace1ce943f1df255bd29fc",
+   "d24_reference_vs_oracle": {
+    "before_jpeg": {
+     "mae": 0.6083,
+     "ssim": 0.99509
+    },
+    "decoded_jpeg": {
+     "mae": 0.7691,
+     "ssim": 0.99213
+    }
+   }
+  },
+  {
+   "id": "grid5_mixed_1440",
+   "width": 1440,
+   "height": 1080,
+   "cameras": [
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336091"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "24253445"
+    },
+    {
+     "pixel_format": "Mono8",
+     "serial": "22486193"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "25073870"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "24122301"
+    }
+   ],
+   "raw_sha256": [
+    "8750fc1247d65f59bb4c7b6ab5640f68f6d10dbe4fcba89ba4d61d8a7b148697",
+    "c41efde7f65f2112a7f784c71b6eb77475c8b296abacb80e046ba171924d4472",
+    "83a39038c600e907bbcb2760e60582cc57e8886a1b6f143774c366f2caec71a1",
+    "b48279664128efef3df439424aadbda7b4d62fdf871510faa803033dad706914",
+    "65096c13ae2be0aa5062b70d0aac9557f91d0baea4b099e8054e3f09c89f5a38"
+   ],
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2160,
+   "out_height": 1080,
+   "red_patch": [
+    180,
+    675,
+    420,
+    855
+   ],
+   "oracle_jpeg": "pixel/grid5_mixed_1440.oracle.jpg",
+   "oracle_image_sha256": "0e34cc0d08e5dec549fa80b37783f0a8babd0b7a54888f7bd1dffcb4952059a2",
+   "d24_reference_jpeg": "pixel/grid5_mixed_1440.d24.jpg",
+   "d24_reference_image_sha256": "1832b3f4a13598f4a4a14c43ce3f7cadffeade12769a5fd77398b5d633c324c5",
+   "d24_reference_vs_oracle": {
+    "before_jpeg": {
+     "mae": 0.5508,
+     "ssim": 0.99381
+    },
+    "decoded_jpeg": {
+     "mae": 0.7041,
+     "ssim": 0.98989
+    }
+   }
+  },
+  {
+   "id": "grid1_rg_2048",
+   "width": 2048,
+   "height": 1536,
+   "cameras": [
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "23336250"
+    }
+   ],
+   "raw_sha256": [
+    "5afcc721efecbe05c19e1f1ec158a905dd6d2fc2e935862d786a844d23bf9be3"
+   ],
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080,
+   "red_patch": [
+    256,
+    960,
+    597,
+    1216
+   ],
+   "oracle_jpeg": "pixel/grid1_rg_2048.oracle.jpg",
+   "oracle_image_sha256": "8369dd937e4e328c073f5efbdf8c62f39a166238b1f494ddc3f99f4615576655",
+   "d24_reference_jpeg": "pixel/grid1_rg_2048.d24.jpg",
+   "d24_reference_image_sha256": "34e105f37c3b157cb60dd2ae8610a2ec1379715feae1517ba351a0dd7a604d78",
+   "d24_reference_vs_oracle": {
+    "before_jpeg": {
+     "mae": 0.6819,
+     "ssim": 0.99294
+    },
+    "decoded_jpeg": {
+     "mae": 0.8303,
+     "ssim": 0.98957
+    }
+   }
+  },
+  {
+   "id": "grid4_rg_720_selected_99",
+   "width": 720,
+   "height": 540,
+   "cameras": [
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "cam0"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "cam1"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "cam2"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "cam3"
+    }
+   ],
+   "raw_sha256": [
+    "2e153687ac379e57c4618bc395e58da210250fd0a86bbfecc5823d8dcb4eeaa3",
+    "ec0342414ca83a8c6b8a8b3b3ed4117d075f153c5baad508d4ca532bc701306a",
+    "2cd5e6bddc72954fa4027f8fdc5342224620095467d15846bfb26ec1d0cbe6b7",
+    "6e58b86ee6fe47166b67f8a275351b4268f8931637125aa74dbcedb93214bc04"
+   ],
+   "selected": 99,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080,
+   "red_patch": [
+    90,
+    337,
+    210,
+    427
+   ],
+   "oracle_jpeg": "pixel/grid4_rg_720_selected_99.oracle.jpg",
+   "oracle_image_sha256": "60c09081ec3e442a9c54b4122c42516f5423c1cc859ce44abad067ac377cf991",
+   "d24_reference_jpeg": "pixel/grid4_rg_720_selected_99.d24.jpg",
+   "d24_reference_image_sha256": "cb9f31c8731b19cdf9cd16176a5df2c7e2ddbe2486934ddc4ee6c795e442eaef",
+   "d24_reference_vs_oracle": {
+    "before_jpeg": {
+     "mae": 0.5329,
+     "ssim": 0.99643
+    },
+    "decoded_jpeg": {
+     "mae": 0.8028,
+     "ssim": 0.99213
+    }
+   }
+  },
+  {
+   "id": "grid16_bg_720",
+   "width": 720,
+   "height": 540,
+   "cameras": [
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "00"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "01"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "02"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "03"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "04"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "05"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "06"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "07"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "08"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "09"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "10"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "11"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "12"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "13"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "14"
+    },
+    {
+     "pixel_format": "BayerBG8",
+     "serial": "15"
+    }
+   ],
+   "raw_sha256": [
+    "2ef617918cc1224061125d0befd2a4449a04370eb0ab4a7e576b6d9789578d59",
+    "0d882df23c94493a719e5132e0f4d61d30262090d7fbdef25996da56c11cf376",
+    "a26a7489449fb063b07e38c9f613c92906c68f9a05b1c169c92a2264d05ceb07",
+    "c5caa0824537b4371532e130e1c005c88f07f8fd88a0aec356b4d890b08235fc",
+    "03c1f67c92355e632c12fcf4a4c045576c63b150459a4fdd97ab9c54272ece1f",
+    "dc9f0c41b60f0f0d6ed723bd860faf02926ae126daa7448acf26078679c072ed",
+    "9c10253727b71f95768462d6c355040f43b79edbc41f3ea5c8e3d73ee78e56cf",
+    "9846064174f00115450aa46f16372f2e3f3e16a4b1f8694bdf23b40dd928ad63",
+    "0bf932a200d995e415ed48e4e8d820ba534a281d8502d730332c40451f73b9c0",
+    "71072a32098a5655a196955508d1826502829f9da81c57e2cf693fa4d266a315",
+    "8f0c3ea67c04caab23d4d2389f6e52a82ab73d85e90e0f7d9e764de146cd3d40",
+    "9c13f48611918d18d8fc91d028ce7ae184d61a70216fb660453bec3e3b95c41d",
+    "7efd50612f91c99c22fbe207901c6e0219c90f4d14caa52b59bde23f1e70a622",
+    "858089d2007bfd3e9f75d87f88fab96f6fd4a9de168e395141f9c53be4bc3208",
+    "b52683ca89cc3d726a1ba8b14d9b4f094180a0ad81c301f9e51bf70925fffac8",
+    "cd5b4e683d42ace3d0ac3d2edae5f99ea2000d7471534a03df91ce0d58cecc31"
+   ],
+   "selected": null,
+   "mode": "grid",
+   "out_width": 1440,
+   "out_height": 1080,
+   "red_patch": [
+    90,
+    337,
+    210,
+    427
+   ],
+   "oracle_jpeg": "pixel/grid16_bg_720.oracle.jpg",
+   "oracle_image_sha256": "81c61fb880d46f0d94e0df338b091d9f18b7fb31e50674d97bc2eae231c169fe",
+   "d24_reference_jpeg": "pixel/grid16_bg_720.d24.jpg",
+   "d24_reference_image_sha256": "b54d6c96a0e91a609de9610d7a01f438ff75323135a2b8dd4eb6eff6c0080a89",
+   "d24_reference_vs_oracle": {
+    "before_jpeg": {
+     "mae": 0.6006,
+     "ssim": 0.99471
+    },
+    "decoded_jpeg": {
+     "mae": 0.923,
+     "ssim": 0.99093
+    }
+   }
+  },
+  {
+   "id": "grid3_rg_odd_1001_selected_minus1",
+   "width": 1001,
+   "height": 751,
+   "cameras": [
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "odd0"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "odd1"
+    },
+    {
+     "pixel_format": "BayerRG8",
+     "serial": "odd2"
+    }
+   ],
+   "raw_sha256": [
+    "9131baf046801f71f26e473dc9386a3bb79935de79ba4f9b01eb39d5ef52d6b0",
+    "29810ce0d30acd5710bf2e77791d4f8490b772a2b8686e48a4263f93080e1b3a",
+    "38f074030aee2603b93ff724d429ea694fcb7a6511c608dfa1a1f934b9a4d1f8"
+   ],
+   "selected": -1,
+   "mode": "grid",
+   "out_width": 1439,
+   "out_height": 1080,
+   "red_patch": [
+    125,
+    469,
+    291,
+    594
+   ],
+   "oracle_jpeg": "pixel/grid3_rg_odd_1001_selected_minus1.oracle.jpg",
+   "oracle_image_sha256": "9964fd5a245f69e222ea44fc3804a59a518f7707e399d1342cd17a47489cfe96",
+   "d24_reference_jpeg": "pixel/grid3_rg_odd_1001_selected_minus1.d24.jpg",
+   "d24_reference_image_sha256": "8104355c28e424bd7150fe2cc22cb9848a1d0331a81ec4a0ccaa43f65839d51b",
+   "d24_reference_vs_oracle": {
+    "before_jpeg": {
+     "mae": 0.5648,
+     "ssim": 0.99409
+    },
+    "decoded_jpeg": {
+     "mae": 0.7277,
+     "ssim": 0.99116
+    }
+   }
+  },
+  {
+   "id": "grid2_mono_720",
+   "width": 720,
+   "height": 540,
+   "cameras": [
+    {
+     "pixel_format": "Mono8",
+     "serial": "left"
+    },
+    {
+     "pixel_format": "Mono8",
+     "serial": "right"
+    }
+   ],
+   "raw_sha256": [
+    "370dfbf4ce3c8986d86bb2e3ed66429b615365e82caee721df14f2082c5195ce",
+    "30f97e93981dda2dc547a79e8ff72683b3041148b1d119f8fa9f4f59555e3ff2"
+   ],
+   "selected": null,
+   "mode": "grid",
+   "out_width": 2880,
+   "out_height": 1080,
+   "red_patch": [
+    90,
+    337,
+    210,
+    427
+   ],
+   "oracle_jpeg": "pixel/grid2_mono_720.oracle.jpg",
+   "oracle_image_sha256": "a0f5e1473c486f943d7acb36ff0bf9311a2087e438d37c6c8755b603989b0635",
+   "d24_reference_jpeg": "pixel/grid2_mono_720.d24.jpg",
+   "d24_reference_image_sha256": "985b7fe17498d3a25c14b8033271b3d6dfc98faf1e39c7eceb5ac0936a4b890e",
+   "d24_reference_vs_oracle": {
+    "before_jpeg": {
+     "mae": 0.5538,
+     "ssim": 0.9899
+    },
+    "decoded_jpeg": {
+     "mae": 0.6023,
+     "ssim": 0.98852
+    }
+   }
+  }
+ ]
+}

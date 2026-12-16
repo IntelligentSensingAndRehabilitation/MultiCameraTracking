@@ -1,0 +1,6 @@
+Timestamps showed a maximum spread of 500.00190900000007 ms
+  ↳ Camera 21990118 PTP jump detected. Excl. outlier: max spread 0.003 ms
+Timestamp standard deviation 288.67427111170974 ms
+  PTP timestamp jumps detected (2):
+    Camera 21990118: frame 3, forward +500.0ms
+    Camera 21990118: frame 7, backward -500.0ms

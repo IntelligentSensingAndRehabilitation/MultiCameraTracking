@@ -1,0 +1,9 @@
+{
+ "kind": "raise",
+ "step": 1,
+ "op": "restore_defaults",
+ "exception": {
+  "type": "ValueError",
+  "message": "Camera 24000003 not found in self.cams (have: ['24000001', '24000002'])"
+ }
+}
