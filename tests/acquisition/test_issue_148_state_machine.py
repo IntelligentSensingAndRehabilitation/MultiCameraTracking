@@ -87,6 +87,7 @@ def _bare_recorder(**attrs) -> fra.FlirRecorder:
     rec = fra.FlirRecorder.__new__(fra.FlirRecorder)
     rec._ops_lock = threading.Lock()
     rec._ops_active = 0
+    rec._camera_dropped_events = []
     rec.statuses = []
     rec.status = "Idle"
     rec.status_callback = None
@@ -161,7 +162,10 @@ class TestLoadCameraConfig:
 class TestConfigureRejectsBadYamlWithoutStatusChange:
     def test_missing_yaml_keeps_status_and_previous_config(self, tmp_path):
         rec = _bare_recorder(
-            status="Idle", config_file="/configs/good.yaml", cams=["cam"], system=mock.MagicMock()
+            status="Idle",
+            config_file="/configs/good.yaml",
+            cams=["cam"],
+            system=mock.MagicMock(),
         )
         with pytest.raises(FileNotFoundError):
             asyncio.run(rec.configure_cameras(str(tmp_path / "local_1080p30.yaml")))
@@ -216,7 +220,9 @@ class TestRollback:
     def test_start_acquisition_failure_returns_to_idle(self):
         cam = mock.MagicMock()
         rec = _bare_recorder(status="Idle", cams=[cam])
-        rec._start_acquisition = mock.MagicMock(side_effect=RuntimeError("BeginAcquisition"))
+        rec._start_acquisition = mock.MagicMock(
+            side_effect=RuntimeError("BeginAcquisition")
+        )
         with pytest.raises(RuntimeError):
             rec.start_acquisition(max_frames=10)
         assert rec.status == "Idle"
@@ -234,7 +240,9 @@ class TestRollback:
     def test_operation_flag_is_held_during_acquisition(self):
         rec = _bare_recorder()
         seen = []
-        rec._start_acquisition = lambda **kw: seen.append(rec.operation_in_progress()) or []
+        rec._start_acquisition = lambda **kw: (
+            seen.append(rec.operation_in_progress()) or []
+        )
         rec.start_acquisition(max_frames=1)
         assert seen == [True]
         assert not rec.operation_in_progress()
@@ -242,7 +250,9 @@ class TestRollback:
     def test_reset_cameras_failure_rolls_back(self):
         import PySpin
 
-        rec = _bare_recorder(status="Idle", config_file="/configs/good.yaml", cams=["c"])
+        rec = _bare_recorder(
+            status="Idle", config_file="/configs/good.yaml", cams=["c"]
+        )
         rec.close = lambda: None
         rec._get_pyspin_system = mock.MagicMock()
         rec.configure_cameras = mock.AsyncMock()
@@ -275,35 +285,87 @@ class TestRollback:
         rec.configure_cameras.assert_awaited_once_with("/configs/good.yaml")
         assert not rec.operation_in_progress()
 
-    def test_reset_honours_camera_allowlist(self, monkeypatch):
+    @pytest.mark.parametrize("config_file", [None, ""])
+    def test_reset_cameras_without_config_ends_uninitialized(
+        self, monkeypatch, config_file
+    ):
+        """No config to reconfigure from: the reset must not strand the busy
+        "Reset complete. Waiting to reconfigure." (review #161 (b))."""
         import PySpin
 
-        monkeypatch.setenv("MCT_CAMERA_ALLOWLIST", "111, 222")
-        assert fra.camera_allowlist() == {"111", "222"}
-        rec = _bare_recorder(config_file="")
+        rec = _bare_recorder(status="Idle", config_file=config_file)
         rec.close = lambda: None
         rec._get_pyspin_system = mock.MagicMock()
-
-        def make_cam(serial):
-            c = mock.MagicMock()
-            c.TLDevice.DeviceSerialNumber.GetValue.return_value = serial
-            return c
-
-        handles = [make_cam("111"), make_cam("999")]
+        rec.configure_cameras = mock.AsyncMock()
         cams = mock.MagicMock()
-        cams.GetSize.return_value = 2
-        cams.__getitem__.side_effect = lambda i: handles[i]
+        cams.GetSize.return_value = 0
         fake_system = mock.MagicMock()
         fake_system.GetInstance.return_value.GetCameras.return_value = cams
         monkeypatch.setattr(fra.asyncio, "sleep", mock.AsyncMock())
         with mock.patch.object(PySpin, "System", fake_system, create=True):
             asyncio.run(rec.reset_cameras())
-        handles[0].DeviceReset.assert_called_once()
-        handles[1].DeviceReset.assert_not_called()
+        assert rec.statuses == [
+            "Resetting",
+            "Reset complete. Waiting to reconfigure.",
+            "Uninitialized",
+        ]
+        assert rec.status not in backend._BUSY_PYSPIN_STATES
+        rec.configure_cameras.assert_not_called()
+        assert not rec.operation_in_progress()
 
-    def test_allowlist_unset_means_all(self, monkeypatch):
-        monkeypatch.delenv("MCT_CAMERA_ALLOWLIST", raising=False)
-        assert fra.camera_allowlist() is None
+    def test_reconfigure_after_reset_runs_inside_the_operation(self, monkeypatch):
+        """Between the reset and its reconfigure the status is busy ("Reset
+        complete..."); the operation must still be counted then, so /stop
+        cannot mistake it for an orphaned state (review #161 (b))."""
+        import PySpin
+
+        rec = _bare_recorder(status="Idle", config_file="/configs/good.yaml")
+        rec.close = lambda: None
+        rec._get_pyspin_system = mock.MagicMock()
+        seen = {}
+
+        async def configure(config_file):
+            seen["status"] = rec.status
+            seen["in_progress"] = rec.operation_in_progress()
+
+        rec.configure_cameras = configure
+        cams = mock.MagicMock()
+        cams.GetSize.return_value = 0
+        fake_system = mock.MagicMock()
+        fake_system.GetInstance.return_value.GetCameras.return_value = cams
+        monkeypatch.setattr(fra.asyncio, "sleep", mock.AsyncMock())
+        with mock.patch.object(PySpin, "System", fake_system, create=True):
+            asyncio.run(rec.reset_cameras())
+        assert seen == {
+            "status": "Reset complete. Waiting to reconfigure.",
+            "in_progress": True,
+        }
+        assert not rec.operation_in_progress()
+
+    def test_failed_reconfigure_after_reset_ends_the_operation(self, monkeypatch):
+        import PySpin
+
+        rec = _bare_recorder(status="Idle", config_file="/configs/good.yaml")
+        rec.close = lambda: None
+        rec._get_pyspin_system = mock.MagicMock()
+        rec.configure_cameras = mock.AsyncMock(side_effect=RuntimeError("bad config"))
+        cams = mock.MagicMock()
+        cams.GetSize.return_value = 0
+        fake_system = mock.MagicMock()
+        fake_system.GetInstance.return_value.GetCameras.return_value = cams
+        monkeypatch.setattr(fra.asyncio, "sleep", mock.AsyncMock())
+        with mock.patch.object(PySpin, "System", fake_system, create=True):  # noqa: SIM117
+            with pytest.raises(RuntimeError, match="bad config"):
+                asyncio.run(rec.reset_cameras())
+        assert not rec.operation_in_progress()
+
+    def test_recorders_do_not_share_dropped_events(self):
+        """No class-level mutable defaults (review #161 (d))."""
+        assert "_camera_dropped_events" not in vars(fra.FlirRecorder)
+        assert "_ops_lock" not in vars(fra.FlirRecorder)
+        a, b = _bare_recorder(), _bare_recorder()
+        a._camera_dropped_events.append({"reason": "x"})
+        assert b._camera_dropped_events == []
 
 
 # --------------------------------------------------------------------------
@@ -364,7 +426,9 @@ def client_with(monkeypatch):
     def make(recorder, status="Idle"):
         state.acquisition = recorder
         state.recording_status = status
-        monkeypatch.setattr(backend, "_refresh_health_after_configure", mock.AsyncMock())
+        monkeypatch.setattr(
+            backend, "_refresh_health_after_configure", mock.AsyncMock()
+        )
         from fastapi import FastAPI
 
         app = FastAPI()  # the routes without the lifespan (no FlirRecorder)
@@ -393,15 +457,24 @@ class TestConflictLogging:
         client = client_with(StubRecorder(cams=()), status="Idle")
         r = client.post("/api/v1/preview", json={"max_frames": 10})
         assert r.status_code == 409
-        assert any("endpoint=preview" in m and "n_cams=0" in m for m in acq_log.messages())
+        assert any(
+            "endpoint=preview" in m and "n_cams=0" in m for m in acq_log.messages()
+        )
 
     def test_new_trial_409_is_logged_with_state(self, client_with, acq_log):
         client = client_with(StubRecorder(busy_op=True), status="Recording")
-        body = {"recording_dir": "data/x", "recording_filename": "t", "comment": "", "max_frames": 10}
+        body = {
+            "recording_dir": "data/x",
+            "recording_filename": "t",
+            "comment": "",
+            "max_frames": 10,
+        }
         r = client.post("/api/v1/new_trial", json=body)
         assert r.status_code == 409
         assert any(
-            "endpoint=new_trial" in m and "recording_status='Recording'" in m and "n_cams=1" in m
+            "endpoint=new_trial" in m
+            and "recording_status='Recording'" in m
+            and "n_cams=1" in m
             for m in acq_log.messages()
         )
 
@@ -417,14 +490,18 @@ class TestPreviewRollback:
 
     def test_preview_success(self, client_with):
         client = client_with(StubRecorder(), status="Idle")
-        assert client.post("/api/v1/preview", json={"max_frames": 10}).status_code == 200
+        assert (
+            client.post("/api/v1/preview", json={"max_frames": 10}).status_code == 200
+        )
         assert backend.get_global_state().recording_status == "Idle"
 
 
 class TestCurrentConfigErrors:
     def test_missing_yaml_is_404_and_status_unchanged(self, client_with, acq_log):
         rec = StubRecorder()
-        rec.configure_error = FileNotFoundError("Camera config not found: /configs/local_1080p30.yaml")
+        rec.configure_error = FileNotFoundError(
+            "Camera config not found: /configs/local_1080p30.yaml"
+        )
         client = client_with(rec, status="Idle")
         r = client.post("/api/v1/current_config", json={"config": "local_1080p30.yaml"})
         assert r.status_code == 404
@@ -439,8 +516,12 @@ class TestCurrentConfigErrors:
         r = client.post("/api/v1/current_config", json={"config": "x.yaml"})
         assert r.status_code == 422
 
-    def test_real_recorder_missing_yaml_end_to_end(self, client_with, monkeypatch, tmp_path):
-        rec = _bare_recorder(status="Idle", config_file="/configs/good.yaml", cams=["c"])
+    def test_real_recorder_missing_yaml_end_to_end(
+        self, client_with, monkeypatch, tmp_path
+    ):
+        rec = _bare_recorder(
+            status="Idle", config_file="/configs/good.yaml", cams=["c"]
+        )
         rec.set_status = lambda s: backend.receive_status(s)
         rec.system = mock.MagicMock()
         monkeypatch.setattr(backend, "CONFIG_PATH", str(tmp_path))
@@ -509,7 +590,8 @@ class TestStop:
         routes = [
             r
             for r in backend.api_router.routes
-            if getattr(r, "path", None) == "/api/v1/stop" and "POST" in getattr(r, "methods", ())
+            if getattr(r, "path", None) == "/api/v1/stop"
+            and "POST" in getattr(r, "methods", ())
         ]
         assert len(routes) == 1
 
@@ -564,7 +646,9 @@ class TestStop:
         state = backend.get_global_state()
         saved = (state.acquisition, state.recording_status, state.current_session)
         monkeypatch.setattr(backend, "_expected_serials", lambda acq: [])
-        monkeypatch.setattr(backend, "get_current_config", mock.AsyncMock(return_value="good.yaml"))
+        monkeypatch.setattr(
+            backend, "get_current_config", mock.AsyncMock(return_value="good.yaml")
+        )
         monkeypatch.setattr(backend, "_broadcast_new_session_insights", lambda: None)
         data = backend.NewTrialData(
             recording_dir="data/x", recording_filename="t", comment="", max_frames=10
@@ -589,6 +673,100 @@ class TestStop:
         finally:
             gate.set()
             state.acquisition, state.recording_status, state.current_session = saved
+
+
+class TestNewTrialSetupCannotLeakOperation:
+    """review #161 (c): new_trial awaits nothing between begin() and attaching
+    the done callback, and a failure there ends the operation."""
+
+    @pytest.fixture
+    def trial(self, monkeypatch):
+        state = backend.get_global_state()
+        saved = (state.acquisition, state.recording_status, state.current_session)
+        monkeypatch.setattr(backend, "_expected_serials", lambda acq: [])
+        monkeypatch.setattr(backend, "_broadcast_new_session_insights", lambda: None)
+        data = backend.NewTrialData(
+            recording_dir="data/x", recording_filename="t", comment="", max_frames=10
+        )
+        yield state, data
+        state.acquisition, state.recording_status, state.current_session = saved
+
+    def test_config_lookup_happens_before_starting(self, monkeypatch, trial):
+        state, data = trial
+        rec = StubRecorder()
+        seen = {}
+
+        async def current_config():
+            seen["status"] = state.recording_status
+            seen["ops"] = rec.ops
+            raise RuntimeError("config lookup failed")
+
+        monkeypatch.setattr(backend, "get_current_config", current_config)
+
+        async def body():
+            state.acquisition, state.recording_status = rec, "Idle"
+            with pytest.raises(RuntimeError, match="config lookup failed"):
+                await backend.new_trial(data, db=mock.MagicMock())
+
+        asyncio.run(body())
+        assert seen == {"status": "Idle", "ops": 0}
+        assert state.recording_status == "Idle"
+        assert rec.ops == 0
+
+    def test_failure_scheduling_the_task_ends_the_operation(self, monkeypatch, trial):
+        state, data = trial
+        rec = StubRecorder()
+        monkeypatch.setattr(
+            backend, "get_current_config", mock.AsyncMock(return_value="good.yaml")
+        )
+
+        def broken_create_task(coro):
+            coro.close()
+            raise RuntimeError("no task")
+
+        async def body():
+            state.acquisition, state.recording_status = rec, "Idle"
+            monkeypatch.setattr(backend.asyncio, "create_task", broken_create_task)
+            try:
+                with pytest.raises(RuntimeError, match="no task"):
+                    await backend.new_trial(data, db=mock.MagicMock())
+            finally:
+                monkeypatch.undo()
+
+        asyncio.run(body())
+        assert rec.ops == 0
+        assert state.recording_status == "Idle"
+
+    def test_failure_attaching_the_callback_cancels_and_ends(self, monkeypatch, trial):
+        state, data = trial
+        rec = StubRecorder()
+        monkeypatch.setattr(
+            backend, "get_current_config", mock.AsyncMock(return_value="good.yaml")
+        )
+        created = []
+        real_create_task = asyncio.create_task
+
+        def create_task(coro):
+            task = real_create_task(coro)
+            created.append(task)
+            proxy = mock.MagicMock(wraps=task)
+            proxy.add_done_callback.side_effect = RuntimeError("no callback")
+            return proxy
+
+        async def body():
+            state.acquisition, state.recording_status = rec, "Idle"
+            monkeypatch.setattr(backend.asyncio, "create_task", create_task)
+            try:
+                with pytest.raises(RuntimeError, match="no callback"):
+                    await backend.new_trial(data, db=mock.MagicMock())
+            finally:
+                monkeypatch.undo()
+            await asyncio.sleep(0)
+
+        asyncio.run(body())
+        assert rec.ops == 0
+        assert state.recording_status == "Idle"
+        assert created and created[0].cancelled()
 
 
 # --------------------------------------------------------------------------
@@ -681,6 +859,7 @@ def _acquisition_recorder(cams) -> fra.FlirRecorder:
     rec.diagnostics_callback = None
     rec._system_monitor = None
     rec.pixel_format_conversion = {"BayerRG8": 0}
+
     def prepare_config_metadata(max_frames):
         # As the real one does for a max-frame config: one segment of max_frames.
         rec.video_segment_len = max_frames

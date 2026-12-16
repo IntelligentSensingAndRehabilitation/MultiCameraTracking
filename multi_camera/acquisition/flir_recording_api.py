@@ -66,18 +66,6 @@ def load_camera_config(config_file: str) -> dict:
     return config
 
 
-def camera_allowlist() -> set[str] | None:
-    """Serials from ``MCT_CAMERA_ALLOWLIST`` (comma separated), or None if unset.
-
-    When set, reset_cameras only resets these cameras, so a shared camera
-    network's other rigs are never power-cycled by this server.
-    """
-    raw = os.environ.get("MCT_CAMERA_ALLOWLIST", "").strip()
-    if not raw:
-        return None
-    return {s.strip() for s in raw.split(",") if s.strip()}
-
-
 # Data structures we will expose outside this library
 class CameraStatus(BaseModel):
     # This contains the information from init_camera
@@ -1092,11 +1080,6 @@ class FlirRecorder:
         self.status = status
         if self.status_callback is not None:
             self.status_callback(status)
-
-    # Class defaults so recorders built without __init__ (tests) still work.
-    _ops_lock = threading.Lock()
-    _ops_active = 0
-    _camera_dropped_events: list = []
 
     def begin_operation(self) -> None:
         """Mark a PySpin operation (configure, reset, acquisition) as running."""
@@ -2730,38 +2713,43 @@ class FlirRecorder:
         return {"mac": mac, "ip": ip}
 
     async def reset_cameras(self):
-        """Reset all the cameras (or those in MCT_CAMERA_ALLOWLIST), reopen the
-        system and reconfigure with the previous config.
+        """Reset all the cameras, reopen the system and reconfigure with the
+        previous config.
 
-        A failure leaves the recorder Uninitialized rather than stranded in
-        "Resetting" or "Reset complete. Waiting to reconfigure." (issue #148).
+        It never leaves a busy status behind (issue #148): a failed reset ends
+        Uninitialized, as does a reset with no config to reconfigure from
+        (instead of "Reset complete. Waiting to reconfigure."). The reconfigure
+        runs inside the same operation, so there is no window in which the
+        status is busy while no operation is counted.
         """
         config_file = self.config_file  # grab this before closing as it is cleared
 
         self.begin_operation()
         try:
-            await self._reset_cameras()
-        except BaseException as e:
-            print(f"reset_cameras failed ({type(e).__name__}: {e}); rolling back")
             try:
-                self._get_pyspin_system()
-            except Exception as e2:  # noqa: BLE001
-                print(f"reopening the PySpin system after a failed reset raised: {e2}")
-            self.cams = []
-            self.set_status("Uninitialized")
-            raise
+                await self._reset_cameras()
+            except BaseException as e:
+                print(f"reset_cameras failed ({type(e).__name__}: {e}); rolling back")
+                try:
+                    self._get_pyspin_system()
+                except Exception as e2:  # noqa: BLE001
+                    print(f"reopening the PySpin system after a failed reset raised: {e2}")
+                self.cams = []
+                self.set_status("Uninitialized")
+                raise
+
+            if config_file:
+                await self.configure_cameras(config_file)
+            else:
+                self.set_status("Uninitialized")
         finally:
             self.end_operation()
-
-        if config_file is not None and config_file != "":
-            await self.configure_cameras(config_file)
 
     async def _reset_cameras(self):
         self.set_status("Resetting")
         await asyncio.sleep(0.1)  # let the web service update with this message
 
         self.close()
-        allowlist = camera_allowlist()
 
         print("Reopening and resetting")
         # Local Get/Release pair, separate from the simple_pyspin singleton.
@@ -2778,9 +2766,6 @@ class FlirRecorder:
                     serial = c.TLDevice.DeviceSerialNumber.GetValue()
                 except Exception as e:
                     return f"index={i}", f"could not read serial: {e}"
-                if allowlist is not None and serial not in allowlist:
-                    print(f"Not resetting camera {serial}: not in MCT_CAMERA_ALLOWLIST")
-                    return serial, None
                 try:
                     print(f"Opening and resetting camera {serial}")
                     c.Init()

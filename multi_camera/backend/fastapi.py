@@ -1102,34 +1102,15 @@ async def new_trial(data: NewTrialData, db: Session = Depends(db_dependency)):
                 details={"missing": preflight.missing},
             )
 
-    def receive_frames_wrapper(frames):
-        loop.create_task(receive_frames(frames))
-
-    # Flip status synchronously before scheduling the acquisition thread, so
-    # recovery endpoints (restart/restore/exclude) immediately see the system
-    # as busy. Otherwise this handler returns 200 before start_acquisition's
-    # set_status("Recording") runs on the worker, leaving a window where a
-    # follow-up Restart click would tear down PySpin mid-BeginAcquisition.
-    state.recording_status = "Starting"
-    # Count the trial as a running operation from "Starting" on, so POST /stop
-    # never mistakes it for an orphaned state before the worker starts.
+    # Everything that awaits happens before the trial is counted as an
+    # operation: a request cancelled at an await cannot leave "Starting" set
+    # or _ops_active raised (issue #148).
+    config = await get_current_config()
     begin = getattr(state.acquisition, "begin_operation", None)
     end = getattr(state.acquisition, "end_operation", None)
-    if callable(begin):
-        begin()
 
-    # run acquisition in a separate thread
-    acquisition_coroutine = run_in_threadpool(
-        state.acquisition.start_acquisition,
-        recording_path=recording_path,
-        preview_callback=receive_frames_wrapper,
-        max_frames=max_frames,
-        diagnostics_level=data.diagnostics_level,
-        frame_skip_recovery=data.frame_skip_recovery,
-    )
-    task = asyncio.create_task(acquisition_coroutine)
-
-    config = await get_current_config()
+    def receive_frames_wrapper(frames):
+        loop.create_task(receive_frames(frames))
 
     def task_done_callback(task):
         if callable(end):
@@ -1178,7 +1159,40 @@ async def new_trial(data: NewTrialData, db: Session = Depends(db_dependency)):
                 },
             )
 
-    task.add_done_callback(task_done_callback)
+    # Flip status synchronously before scheduling the acquisition thread, so
+    # recovery endpoints (restart/restore/exclude) immediately see the system
+    # as busy. Otherwise this handler returns 200 before start_acquisition's
+    # set_status("Recording") runs on the worker, leaving a window where a
+    # follow-up Restart click would tear down PySpin mid-BeginAcquisition.
+    previous_status = state.recording_status
+    state.recording_status = "Starting"
+    # Count the trial as a running operation from "Starting" on, so POST /stop
+    # never mistakes it for an orphaned state before the worker starts. The
+    # done callback ends it; until that callback is attached, a failure here
+    # ends it and restores the status (issue #148).
+    if callable(begin):
+        begin()
+    task = None
+    try:
+        # run acquisition in a separate thread
+        acquisition_coroutine = run_in_threadpool(
+            state.acquisition.start_acquisition,
+            recording_path=recording_path,
+            preview_callback=receive_frames_wrapper,
+            max_frames=max_frames,
+            diagnostics_level=data.diagnostics_level,
+            frame_skip_recovery=data.frame_skip_recovery,
+        )
+        task = asyncio.create_task(acquisition_coroutine)
+        task.add_done_callback(task_done_callback)
+    except BaseException:
+        if task is not None:
+            task.cancel()
+        if callable(end):
+            end()
+        if state.recording_status == "Starting":
+            state.recording_status = previous_status
+        raise
 
     return {"recording_file_name": recording_path, **disk_info}
 
