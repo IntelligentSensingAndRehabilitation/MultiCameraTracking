@@ -37,6 +37,7 @@ use tokio_util::sync::CancellationToken;
 use crate::ctl::ControlPlane;
 use crate::shutdown::InFlight;
 use crate::preview_h264::PreviewH264Backend;
+use crate::wire::{self, Profile};
 use crate::ws::{Hubs, Keepalive};
 
 /// The acquisition backend as the server sees it: the frozen
@@ -380,6 +381,22 @@ impl AppState {
             None => tracing::info!("Status: {status}"),
         }
         self.ws.status.publish_json(&PyValue::Dict(pairs));
+    }
+
+    /// Register a `/ws` client with `{"status": <current>}` queued first
+    /// (capture-system#148), unless no status was ever set (`""`). The read
+    /// and the registration happen under the status lock, so a concurrent
+    /// [`AppState::set_status`] is either the greeting or the next frame,
+    /// never lost and never reordered.
+    pub fn register_status_client(&self) -> crate::ws::Registration {
+        let current = self.recording_status.lock();
+        let initial = if current.is_empty() {
+            None
+        } else {
+            let message = PyValue::dict([("status", PyValue::str(current.as_str()))]);
+            wire::dumps(&message, Profile::Ws).ok().map(Arc::<str>::from)
+        };
+        self.ws.status.register_with(initial)
     }
 
     /// Set `state.recording_status` **without** a `/ws` message: the silent

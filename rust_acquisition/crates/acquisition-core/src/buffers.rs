@@ -822,7 +822,7 @@ impl Budget {
 }
 
 /// Why buffers could not be provided. Rust-only errors (R6): at configure the
-/// status stays `Configuring` (K19); at start the trial fails through the
+/// status rolls back (capture-system#148); at start the trial fails through the
 /// normal `/new_trial` error path.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum BufferError {

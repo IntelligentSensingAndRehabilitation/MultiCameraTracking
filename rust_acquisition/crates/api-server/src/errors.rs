@@ -131,6 +131,11 @@ impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
         match self {
             ApiError::Http { status, detail } => {
+                if status == StatusCode::CONFLICT {
+                    // capture-system#148: every 409 leaves a trace. The
+                    // route-level sites add the engine state.
+                    tracing::warn!(status = status.as_u16(), detail = ?detail, "409 Conflict");
+                }
                 let body = PyValue::dict([("detail", detail)]);
                 json_response(status, &body, Profile::RestJsonable)
             }

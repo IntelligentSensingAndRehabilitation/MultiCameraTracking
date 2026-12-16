@@ -40,9 +40,13 @@
 //!     (plan §14.2 X9), now that width, height and pixel format are known.
 //! 14. `set_status("Idle")`.
 //!
-//! A failure returns at the statement where Python raises and leaves the
-//! status where it was (K19): `Configuring`, or `Synchronized` for steps
-//! 11 and 12.
+//! A failure returns at the statement where Python raises. K19 (the status
+//! stays `Configuring`/`Synchronized`) is **deliberately not kept**
+//! (capture-system#148, it wedged every BUSY-guarded route behind a 409):
+//! the request (the config file and `num_cams`) is validated before
+//! `Configuring` is set, so a bad request changes nothing, and a later
+//! failure, or a panic, rolls the status back to `Idle` if cameras are still
+//! configured and to `Uninitialized` otherwise ([`StatusRollbackGuard`]).
 //!
 //! # State on failure
 //!
@@ -105,7 +109,7 @@ use crate::console::{line, Console};
 use crate::diag::{DiagnosticsOnce, UNKNOWN_SERIAL};
 use crate::engine_handle::{ConfigureRequest, EngineError};
 use crate::errors;
-use crate::status::{EngineStatus, NeedsRestart, StatusReporter};
+use crate::status::{EngineStatus, NeedsRestart, StatusReporter, StatusRollbackGuard};
 use crate::types::{CameraGeometry, RawPixelFormat};
 
 /// The PTP settling wait of `synchronize_cameras`: `await asyncio.sleep(10)`.
@@ -1037,26 +1041,61 @@ pub fn configure_cameras<S: SpinApi>(
     if let Some(message) = ctx.needs_restart.refusal_message() {
         return Err(ConfigureError::NeedsRestart(message));
     }
-    let console = ctx.console;
+
+    // capture-system#148: the request is validated before the status changes.
+    // A missing or unparsable YAML, or a missing `num_cams`, fails here with
+    // the status, `config_file` and the previous config untouched (Python's
+    // original order set "Configuring" first and stranded it there).
+    // `if config_file:` is false for None and for "".
+    let config_file = request.config_file.clone().filter(|path| !path.as_os_str().is_empty());
+    let loaded = match &config_file {
+        Some(path) => {
+            let excluded: Vec<&str> = excluded.iter().map(String::as_str).collect();
+            Loaded::Config(CameraConfig::load_file(path, &excluded)?)
+        }
+        None => Loaded::Count(request.num_cams.ok_or(ConfigError::NumCamsRequired)?),
+    };
 
     // B-6
     ctx.status.set(EngineStatus::Configuring);
-    // `if config_file:` is false for None and for "".
-    let config_file = request.config_file.clone().filter(|path| !path.as_os_str().is_empty());
+    // Any failure from here on leaves a non-busy status: Idle if cameras
+    // stayed configured, Uninitialized otherwise (also on a panic).
+    let mut rollback = StatusRollbackGuard::new(ctx.status);
+    let result = configure_validated(spin, rig, request, loaded, ctx);
+    match &result {
+        Ok(()) => rollback.disarm(),
+        Err(_) if !rig.cameras.is_empty() => rollback.set_fallback(EngineStatus::Idle),
+        Err(_) => {}
+    }
+    result
+}
+
+/// What the validated request asks for (B-7).
+enum Loaded {
+    Config(CameraConfig),
+    Count(u32),
+}
+
+/// [`configure_cameras`] from B-6 on, with the request already validated.
+fn configure_validated<S: SpinApi>(
+    spin: &S,
+    rig: &mut RigState<S>,
+    request: &ConfigureRequest,
+    loaded: Loaded,
+    ctx: &ConfigureContext<'_>,
+) -> Result<(), ConfigureError> {
+    let console = ctx.console;
     rig.config_file.clone_from(&request.config_file);
     let mut interfaces = spin.interfaces()?;
 
     // B-7
-    let requested = match &config_file {
-        Some(path) => {
-            let excluded: Vec<&str> = excluded.iter().map(String::as_str).collect();
-            let config = CameraConfig::load_file(path, &excluded)?;
+    let requested = match loaded {
+        Loaded::Config(config) => {
             let requested = RequestedCameras::Ids(config.requested_cameras());
             rig.camera_config = Some(config);
             requested
         }
-        None => {
-            let num_cams = request.num_cams.ok_or(ConfigError::NumCamsRequired)?;
+        Loaded::Count(num_cams) => {
             rig.camera_config = Some(CameraConfig::no_config());
             RequestedCameras::Count(num_cams)
         }
@@ -1757,7 +1796,12 @@ mod tests {
             .filter(|e| e["kind"] == "status")
             .map(|e| e["status"].as_str().unwrap().to_owned())
             .collect();
-        let statuses = harness.bus.statuses();
+        let mut statuses = harness.bus.statuses();
+        // capture-system#148: a failed configure that left a busy status
+        // publishes one rollback status the (pre-fix) oracle does not have.
+        if run.result.is_err() {
+            strip_rollback(&mut statuses)?;
+        }
         let n = statuses.len();
         if oracle_statuses.len() < n || oracle_statuses[..n] != statuses[..] {
             return Err(format!("statuses {statuses:?}, the oracle published {oracle_statuses:?}"));
@@ -2102,13 +2146,34 @@ mod tests {
         ),
     ];
 
+    /// Remove the rollback status a failed configure publishes after a busy
+    /// one (capture-system#148), which the pre-fix oracle does not have; it
+    /// must be there whenever the failure left a busy status.
+    fn strip_rollback(statuses: &mut Vec<String>) -> Result<(), String> {
+        let n = statuses.len();
+        let busy_before = n >= 2 && EngineStatus::parse(&statuses[n - 2]).is_some_and(EngineStatus::is_busy);
+        let last = statuses.last().map(String::as_str);
+        if busy_before && matches!(last, Some("Uninitialized" | "Idle")) {
+            statuses.pop();
+            Ok(())
+        } else if last.and_then(EngineStatus::parse).is_some_and(EngineStatus::is_busy) {
+            Err(format!("a failed configure left the busy status in {statuses:?}"))
+        } else {
+            Ok(())
+        }
+    }
+
     #[test]
     fn console_output_equals_the_oracle_stdout() {
         for (name, main_thread, workers) in ORACLE_STDOUT {
             let run = run_scenario(name);
             let is_worker_line = |l: &String| l.starts_with("Initializing ") || l.starts_with("Flipping ");
-            let (mut from_workers, from_main): (Vec<String>, Vec<String>) =
+            let (mut from_workers, mut from_main): (Vec<String>, Vec<String>) =
                 run.harness.lines().into_iter().partition(is_worker_line);
+            // capture-system#148: the rollback line after a failed configure.
+            if run.result.is_err() {
+                assert_eq!(from_main.pop().as_deref(), Some("setting status:  Uninitialized"), "{name}");
+            }
             from_workers.sort();
             assert_eq!(from_main, main_thread, "{name}");
             assert_eq!(from_workers, workers, "{name}");
@@ -2250,8 +2315,9 @@ camera-info:
         assert!(error.is_rust_only());
         assert_eq!(error.exception_type(), "RuntimeError");
         assert!(error.to_string().starts_with("Encoder capacity exceeded: 2 cameras need "), "{error}");
-        // The status stays Configuring (the K19 failure class).
-        assert_eq!(harness.bus.statuses(), ["Uninitialized", "Configuring"]);
+        // capture-system#148: no longer stranded in Configuring (the K19
+        // class); the cameras are released, so the rollback is Uninitialized.
+        assert_eq!(harness.bus.statuses(), ["Uninitialized", "Configuring", "Uninitialized"]);
         assert!(harness.state.cams.is_empty() && harness.state.cameras.is_empty());
         let log = harness.log();
         for serial in ["24000001", "24000002"] {
@@ -2274,7 +2340,8 @@ camera-info:
         harness.host.cpu = CpuCapacity { h265: 0.0, h264: 0.0, mp4v: 0.0 };
         let error = harness.configure(&request, &BTreeSet::new()).unwrap_err();
         assert!(error.to_string().contains("set encoder.cpu_capacity_fps.h265 in the host config"), "{error}");
-        assert_eq!(harness.status.status(), "Configuring");
+        // capture-system#148: the refusal released the cameras; not stranded.
+        assert_eq!(harness.status.status(), "Uninitialized");
     }
 
     #[test]
@@ -2305,7 +2372,8 @@ camera-info:
         assert_eq!(error.exception_type(), "CameraError");
         assert_eq!(error.to_string(), "Property 'BinningHorizontal' is not currently writable!");
         assert!(!error.is_rust_only());
-        assert_eq!(harness.bus.statuses(), ["Uninitialized", "Configuring"]);
+        // capture-system#148: rolled back; no camera is configured.
+        assert_eq!(harness.bus.statuses(), ["Uninitialized", "Configuring", "Uninitialized"]);
         // Python's `self.cams` holds both cameras; `close()` DeInits them.
         assert_eq!(harness.state.cams.len(), 2);
         assert!(!harness.state.is_configured());
@@ -2355,7 +2423,7 @@ camera-info:
         assert_eq!(error.to_string(), "Spinnaker: Invalid handle. [-1006]");
         // Only the camera that has a handle is kept for close().
         assert_eq!(harness.state.cams.len(), 1);
-        assert_eq!(harness.bus.statuses(), ["Uninitialized", "Configuring"]);
+        assert_eq!(harness.bus.statuses(), ["Uninitialized", "Configuring", "Uninitialized"]);
     }
 
     #[test]
@@ -2403,13 +2471,17 @@ camera-info:
             assert_eq!(harness.bus.statuses(), statuses);
             harness
         };
-        let failed = ["Uninitialized", "Configuring"];
+        // capture-system#148: request errors are found before the status
+        // changes; later failures roll back to Uninitialized.
+        let rejected = ["Uninitialized"];
+        let failed = ["Uninitialized", "Configuring", "Uninitialized"];
 
         // No config and no camera count; `""` is no config either.
         let message = "Must provide number of cameras if no config file is provided";
-        expect(ConfigureRequest::default(), "AssertionError", message, &failed);
+        let harness = expect(ConfigureRequest::default(), "AssertionError", message, &rejected);
+        assert!(harness.log().is_empty(), "nothing is touched");
         let empty_path = ConfigureRequest { config_file: Some(PathBuf::new()), ..ConfigureRequest::default() };
-        expect(empty_path, "AssertionError", message, &failed);
+        expect(empty_path, "AssertionError", message, &rejected);
 
         // More cameras than the interface has.
         let too_many = ConfigureRequest { num_cams: Some(3), ..ConfigureRequest::default() };
@@ -2436,10 +2508,53 @@ camera-info:
             missing,
             "FileNotFoundError",
             "[Errno 2] No such file or directory: '/nonexistent/mct/config.yaml'",
-            &failed,
+            &rejected,
         );
-        // GetInterfaces precedes the load, as in Python.
-        assert_eq!(harness.log().iter().map(|e| e.op).collect::<Vec<_>>(), ["GetInterfaces"]);
+        // capture-system#148: the load precedes GetInterfaces and the status.
+        assert!(harness.log().is_empty());
+        assert!(harness.state.config_file.is_none(), "config_file is not replaced");
+
+        // An unparsable YAML is rejected the same way.
+        let (_dir, broken) = write_config("camera-info: [unclosed\n");
+        let mut harness = Harness::new(&spec, None);
+        harness.configure(&broken, &no_exclusions).unwrap_err();
+        assert_eq!(harness.bus.statuses(), rejected);
+        assert!(harness.log().is_empty());
+    }
+
+    #[test]
+    fn a_rejected_config_keeps_the_previous_configuration() {
+        // capture-system#148 (missing-YAML wedge): configure, then ask for a
+        // config that does not exist; the first stays live and Idle.
+        let (_dir, request) = write_config(CONFIG);
+        let mut harness = Harness::new(&rig_spec(&["24000001", "24000002"]), None);
+        harness.configure(&request, &BTreeSet::new()).expect("configure");
+        let serials = harness.state.serials();
+        let config_file = harness.state.config_file.clone();
+        let missing = ConfigureRequest {
+            config_file: Some(PathBuf::from("/configs/local_1080p30.yaml")),
+            ..ConfigureRequest::default()
+        };
+        let error = harness.configure(&missing, &BTreeSet::new()).unwrap_err();
+        assert_eq!(error.exception_type(), "FileNotFoundError");
+        assert_eq!(harness.bus.statuses().last().map(String::as_str), Some("Idle"));
+        assert_eq!(harness.state.serials(), serials);
+        assert_eq!(harness.state.config_file, config_file);
+    }
+
+    #[test]
+    fn a_failure_with_cameras_still_configured_rolls_back_to_idle() {
+        // A reconfigure that fails before it replaces the cameras (here: no
+        // interface matches) leaves the earlier cameras configured: Idle.
+        let (_dir, request) = write_config(CONFIG);
+        let mut harness = Harness::new(&rig_spec(&["24000001", "24000002"]), None);
+        harness.configure(&request, &BTreeSet::new()).expect("configure");
+        let other = CONFIG.replace("24000002:", "24999998:").replace("24000001:", "24999999:");
+        let (_dir2, request) = write_config(&other);
+        harness.configure(&request, &BTreeSet::new()).unwrap_err();
+        let statuses = harness.bus.statuses();
+        assert_eq!(&statuses[statuses.len() - 2..], ["Configuring", "Idle"], "{statuses:?}");
+        assert!(!harness.state.serials().is_empty());
     }
 
     #[test]

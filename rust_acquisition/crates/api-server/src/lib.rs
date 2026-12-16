@@ -43,6 +43,9 @@ pub mod static_assets;
 pub mod wire;
 pub mod ws;
 
+#[cfg(test)]
+mod issue148_tests;
+
 #[cfg(feature = "link-spinnaker")]
 pub mod backend_hw;
 #[cfg(feature = "test-control")]

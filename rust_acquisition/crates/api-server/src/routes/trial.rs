@@ -86,11 +86,67 @@ fn saturating_i64(value: &PyInt) -> i64 {
 /// The "no cameras configured" guard (`not getattr(acquisition, "cams", None)`).
 fn cameras_guard(state: &AppState, purpose: &str) -> Result<(), ApiError> {
     if state.recorder().camera_serials().is_empty() {
-        return Err(ApiError::conflict(format!(
-            "No cameras configured — select a config before {purpose}."
-        )));
+        let detail = format!("No cameras configured — select a config before {purpose}.");
+        tracing::warn!(
+            recording_status = %state.recording_status(),
+            cams_len = 0,
+            ctl_held = state.ctl.is_held(),
+            detail = %detail,
+            "409 Conflict: no cameras"
+        );
+        return Err(ApiError::conflict(detail));
     }
     Ok(())
+}
+
+/// Put back a non-busy status that no operation owns (capture-system#148):
+/// `Idle` with cameras configured, `Uninitialized` without. Returns whether
+/// it did. A busy status while the control lock is held belongs to the
+/// running operation and is left alone.
+pub(crate) fn clear_orphaned_busy(state: &AppState, reason: &str) -> bool {
+    if !state.is_busy() || state.ctl.is_held() {
+        return false;
+    }
+    let cams_len = state.recorder().camera_serials().len();
+    let next = if cams_len == 0 { "Uninitialized" } else { "Idle" };
+    tracing::warn!(
+        recording_status = %state.recording_status(),
+        cams_len,
+        reason,
+        "busy status with no operation running; resetting to {next}"
+    );
+    state.recorder().set_status(next);
+    if state.is_busy() {
+        // A recorder that does not publish through the bus.
+        state.set_status(next, None);
+    }
+    true
+}
+
+/// Dropped while armed (the `/preview` HTTP future was cancelled: the client
+/// went away), it stops the engine run, which otherwise keeps the cameras and
+/// the busy status with nobody waiting (capture-system#148).
+struct StopOnCancel {
+    state: Option<AppState>,
+}
+
+impl StopOnCancel {
+    fn new(state: &AppState) -> Self {
+        Self { state: Some(state.clone()) }
+    }
+
+    fn disarm(&mut self) {
+        self.state = None;
+    }
+}
+
+impl Drop for StopOnCancel {
+    fn drop(&mut self) {
+        if let Some(state) = self.state.take() {
+            tracing::warn!("POST /preview cancelled by the client; stopping the preview run");
+            state.recorder().stop_acquisition();
+        }
+    }
 }
 
 /// Start the preview relay for an engine run; a relay that cannot start
@@ -107,13 +163,19 @@ fn preview_relay(state: &AppState) -> Option<Arc<PreviewRelay>> {
 
 /// `start_acquisition(...)` on a blocking thread, with the preview relay
 /// stopped when the run is over.
+///
+/// `held`, if given, moves into the blocking task and is released when the
+/// engine returns, not when this future is dropped (capture-system#148: a
+/// cancelled request must not free the control lock under a running engine).
 async fn run_engine(
     state: &AppState,
     request: TrialRequest,
+    held: Option<ControlGuard>,
 ) -> Result<Vec<TrialRecord>, EngineError> {
     let recorder = state.recorder();
     let relay = preview_relay(state);
     let joined = tokio::task::spawn_blocking(move || {
+        let _held = held;
         let sink = relay
             .as_ref()
             .map(|relay| Arc::clone(relay) as Arc<dyn PreviewSink>);
@@ -259,7 +321,7 @@ async fn run_trial(
     request: TrialRequest,
     context: TrialContext,
 ) {
-    let outcome = match run_engine(&state, request).await {
+    let outcome = match run_engine(&state, request, None).await {
         Ok(records) => store_records(&state, records, context).await,
         Err(error) => Err(TrialFailure::engine(&error)),
     };
@@ -556,7 +618,7 @@ async fn preview(
     let Some(data) = data else {
         return Err(ApiError::internal("body passed validation without a value"));
     };
-    let _held = state
+    let held = state
         .ctl
         .acquire_guarded(
             ControlOp::EngineRun,
@@ -571,9 +633,13 @@ async fn preview(
         max_frames: saturating_i64(&data.max_frames),
         ..TrialRequest::default()
     };
-    run_engine(&state, request)
-        .await
-        .map_err(|error| engine_failure("start_acquisition (preview)", &error))?;
+    // The lock moves into the engine task and is released when the run ends.
+    // That task keeps running if this future is dropped (the client went
+    // away), so the guard stops it (capture-system#148).
+    let mut cancel = StopOnCancel::new(&state);
+    let result = run_engine(&state, request, Some(held)).await;
+    cancel.disarm();
+    result.map_err(|error| engine_failure("start_acquisition (preview)", &error))?;
     Ok(json_ok(&PyValue::Dict(Vec::new()), profile(route)))
 }
 
@@ -584,6 +650,9 @@ async fn stop(
     Extension(route): Extension<&'static RouteInfo>,
 ) -> Result<Response, ApiError> {
     state.recorder().stop_acquisition();
+    // capture-system#148: a stop with nothing running clears a busy status
+    // left behind, so the operator is not locked out of the guarded routes.
+    clear_orphaned_busy(&state, "POST /stop");
     Ok(json_ok(&PyValue::Dict(Vec::new()), profile(route)))
 }
 
@@ -1205,6 +1274,28 @@ pub(crate) mod replay {
                     .insert(step_id, (task, event.clone(), label.to_owned()));
                 return;
             }
+            // capture-system#148: `/restart_acquisition` is a recovery route
+            // and no longer refuses a busy status that no operation owns. The
+            // (pre-fix) oracle's 409 matrix sets the status with nothing
+            // running, so the replay holds the control lock as the owning
+            // operation would, and the 409 still equals Python's. In
+            // "Reset complete. Waiting to reconfigure." restart is allowed by
+            // design (issue148_tests covers it), so that step is not replayed.
+            let restart_busy = step
+                .get("covers")
+                .and_then(PyValue::as_list)
+                .is_some_and(|covers| covers.iter().any(|c| text_of(c) == "restart_acquisition:409_busy"));
+            if restart_busy {
+                if self.server.state.recording_status() == crate::ctl::RESET_COMPLETE {
+                    self.compared.http += 1;
+                    return;
+                }
+                let owner = self.server.state.ctl.acquire(crate::ctl::ControlOp::EngineRun).await;
+                let got = raw_request(addr, &method, &target, &headers, &body).await;
+                drop(owner);
+                self.compare_http(&got, event, &step_id, label);
+                return;
+            }
             let got = raw_request(addr, &method, &target, &headers, &body).await;
             self.compare_http(&got, event, &step_id, label);
         }
@@ -1224,6 +1315,13 @@ pub(crate) mod replay {
         }
 
         async fn ws_open(&mut self, name: &str, path: &str) {
+            // capture-system#148: `/ws` greets with the current status. The
+            // (pre-fix) oracle's sockets did not, so the greeting is checked
+            // here and kept out of the compared frames.
+            let greeting = (path == "/api/v1/ws")
+                .then(|| self.server.state.recording_status())
+                .filter(|status| !status.is_empty())
+                .map(|status| format!("{{\"status\":{}}}", serde_json::Value::String(status)));
             let mut request = format!("ws://{}{path}", self.server.addr)
                 .into_client_request()
                 .unwrap();
@@ -1232,6 +1330,15 @@ pub(crate) mod replay {
                 .insert("Origin", "http://localhost:3000".parse().unwrap());
             let (stream, _) = tokio_tungstenite::connect_async(request).await.unwrap();
             let (sink, mut source) = stream.split();
+            if let Some(greeting) = greeting {
+                let first = tokio::time::timeout(Duration::from_secs(5), source.next())
+                    .await
+                    .unwrap_or_else(|_| panic!("{path}: no greeting"));
+                match first {
+                    Some(Ok(Message::Text(text))) => assert_eq!(text.as_str(), greeting, "{path} greeting"),
+                    other => panic!("{path}: expected the greeting, got {other:?}"),
+                }
+            }
             let frames = Arc::new(Mutex::new(Vec::new()));
             let collected = Arc::clone(&frames);
             tokio::spawn(async move {

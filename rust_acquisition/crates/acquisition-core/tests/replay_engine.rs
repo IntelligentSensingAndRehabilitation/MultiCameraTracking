@@ -59,7 +59,7 @@ use acquisition_core::engine::{
     TrialMonitor, TrialOutcome,
 };
 use acquisition_core::engine_handle::{
-    BusEvent, DiagnosticEnvelope, EngineError, RecordingStatusBus, StatusBus, StatusEvent,
+    is_busy_state, BusEvent, DiagnosticEnvelope, EngineError, RecordingStatusBus, StatusBus, StatusEvent,
 };
 use acquisition_core::aligner::AlignerEnd;
 use acquisition_core::grab::{GrabExit, GrabFaults};
@@ -1046,10 +1046,15 @@ fn replay_scenario_at(dir: &Path, name: &str) -> Result<Totals, String> {
     }
 
     let mut totals = Totals::default();
+    // capture-system#148: indices of the rollback statuses a failed step
+    // publishes after a busy one; the (pre-fix) oracle stranded the busy
+    // status instead, so they are removed before the comparison.
+    let mut rollbacks: Vec<usize> = Vec::new();
     for (index, scenario_step) in scenario.steps.iter().enumerate() {
         let op = scenario_step["op"].as_str().unwrap_or("");
         let golden = steps.get(index).ok_or_else(|| format!("no golden for step {index} ({op})"))?;
         let label = format!("{op}#{index}");
+        let statuses_before = h.statuses().len();
         h.rig.oplog().set_phase(&label);
         let fail = |e: String| format!("step {index} ({op}): {e}");
         let mut compare_log = true;
@@ -1261,12 +1266,34 @@ fn replay_scenario_at(dir: &Path, name: &str) -> Result<Totals, String> {
             let oracle: Vec<Value> = global.iter().filter(|e| e["phase"] == label.as_str()).cloned().collect();
             totals.nodeops += compare_phase(&label, &rust, &oracle, h.rig.serials()).map_err(fail)?;
         }
+        if golden.get("raised").is_some() {
+            let statuses = h.statuses();
+            let plain: Vec<(usize, &str)> = statuses
+                .iter()
+                .enumerate()
+                .skip(statuses_before)
+                .filter(|(_, e)| e["kind"] == "status")
+                .map(|(i, e)| (i, e["status"].as_str().unwrap()))
+                .collect();
+            if let [.., (_, before), (at, last)] = plain[..] {
+                if is_busy_state(before) && matches!(last, "Idle" | "Uninitialized") {
+                    rollbacks.push(at);
+                }
+            }
+            // The fix's invariant: a failed step never leaves a busy status.
+            let now = h.engine.status();
+            if is_busy_state(&now) {
+                return Err(fail(format!("the failure left the busy status {now:?}")));
+            }
+        }
         totals.steps += 1;
     }
 
     // The status and progress sequence, and the diagnostics.
     let want = read_json_exact(&dir.join("status.json"));
-    let got = Value::Array(h.statuses());
+    let got = Value::Array(
+        h.statuses().into_iter().enumerate().filter(|(i, _)| !rollbacks.contains(i)).map(|(_, e)| e).collect(),
+    );
     if got != want {
         let (g, w) = (got.as_array().unwrap(), want.as_array().unwrap());
         let at = g.iter().zip(w).position(|(a, b)| a != b).unwrap_or(g.len().min(w.len()));
@@ -2694,4 +2721,122 @@ fn dv28_a_refused_start_touches_no_camera() {
     assert_ran_to_teardown(&running.join().unwrap().expect("the first trial"));
     *h.console.on_line.lock() = None;
     close_and_check(h);
+}
+
+// ---------------------------------------------------------------------------
+// capture-system#148: no operation strands a busy status
+// ---------------------------------------------------------------------------
+
+/// A trial start that fails after `Recording` (here: a camera dies during
+/// step 7) leaves `Idle`, not `Recording` (the RecordingStatusGuard).
+#[test]
+fn issue148_a_failed_start_rolls_back_to_idle() {
+    let h = lit_rig();
+    let serials = h.engine.camera_serials();
+    let rig = h.rig.clone();
+    let target = serials[1].clone();
+    on_step7(&h, move |event| {
+        if *event == Step7::Rates(target.clone()) {
+            rig.camera(&target).unwrap().kill();
+        }
+    });
+    h.engine.run_trial(&clean_request(&h, 0, 12), None).expect_err("the start fails");
+    *h.console.on_line.lock() = None;
+    assert_eq!(h.engine.status(), "Idle");
+    let statuses: Vec<String> = h.bus.record.events().into_iter().filter_map(|e| match e {
+        BusEvent::Status(StatusEvent { status, progress: None }) => Some(status),
+        _ => None,
+    }).collect();
+    assert_eq!(&statuses[statuses.len() - 2..], ["Recording", "Idle"], "{statuses:?}");
+    h.engine.close().expect("close");
+}
+
+/// The same after a panic inside the start: the status is `Idle` while the
+/// panic propagates, and the next trial runs.
+#[test]
+fn issue148_a_panicking_start_rolls_back_to_idle() {
+    let h = lit_rig();
+    let serials = h.engine.camera_serials();
+    let target = serials[0].clone();
+    on_step7(&h, move |event| {
+        assert!(*event != Step7::SerialCount(target.clone(), 1), "injected step-7 panic");
+    });
+    let request = clean_request(&h, 0, 12);
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| h.engine.run_trial(&request, None)));
+    *h.console.on_line.lock() = None;
+    assert!(result.is_err());
+    assert_eq!(h.engine.status(), "Idle");
+    let outcome = h.engine.run_trial(&clean_request(&h, 1, 12), None).expect("the next trial");
+    assert_ran_to_teardown(&outcome);
+    assert_eq!(h.engine.status(), "Idle");
+    close_and_check(h);
+}
+
+/// A stop that arrives after the start cleared the latch but before the
+/// trial is published (here: during step 7) still ends the trial, and the
+/// status comes back to `Idle` (Bug #4: the stop is carried into the trial).
+#[test]
+fn issue148_a_stop_during_the_start_reaches_the_trial() {
+    let h = lit_rig();
+    let serials = h.engine.camera_serials();
+    let target = serials[0].clone();
+    let engine = h.engine.clone();
+    let sent = Arc::new(AtomicBool::new(false));
+    {
+        let sent = Arc::clone(&sent);
+        on_step7(&h, move |event| {
+            if *event == Step7::Rates(target.clone()) && !sent.swap(true, Ordering::SeqCst) {
+                engine.stop_acquisition();
+            }
+        });
+    }
+    // Far more frames than the rig would deliver before a timeout.
+    let started = std::time::Instant::now();
+    let outcome = h.engine.run_trial(&clean_request(&h, 0, 1_000_000), None).expect("the trial ends");
+    *h.console.on_line.lock() = None;
+    assert!(sent.load(Ordering::SeqCst), "the stop was sent during the start");
+    assert!(outcome.failure.is_none(), "{:?}", outcome.failure);
+    assert!(started.elapsed() < Duration::from_secs(60));
+    assert_eq!(h.engine.status(), "Idle");
+    close_and_check(h);
+}
+
+/// `reset()` releases every handle and says so: `Uninitialized`.
+#[test]
+fn issue148_reset_sets_uninitialized() {
+    let h = lit_rig();
+    assert_eq!(h.engine.status(), "Idle");
+    h.engine.reset().expect("reset");
+    assert_eq!(h.engine.status(), "Uninitialized");
+    assert!(h.engine.camera_serials().is_empty());
+    close_and_check(h);
+}
+
+/// `reset_cameras` with no config to reconfigure from ends `Uninitialized`,
+/// not on the busy "Reset complete. Waiting to reconfigure." that locked
+/// the guarded routes (the `None =>` arm).
+#[test]
+fn issue148_reset_cameras_without_a_config_ends_uninitialized() {
+    let h = lit_rig();
+    h.engine.reset().expect("reset clears config_file");
+    h.engine.reset_cameras().expect("reset_cameras");
+    assert_eq!(h.engine.status(), "Uninitialized");
+    close_and_check(h);
+}
+
+/// A `reset_cameras` that fails part-way (every camera dead) leaves a
+/// non-busy status whatever it returns.
+#[test]
+fn issue148_a_failing_reset_cameras_leaves_no_busy_status() {
+    let h = lit_rig();
+    for serial in h.engine.camera_serials() {
+        h.rig.camera(&serial).unwrap().kill();
+    }
+    let result = h.engine.reset_cameras();
+    let status = h.engine.status();
+    assert!(!is_busy_state(&status), "{status:?} after {result:?}");
+    if result.is_err() {
+        assert_eq!(status, "Uninitialized");
+    }
+    let _ = h.engine.close();
 }
