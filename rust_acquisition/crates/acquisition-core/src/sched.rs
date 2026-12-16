@@ -1759,6 +1759,12 @@ pub struct LiveSched {
 }
 
 impl LiveSched {
+    /// `stop_recording.is_set()` without recording an observation: for the
+    /// engine's own bookkeeping, never for the aligner (capture-system#148).
+    pub fn stop_pending(&self) -> bool {
+        self.stop_recording.load(Ordering::SeqCst)
+    }
+
     /// A scheduler with no trial and clear stop latches.
     pub fn new(clock: Arc<dyn Clock>) -> Self {
         Self {
@@ -3469,6 +3475,25 @@ mod tests {
     }
 
     const SHORT: Duration = Duration::from_millis(5);
+
+    #[test]
+    fn stop_pending_reads_the_latch_without_an_observation() {
+        // capture-system#148 Bug #4: the engine carries a stop that arrived
+        // before the trial was published; reading it must not add to the
+        // recorded interleaving the aligner's observations form.
+        let sched = LiveSched::new(manual_clock());
+        assert!(!sched.stop_pending());
+        sched.stop_request();
+        assert!(sched.stop_pending());
+        sched.stop_clear(StopClearSite::Start);
+        assert!(!sched.stop_pending());
+        sched.begin_trial(setup(&["A"], 2, false));
+        sched.stop_request();
+        assert!(sched.stop_pending());
+        assert!(sched.stop_pending());
+        let trace = sched.end_trial().map(|t| format!("{t:?}")).unwrap_or_default();
+        assert!(!trace.contains("AlignerStopRecording"), "{trace}");
+    }
 
     #[test]
     fn live_channels_are_observed_through_sched() {

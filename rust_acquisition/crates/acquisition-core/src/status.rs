@@ -14,10 +14,11 @@
 //! the strings the engine and the backend use and documents the transitions
 //! the engine itself makes; it is a vocabulary, not a gate.
 //!
-//! What stays where it was on failure is part of the contract: a configure
-//! that fails leaves the status at the last one it set (`Configuring`, or
-//! `Synchronized` for the pixel-format assertion), which is why recovery
-//! routes answer 409 until `POST /current_config` (K19).
+//! Python's configure left the status at the last one it set on failure
+//! (K19), so recovery routes answered 409 until `POST /current_config`. That
+//! wedge is capture-system#148 and is deliberately not reproduced: a failed
+//! configure, reset or trial puts back a non-busy status through
+//! [`StatusRollbackGuard`].
 //!
 //! # Ordering
 //!
@@ -128,15 +129,18 @@ impl EngineStatus {
     /// [`StatusReporter`].
     ///
     /// `Configuring` is reachable from every status (the backend's K21 routes
-    /// are unguarded), and `Idle` from every busy status (the backend forces
-    /// it after a failed trial).
+    /// are unguarded), `Idle` from every busy status (the backend forces it
+    /// after a failed trial), and `Uninitialized` from every busy status and
+    /// `Idle` (rollback of a failed configure/reset, and `reset()`).
     pub fn may_precede(self, next: Self) -> bool {
         use EngineStatus::{
             Configuring, Idle, Recording, ResetComplete, Resetting, Starting, Synchronized,
             Synchronizing, Uninitialized,
         };
         match next {
-            Uninitialized => false,
+            // A failed configure or reset rolls back to `Uninitialized`
+            // (capture-system#148), as does `reset()`.
+            Uninitialized => self.is_busy() || self == Idle,
             Configuring | Resetting => true,
             Synchronizing => self == Configuring,
             Synchronized => matches!(self, Configuring | Synchronizing),
@@ -151,6 +155,54 @@ impl EngineStatus {
 impl fmt::Display for EngineStatus {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(self.as_str())
+    }
+}
+
+/// Puts a non-busy status back when an operation that set a busy one ends
+/// without reaching its own final status: an `Err` return, an early `?`, or a
+/// panic (capture-system#148). Dropped armed, it sets the fallback
+/// (`Uninitialized` unless changed) if the status is still busy; a status the
+/// operation or someone else already made non-busy is left alone.
+pub struct StatusRollbackGuard<'a> {
+    status: &'a StatusReporter,
+    fallback: EngineStatus,
+    armed: bool,
+}
+
+impl<'a> StatusRollbackGuard<'a> {
+    /// An armed guard with fallback `Uninitialized`.
+    pub fn new(status: &'a StatusReporter) -> Self {
+        Self { status, fallback: EngineStatus::Uninitialized, armed: true }
+    }
+
+    /// An armed guard with the given fallback.
+    pub fn with_fallback(status: &'a StatusReporter, fallback: EngineStatus) -> Self {
+        Self { status, fallback, armed: true }
+    }
+
+    /// The status to set if the guard drops armed.
+    pub fn set_fallback(&mut self, fallback: EngineStatus) {
+        self.fallback = fallback;
+    }
+
+    /// The operation reached its own final status: do nothing on drop.
+    pub fn disarm(mut self) {
+        self.armed = false;
+    }
+}
+
+impl Drop for StatusRollbackGuard<'_> {
+    fn drop(&mut self) {
+        if self.armed && self.status.is_busy() {
+            tracing::warn!(
+                target: "mct::rust_only",
+                condition = "status_rollback",
+                "an operation ended in busy status {:?}; rolling back to {}",
+                self.status.status(),
+                self.fallback
+            );
+            self.status.set(self.fallback);
+        }
     }
 }
 
@@ -387,6 +439,12 @@ mod tests {
             (ResetComplete, Configuring),
             (Configuring, Configuring),
             (Synchronized, Configuring),
+            // capture-system#148: rollback of a failed configure/reset, reset().
+            (Configuring, Uninitialized),
+            (Synchronized, Uninitialized),
+            (Resetting, Uninitialized),
+            (ResetComplete, Uninitialized),
+            (Idle, Uninitialized),
         ] {
             assert!(from.may_precede(to), "{from} -> {to}");
         }
@@ -397,10 +455,50 @@ mod tests {
             (Idle, Synchronized),
             (Synchronized, Synchronizing),
             (Idle, ResetComplete),
-            (Idle, Uninitialized),
+            (Uninitialized, Uninitialized),
         ] {
             assert!(!from.may_precede(to), "{from} -> {to}");
         }
+    }
+
+    #[test]
+    fn rollback_guard_restores_a_busy_status_on_drop() {
+        let (reporter, bus, _console) = reporter();
+        reporter.set(EngineStatus::Configuring);
+        drop(StatusRollbackGuard::new(&reporter));
+        assert_eq!(reporter.current(), Some(EngineStatus::Uninitialized));
+        reporter.set(EngineStatus::Recording);
+        drop(StatusRollbackGuard::with_fallback(&reporter, EngineStatus::Idle));
+        assert_eq!(reporter.current(), Some(EngineStatus::Idle));
+        assert_eq!(bus.statuses(), ["Uninitialized", "Configuring", "Uninitialized", "Recording", "Idle"]);
+    }
+
+    #[test]
+    fn rollback_guard_leaves_non_busy_and_disarmed_alone() {
+        let (reporter, bus, _console) = reporter();
+        reporter.set(EngineStatus::Idle);
+        drop(StatusRollbackGuard::new(&reporter));
+        assert_eq!(reporter.current(), Some(EngineStatus::Idle));
+        reporter.set(EngineStatus::Configuring);
+        StatusRollbackGuard::new(&reporter).disarm();
+        assert_eq!(reporter.current(), Some(EngineStatus::Configuring));
+        let mut guard = StatusRollbackGuard::new(&reporter);
+        guard.set_fallback(EngineStatus::Idle);
+        drop(guard);
+        assert_eq!(reporter.current(), Some(EngineStatus::Idle));
+        assert_eq!(bus.statuses(), ["Uninitialized", "Idle", "Configuring", "Idle"]);
+    }
+
+    #[test]
+    fn rollback_guard_runs_during_a_panic() {
+        let (reporter, _bus, _console) = reporter();
+        reporter.set(EngineStatus::Synchronizing);
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            let _guard = StatusRollbackGuard::new(&reporter);
+            panic!("configure panicked");
+        }));
+        assert!(result.is_err());
+        assert_eq!(reporter.current(), Some(EngineStatus::Uninitialized));
     }
 
     #[test]

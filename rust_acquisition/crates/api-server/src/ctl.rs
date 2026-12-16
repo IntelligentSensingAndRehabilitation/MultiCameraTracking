@@ -265,6 +265,9 @@ impl BusyGuard {
     }
 }
 
+/// The status `reset_cameras` leaves while it waits to reconfigure.
+pub const RESET_COMPLETE: &str = "Reset complete. Waiting to reconfigure.";
+
 impl ControlPlane {
     /// Rule 3, for a BUSY-guarded route.
     ///
@@ -291,14 +294,68 @@ impl ControlPlane {
     ) -> Result<ControlGuard, ApiError> {
         let at_arrival = status();
         if BUSY_STATES.contains(&at_arrival.as_str()) {
-            return Err(guard.conflict(&at_arrival));
+            return Err(self.busy_conflict(op, guard, &at_arrival, "arrival"));
         }
         let held = self.acquire(op).await;
         let under_lock = status();
         if BUSY_STATES.contains(&under_lock.as_str()) {
-            return Err(guard.conflict(&under_lock));
+            return Err(self.busy_conflict(op, guard, &under_lock, "under_lock"));
         }
         guards()?;
+        Ok(held)
+    }
+
+    /// The busy 409 of `guard`, logged (capture-system#148).
+    fn busy_conflict(&self, op: ControlOp, guard: BusyGuard, status: &str, at: &str) -> ApiError {
+        let detail = guard.detail(status);
+        tracing::warn!(
+            guard = ?guard,
+            op = ?op,
+            recording_status = %status,
+            ctl_held = self.is_held(),
+            at,
+            detail = %detail,
+            "409 Conflict: busy"
+        );
+        ApiError::conflict(detail)
+    }
+
+    /// A recovery route (`/restart_acquisition`): like
+    /// [`ControlPlane::acquire_guarded`] with no further guards, but a busy
+    /// status that **no operation owns** does not refuse (capture-system#148):
+    ///
+    /// - `Reset complete. Waiting to reconfigure.` is never refused: it is
+    ///   the status a reset leaves while waiting for exactly this;
+    /// - any other busy status is refused only while the control lock is
+    ///   held (an operation is running); with the lock free it is orphaned;
+    /// - once this route holds the lock no other operation runs, so a busy
+    ///   status seen then is orphaned too, and is overridden.
+    ///
+    /// # Errors
+    ///
+    /// The busy 409 while another operation holds the lock.
+    pub async fn acquire_recovery(
+        &self,
+        op: ControlOp,
+        guard: BusyGuard,
+        status: impl Fn() -> String,
+    ) -> Result<ControlGuard, ApiError> {
+        let at_arrival = status();
+        if BUSY_STATES.contains(&at_arrival.as_str())
+            && at_arrival != RESET_COMPLETE
+            && self.is_held()
+        {
+            return Err(self.busy_conflict(op, guard, &at_arrival, "arrival"));
+        }
+        let held = self.acquire(op).await;
+        let under_lock = status();
+        if BUSY_STATES.contains(&under_lock.as_str()) {
+            tracing::warn!(
+                guard = ?guard,
+                recording_status = %under_lock,
+                "busy status with no operation running: overriding for recovery"
+            );
+        }
         Ok(held)
     }
 

@@ -13,8 +13,9 @@
 //! destroy camera handles hold the control lock for the whole operation,
 //! including the health refresh that follows (plan §4.2 rules 1–4). The
 //! status sequence (`Configuring → [Synchronizing] → Synchronized → Idle`)
-//! is published by the engine itself; a failed configure leaves the status
-//! where the engine left it (K19) and answers the K20 text 500.
+//! is published by the engine itself; a failed configure answers the K20
+//! text 500 with the status rolled back by the engine (`Idle` or
+//! `Uninitialized`; capture-system#148 replaces K19).
 //!
 //! [`reset_and_configure`] is `_reset_and_configure` (`fa:1424-1460`), shared
 //! with the camera maintenance routes.
@@ -378,13 +379,15 @@ async fn restart_acquisition(
     State(state): State<AppState>,
     Extension(route): Extension<&'static RouteInfo>,
 ) -> Result<Response, ApiError> {
+    // capture-system#148: restart is the recovery route, so a busy status no
+    // operation owns (or "Reset complete. Waiting to reconfigure.") does not
+    // refuse it.
     let _held = state
         .ctl
-        .acquire_guarded(
+        .acquire_recovery(
             ControlOp::ChangesHandles,
             BusyGuard::RestartAcquisition,
             || state.recording_status(),
-            || Ok(()),
         )
         .await?;
     // `close()` clears config_file; capture it before the reset.

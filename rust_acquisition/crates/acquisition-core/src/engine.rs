@@ -118,7 +118,7 @@ use crate::sched::{
 use crate::sidecar::{
     FrameSkipEvent, LiveState, PtpJumpEvent, SegmentNames, SidecarConfig, Writer,
 };
-use crate::status::{NeedsRestart, StatusReporter};
+use crate::status::{EngineStatus, NeedsRestart, StatusReporter, StatusRollbackGuard};
 use crate::teardown::{
     join_lanes, lane_end_reads, lights_off_after_failure, stop_cameras, wait_for_trial, JoinBounds,
     LaneJoin, LaneProgress, LateValues, TrialWatch,
@@ -155,6 +155,13 @@ pub trait SchedSource: Send + Sync {
     /// Remove the trial's channels. Called after every thread of the trial
     /// was joined or given up on.
     fn end_trial(&self);
+
+    /// Whether a stop request is latched, read without recording anything.
+    /// A replay source keeps the default (`false`): its stops come from the
+    /// trace.
+    fn stop_pending(&self) -> bool {
+        false
+    }
 }
 
 /// [`SchedSource`] over one [`LiveSched`], whose stop latches persist across
@@ -200,6 +207,10 @@ impl SchedSource for LiveSchedSource {
 
     fn stop_request(&self) {
         self.sched.stop_request();
+    }
+
+    fn stop_pending(&self) -> bool {
+        self.sched.stop_pending()
     }
 
     fn begin_trial(&self, mut setup: TrialSetup) -> Arc<dyn Sched> {
@@ -832,6 +843,10 @@ impl<S: SpinApi + 'static> Engine<S> {
         // 1. B-15: the K31 fix, the status, the diagnostics de-duplication.
         deps.sched.stop_clear(StopClearSite::Start);
         inner.status.set_status("Recording");
+        // capture-system#148: whatever way this returns (an early `?`, an
+        // error, a panic), a status still busy goes back to Idle. Declared
+        // before the lights and the rig guard, so it drops after both.
+        let _recording_status = StatusRollbackGuard::with_fallback(&inner.status, EngineStatus::Idle);
         inner.diagnostics.clear();
 
         // DV28: declared before the rig guard, so it drops after it.
@@ -1139,6 +1154,12 @@ impl<S: SpinApi + 'static> Engine<S> {
             epoch,
         });
         *inner.trial.lock() = Some(Arc::clone(&active));
+        // capture-system#148: a stop that arrived after the start cleared the
+        // latch but before this trial was published only reached the
+        // scheduler; carry it into the trial so teardown's bounds see it.
+        if deps.sched.stop_pending() {
+            stop_requested.store(true, Ordering::Release);
+        }
         if inner.shutting_down.load(Ordering::SeqCst) {
             // A shutdown began after this start passed its check; its stop
             // request was cleared above, so it is made again.
@@ -1980,6 +2001,11 @@ impl<S: SpinApi + 'static> EngineHandle for Engine<S> {
         let options = &inner.deps.options;
         let _activity = inner.deps.policy.as_ref().map(|policy| policy.enter(Activity::ResetCameras));
         inner.status.set_status("Resetting");
+        // capture-system#148: a failed reset (or panic) must not strand
+        // "Resetting" / "Reset complete. Waiting to reconfigure.". The handles
+        // are closed by then, so the fallback is Uninitialized. The
+        // reconfigure below has its own guard.
+        let rollback = StatusRollbackGuard::new(&inner.status);
         inner.deps.clock.sleep(options.reset_status_pause);
 
         let config_file = {
@@ -2002,16 +2028,27 @@ impl<S: SpinApi + 'static> EngineHandle for Engine<S> {
         inner.deps.clock.sleep(options.reset_settle);
 
         *inner.spin.write() = Some(Self::take_system(&inner.deps)?);
+        rollback.disarm();
         match config_file.filter(|path| !path.as_os_str().is_empty()) {
             Some(config_file) => self
                 .configure(&ConfigureRequest { config_file: Some(config_file), num_cams: None, trigger: true })
                 .map(|_| ()),
-            None => Ok(()),
+            None => {
+                // Nothing to reconfigure with: no camera is held, so the
+                // status is Uninitialized, not the busy "Reset complete"
+                // (capture-system#148).
+                inner.status.set(EngineStatus::Uninitialized);
+                Ok(())
+            }
         }
     }
 
     fn reset(&self) -> Result<(), EngineError> {
-        self.close()?;
+        // Every handle is released, failed or not: the status says so
+        // (capture-system#148; Python's reset() sets none).
+        let closed = self.close();
+        self.inner.status.set(EngineStatus::Uninitialized);
+        closed?;
         *self.inner.spin.write() = Some(Self::take_system(&self.inner.deps)?);
         Ok(())
     }

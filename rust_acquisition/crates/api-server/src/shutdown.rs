@@ -570,6 +570,11 @@ mod tests {
         {
             tokio::time::sleep(Duration::from_millis(2)).await;
         }
+        // capture-system#148: the /ws client is greeted with the status.
+        let Some(Ok(Message::Text(greeting))) = sockets[0].next().await else {
+            panic!("no greeting")
+        };
+        assert_eq!(greeting, r#"{"status":"Idle"}"#);
         let trial = start_trial(&state).await;
         // The /ws client saw the trial start, live.
         let Some(Ok(Message::Text(first))) = sockets[0].next().await else {

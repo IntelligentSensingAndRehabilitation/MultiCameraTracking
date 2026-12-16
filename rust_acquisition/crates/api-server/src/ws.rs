@@ -454,7 +454,18 @@ impl Hub {
     /// `manager.connect(websocket)`: register a connection. Frames published
     /// from now on are queued for it.
     pub fn register(&self) -> Registration {
+        self.register_with(None)
+    }
+
+    /// [`Hub::register`] with `initial` queued ahead of every frame
+    /// published after the registration (capture-system#148: `/ws` greets a
+    /// new client with the current status).
+    pub fn register_with(&self, initial: Option<Arc<str>>) -> Registration {
         let (tx, rx) = mpsc::unbounded_channel();
+        if let Some(initial) = initial {
+            // The receiver is alive: cannot fail.
+            let _ = tx.send(initial);
+        }
         let id = self.inner.next_id.fetch_add(1, Ordering::Relaxed);
         self.inner.connections.lock().push((id, tx));
         tracing::debug!(hub = self.inner.name, id, "websocket connected");
@@ -508,8 +519,18 @@ impl Hub {
     }
 
     /// Serve one accepted connection until it ends; see the module docs.
-    pub async fn serve<S: WsSocket>(&self, mut socket: S, ctx: &ConnContext) -> CloseReason {
-        let mut registration = self.register();
+    pub async fn serve<S: WsSocket>(&self, socket: S, ctx: &ConnContext) -> CloseReason {
+        self.serve_registered(self.register(), socket, ctx).await
+    }
+
+    /// [`Hub::serve`] for a connection registered by the caller (e.g. with
+    /// [`Hub::register_with`]).
+    pub async fn serve_registered<S: WsSocket>(
+        &self,
+        mut registration: Registration,
+        mut socket: S,
+        ctx: &ConnContext,
+    ) -> CloseReason {
         let reason = run_connection(&mut socket, &mut HubFeed(&mut registration.rx), ctx).await;
         if reason == CloseReason::SendFailed {
             tracing::warn!(hub = self.inner.name, "WS send failed, dropping connection");
@@ -874,7 +895,10 @@ pub mod endpoints {
     pub async fn status(upgrade: WebSocketUpgrade, State(state): State<AppState>) -> Response {
         upgrade.on_upgrade(move |socket| async move {
             let ctx = state.ws.context(&state.shutdown);
-            let reason = state.ws.status.serve(socket, &ctx).await;
+            // capture-system#148: the current status first, so a client that
+            // (re)connects after a transition is not left on a stale badge.
+            let registration = state.register_status_client();
+            let reason = state.ws.status.serve_registered(registration, socket, &ctx).await;
             tracing::info!("Websocket disconnected: {reason:?}");
         })
     }

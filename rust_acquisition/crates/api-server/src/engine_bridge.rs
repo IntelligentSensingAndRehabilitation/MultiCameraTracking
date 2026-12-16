@@ -1934,7 +1934,11 @@ mod tests {
             .collect::<Vec<_>>();
         let python = status_kinds(python);
         assert_eq!(python, ["Recording", "progress", "Idle"]);
-        assert_eq!(status_kinds(ws.lock().clone()), python);
+        // capture-system#148: the socket was greeted with the status at
+        // connect (Idle), which the oracle's socket was not.
+        let rust = status_kinds(ws.lock().clone());
+        assert_eq!(rust.first().map(String::as_str), Some("Idle"), "{rust:?}");
+        assert_eq!(rust[1..], python[..]);
 
         bench.recorder.close().unwrap();
         bench.assert_handles_released();
@@ -2754,8 +2758,14 @@ mod tests {
         assert!(rig_still_stalled(&bench.rig), "the reset ended too early");
         resetting.await.unwrap();
         bench.rig.set_call_stall("DeInit", None);
-        // One `Idle` for the trial, none added by the gate's late task.
-        idle_soon(&bench.state).await;
+        // One `Idle` for the trial, none added by the gate's late task. The
+        // reset released every handle, so the status it leaves is
+        // `Uninitialized` (capture-system#148), not the trial's `Idle`.
+        {
+            let _held = bench.state.ctl.acquire(ControlOp::EngineRun).await;
+            assert_eq!(bench.state.recording_status(), "Uninitialized");
+            assert!(!bench.state.service::<IdleGate>().unwrap().is_holding());
+        }
         tokio::time::sleep(Duration::from_millis(100)).await;
         let seen: Vec<String> = statuses(&log).into_iter().map(|s| s.0).collect();
         let after_recording = seen
