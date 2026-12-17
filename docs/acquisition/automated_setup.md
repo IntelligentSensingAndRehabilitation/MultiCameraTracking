@@ -157,9 +157,11 @@ fixing them automatically.
 
 ### Step 9: Download FLIR SDK
 
-Downloads the FLIR Spinnaker SDK required for camera support.
+Downloads the FLIR Spinnaker SDK required for camera support into `docker/flir/`.
 
-If the SDK is already downloaded, this step is automatically skipped.
+If `docker/flir/` already holds a complete SDK (the Spinnaker `.deb` packages and the PySpin
+wheel), this step is skipped. To force a fresh download, run `./docker/download_flir.sh`;
+it replaces the whole of `docker/flir/` once the new download succeeds.
 
 ### Step 10: Docker Image Build
 

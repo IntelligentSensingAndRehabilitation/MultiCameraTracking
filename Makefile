@@ -6,7 +6,9 @@
 DIR := ${CURDIR}
 TEST_DJ_EXTERNAL ?= /tmp/datajoint_external_test
 
+# Downloads the FLIR Spinnaker SDK first if docker/flir/ does not hold a usable copy.
 build-mocap:
+	@./docker/download_flir.sh --check || ./docker/download_flir.sh
 	docker compose build mocap
 
 build-annotate:

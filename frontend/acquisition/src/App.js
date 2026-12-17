@@ -10,7 +10,7 @@ import { Navbar, Nav } from 'react-bootstrap';
 import { LinkContainer } from 'react-router-bootstrap';
 import AcquisitionHome from './AcquisitionHome';
 import AnalysisHome from './AnalysisHome';
-import { AcquisitionApi } from './AcquisitionApi';
+import { AcquisitionApi, BASE_URL_ERROR } from './AcquisitionApi';
 import Container from "react-bootstrap/Container";
 import SmplBrowser from './components/SmplBrowser';
 import HealthBanner from './components/HealthBanner';
@@ -51,6 +51,17 @@ function App() {
           letterSpacing: '1px',
         }}>
           TEST MODE — Data is not being saved to the production database
+        </div>
+      )}
+
+      {BASE_URL_ERROR && (
+        <div style={{
+          background: '#c0392b',
+          color: 'white',
+          padding: '8px 16px',
+          fontWeight: '500',
+        }}>
+          {BASE_URL_ERROR}
         </div>
       )}
 

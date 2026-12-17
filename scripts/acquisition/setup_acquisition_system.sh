@@ -915,23 +915,17 @@ download_flir_sdk() {
     print_info "The Docker build requires the FLIR Spinnaker SDK"
     echo ""
 
-    # Check if FLIR SDK already downloaded
-    if [ -d "$REPO_ROOT/docker/flir" ] && [ -n "$(ls -A $REPO_ROOT/docker/flir 2>/dev/null)" ]; then
+    if bash "$REPO_ROOT/docker/download_flir.sh" --check; then
         print_success "FLIR SDK already downloaded"
     else
         print_info "Downloading FLIR SDK..."
         echo ""
 
-        cd "$REPO_ROOT/docker"
-        sudo -u "$ACTUAL_USER" bash download_flir.sh
-
-        if [ $? -eq 0 ]; then
-            cd "$REPO_ROOT"
+        if sudo -u "$ACTUAL_USER" bash "$REPO_ROOT/docker/download_flir.sh"; then
             print_success "FLIR SDK downloaded and extracted"
         else
-            cd "$REPO_ROOT"
             print_error "FLIR SDK download failed"
-            print_info "You can try downloading again later with: cd docker && ./download_flir.sh"
+            print_info "You can try downloading again later with: ./docker/download_flir.sh"
             return 1
         fi
     fi

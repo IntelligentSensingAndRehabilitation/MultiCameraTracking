@@ -157,6 +157,23 @@ while IFS= read -r -u 3 line; do
     fi
 done 3< <(template_vars)
 
+# REACT_APP_BASE_URL must be a bare hostname or IP. The GUI appends ':8000/api/v1'
+# itself, so a value like 'http://localhost:3000/' yields unreachable API URLs and an
+# empty GUI with no error in the server log.
+base_url="$(get_env_value REACT_APP_BASE_URL)"
+while [[ "$base_url" == *[:/]* ]]; do
+    print_error "REACT_APP_BASE_URL is '$base_url' — it must be a bare hostname or IP"
+    print_info  "  with no 'http://', port, or slash (e.g. 'localhost', 'jc-compute02.ric.org',"
+    print_info  "  or '192.168.1.50')."
+    if $QUIET; then
+        exit 1
+    fi
+    read -r -p "  value [localhost]: " base_url
+    base_url="${base_url:-localhost}"
+    set_env_value REACT_APP_BASE_URL "$base_url"
+    filled_vars+=("REACT_APP_BASE_URL")
+done
+
 echo ""
 if [ "$missing_count" -eq 0 ]; then
     print_success ".env has all variables from .env.template set"
