@@ -8,6 +8,19 @@ import axios from 'axios';
 // with relative calls). A bare 'localhost' — the default .env value — is treated as
 // unset, so a browser on another machine still reaches the server instead of itself.
 const _configuredHost = process.env.REACT_APP_BASE_URL;
+
+// REACT_APP_BASE_URL must be a bare hostname or IP. A value such as
+// 'http://localhost:3000/' produces API URLs like 'http://http://localhost:3000/:8000',
+// so every backend call fails and the GUI looks empty. The backend cannot report
+// this (the GUI cannot reach it), so it is detected here and shown as a banner.
+export const BASE_URL_ERROR =
+    _configuredHost && /[:/]/.test(_configuredHost)
+        ? `REACT_APP_BASE_URL in .env is "${_configuredHost}", but it must be a bare ` +
+          `hostname or IP with no "http://", port, or slash (for example "localhost", ` +
+          `"jc-compute02.ric.org", or "192.168.1.50"). The GUI cannot reach the acquisition server until this is ` +
+          `fixed. Edit .env and restart the acquisition system.`
+        : null;
+
 const BASE_HOSTNAME =
     _configuredHost && _configuredHost !== 'localhost'
         ? _configuredHost
