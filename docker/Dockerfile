@@ -2,7 +2,7 @@ FROM ubuntu:22.04
 
 ### Install Spinnaker
 
-COPY docker/flir/spinnaker-4.2.0.46-amd64 /spinnaker
+COPY docker/flir/spinnaker /spinnaker
 COPY docker/flir/*.whl /spinnaker
 
 

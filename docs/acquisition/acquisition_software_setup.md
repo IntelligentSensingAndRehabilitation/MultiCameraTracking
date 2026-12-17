@@ -4,7 +4,8 @@
 
 1. Clone **[MultiCameraTracking](https://github.com/IntelligentSensingAndRehabilitation/MultiCameraTracking)**
 
-2. Run `download_flir.sh` from the `MultiCameraTracking/docker/` directory
+2. Run `./docker/download_flir.sh` from the `MultiCameraTracking` directory to download the FLIR
+   Spinnaker SDK into `docker/flir/` (`make build-mocap` also runs it if the SDK is missing)
 3. Create a **data** directory locally (this is where the videos and JSONs will be written)
 4. Create a **configs** directory locally (this is where the camera config files will be stored)
     - An example config.yaml file can be found [here](example_config.md)
