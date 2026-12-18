@@ -10,6 +10,20 @@ import subprocess
 import threading
 import time
 
+# Calibrations above this reprojection error are not inserted without an explicit override.
+MAX_REPROJECTION_ERROR = 0.3
+
+
+class HighReprojectionError(RuntimeError):
+    """A calibration finished, but its reprojection error is above ``MAX_REPROJECTION_ERROR``."""
+
+    def __init__(self, reprojection_error):
+        self.reprojection_error = float(reprojection_error)
+        super().__init__(
+            f"Reprojection error {self.reprojection_error:.4f} > {MAX_REPROJECTION_ERROR}. "
+            "Pass force_high_error=True to insert anyway."
+        )
+
 
 def shift_calibration(camera_params, offset, rotation=np.eye(3), zoffset=None):
     from jaxlie import SO3
@@ -45,7 +59,8 @@ def run_calibration_APL(
         board_axis=(0,-1,0), # board axis in the board frame to align with global axis, used in floor or custom releveling
         global_axis=(0,0,1), # global axis in the global frame to align with board axis, used in floor or custom releveling
         board_secondary=(1,0,0), # secondary axis in the board frame to align with global secondary axis, used in floor or custom releveling
-        global_secondary=(1,0,0) # global secondary axis in the global frame to align with board secondary axis, used in floor or custom releveling
+        global_secondary=(1,0,0), # global secondary axis in the global frame to align with board secondary axis, used in floor or custom releveling
+        plot=True, # serve the releveled board/camera figure on port 8050; the serving thread keeps the process alive
         ):
     #APL calibration
     entry, board = run_AniposeLib_calibration(vid_base, charuco=charuco, checkerboard_size=checkerboard_size, checkerboard_dim=checkerboard_dim, marker_bits=marker_bits)
@@ -60,8 +75,8 @@ def run_calibration_APL(
 
     # Update entry with releveling parameters
     entry["camera_calibration"] = params_dict_levelled
-    # Plotting
-    plot_per_frame_p3ds_with_board_slider(per_frame_p3ds_transformed, poses_transformed, board, params_dict_levelled, entry = entry)
+    if plot:
+        plot_per_frame_p3ds_with_board_slider(per_frame_p3ds_transformed, poses_transformed, board, params_dict_levelled, entry = entry)
 
     return entry, board
     #db insert
@@ -105,11 +120,13 @@ def run_calibration_and_insert(
             this function inserts it (legacy/no-prior-push path only). If a row
             already exists from push-to-DataJoint, its comment is preserved.
         force_high_error: if True, suppress the reprojection-error guard. If False
-            (default) and reprojection_error > 0.3, raise rather than insert.
+            (default) and reprojection_error > ``MAX_REPROJECTION_ERROR``, raise
+            ``HighReprojectionError`` rather than insert.
         **calibration_kwargs: forwarded to ``run_calibration_APL``.
 
     Returns:
-        ``cal_key`` dict ``{cal_timestamp, camera_config_hash}``.
+        ``(cal_key, reprojection_error)``, where ``cal_key`` is the dict
+        ``{cal_timestamp, camera_config_hash}``.
     """
     import datajoint as dj
 
@@ -119,11 +136,8 @@ def run_calibration_and_insert(
 
     if np.isnan(entry["reprojection_error"]):
         raise RuntimeError(f"Calibration failed (NaN reprojection_error): {entry}")
-    if entry["reprojection_error"] > 0.3 and not force_high_error:
-        raise RuntimeError(
-            f"Reprojection error {entry['reprojection_error']:.4f} > 0.3. "
-            "Pass force_high_error=True to insert anyway."
-        )
+    if entry["reprojection_error"] > MAX_REPROJECTION_ERROR and not force_high_error:
+        raise HighReprojectionError(entry["reprojection_error"])
 
     cal_key = {
         "cal_timestamp": entry["cal_timestamp"],
@@ -140,7 +154,7 @@ def run_calibration_and_insert(
             comment=comment,
         )
 
-    return cal_key
+    return cal_key, float(entry["reprojection_error"])
 
 
 def insert_calibration_videos(
@@ -331,7 +345,7 @@ def run_AniposeLib_calibration(vid_base = None, charuco="charuco", checkerboard_
     all_videos = glob.glob(os.path.join(vid_path, f"{vid_base}.*.mp4"))
 
     if not all_videos:
-        print(f"No videos found for {vid_base}")
+        raise FileNotFoundError(f"No videos matching {vid_base}.*.mp4 in {vid_path}")
 
 
     # Extract camera IDs

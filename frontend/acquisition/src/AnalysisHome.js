@@ -1,10 +1,85 @@
-import React, { useContext, useState, useRef } from "react";
+import React, { useContext, useState, useRef, useEffect } from "react";
 import { useEffectOnce } from "./AcquisitionApi";
 import { Accordion, Table, Form, Container, Button, Col, Row, ButtonGroup, ToggleButton } from 'react-bootstrap';
 import path from 'path-browserify';
 import { AcquisitionState } from "./AcquisitionApi";
 
 const stripPath = (filePath) => path.basename(filePath);
+
+const CALIBRATION_POLL_MS = 10000;
+
+const describeCalibration = (result) => {
+    switch (result.status) {
+        case "running":
+            return { variant: "text-muted", text: `Calibrating (started ${result.started_at})` };
+        case "inserted":
+            return { variant: "text-success", text: `Inserted, reprojection error ${result.reprojection_error.toFixed(3)}` };
+        case "rejected":
+            return {
+                variant: "text-danger",
+                text: `Not inserted: reprojection error ${result.reprojection_error.toFixed(3)} is above ${result.max_reprojection_error}`,
+            };
+        case "failed":
+            return { variant: "text-danger", text: `Failed: ${result.error}` };
+        case "interrupted":
+            return { variant: "text-warning", text: "Interrupted by an API restart. Run it again." };
+        default:
+            return null;
+    }
+};
+
+// Calibrate button plus the outcome of the last run, read from the result file the server
+// keeps next to the calibration videos. Polls while a calibration is running.
+const CalibrationCell = ({ participant, filename, isCharuco, imported }) => {
+    const { runCalibration, fetchCalibrationStatus } = useContext(AcquisitionState);
+    const [result, setResult] = useState(null);
+    const [requestError, setRequestError] = useState(null);
+
+    useEffect(() => {
+        fetchCalibrationStatus(filename).then(setResult);
+        // fetchCalibrationStatus is recreated on every AcquisitionApi render; depending on it
+        // would refetch on every render.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [filename]);
+
+    useEffect(() => {
+        if (!result || result.status !== "running") {
+            return undefined;
+        }
+        const timer = setTimeout(() => fetchCalibrationStatus(filename).then(setResult), CALIBRATION_POLL_MS);
+        return () => clearTimeout(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [result, filename]);
+
+    const start = async () => {
+        setRequestError(null);
+        try {
+            setResult(await runCalibration(participant, filename, isCharuco));
+        } catch (error) {
+            setRequestError(error.response ? error.response.data.detail : error.message);
+        }
+    };
+
+    const running = result !== null && result.status === "running";
+    const description = result === null ? null : describeCalibration(result);
+
+    return (
+        <td>
+            <Button
+                variant="primary"
+                onClick={start}
+                disabled={!imported || running}
+                title={imported ? "" : "Push this session to DataJoint before calibrating"}
+            >
+                {isCharuco ? "Charuco Calibration" : "Checkerboard Calibration"}
+            </Button>
+            {requestError !== null && <div className="small text-danger">{requestError}</div>}
+            {requestError === null && description !== null && (
+                <div className={`small ${description.variant}`}>{description.text}</div>
+            )}
+        </td>
+    );
+};
 
 
 const RecordingTable = ({ recordings, participant, session_date, imported, callback }) => {
@@ -14,10 +89,6 @@ const RecordingTable = ({ recordings, participant, session_date, imported, callb
     const handleToggle = async (recordingKey, isChecked) => {
         await callback.onToggleShouldProcess(participant, session_date, recordingKey, isChecked);
     };
-
-    const calibrate = async (recordingKey, isCharuco) => {
-        await callback.onCalibrate(participant, session_date, recordingKey, isCharuco);
-    }
 
     const process = async () => {
         const videoProject = videoProjectRef.current.value;
@@ -46,10 +117,13 @@ const RecordingTable = ({ recordings, participant, session_date, imported, callb
 
 
                             {/* If the metadata comment is "calibration" add button for run calibration, otherwise show comment */}
-                            {comment === "calibration" ? (
-                                <td><Button variant="primary" onClick={() => calibrate(recording.filename, false)}>Checkerboard Calibration</Button></td>
-                            ) : comment === "charuco" ? (
-                                <td><Button variant="primary" onClick={() => calibrate(recording.filename, true)}>Charuco Calibration</Button></td>
+                            {comment === "calibration" || comment === "charuco" ? (
+                                <CalibrationCell
+                                    participant={participant}
+                                    filename={recording.filename}
+                                    isCharuco={comment === "charuco"}
+                                    imported={imported}
+                                />
                             ) : (
                                 <td>{comment}</td>
                             )}
@@ -212,7 +286,7 @@ const OuterAccordion = ({ participants, callback, sortByDate }) => {
 const AnalysisHome = () => {
 
     const [recordingDb, setRecordingDb] = useState([]);
-    const { fetchRecordingDb, toggleProcess, runCalibration, processSession } = useContext(AcquisitionState);
+    const { fetchRecordingDb, toggleProcess, processSession } = useContext(AcquisitionState);
 
     // Add a state variable to track the toggle state
     const [sortByDate, setSortByDate] = useState(true);
@@ -240,11 +314,6 @@ const AnalysisHome = () => {
         // setRecordingDb(_recordingDb);
     };
 
-    const onCalibrate = async (participant, session_date, recordingKey, isCharuco) => {
-        console.log("calibrate", participant, session_date, recordingKey);
-        await runCalibration(participant, recordingKey, isCharuco);
-    }
-
     const onProcessSession = async (participant, session_date, videoProject) => {
         console.log("process session", participant, session_date, videoProject);
         await processSession(participant, session_date, videoProject);
@@ -253,8 +322,7 @@ const AnalysisHome = () => {
     // Create variable with both callbacks
     const callbacks = {
         onProcessSession: onProcessSession,
-        onToggleShouldProcess: onToggleShouldProcess,
-        onCalibrate: onCalibrate
+        onToggleShouldProcess: onToggleShouldProcess
     }
 
     // Fetch the recording DB once on mount. fetchRecordingDb is recreated

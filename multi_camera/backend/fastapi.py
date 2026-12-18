@@ -52,6 +52,7 @@ from multi_camera.acquisition.health import (
     run_health_check,
     severity_changed,
 )
+from multi_camera.backend import calibration_job
 from multi_camera.backend.recording_db import (
     get_db,
     add_recording,
@@ -1305,41 +1306,26 @@ async def rename_recording(data: RenameRecordingData, db=Depends(db_dependency))
 
 
 @api_router.post("/calibrate")
-async def update_recording(
+async def calibrate(
     recording: PriorRecordings,
     charuco_flag: bool = Query(
         ..., description="True for Charuco, False for Checkerboard"
     ),
-    db=Depends(db_dependency),
 ):
-    from multi_camera.datajoint.calibrate_cameras import run_calibration
+    """Start calibrating a pushed calibration recording; poll /calibration_status for the result."""
+    vid_base = recording.filename
+    board = "charuco" if charuco_flag else "checkerboard"
+    try:
+        await run_in_threadpool(calibration_job.pushed_calibration_key, vid_base)
+        calibration_job.start_calibration(vid_base, board)
+    except calibration_job.CalibrationRefused as e:
+        raise HTTPException(status_code=409, detail=str(e))
+    return calibration_job.read_status(vid_base)
 
-    print("Calibrating recording: ", recording)
 
-    vid_path, vid_base = os.path.split(recording.filename)
-
-    if charuco_flag == True:
-        print("Using charuco board")
-        checkerboard_size = 109.0
-        checkerboard_dim = (5, 7)
-        charuco = True
-    else:
-        print("Using checkerboard")
-        checkerboard_size = 110.0
-        checkerboard_dim = (4, 6)
-        charuco = False
-
-    calibration_coroutine = run_in_threadpool(
-        run_calibration,
-        vid_base=vid_base,
-        vid_path=vid_path,
-        checkerboard_size=checkerboard_size,
-        checkerboard_dim=checkerboard_dim,
-        charuco=charuco,
-    )
-    task = asyncio.create_task(calibration_coroutine)
-
-    return {}
+@api_router.get("/calibration_status")
+async def calibration_status(filename: str):
+    return calibration_job.read_status(filename)
 
 
 class ProcessSession(BaseModel):

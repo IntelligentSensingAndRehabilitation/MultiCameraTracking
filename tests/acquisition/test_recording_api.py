@@ -2,7 +2,7 @@
 
 Greenfield coverage for the recordings API: metadata container shape on GET,
 whole-container round-trip (including unknown keys) on update, 404 on missing
-recordings, and /calibrate accepting the new body. Uses a tmp-SQLite session via
+recordings, and /calibrate starting or refusing a calibration. Uses a tmp-SQLite session via
 app.dependency_overrides — no hardware, no DataJoint.
 """
 
@@ -11,6 +11,7 @@ from __future__ import annotations
 import datetime
 import sys
 import types
+from unittest import mock
 
 import pytest
 
@@ -184,24 +185,72 @@ def test_update_recording_unknown_filename_returns_404(client):
     assert r.status_code == 404
 
 
-def test_calibrate_accepts_container_body(client, monkeypatch):
-    calibrate_stub = types.ModuleType("multi_camera.datajoint.calibrate_cameras")
-    calibrate_stub.run_calibration = lambda **kwargs: None
-    monkeypatch.setitem(
-        sys.modules, "multi_camera.datajoint.calibrate_cameras", calibrate_stub
+CALIBRATION_PAYLOAD = {
+    "participant": "P001",
+    "filename": FILENAME,
+    "recording_timestamp": TIMESTAMP.isoformat(),
+    "metadata": {"comment": "charuco"},
+    "config_file": "config.yaml",
+    "should_process": True,
+    "timestamp_spread": 0.003,
+}
+
+
+def _autospec_calibration_job(monkeypatch, name, **kwargs):
+    # Autospec against the real function, so a renamed function or changed signature fails.
+    from multi_camera.backend import calibration_job
+
+    fake = mock.create_autospec(getattr(calibration_job, name), **kwargs)
+    monkeypatch.setattr(calibration_job, name, fake)
+    return fake
+
+
+def test_calibrate_starts_pushed_recording(client, monkeypatch):
+    _autospec_calibration_job(
+        monkeypatch,
+        "pushed_calibration_key",
+        return_value={"cal_timestamp": TIMESTAMP, "camera_config_hash": "abc123"},
+    )
+    start = _autospec_calibration_job(monkeypatch, "start_calibration")
+
+    r = client.post(
+        "/api/v1/calibrate", params={"charuco_flag": False}, json=CALIBRATION_PAYLOAD
     )
 
-    payload = {
-        "participant": "P001",
-        "filename": FILENAME,
-        "recording_timestamp": TIMESTAMP.isoformat(),
-        "metadata": {"comment": "charuco"},
-        "config_file": "config.yaml",
-        "should_process": True,
-        "timestamp_spread": 0.003,
-    }
-    r = client.post("/api/v1/calibrate", params={"charuco_flag": True}, json=payload)
     assert r.status_code == 200
+    start.assert_called_once_with(FILENAME, "checkerboard")
+
+
+def test_calibrate_refuses_unpushed_recording(client, monkeypatch):
+    from multi_camera.backend import calibration_job
+
+    _autospec_calibration_job(
+        monkeypatch,
+        "pushed_calibration_key",
+        side_effect=calibration_job.CalibrationRefused("not pushed"),
+    )
+    start = _autospec_calibration_job(monkeypatch, "start_calibration")
+
+    r = client.post(
+        "/api/v1/calibrate", params={"charuco_flag": True}, json=CALIBRATION_PAYLOAD
+    )
+
+    assert r.status_code == 409
+    assert r.json()["detail"] == "not pushed"
+    start.assert_not_called()
+
+
+def test_calibration_status_reads_result_file(client, tmp_path):
+    from multi_camera.backend import calibration_job
+
+    vid_base = str(tmp_path / "calibration_20260716_143052")
+    calibration_job.write_result(vid_base, "rejected", reprojection_error=0.45)
+
+    r = client.get("/api/v1/calibration_status", params={"filename": vid_base})
+
+    assert r.status_code == 200
+    assert r.json()["status"] == "rejected"
+    assert r.json()["reprojection_error"] == 0.45
 
 
 # --- GET /participant_by_fin (#51) ------------------------------------------

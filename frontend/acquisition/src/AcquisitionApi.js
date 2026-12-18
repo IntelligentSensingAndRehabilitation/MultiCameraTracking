@@ -603,11 +603,19 @@ export const AcquisitionApi = (props) => {
     const runCalibration = async (participant, filename, isCharuco) => {
         console.log(`Calibration running for ${participant} ${filename}`);
         const matchedRecording = await getMatchingPriorRecordings(participant, filename);
-        await axios.post(`${API_BASE_URL}/calibrate`, matchedRecording, {
+        const response = await axios.post(`${API_BASE_URL}/calibrate`, matchedRecording, {
             params: {
                 charuco_flag: isCharuco
             }
         });
+        return response.data;
+    };
+
+    const fetchCalibrationStatus = async (filename) => {
+        const response = await axios.get(`${API_BASE_URL}/calibration_status`, {
+            params: { filename: filename }
+        });
+        return response.data;
     };
 
     async function selectCamera(cameraIndex) {
@@ -673,6 +681,7 @@ export const AcquisitionApi = (props) => {
         toggleProcess,
         changeComment,
         runCalibration,
+        fetchCalibrationStatus,
         processSession,
         fetchSmplTrials,
         fetchSmpl,
