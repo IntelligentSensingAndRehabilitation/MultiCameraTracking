@@ -3,11 +3,18 @@ import datajoint as dj
 import numpy as np
 import pandas as pd
 
-from typing import List
+from typing import List, Optional
 
 from pose_pipeline import PersonBbox, VideoInfo, TopDownPerson, TopDownMethodLookup
 from .multi_camera_dj import MultiCameraRecording, SingleCameraVideo, PersonKeypointReconstruction
-from ..analysis.gaitrite_comparison import parse_gaitrite, extract_traces, find_best_alignment, get_offset_range
+from ..analysis.gaitrite_comparison import (
+    parse_gaitrite,
+    extract_traces,
+    find_best_alignment,
+    get_offset_range,
+    gaitrite_window_restriction,
+    match_gaitrite_files,
+)
 
 schema = dj.schema("multicamera_tracking_gaitrite")
 
@@ -462,7 +469,7 @@ def get_walking_time_range(key, margin=2.5):
 def match_data(filename):
     t0, df = parse_gaitrite(filename)
 
-    delta_t = f'ABS(TIMESTAMP(recording_timestamps) - TIMESTAMP("{t0[0]}"))'
+    delta_t = f'ABS(TIMESTAMPDIFF(SECOND, recording_timestamps, "{t0[0]:%Y-%m-%d %H:%M:%S}"))'
     vid_key = MultiCameraRecording.proj(x=delta_t).fetch("KEY", "x", order_by="x ASC", limit=1, as_dict=True)[0]
 
     return t0[0], df, vid_key
@@ -584,18 +591,25 @@ def plot_data(key, orientation=0, i=0, t_offset=None, axis=0):
     plt.tight_layout()
 
 
-def import_gaitrite_files(subject_id: int, filenames: List[str]):
+def import_gaitrite_files(subject_id: int, filenames: List[str], participant_id: Optional[str] = None):
     """Import GaitRite files into the database.
 
-    This expects all the filenames correspond to one subject, but nothing
-    about the code will enforce this.
+    All the files must belong to one participant: each is paired with one of that participant's recordings by start
+    time, and a file further than MAX_RECORDING_OFFSET_S from its recording is skipped. Nothing is written when every
+    file is skipped.
 
     Args:
-        subject_id (int): The subject ID to associate with the files.
+        subject_id (int): The GaitRiteSession subject ID to associate with the files.
         filenames (List[str]): The list of GaitRite files to import.
+        participant_id (str, optional): The mocap_sessions participant whose recordings the files are matched
+            against. Defaults to str(subject_id); pass it explicitly when the two differ (e.g. TF-prefixed IDs).
     """
+    from IPython.display import display
 
-    from scipy.optimize import linear_sum_assignment
+    from .sessions import Recording
+
+    if participant_id is None:
+        participant_id = str(subject_id)
 
     t0s = []
     dfs = []
@@ -603,64 +617,41 @@ def import_gaitrite_files(subject_id: int, filenames: List[str]):
         t0, df = parse_gaitrite(filename)
         t0s.append(t0[0])
         dfs.append(df)
-    t0s = np.array(t0s)
 
-    possible_matches = MultiCameraRecording & f'ABS(TIMESTAMP(recording_timestamps) - TIMESTAMP("{t0s[len(t0s) // 2]}")) < 60*90'
+    center = sorted(t0s)[len(t0s) // 2]
+    possible_matches = MultiCameraRecording & (
+        Recording & {"participant_id": participant_id} & gaitrite_window_restriction(center)
+    )
     keys, recording_times = possible_matches.fetch("KEY", "recording_timestamps")
-
-    from IPython.display import display
-
     display(possible_matches)
 
-    # perform a greedy hungarian match between the t0s and the recording times
-    # to find the best match
-    t0s = t0s[:, np.newaxis]
-    recording_times = recording_times[np.newaxis, :]
-    delta_t = np.abs(t0s - recording_times)
-    delta_t = np.array([[t.total_seconds() for t in ts] for ts in delta_t])
-    match_files, match_keys = linear_sum_assignment(delta_t)
-    if ~np.all(match_files == np.arange(len(filenames))):
-        print("Could not match all filenames to recordings")
-        bases = [os.path.basename(f) for f in filenames]
-        print(f'Matched files: {", ".join([bases[i] for i in match_files])}')
-        print(f'Unmatched files: {", ".join([bases[i] for i in np.setdiff1d(np.arange(len(filenames)), match_files)])}')
-        from IPython.display import display
+    bases = [os.path.basename(f) for f in filenames]
+    pairs = match_gaitrite_files(t0s, list(recording_times))
+    to_insert = []
+    for file_idx, rec_idx, dt in pairs:
+        if rec_idx is None:
+            print(f"Skipping {bases[file_idx]} due to large time offset: {dt} seconds\n")
+            continue
+        print("Matched GaitRite filename: ", bases[file_idx], " to ", keys[rec_idx], f" (offset {dt:+.0f} s)\n")
+        to_insert.append((file_idx, keys[rec_idx]))
 
-        display(possible_matches)
-    assert np.all(match_files == np.arange(len(filenames))), "Could not match all filenames to recordings"
-    filenames = [filenames[i] for i in match_files]
-    keys = [keys[i] for i in match_keys]
+    if not to_insert:
+        print(f"No GaitRite file matched a recording of participant {participant_id}; nothing inserted")
+        return
 
-    min_t0 = np.min(t0s)
-
-    # open a datajoint transaction
+    session_key = dict(subject_id=subject_id, gaitrite_sesion_date=min(t0s))
     with dj.conn().transaction:
-        # insert the session
-        key = dict(subject_id=subject_id, gaitrite_sesion_date=min_t0)
-        GaitRiteSession.insert1(key)
-
-        # insert the recordings
-        for filename, t0, df, vid_key in zip(filenames, t0s[:, 0], dfs, keys):
-            vid_timestamp = (MultiCameraRecording & vid_key).fetch1("recording_timestamps")
-            dt = (t0 - vid_timestamp).total_seconds()
-
-            # update the key with the video key
-            key.update(vid_key)
-
-            # get the filename without extension without from the full path
-            stripped_filename = os.path.split(os.path.splitext(filename)[0])[1]
-
-            # convert the pandas dataframe to a list of dictionaries:
-            df_dict = df.to_dict("records")
-
-            print("Matched GaitRite filename: ", stripped_filename, " to ", vid_key)
-
-            if np.abs(dt) > 60:
-                print(f"Skipping {filename} due to large time offset: {dt} seconds\n")
-                continue
-            print("\n")
-
+        GaitRiteSession.insert1(session_key)
+        for file_idx, vid_key in to_insert:
+            # get the filename without extension from the full path
+            stripped_filename = os.path.split(os.path.splitext(filenames[file_idx])[0])[1]
             GaitRiteRecording.insert1(
-                dict(**key, gaitrite_filename=stripped_filename, gaitrite_dataframe=df_dict, gaitrite_t0=t0),
+                dict(
+                    **session_key,
+                    **vid_key,
+                    gaitrite_filename=stripped_filename,
+                    gaitrite_dataframe=dfs[file_idx].to_dict("records"),
+                    gaitrite_t0=t0s[file_idx],
+                ),
                 skip_duplicates=True,
             )

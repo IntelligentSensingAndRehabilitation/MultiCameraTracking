@@ -1,97 +1,146 @@
 import re
 import pandas as pd
 import numpy as np
-from typing import List
+from datetime import datetime
+from typing import List, Optional, Sequence, Tuple
+
+
+# GAITRite Format-A exports carry one row per footfall alongside columns of patient demographics (names, birthdate,
+# MRN / patient ID, ...). parse_gaitrite reads only the columns below, so no demographic column ever enters a
+# DataFrame. Names are matched after stripping trailing whitespace, which GAITRite appends to some headers.
+STEP_COLUMNS = (
+    "Heel X",
+    "Heel Y",
+    "Toe X",
+    "Toe Y",
+    "Lowest X",
+    "Highest X",
+    "Lowest Y",
+    "Highest Y",
+    "First Contact Time",
+    "Last Contact Time",
+    "Foot Flat Time",
+    "Begin Time",
+    "End Time",
+    "Left/Right Foot",
+    "Step Length",
+    "Stride Length",
+    "Base of Support",
+    "Step Time",
+    "Stride Time",
+    "Swing Time",
+    "Stance Time",
+    "Single Support Time (sec)",
+    "Double Support Time (sec)",
+    "Stride Velocity",
+    "Real Foot Flag",
+    "Pass Number",
+    "Toe In / Out",
+    "Step Width",
+    "Stride Width",
+    "Heel On",
+    "Heel Off",
+    "Mid On",
+    "Mid Off",
+    "Toe On",
+    "Toe Off",
+    "Heel off/on",
+    "Double Support Loading",
+    "Double Support Unloading",
+)
+
+
+
+TIMESTAMP_COLUMNS = ("Date / Time Stamp", "Computer Time (MSec)")
+REQUIRED_COLUMNS = frozenset(STEP_COLUMNS + TIMESTAMP_COLUMNS)
+
+# A file is paired with a MultiCameraRecording whose start lies within MATCH_WINDOW_S of the files' median t0, and is
+# skipped when its own t0 is more than MAX_RECORDING_OFFSET_S from the recording it was paired with.
+MATCH_WINDOW_S = 90 * 60
+MAX_RECORDING_OFFSET_S = 60
 
 
 def parse_gaitrite(filename: str):
-    """Parse a Gaitrite file into a pandas dataframe.
+    """Parse a GAITRite Format-A footfall export into a pandas dataframe.
+
+    Only ``STEP_COLUMNS`` and ``TIMESTAMP_COLUMNS`` are read from the file; every other column, including the
+    patient demographics GAITRite writes on each row, is discarded by the CSV reader itself.
 
     Args:
         filename (str): The path to the Gaitrite file.
     Returns: A tuple of the start time and the dataframe.
     """
 
-    from datetime import datetime, timedelta
-
-    columns = [
-        "Heel X",
-        "Heel Y",
-        "Toe X",
-        "Toe Y",
-        "Lowest X",
-        "Highest X",
-        "Lowest Y",
-        "Highest Y",
-        "First Contact Time",
-        "Last Contact Time",
-        "Foot Flat Time",
-        "Begin Time",
-        "End Time",
-        "Left/Right Foot",
-        "Step Length",
-        "Stride Length",
-        "Base of Support",
-        "Step Time",
-        "Stride Time",
-        "Swing Time",
-        "Stance Time",
-        "Single Support Time (sec)",
-        "Double Support Time (sec)",
-        "Stride Velocity",
-        "Real Foot Flag",
-        "Pass Number",
-        "Toe In / Out",
-        "Step Width",
-        "Stride Width",
-        "Heel On",
-        "Heel Off",
-        "Mid On",
-        "Mid Off",
-        "Toe On",
-        "Toe Off ",
-        "Heel off/on",
-        "Double Support Loading ",
-        "Double Support Unloading ",
-    ]
-
-    df = pd.read_csv(filename, sep="\t", skipinitialspace=True)
-    # df = pd.read_csv(filename, sep='\s*\t\s*', skipinitialspace=True)
+    df = pd.read_csv(filename, sep="\t", skipinitialspace=True, usecols=lambda c: c.rstrip() in REQUIRED_COLUMNS)
+    df.columns = [c.rstrip() for c in df.columns]
+    missing = REQUIRED_COLUMNS - set(df.columns)
+    if missing:
+        raise ValueError(f"{filename} is not a GAITRite Format-A export: missing columns {sorted(missing)}")
+    if df.columns.duplicated().any():
+        raise ValueError(f"{filename} repeats a step column: {sorted(set(df.columns[df.columns.duplicated()]))}")
 
     t0 = (df.iloc[0]["Date / Time Stamp"], df.iloc[0]["Computer Time (MSec)"])
 
     try:
         t0 = (datetime.strptime(t0[0], "%m/%d/%Y %I:%M:%S %p"), t0[1])
-    except:
-        # some files only have minute precision so use the file timestamp instead
-
-        # Use a regular expression to extract the date and time component from the filename
-        date_time_string = re.search(r"\d{8}_\d{6}", filename).group(0)
-        # Parse the date and time component using the strptime method
-        t0 = (datetime.strptime(date_time_string, "%Y%m%d_%H%M%S"), t0[1])
-
-    if False:
-        # add 5 hours to t0 to account for timezone difference, use time delta
-        print(f"before {t0}")
-        t0 = (t0[0] + timedelta(hours=5), t0[1])
-        print(f"after {t0}")
+    except ValueError:
+        # some files only have minute precision so use the timestamp in the filename instead
+        match = re.search(r"\d{8}_\d{6}", filename)
+        if match is None:
+            raise ValueError(f"{filename}: time stamp {t0[0]!r} lacks seconds and the filename has no YYYYMMDD_HHMMSS")
+        t0 = (datetime.strptime(match.group(0), "%Y%m%d_%H%M%S"), t0[1])
 
     print("\n", filename, t0)
 
-    df = df[columns]
+    df = df[list(STEP_COLUMNS)].copy()
     df["Left Foot"] = df["Left/Right Foot"] < 0.5
     df = df.dropna()
 
-    # Convert to mm
-    # get scaling from Heel X field to cm
-    ratio = 2.54 / 2  # seems to be an odd ratio related to inches to cm
+    # GAITRite positions are in walkway units of half an inch; convert to mm
+    mm_per_unit = 2.54 / 2 * 10
+    df[["Heel X", "Heel Y", "Toe X", "Toe Y"]] = df[["Heel X", "Heel Y", "Toe X", "Toe Y"]] * mm_per_unit
 
-    m_ratio = np.mean(ratio)
-    assert np.std(m_ratio) < 0.01, "Scaling factor is not constant"
-    df[["Heel X", "Heel Y", "Toe X", "Toe Y"]] = df[["Heel X", "Heel Y", "Toe X", "Toe Y"]] * m_ratio * 10
-
-    df.columns = [r.rstrip() for r in df.columns]
     return t0, df
+
+
+def gaitrite_window_restriction(t0: datetime, window_s: int = MATCH_WINDOW_S) -> str:
+    """SQL restriction selecting recordings that start within ``window_s`` seconds of ``t0``.
+
+    Uses TIMESTAMPDIFF: subtracting two DATETIMEs directly in MySQL subtracts them as YYYYMMDDhhmmss numbers, so one
+    second across an hour boundary would count as 4041.
+    """
+    return f'ABS(TIMESTAMPDIFF(SECOND, recording_timestamps, "{t0:%Y-%m-%d %H:%M:%S}")) < {int(window_s)}'
+
+
+def match_gaitrite_files(
+    t0s: Sequence[datetime],
+    recording_times: Sequence[datetime],
+    window_s: int = MATCH_WINDOW_S,
+    max_offset_s: float = MAX_RECORDING_OFFSET_S,
+) -> List[Tuple[int, Optional[int], float]]:
+    """Pair GAITRite files with recordings by minimising the total start-time difference (Hungarian assignment).
+
+    Recordings more than ``window_s`` from the files' median t0 are not candidates. Every file must receive a
+    candidate, otherwise ValueError. A file whose offset to its recording exceeds ``max_offset_s`` is returned with
+    recording index None, meaning it must be skipped.
+
+    Returns: one ``(file index, recording index or None, offset in seconds = t0 - recording start)`` per file.
+    """
+    from scipy.optimize import linear_sum_assignment
+
+    t0s = list(t0s)
+    center = sorted(t0s)[len(t0s) // 2]
+    candidates = [j for j, r in enumerate(recording_times) if abs((r - center).total_seconds()) < window_s]
+    if len(candidates) < len(t0s):
+        raise ValueError(f"Could not match all filenames to recordings: {len(t0s)} files, {len(candidates)} recordings")
+    cost = np.array([[abs((t - recording_times[j]).total_seconds()) for j in candidates] for t in t0s])
+    rows, cols = linear_sum_assignment(cost)
+    pairs = []
+    for i, c in zip(rows, cols):
+        j = candidates[c]
+        dt = (t0s[i] - recording_times[j]).total_seconds()
+        pairs.append((int(i), j if abs(dt) <= max_offset_s else None, dt))
+    return pairs
 
 
 def trace_average(timestamps: np.array, trace: np.array, intervals: np.array):
