@@ -150,6 +150,18 @@ def test_pairing_minimises_total_offset_and_flags_large_offsets():
     assert pairs[2][1] is None  # 5 min from the nearest free recording: skipped
 
 
+def test_unpairable_file_cannot_take_another_files_recording():
+    # File 0 starts 80 s before the first recording, so it can pair with neither. File 1 belongs to the first
+    # recording (4 s). An uncapped total |offset| (80 + 40 = 120 vs 124 + 4 = 128) would give file 1 the second
+    # recording at 40 s and leave its own walk to the file that is skipped anyway.
+    base = datetime(2026, 12, 1, 14, 0, 0)
+    recordings = [base, base + timedelta(seconds=44)]
+    t0s = [base - timedelta(seconds=80), base + timedelta(seconds=4)]
+    pairs = dict((i, (j, dt)) for i, j, dt in match_gaitrite_files(t0s, recordings))
+    assert pairs[1] == (0, 4.0)
+    assert pairs[0][0] is None
+
+
 # ----------------------------------------------------------------------------------- import_gaitrite_files itself
 class FakeTable:
     """Stand-in for a DataJoint table: restriction by dict or by the TIMESTAMPDIFF window, fetch, insert1."""

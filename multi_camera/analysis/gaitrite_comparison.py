@@ -122,7 +122,8 @@ def match_gaitrite_files(
 
     Recordings more than ``window_s`` from the files' median t0 are not candidates. Every file must receive a
     candidate, otherwise ValueError. A file whose offset to its recording exceeds ``max_offset_s`` is returned with
-    recording index None, meaning it must be skipped.
+    recording index None, meaning it must be skipped. Offsets beyond ``max_offset_s`` all cost the same, so a file that
+    cannot pair never displaces another file from its recording.
 
     Returns: one ``(file index, recording index or None, offset in seconds = t0 - recording start)`` per file.
     """
@@ -134,6 +135,8 @@ def match_gaitrite_files(
     if len(candidates) < len(t0s):
         raise ValueError(f"Could not match all filenames to recordings: {len(t0s)} files, {len(candidates)} recordings")
     cost = np.array([[abs((t - recording_times[j]).total_seconds()) for j in candidates] for t in t0s])
+    # Every offset beyond max_offset_s means "skip", so cap it: an unpairable file must not outbid a real pairing.
+    cost = np.minimum(cost, max_offset_s + 1)
     rows, cols = linear_sum_assignment(cost)
     pairs = []
     for i, c in zip(rows, cols):
