@@ -1,0 +1,23 @@
+schema: 1
+id: continuous_rollover
+title: Continuous recording with 20-frame segments at 20 Hz - two rollovers, then a REST stop in the third segment
+refs: ["WP48: continuous with 2 rollovers", "K6", "K9", "DV2", "6.5", "E1-R progress"]
+engine_scenario: paced-continuous-2cam
+ws:
+  status: {progress: {min: 44, max: 60}}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: cont, comment: continuous, max_frames: 20}}
+  - {wait_progress: {ws: status, count: 48}}
+  - {http: "POST /api/v1/stop"}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_trial}
+  - {http: "GET /api/v1/prior_recordings"}
+trials:
+  - {name: cont, base: data/p1/20260307/cont, rows: 6, counts: model, python: {sidecars: 3, records: 3}, rust: {sidecars: 3, records: 3}}

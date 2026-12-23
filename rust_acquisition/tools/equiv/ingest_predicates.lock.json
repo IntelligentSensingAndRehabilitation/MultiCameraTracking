@@ -1,0 +1,55 @@
+{
+  "comment": "Hashes of the DataJoint discovery statements copied into ingest_dryrun.py. Regenerate with: python3 rust_acquisition/tools/equiv ingest-dryrun --relock",
+  "sources": [
+    {
+      "id": "import_recording.listdir_loop",
+      "file": "multi_camera/datajoint/multi_camera_dj.py",
+      "function": "import_recording",
+      "needle": "os.listdir(vid_path)",
+      "scope": "top"
+    },
+    {
+      "id": "push_calibration_videos.glob",
+      "file": "multi_camera/backend/recording_db.py",
+      "function": "_push_calibration_videos",
+      "needle": "glob.glob(",
+      "scope": "innermost"
+    },
+    {
+      "id": "push_calibration_videos.prefix",
+      "file": "multi_camera/backend/recording_db.py",
+      "function": "_push_calibration_videos",
+      "needle": "startswith('calibration_')",
+      "scope": "innermost"
+    },
+    {
+      "id": "insert_calibration_videos.glob",
+      "file": "multi_camera/analysis/calibration.py",
+      "function": "insert_calibration_videos",
+      "needle": "glob.glob(",
+      "scope": "innermost"
+    },
+    {
+      "id": "run_AniposeLib_calibration.glob",
+      "file": "multi_camera/analysis/calibration.py",
+      "function": "run_AniposeLib_calibration",
+      "needle": "glob.glob(",
+      "scope": "innermost"
+    },
+    {
+      "id": "run_AniposeLib_calibration.regex_loop",
+      "file": "multi_camera/analysis/calibration.py",
+      "function": "run_AniposeLib_calibration",
+      "needle": "re.search(",
+      "scope": "top"
+    }
+  ],
+  "sha256": {
+    "import_recording.listdir_loop": "1bb533b15136035a9dc01db679fce7001b936e82937b8507f64d1d903eca4c79",
+    "push_calibration_videos.glob": "96019aa77d59b15295ba1bc7437f9d69804a7d69134cd9a6b22e397d1d742d69",
+    "push_calibration_videos.prefix": "50fbfbae9351cc8b9694eeeffa3d52e9f99c763a833d25c2b6dc0ff8743081f3",
+    "insert_calibration_videos.glob": "96019aa77d59b15295ba1bc7437f9d69804a7d69134cd9a6b22e397d1d742d69",
+    "run_AniposeLib_calibration.glob": "0b514c5c2e734a57df62953075325cfec9aeadaad542f7ab8f01aa0bead966cf",
+    "run_AniposeLib_calibration.regex_loop": "6648c6c742e2d1d155b631ad96842f52f5697b8ef46d5245524c3099f07cead6"
+  }
+}

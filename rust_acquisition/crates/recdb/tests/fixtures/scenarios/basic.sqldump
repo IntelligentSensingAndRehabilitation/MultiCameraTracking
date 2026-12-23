@@ -1,0 +1,195 @@
+-- mct sqldump v1
+-- pragma
+journal_mode=delete
+user_version=0
+application_id=0
+encoding=UTF-8
+foreign_keys=0
+-- schema
+index|ix_imported_id|imported|CREATE INDEX ix_imported_id ON imported (id)
+index|ix_participant_fin_id|participant_fin|CREATE INDEX ix_participant_fin_id ON participant_fin (id)
+index|ix_participants_id|participants|CREATE INDEX ix_participants_id ON participants (id)
+index|ix_photos_id|photos|CREATE INDEX ix_photos_id ON photos (id)
+index|ix_recordings_id|recordings|CREATE INDEX ix_recordings_id ON recordings (id)
+index|ix_sessions_id|sessions|CREATE INDEX ix_sessions_id ON sessions (id)
+index|sqlite_autoindex_participant_fin_1|participant_fin|NULL
+table|imported|imported|CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|participant_fin|participant_fin|CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+table|participants|participants|CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+)
+table|photos|photos|CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|recordings|recordings|CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, 
+	recording_metadata JSON, 
+	duration FLOAT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|sessions|sessions|CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, 
+	fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+-- iterdump
+BEGIN TRANSACTION;
+CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+);
+INSERT INTO "participants" VALUES(1,'p1');
+INSERT INTO "participants" VALUES(2,'p2');
+INSERT INTO "participants" VALUES(3,'');
+INSERT INTO "participants" VALUES(4,'p3');
+INSERT INTO "participants" VALUES(5,'p4');
+INSERT INTO "participants" VALUES(6,'p5');
+INSERT INTO "participants" VALUES(7,'pinf');
+CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "photos" VALUES(1,1,'030405_a.jpg','a b.jpg','data/p1/20260102/images/030405_a.jpg',NULL,1.234,'2026-01-02 03:04:05.000007');
+INSERT INTO "photos" VALUES(2,6,'x.png','x.png','data/p3/20260103/images/x.png','wristband ✓',2.0,'2026-01-03 00:00:00.000000');
+CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, 
+	recording_metadata JSON, 
+	duration FLOAT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "recordings" VALUES(1,1,'data/p1/20260102/t1_20260102_030405','2026-01-02 03:04:05.000000',NULL,'cfg.yaml',0,12,'{"comment": "edited", "10mwt_time": 12.34, "future_key": 1}',3.5);
+INSERT INTO "recordings" VALUES(2,1,'data/p1/20260102/t2_20260102_030505','2026-01-02 03:05:05.000007',NULL,NULL,1,0.25,'{"comment": ""}',14.2);
+INSERT INTO "recordings" VALUES(3,1,'data/p1/20260102/t3','2026-01-02 03:06:05.999999',NULL,'',1,-1,'{"comment": "ok again", "10mwt_time": 5.0}',3.0);
+INSERT INTO "recordings" VALUES(4,2,'data/p1/20260109/t1','2026-01-09 10:00:00.000000',NULL,NULL,1,NULL,'{"comment": "Zo\u00eb \ud83d\ude00 \"q\" \\ \u007f\n\ttab"}',NULL);
+INSERT INTO "recordings" VALUES(5,3,'data/p2/20260102/t1','2026-01-02 11:00:00.000000',NULL,NULL,1,1.0e+19,'{"comment": "charuco", "10mwt_time": null}',3.00000000000000044408e-01);
+INSERT INTO "recordings" VALUES(6,4,'data/p2/20251231/t1','2025-12-31 23:59:59.500000',NULL,NULL,1,4503599627370497,'{"comment": "walk 10MWT: 12.34s"}',9.99988867182683005638e-321);
+INSERT INTO "recordings" VALUES(7,5,'data//20260102/t1','2026-01-02 12:00:00.000000',NULL,NULL,1,NULL,'{"comment": "empty participant name"}',2.5);
+INSERT INTO "recordings" VALUES(8,9,'data/pinf/20260102/t1','2026-01-02 13:00:00.000000',NULL,NULL,1,1,'{"comment": "inf"}',Inf);
+CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, 
+	fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+INSERT INTO "sessions" VALUES(1,'2026-01-02','data/p1/20260102',1,'F1');
+INSERT INTO "sessions" VALUES(2,'2026-01-09','data/p1/20260109',1,NULL);
+INSERT INTO "sessions" VALUES(3,'2026-01-02','data/p2/20260102',2,'');
+INSERT INTO "sessions" VALUES(4,'2025-12-31','data/p2/20251231',2,NULL);
+INSERT INTO "sessions" VALUES(5,'2026-01-02','data//20260102',3,NULL);
+INSERT INTO "sessions" VALUES(6,'2026-01-03','data/p3/20260103',4,NULL);
+INSERT INTO "sessions" VALUES(7,'2026-01-05','data/p4/20260105',5,'F1');
+INSERT INTO "sessions" VALUES(8,'2026-01-05','data/p5/20260105',6,'F1');
+INSERT INTO "sessions" VALUES(9,'2026-01-02','data/pinf/20260102',7,NULL);
+CREATE INDEX ix_participants_id ON participants (id);
+CREATE INDEX ix_sessions_id ON sessions (id);
+CREATE INDEX ix_participant_fin_id ON participant_fin (id);
+CREATE INDEX ix_recordings_id ON recordings (id);
+CREATE INDEX ix_imported_id ON imported (id);
+CREATE INDEX ix_photos_id ON photos (id);
+COMMIT;
+-- typeof
+table imported (id, session_id)
+table participant_fin (id, participant_id, fin, created_at, updated_at)
+table participants (id, name)
+  integer:1 | text:'p1'
+  integer:2 | text:'p2'
+  integer:3 | text:''
+  integer:4 | text:'p3'
+  integer:5 | text:'p4'
+  integer:6 | text:'p5'
+  integer:7 | text:'pinf'
+table photos (id, session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp)
+  integer:1 | integer:1 | text:'030405_a.jpg' | text:'a b.jpg' | text:'data/p1/20260102/images/030405_a.jpg' | null:NULL | real:1.234 | text:'2026-01-02 03:04:05.000007'
+  integer:2 | integer:6 | text:'x.png' | text:'x.png' | text:'data/p3/20260103/images/x.png' | text:'wristband ✓' | real:2.0 | text:'2026-01-03 00:00:00.000000'
+table recordings (id, session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration)
+  integer:1 | integer:1 | text:'data/p1/20260102/t1_20260102_030405' | text:'2026-01-02 03:04:05.000000' | null:NULL | text:'cfg.yaml' | integer:0 | integer:12 | text:'{"comment": "edited", "10mwt_time": 12.34, "future_key": 1}' | real:3.5
+  integer:2 | integer:1 | text:'data/p1/20260102/t2_20260102_030505' | text:'2026-01-02 03:05:05.000007' | null:NULL | null:NULL | integer:1 | real:0.25 | text:'{"comment": ""}' | real:14.2
+  integer:3 | integer:1 | text:'data/p1/20260102/t3' | text:'2026-01-02 03:06:05.999999' | null:NULL | text:'' | integer:1 | integer:-1 | text:'{"comment": "ok again", "10mwt_time": 5.0}' | real:3.0
+  integer:4 | integer:2 | text:'data/p1/20260109/t1' | text:'2026-01-09 10:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "Zo\u00eb \ud83d\ude00 \"q\" \\ \u007f\n\ttab"}' | null:NULL
+  integer:5 | integer:3 | text:'data/p2/20260102/t1' | text:'2026-01-02 11:00:00.000000' | null:NULL | null:NULL | integer:1 | real:1.0e+19 | text:'{"comment": "charuco", "10mwt_time": null}' | real:3.00000000000000044408e-01
+  integer:6 | integer:4 | text:'data/p2/20251231/t1' | text:'2025-12-31 23:59:59.500000' | null:NULL | null:NULL | integer:1 | integer:4503599627370497 | text:'{"comment": "walk 10MWT: 12.34s"}' | real:9.99988867182683005638e-321
+  integer:7 | integer:5 | text:'data//20260102/t1' | text:'2026-01-02 12:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "empty participant name"}' | real:2.5
+  integer:8 | integer:9 | text:'data/pinf/20260102/t1' | text:'2026-01-02 13:00:00.000000' | null:NULL | null:NULL | integer:1 | integer:1 | text:'{"comment": "inf"}' | real:Inf
+table sessions (id, session_date, session_path, participant_id, fin)
+  integer:1 | text:'2026-01-02' | text:'data/p1/20260102' | integer:1 | text:'F1'
+  integer:2 | text:'2026-01-09' | text:'data/p1/20260109' | integer:1 | null:NULL
+  integer:3 | text:'2026-01-02' | text:'data/p2/20260102' | integer:2 | text:''
+  integer:4 | text:'2025-12-31' | text:'data/p2/20251231' | integer:2 | null:NULL
+  integer:5 | text:'2026-01-02' | text:'data//20260102' | integer:3 | null:NULL
+  integer:6 | text:'2026-01-03' | text:'data/p3/20260103' | integer:4 | null:NULL
+  integer:7 | text:'2026-01-05' | text:'data/p4/20260105' | integer:5 | text:'F1'
+  integer:8 | text:'2026-01-05' | text:'data/p5/20260105' | integer:6 | text:'F1'
+  integer:9 | text:'2026-01-02' | text:'data/pinf/20260102' | integer:7 | null:NULL

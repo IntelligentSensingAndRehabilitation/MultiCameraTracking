@@ -1,0 +1,24 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "continuous-slow-camera-60s",
+ "python_oracle": {
+  "outcome_kind": "return"
+ },
+ "deviation": "DV26",
+ "quirks": [
+  "K5"
+ ],
+ "decision": "D27",
+ "decision_status": "provisional: council recommendation applied, owner sign-off pending",
+ "rust": {
+  "outcome": "return",
+  "parity_mode": "identical to the oracle (metadata capacity max_frames): E1-I equal, the same coupling",
+  "production_mode": "no coupling: grab-thread blocked time = 0 and 0 drops on the 11 healthy cameras, their videos complete; queue_depths grows linearly and may exceed video_segment_len (metadata capacity 3600 s)"
+ },
+ "notes": [
+  "Not hang-class: the oracle run completes; this file records the production-mode expectation of T12b.",
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

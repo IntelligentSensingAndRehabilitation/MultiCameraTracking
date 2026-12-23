@@ -1,0 +1,39 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "video-io-failure-enoent-dir",
+ "python_oracle": {
+  "outcome_kind": "hang",
+  "hang_site": "fra:2230",
+  "hang_function": "start_acquisition",
+  "blocked_threads": {},
+  "statuses": [
+   "Uninitialized",
+   "Configuring",
+   "Synchronized",
+   "Idle",
+   "Recording"
+  ]
+ },
+ "deviation": "DV19",
+ "quirks": [],
+ "decision": "D16",
+ "decision_status": "provisional: council recommendation applied, owner sign-off pending",
+ "rust": {
+  "outcome": "return, then trial_failed",
+  "hang": false,
+  "video": "the open error (ENOENT) stops encoding for each camera for the rest of the trial; grab threads keep feeding the aligner; error to stderr and metrics; no WS envelope, no status change",
+  "sidecar_writer": "stops at the first error; teardown does not hang",
+  "trial_failed": {
+   "exception_type": "FileNotFoundError",
+   "message": "Recording failed: [Errno 2] No such file or directory: '<recording base>.json'"
+  },
+  "records": [],
+  "final_status": "Idle"
+ },
+ "notes": [
+  "D16 is pending (sidecar part); the video part is parity.",
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

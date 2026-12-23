@@ -1,0 +1,84 @@
+{
+ "name": "timespread-threshold-at",
+ "description": "Timespread exactly at the 5.0 ms alert threshold (second camera offset 5000000 ns): 0 alert rows (the comparison is strictly greater).",
+ "deadline_s": 60,
+ "rig": {
+  "pacing": {
+   "mode": "realtime",
+   "rate_hz": 100.0
+  },
+  "cameras": [
+   {
+    "serial": "24000002",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 5000000,
+    "ptp_offsets_ns": [
+     11,
+     21
+    ],
+    "temperatures_c": [
+     41.0,
+     42.5
+    ]
+   },
+   {
+    "serial": "24000001",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 0,
+    "ptp_offsets_ns": [
+     10,
+     20
+    ],
+    "temperatures_c": [
+     40.0,
+     41.5
+    ]
+   }
+  ]
+ },
+ "config": {
+  "meta-info": {
+   "setup": "synthetic",
+   "note": "WP05 engine scenario"
+  },
+  "acquisition-type": "max_frames",
+  "acquisition-settings": {
+   "exposure_time": 15000,
+   "frame_rate": 30,
+   "chunk_data": [],
+   "video_segment_len": 0
+  },
+  "gpio-settings": {
+   "line0": "Off",
+   "line2": "Off",
+   "line3": "Off"
+  },
+  "camera-info": {
+   "24000001": {
+    "lens_info": "synthetic"
+   },
+   "24000002": {
+    "lens_info": "synthetic"
+   }
+  }
+ },
+ "steps": [
+  {
+   "op": "configure"
+  },
+  {
+   "op": "start",
+   "max_frames": 12,
+   "record": true
+  },
+  {
+   "op": "close"
+  }
+ ]
+}

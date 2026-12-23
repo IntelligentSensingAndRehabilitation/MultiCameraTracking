@@ -1,0 +1,12 @@
+---
+ camera-info:
+   22421979:
+     lens_info: "F1.6/4.4-11mm"
+
+ acquisition-settings:
+    exposure_time: 15000
+    frame_rate: 30
+
+ meta-info:
+   environment: "Ambulation Lab"
+   

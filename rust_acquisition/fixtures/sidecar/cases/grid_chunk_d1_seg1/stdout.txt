@@ -1,0 +1,2 @@
+Timestamps showed a maximum spread of 0.0034570000000400114 ms
+Timestamp standard deviation 0.0003709877117022344 ms

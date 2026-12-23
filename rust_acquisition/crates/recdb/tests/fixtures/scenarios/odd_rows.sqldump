@@ -1,0 +1,265 @@
+-- mct sqldump v1
+-- pragma
+journal_mode=delete
+user_version=0
+application_id=0
+encoding=UTF-8
+foreign_keys=0
+-- schema
+index|ix_imported_id|imported|CREATE INDEX ix_imported_id ON imported (id)
+index|ix_participant_fin_id|participant_fin|CREATE INDEX ix_participant_fin_id ON participant_fin (id)
+index|ix_participants_id|participants|CREATE INDEX ix_participants_id ON participants (id)
+index|ix_photos_id|photos|CREATE INDEX ix_photos_id ON photos (id)
+index|ix_recordings_id|recordings|CREATE INDEX ix_recordings_id ON recordings (id)
+index|ix_sessions_id|sessions|CREATE INDEX ix_sessions_id ON sessions (id)
+index|sqlite_autoindex_participant_fin_1|participant_fin|NULL
+table|imported|imported|CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|participant_fin|participant_fin|CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+table|participants|participants|CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+)
+table|photos|photos|CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|recordings|recordings|CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, 
+	recording_metadata JSON, 
+	duration FLOAT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|sessions|sessions|CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, 
+	fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+-- iterdump
+BEGIN TRANSACTION;
+CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "imported" VALUES(1,1);
+INSERT INTO "imported" VALUES(2,1);
+CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+);
+INSERT INTO "participants" VALUES(1,'p1');
+INSERT INTO "participants" VALUES(2,'p2');
+INSERT INTO "participants" VALUES(3,'p1');
+INSERT INTO "participants" VALUES(4,'tie');
+CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "photos" VALUES(1,1,'a','b','c',NULL,1.5,'2026-03-04');
+INSERT INTO "photos" VALUES(2,5,'p.jpg','b','s',NULL,1.5,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(3,5,'p.jpg','a','s','d',1.5,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(4,5,'p.jpg','a','s',NULL,1.5,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(5,5,'p.jpg','a','s',NULL,1.0,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(6,5,'p.jpg','a','r',NULL,2.0,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(7,5,'p.jpg','a','s',NULL,1.0,'2026-05-01 10:00:00.000000');
+INSERT INTO "photos" VALUES(8,5,'a.jpg','z','z','z',9.0,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(9,5,'p.jpg','a','s',NULL,1.0,'2026-05-01 11:00:00.000000');
+CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, 
+	recording_metadata JSON, 
+	duration FLOAT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "recordings" VALUES(1,1,'data/p1/20260304/t1','2026-03-04 10:00:00.000000',NULL,NULL,1,2,'{"comment": "first"}',1.0);
+INSERT INTO "recordings" VALUES(2,2,'data/p2/20260304/t1','2026-03-04 10:00:00.000000',NULL,NULL,1,NULL,'{"comment": "other participant"}',NULL);
+INSERT INTO "recordings" VALUES(3,1,'legacy','2026-03-04 11:00:00.000000','legacy text',NULL,1,NULL,NULL,NULL);
+INSERT INTO "recordings" VALUES(4,1,'legacy2','2026-03-04 11:00:00.000000',NULL,NULL,1,NULL,NULL,NULL);
+INSERT INTO "recordings" VALUES(5,1,'jsonnull','2026-03-04 11:00:00.000000','from comment',NULL,0,7,'null',2.0);
+INSERT INTO "recordings" VALUES(6,1,'dateonly','2026-03-04',NULL,NULL,1,NULL,'{}',NULL);
+INSERT INTO "recordings" VALUES(7,1,'tsep','2026-03-04T11:22:33.123',NULL,NULL,1,NULL,'{"comment": "t"}',NULL);
+INSERT INTO "recordings" VALUES(8,1,'textnum','2026-03-04 11:00:00.000000',NULL,NULL,2,12.5,'{"x": 1}',3.0);
+INSERT INTO "recordings" VALUES(9,1,'boolstr','2026-03-04 11:00:00.000000',NULL,NULL,'yes',3.75,'{}',1.0);
+INSERT INTO "recordings" VALUES(10,1,'boolzero','2026-03-04 11:00:00.000000',NULL,NULL,0,3.75,'{}',1.0);
+INSERT INTO "recordings" VALUES(11,1,'dupkeys','2026-03-04 11:00:00.000000',NULL,NULL,1,NULL,'{"comment": "a", "comment": "b", "k": 1, "k": 2}',NULL);
+INSERT INTO "recordings" VALUES(12,1,'bigint','2026-03-04 11:00:00.000000',NULL,NULL,1,NULL,'{"10mwt_time": 9223372036854775808, "big": 123456789012345678901234567890}',NULL);
+INSERT INTO "recordings" VALUES(13,1,'data/p1/20260304/t2','2026-03-04 12:00:00.000000',NULL,NULL,1,NULL,'{"comment": "goes to the first p1"}',NULL);
+INSERT INTO "recordings" VALUES(14,5,'tie_renamed','2026-05-01 11:00:00.000000',NULL,NULL,0,NULL,'{"comment": "modified", "10mwt_time": null}',NULL);
+INSERT INTO "recordings" VALUES(15,5,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,'{"comment": "m0"}',1.5);
+INSERT INTO "recordings" VALUES(16,5,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,'{"comment": "m2"}',0.5);
+INSERT INTO "recordings" VALUES(17,5,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,5.5,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(18,5,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,5,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(19,5,'tie','2026-05-01 11:00:00.000000',NULL,NULL,2,NULL,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(20,5,'tie','2026-05-01 11:00:00.000000',NULL,NULL,0,NULL,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(21,5,'tie','2026-05-01 11:00:00.000000',NULL,NULL,0.5,NULL,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(22,5,'tie','2026-05-01 11:00:00.000000',NULL,'b.yaml',1,NULL,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(23,5,'tie','2026-05-01 11:00:00.000000',NULL,'a.yaml',1,NULL,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(24,5,'tie','2026-05-01 11:00:00.000000',NULL,'',1,NULL,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(25,5,'tie','2026-05-01 11:00:00.000000','x',NULL,1,NULL,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(26,5,'tie','2026-05-01 11:00:00.000000','',NULL,1,NULL,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(27,5,'tie','2026-05-01 10:00:00.000000','zz','zz',1,9,'{"comment": "zz"}',9.0);
+INSERT INTO "recordings" VALUES(28,5,'tie','2026-05-01',NULL,NULL,1,NULL,'{"comment": "date only"}',NULL);
+INSERT INTO "recordings" VALUES(29,5,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,'{"comment": "m1"}',NULL);
+INSERT INTO "recordings" VALUES(30,5,'tie ','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,'{"comment": "trailing space"}',NULL);
+INSERT INTO "recordings" VALUES(31,5,'TIE','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,'{"comment": "upper"}',NULL);
+INSERT INTO "recordings" VALUES(32,5,'tié','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,'{"comment": "accent"}',NULL);
+INSERT INTO "recordings" VALUES(33,5,'ti','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,'{"comment": "prefix"}',NULL);
+INSERT INTO "recordings" VALUES(34,5,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,NULL,NULL);
+INSERT INTO "recordings" VALUES(35,5,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,'{"comment": "m1"}',0.0);
+CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, 
+	fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+INSERT INTO "sessions" VALUES(1,'2026-03-04','data/p1/20260304',1,'NF');
+INSERT INTO "sessions" VALUES(2,'2026-03-04','data/p2/20260304',2,NULL);
+INSERT INTO "sessions" VALUES(3,'2026-03-04','dup',3,'DUPFIN');
+INSERT INTO "sessions" VALUES(4,'2026-05-02','tie/z',4,NULL);
+INSERT INTO "sessions" VALUES(5,'2026-05-01','tie/main',4,'B');
+INSERT INTO "sessions" VALUES(6,'2026-05-01','tie/main',4,NULL);
+INSERT INTO "sessions" VALUES(7,'2026-05-01','tie/a',4,'Z');
+INSERT INTO "sessions" VALUES(8,'2026-04-30','tie/zz',4,NULL);
+INSERT INTO "sessions" VALUES(9,'2026-05-01','tie/main',4,'A');
+INSERT INTO "sessions" VALUES(10,'2026-05-01','tie/main',4,'B');
+INSERT INTO "sessions" VALUES(11,'2026-05-01','tie/Main',4,NULL);
+CREATE INDEX ix_participants_id ON participants (id);
+CREATE INDEX ix_sessions_id ON sessions (id);
+CREATE INDEX ix_participant_fin_id ON participant_fin (id);
+CREATE INDEX ix_recordings_id ON recordings (id);
+CREATE INDEX ix_imported_id ON imported (id);
+CREATE INDEX ix_photos_id ON photos (id);
+COMMIT;
+-- typeof
+table imported (id, session_id)
+  integer:1 | integer:1
+  integer:2 | integer:1
+table participant_fin (id, participant_id, fin, created_at, updated_at)
+table participants (id, name)
+  integer:1 | text:'p1'
+  integer:2 | text:'p2'
+  integer:3 | text:'p1'
+  integer:4 | text:'tie'
+table photos (id, session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp)
+  integer:1 | integer:1 | text:'a' | text:'b' | text:'c' | null:NULL | real:1.5 | text:'2026-03-04'
+  integer:2 | integer:5 | text:'p.jpg' | text:'b' | text:'s' | null:NULL | real:1.5 | text:'2026-05-01 11:00:00.000000'
+  integer:3 | integer:5 | text:'p.jpg' | text:'a' | text:'s' | text:'d' | real:1.5 | text:'2026-05-01 11:00:00.000000'
+  integer:4 | integer:5 | text:'p.jpg' | text:'a' | text:'s' | null:NULL | real:1.5 | text:'2026-05-01 11:00:00.000000'
+  integer:5 | integer:5 | text:'p.jpg' | text:'a' | text:'s' | null:NULL | real:1.0 | text:'2026-05-01 11:00:00.000000'
+  integer:6 | integer:5 | text:'p.jpg' | text:'a' | text:'r' | null:NULL | real:2.0 | text:'2026-05-01 11:00:00.000000'
+  integer:7 | integer:5 | text:'p.jpg' | text:'a' | text:'s' | null:NULL | real:1.0 | text:'2026-05-01 10:00:00.000000'
+  integer:8 | integer:5 | text:'a.jpg' | text:'z' | text:'z' | text:'z' | real:9.0 | text:'2026-05-01 11:00:00.000000'
+  integer:9 | integer:5 | text:'p.jpg' | text:'a' | text:'s' | null:NULL | real:1.0 | text:'2026-05-01 11:00:00.000000'
+table recordings (id, session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration)
+  integer:1 | integer:1 | text:'data/p1/20260304/t1' | text:'2026-03-04 10:00:00.000000' | null:NULL | null:NULL | integer:1 | integer:2 | text:'{"comment": "first"}' | real:1.0
+  integer:2 | integer:2 | text:'data/p2/20260304/t1' | text:'2026-03-04 10:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "other participant"}' | null:NULL
+  integer:3 | integer:1 | text:'legacy' | text:'2026-03-04 11:00:00.000000' | text:'legacy text' | null:NULL | integer:1 | null:NULL | null:NULL | null:NULL
+  integer:4 | integer:1 | text:'legacy2' | text:'2026-03-04 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | null:NULL | null:NULL
+  integer:5 | integer:1 | text:'jsonnull' | text:'2026-03-04 11:00:00.000000' | text:'from comment' | null:NULL | integer:0 | integer:7 | text:'null' | real:2.0
+  integer:6 | integer:1 | text:'dateonly' | text:'2026-03-04' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{}' | null:NULL
+  integer:7 | integer:1 | text:'tsep' | text:'2026-03-04T11:22:33.123' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "t"}' | null:NULL
+  integer:8 | integer:1 | text:'textnum' | text:'2026-03-04 11:00:00.000000' | null:NULL | null:NULL | integer:2 | real:12.5 | text:'{"x": 1}' | real:3.0
+  integer:9 | integer:1 | text:'boolstr' | text:'2026-03-04 11:00:00.000000' | null:NULL | null:NULL | text:'yes' | real:3.75 | text:'{}' | real:1.0
+  integer:10 | integer:1 | text:'boolzero' | text:'2026-03-04 11:00:00.000000' | null:NULL | null:NULL | integer:0 | real:3.75 | text:'{}' | real:1.0
+  integer:11 | integer:1 | text:'dupkeys' | text:'2026-03-04 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "a", "comment": "b", "k": 1, "k": 2}' | null:NULL
+  integer:12 | integer:1 | text:'bigint' | text:'2026-03-04 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"10mwt_time": 9223372036854775808, "big": 123456789012345678901234567890}' | null:NULL
+  integer:13 | integer:1 | text:'data/p1/20260304/t2' | text:'2026-03-04 12:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "goes to the first p1"}' | null:NULL
+  integer:14 | integer:5 | text:'tie_renamed' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:0 | null:NULL | text:'{"comment": "modified", "10mwt_time": null}' | null:NULL
+  integer:15 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "m0"}' | real:1.5
+  integer:16 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "m2"}' | real:0.5
+  integer:17 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | real:5.5 | text:'{"comment": "m1"}' | null:NULL
+  integer:18 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | integer:5 | text:'{"comment": "m1"}' | null:NULL
+  integer:19 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:2 | null:NULL | text:'{"comment": "m1"}' | null:NULL
+  integer:20 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:0 | null:NULL | text:'{"comment": "m1"}' | null:NULL
+  integer:21 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | real:0.5 | null:NULL | text:'{"comment": "m1"}' | null:NULL
+  integer:22 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | text:'b.yaml' | integer:1 | null:NULL | text:'{"comment": "m1"}' | null:NULL
+  integer:23 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | text:'a.yaml' | integer:1 | null:NULL | text:'{"comment": "m1"}' | null:NULL
+  integer:24 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | text:'' | integer:1 | null:NULL | text:'{"comment": "m1"}' | null:NULL
+  integer:25 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | text:'x' | null:NULL | integer:1 | null:NULL | text:'{"comment": "m1"}' | null:NULL
+  integer:26 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | text:'' | null:NULL | integer:1 | null:NULL | text:'{"comment": "m1"}' | null:NULL
+  integer:27 | integer:5 | text:'tie' | text:'2026-05-01 10:00:00.000000' | text:'zz' | text:'zz' | integer:1 | integer:9 | text:'{"comment": "zz"}' | real:9.0
+  integer:28 | integer:5 | text:'tie' | text:'2026-05-01' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "date only"}' | null:NULL
+  integer:29 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "m1"}' | null:NULL
+  integer:30 | integer:5 | text:'tie ' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "trailing space"}' | null:NULL
+  integer:31 | integer:5 | text:'TIE' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "upper"}' | null:NULL
+  integer:32 | integer:5 | text:'tié' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "accent"}' | null:NULL
+  integer:33 | integer:5 | text:'ti' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "prefix"}' | null:NULL
+  integer:34 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | null:NULL | null:NULL
+  integer:35 | integer:5 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | text:'{"comment": "m1"}' | real:0.0
+table sessions (id, session_date, session_path, participant_id, fin)
+  integer:1 | text:'2026-03-04' | text:'data/p1/20260304' | integer:1 | text:'NF'
+  integer:2 | text:'2026-03-04' | text:'data/p2/20260304' | integer:2 | null:NULL
+  integer:3 | text:'2026-03-04' | text:'dup' | integer:3 | text:'DUPFIN'
+  integer:4 | text:'2026-05-02' | text:'tie/z' | integer:4 | null:NULL
+  integer:5 | text:'2026-05-01' | text:'tie/main' | integer:4 | text:'B'
+  integer:6 | text:'2026-05-01' | text:'tie/main' | integer:4 | null:NULL
+  integer:7 | text:'2026-05-01' | text:'tie/a' | integer:4 | text:'Z'
+  integer:8 | text:'2026-04-30' | text:'tie/zz' | integer:4 | null:NULL
+  integer:9 | text:'2026-05-01' | text:'tie/main' | integer:4 | text:'A'
+  integer:10 | text:'2026-05-01' | text:'tie/main' | integer:4 | text:'B'
+  integer:11 | text:'2026-05-01' | text:'tie/Main' | integer:4 | null:NULL

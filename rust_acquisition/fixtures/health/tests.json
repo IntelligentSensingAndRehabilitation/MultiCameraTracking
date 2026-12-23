@@ -1,0 +1,901 @@
+{
+ "comment": "Every collected test of tests/acquisition/test_health_*.py. Tests without cases exercise behaviour that is not a single health-function call (HealthIdlePoller threads, the TTL FlirRecorder status flips) or belong to another fixture set: the operator-action busy guards are fixtures/api/transcripts/matrix_409.json, the poller and routes are health_poller.json and health_routes.json, classify_spinnaker_error and bump_config_hash are fixtures/pure/{classify,hash}. The rest is ported by hand (plan Appendix F).",
+ "tests": [
+  {
+   "id": "test_health_cameras.py::TestIpInt::test_converts_ipv4_int",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestIpInt::test_converts_ipv4_int#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestIpInt::test_invalid_returns_none",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestIpInt::test_invalid_returns_none#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestRecorderSnapshot::test_reads_full_snapshot",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestRecorderSnapshot::test_reads_full_snapshot#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestRecorderSnapshot::test_missing_serial_returns_none",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestRecorderSnapshot::test_missing_serial_returns_none#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestRecorderSnapshot::test_partial_snapshot_when_attrs_missing",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestRecorderSnapshot::test_partial_snapshot_when_attrs_missing#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_all_expected_detected",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestEnumeratorPath::test_all_expected_detected#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_one_missing",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestEnumeratorPath::test_one_missing#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_one_extra_silent_by_default",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestEnumeratorPath::test_one_extra_silent_by_default#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_one_extra_visible_with_include_unexpected",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestEnumeratorPath::test_one_extra_visible_with_include_unexpected#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_low_link_speed_flagged",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestEnumeratorPath::test_low_link_speed_flagged#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestEnumeratorPath::test_enumeration_failure_is_error",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestEnumeratorPath::test_enumeration_failure_is_error#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestThroughputOutlier::test_one_camera_throttled_fires_outlier_finding",
+   "outcome": "passed",
+   "doc": "Catches the 100 Mbps stuck-link case where GevDeviceLinkSpeed may misreport but DeviceLinkThroughputLimit is accurate.",
+   "cases": [
+    "test_health_cameras.py::TestThroughputOutlier::test_one_camera_throttled_fires_outlier_finding#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestThroughputOutlier::test_uniform_throughput_no_outlier",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestThroughputOutlier::test_uniform_throughput_no_outlier#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestThroughputOutlier::test_below_three_cameras_skips_detector",
+   "outcome": "passed",
+   "doc": "Median is meaningless with only 1-2 samples — don't fire.",
+   "cases": [
+    "test_health_cameras.py::TestThroughputOutlier::test_below_three_cameras_skips_detector#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestShortCircuit::test_no_recorder_no_expected_short_circuits",
+   "outcome": "passed",
+   "doc": "When nothing is configured, skip PySpin enumeration entirely.",
+   "cases": [
+    "test_health_cameras.py::TestShortCircuit::test_no_recorder_no_expected_short_circuits#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestShortCircuit::test_empty_recorder_no_expected_also_short_circuits",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestShortCircuit::test_empty_recorder_no_expected_also_short_circuits#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestRecorderHandlePath::test_reads_from_held_handles_no_enumeration",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestRecorderHandlePath::test_reads_from_held_handles_no_enumeration#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestRecorderHandlePath::test_empty_recorder_falls_through_to_enumerator",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestRecorderHandlePath::test_empty_recorder_falls_through_to_enumerator#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestRunHealthCheck::test_end_to_end_all_green",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestRunHealthCheck::test_end_to_end_all_green#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestRunHealthCheck::test_overall_is_worst_severity",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestRunHealthCheck::test_overall_is_worst_severity#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestRunHealthCheck::test_serializes_to_json",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestRunHealthCheck::test_serializes_to_json#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestRunHealthCheck::test_completes_quickly_with_recorder",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestRunHealthCheck::test_completes_quickly_with_recorder#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestRunHealthCheck::test_skip_camera_enumeration_does_not_call_enumerator",
+   "outcome": "passed",
+   "doc": "During recording, run_health_check must skip the PySpin enum (recorder owns the handles) but still run DHCP / host-network checks.",
+   "cases": [
+    "test_health_cameras.py::TestRunHealthCheck::test_skip_camera_enumeration_does_not_call_enumerator#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestHealthConfigFromEnv::test_reads_common_env_vars",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestHealthConfigFromEnv::test_reads_common_env_vars#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestHealthConfigFromEnv::test_bad_interval_falls_back_to_default",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestHealthConfigFromEnv::test_bad_interval_falls_back_to_default#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestHealthConfigFromEnv::test_empty_env_uses_defaults",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestHealthConfigFromEnv::test_empty_env_uses_defaults#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_off_subnet_camera_produces_error_finding",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestCameraOffSubnet::test_off_subnet_camera_produces_error_finding#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_all_on_subnet_emits_no_off_subnet_finding",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestCameraOffSubnet::test_all_on_subnet_emits_no_off_subnet_finding#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_unknown_subnet_skips_check",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestCameraOffSubnet::test_unknown_subnet_skips_check#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_camera_without_ip_is_skipped",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestCameraOffSubnet::test_camera_without_ip_is_skipped#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_multiple_off_subnet_each_get_their_own_finding",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestCameraOffSubnet::test_multiple_off_subnet_each_get_their_own_finding#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestCameraOffSubnet::test_severity_becomes_error_when_off_subnet_present",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestCameraOffSubnet::test_severity_becomes_error_when_off_subnet_present#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestWrongSubnetDetection::test_wrong_subnet_camera_emits_finding",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestWrongSubnetDetection::test_wrong_subnet_camera_emits_finding#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestWrongSubnetDetection::test_no_wrong_subnet_no_finding",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_cameras.py::TestWrongSubnetDetection::test_no_wrong_subnet_no_finding#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestWrongSubnetDetection::test_enumerator_raising_does_not_break_check",
+   "outcome": "passed",
+   "doc": "A failing wrong-subnet enumerator must not crash the rest of the reachability check — fall back to empty list.",
+   "cases": [
+    "test_health_cameras.py::TestWrongSubnetDetection::test_enumerator_raising_does_not_break_check#0"
+   ]
+  },
+  {
+   "id": "test_health_cameras.py::TestBumpConfigHash::test_bump_changes_hash",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestBumpConfigHash::test_consecutive_bumps_keep_changing",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestBumpConfigHash::test_unsalted_hash_is_unchanged_from_pre_bump",
+   "outcome": "passed",
+   "doc": "A fresh recorder with empty salt should hash to the same value as the historical (pre-PR-4) implementation. This protects existing recordings' hashes from drifting on upgrade.",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestBumpConfigHash::test_set_salt_restores_bumped_hash",
+   "outcome": "passed",
+   "doc": "set_salt(get_salt()) round-trip reproduces the bumped hash — the contract the backend's session-sidecar persistence relies on.",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestBumpConfigHash::test_set_salt_empty_clears",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestClassifySpinnakerError::test_ptp_node_not_writable",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestClassifySpinnakerError::test_linemode_rejected",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestClassifySpinnakerError::test_wrong_subnet",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestClassifySpinnakerError::test_incompatible_device_classifies_as_wrong_subnet",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestClassifySpinnakerError::test_bare_incompatible_does_not_match",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestClassifySpinnakerError::test_device_serial_not_readable",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestClassifySpinnakerError::test_pyspin_system_uninitialized",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestClassifySpinnakerError::test_unrecognized_returns_none",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestClassifySpinnakerError::test_accepts_exception_object",
+   "outcome": "passed",
+   "doc": "Classifier should work on Exception objects too, not just strings.",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestPostTrialStatReadersSkipDeadHandles::test_read_camera_stats_skips_dead_handle",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestPostTrialStatReadersSkipDeadHandles::test_read_camera_temperatures_skips_dead_handle",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_cameras.py::TestPostTrialStatReadersSkipDeadHandles::test_read_ptp_offsets_skips_dead_handle",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_counts_active_leases",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLeaseFileParsing::test_counts_active_leases#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_skips_expired_leases",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLeaseFileParsing::test_skips_expired_leases#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_skips_abandoned_leases",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLeaseFileParsing::test_skips_abandoned_leases#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_empty_file_returns_zero",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLeaseFileParsing::test_empty_file_returns_zero#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_handles_ends_never",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLeaseFileParsing::test_handles_ends_never#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLeaseFileParsing::test_handles_malformed_gracefully",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLeaseFileParsing::test_handles_malformed_gracefully#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestInterfaceIpParsing::test_extracts_first_ipv4",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestInterfaceIpParsing::test_extracts_first_ipv4#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestInterfaceIpParsing::test_returns_none_if_no_ipv4",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestInterfaceIpParsing::test_returns_none_if_no_ipv4#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestDefaultIpAddrRunner::test_resolves_loopback_via_ioctl",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestDefaultIpAddrRunner::test_resolves_loopback_via_ioctl#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestNetworkMode::test_short_circuits_in_network_mode",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestNetworkMode::test_short_circuits_in_network_mode#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeHappyPath::test_all_green_with_active_lease",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLaptopModeHappyPath::test_all_green_with_active_lease#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeFailures::test_service_down_stale_empty_lease_file",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLaptopModeFailures::test_service_down_stale_empty_lease_file#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeFailures::test_interface_has_wrong_ip",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLaptopModeFailures::test_interface_has_wrong_ip#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeFailures::test_interface_has_no_ip",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLaptopModeFailures::test_interface_has_no_ip#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeFailures::test_lease_file_missing",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLaptopModeFailures::test_lease_file_missing#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestLaptopModeFailures::test_active_but_no_leases",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestLaptopModeFailures::test_active_but_no_leases#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestDhcpServerStatusShape::test_serializes_to_json",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_dhcp.py::TestDhcpServerStatusShape::test_serializes_to_json#0"
+   ]
+  },
+  {
+   "id": "test_health_dhcp.py::TestDhcpServerStatusShape::test_severity_property",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_returns_ok_when_all_green",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_integration.py::test_get_health_returns_ok_when_all_green#0",
+    "test_health_integration.py::test_get_health_returns_ok_when_all_green#1",
+    "test_health_integration.py::test_get_health_returns_ok_when_all_green#2"
+   ]
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_dhcp_narrow",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_integration.py::test_get_health_dhcp_narrow#0",
+    "test_health_integration.py::test_get_health_dhcp_narrow#1",
+    "test_health_integration.py::test_get_health_dhcp_narrow#2"
+   ]
+  },
+  {
+   "id": "test_health_integration.py::test_get_health_cameras_narrow",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_integration.py::test_get_health_cameras_narrow#0",
+    "test_health_integration.py::test_get_health_cameras_narrow#1",
+    "test_health_integration.py::test_get_health_cameras_narrow#2"
+   ]
+  },
+  {
+   "id": "test_health_integration.py::test_cache_returns_identical_report_within_ttl",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_integration.py::test_cache_returns_identical_report_within_ttl#0",
+    "test_health_integration.py::test_cache_returns_identical_report_within_ttl#1",
+    "test_health_integration.py::test_cache_returns_identical_report_within_ttl#2"
+   ]
+  },
+  {
+   "id": "test_health_integration.py::test_refresh_bypasses_cache",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_integration.py::test_refresh_bypasses_cache#0",
+    "test_health_integration.py::test_refresh_bypasses_cache#1",
+    "test_health_integration.py::test_refresh_bypasses_cache#2",
+    "test_health_integration.py::test_refresh_bypasses_cache#3",
+    "test_health_integration.py::test_refresh_bypasses_cache#4",
+    "test_health_integration.py::test_refresh_bypasses_cache#5"
+   ]
+  },
+  {
+   "id": "test_health_integration.py::test_cache_expires_after_ttl",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_integration.py::test_cache_expires_after_ttl#0",
+    "test_health_integration.py::test_cache_expires_after_ttl#1",
+    "test_health_integration.py::test_cache_expires_after_ttl#2",
+    "test_health_integration.py::test_cache_expires_after_ttl#3",
+    "test_health_integration.py::test_cache_expires_after_ttl#4",
+    "test_health_integration.py::test_cache_expires_after_ttl#5"
+   ]
+  },
+  {
+   "id": "test_health_poller.py::TestSeverityChanged::test_new_report_with_ok_and_no_previous_is_unchanged",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller.py::TestSeverityChanged::test_new_report_with_ok_and_no_previous_is_unchanged#0"
+   ]
+  },
+  {
+   "id": "test_health_poller.py::TestSeverityChanged::test_new_report_non_ok_and_no_previous_is_changed",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller.py::TestSeverityChanged::test_new_report_non_ok_and_no_previous_is_changed#0"
+   ]
+  },
+  {
+   "id": "test_health_poller.py::TestSeverityChanged::test_same_severity_unchanged",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller.py::TestSeverityChanged::test_same_severity_unchanged#0"
+   ]
+  },
+  {
+   "id": "test_health_poller.py::TestSeverityChanged::test_different_severity_changed",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller.py::TestSeverityChanged::test_different_severity_changed#0"
+   ]
+  },
+  {
+   "id": "test_health_poller.py::TestHealthIdlePoller::test_runs_when_not_recording",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller.py::TestHealthIdlePoller::test_runs_unconditionally",
+   "outcome": "passed",
+   "doc": "The poller no longer gates on recording state — adapting is the caller's job (run_check decides whether to skip camera enumeration, etc.). This test pins that contract.",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller.py::TestHealthIdlePoller::test_tracks_previous_report_between_polls",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller.py::TestHealthIdlePoller::test_survives_run_check_exception",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller.py::TestHealthIdlePoller::test_start_is_idempotent",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller.py::TestHealthIdlePoller::test_stop_is_safe_if_never_started",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Configuring]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Configuring]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Synchronizing]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Synchronizing]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Synchronized]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Synchronized]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Starting]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Starting]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Recording]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Recording]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Resetting]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Resetting]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Reset complete. Waiting to reconfigure.]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy[Reset complete. Waiting to reconfigure.]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[Idle]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[Idle]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[Uninitialized]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[Uninitialized]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[None]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[None]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": [
+    "test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free[]#0"
+   ]
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestFlirRecorderConfigureCameras::test_configure_cameras_flips_to_configuring_before_pyspin_work",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestFlirRecorderConfigureCameras::test_reset_cameras_does_not_read_attributes_off_self_cams",
+   "outcome": "passed",
+   "doc": "After a failed configure (or a mid-trial disconnect), wrappers in ``self.cams`` may hold dead PySpin handles whose attribute reads raise ``CameraError``. ``reset_cameras`` is the operator's primary recovery path for exactly that situation, so it must not depend on those attributes being readable.",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restart_acquisition_409[Configuring]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restart_acquisition_409[Synchronizing]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restart_acquisition_409[Synchronized]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restart_acquisition_409[Starting]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restart_acquisition_409[Recording]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restart_acquisition_409[Resetting]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restart_acquisition_409[Reset complete. Waiting to reconfigure.]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restore_camera_defaults_409[Configuring]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restore_camera_defaults_409[Synchronizing]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restore_camera_defaults_409[Synchronized]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restore_camera_defaults_409[Starting]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restore_camera_defaults_409[Recording]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restore_camera_defaults_409[Resetting]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_restore_camera_defaults_409[Reset complete. Waiting to reconfigure.]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_set_camera_excluded_409[Configuring]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_set_camera_excluded_409[Synchronizing]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_set_camera_excluded_409[Synchronized]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_set_camera_excluded_409[Starting]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_set_camera_excluded_409[Recording]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_set_camera_excluded_409[Resetting]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestOperatorActionGuards::test_set_camera_excluded_409[Reset complete. Waiting to reconfigure.]",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestPollerDeferredStart::test_update_config_with_a_yaml_starts_the_poller",
+   "outcome": "passed",
+   "doc": "",
+   "cases": []
+  },
+  {
+   "id": "test_health_poller_busy_states.py::TestPollerDeferredStart::test_update_config_empty_string_does_not_start_the_poller",
+   "outcome": "passed",
+   "doc": "An empty config means 'reset' — no cameras to enumerate against, so the poller stays in whatever state it was in (not auto-started).",
+   "cases": []
+  }
+ ]
+}

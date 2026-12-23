@@ -1,0 +1,4002 @@
+{
+ "schema": 1,
+ "id": "matrix_409",
+ "title": "The 409 matrix - 7 BUSY states x 7 guarded routes, guard order, config-required and unguarded routes (K21)",
+ "refs": [
+  "7.10 409 matrix",
+  "B: Guard column",
+  "fa:1388-1398",
+  "K21",
+  "K24",
+  "DV10 (a) wording"
+ ],
+ "scenario_file": "stub_scenarios/matrix_409.yaml",
+ "scenario_sha256": "543622b81b34d7fba0f734756363eef5392d1624f9e3f215664856d1aecdb9df",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Configuring"
+    }
+   }
+  },
+  {
+   "step": 1,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "covers": [
+    "409:new_trial:Configuring",
+    "new_trial:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "80"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Configuring).\"}"
+   }
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"max_frames\":100}"
+   },
+   "covers": [
+    "409:preview:Configuring",
+    "preview:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "80"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Configuring).\"}"
+   }
+  },
+  {
+   "step": 3,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/restart_acquisition",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restart_acquisition:Configuring",
+    "restart_acquisition:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "86"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restart acquisition while the system is busy (state: Configuring).\"}"
+   }
+  },
+  {
+   "step": 4,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/exclude",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:exclude:Configuring",
+    "exclude:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "90"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Configuring).\"}"
+   }
+  },
+  {
+   "step": 5,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/include",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:include:Configuring",
+    "include:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "90"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Configuring).\"}"
+   }
+  },
+  {
+   "step": 6,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/restore_defaults",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restore_defaults:Configuring",
+    "restore_defaults:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "90"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restore camera defaults while the system is busy (state: Configuring).\"}"
+   }
+  },
+  {
+   "step": 7,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "covers": [
+    "409:force_ip:Configuring",
+    "force_ip:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "75"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot Force IP while the system is busy (status=Configuring).\"}"
+   }
+  },
+  {
+   "step": 8,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Synchronizing"
+    }
+   }
+  },
+  {
+   "step": 9,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "covers": [
+    "409:new_trial:Synchronizing",
+    "new_trial:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "82"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Synchronizing).\"}"
+   }
+  },
+  {
+   "step": 10,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"max_frames\":100}"
+   },
+   "covers": [
+    "409:preview:Synchronizing",
+    "preview:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "82"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Synchronizing).\"}"
+   }
+  },
+  {
+   "step": 11,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/restart_acquisition",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restart_acquisition:Synchronizing",
+    "restart_acquisition:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "88"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restart acquisition while the system is busy (state: Synchronizing).\"}"
+   }
+  },
+  {
+   "step": 12,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/exclude",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:exclude:Synchronizing",
+    "exclude:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "92"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Synchronizing).\"}"
+   }
+  },
+  {
+   "step": 13,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/include",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:include:Synchronizing",
+    "include:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "92"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Synchronizing).\"}"
+   }
+  },
+  {
+   "step": 14,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/restore_defaults",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restore_defaults:Synchronizing",
+    "restore_defaults:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "92"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restore camera defaults while the system is busy (state: Synchronizing).\"}"
+   }
+  },
+  {
+   "step": 15,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "covers": [
+    "409:force_ip:Synchronizing",
+    "force_ip:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "77"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot Force IP while the system is busy (status=Synchronizing).\"}"
+   }
+  },
+  {
+   "step": 16,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Synchronized"
+    }
+   }
+  },
+  {
+   "step": 17,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "covers": [
+    "409:new_trial:Synchronized",
+    "new_trial:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "81"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Synchronized).\"}"
+   }
+  },
+  {
+   "step": 18,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"max_frames\":100}"
+   },
+   "covers": [
+    "409:preview:Synchronized",
+    "preview:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "81"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Synchronized).\"}"
+   }
+  },
+  {
+   "step": 19,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/restart_acquisition",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restart_acquisition:Synchronized",
+    "restart_acquisition:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "87"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restart acquisition while the system is busy (state: Synchronized).\"}"
+   }
+  },
+  {
+   "step": 20,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/exclude",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:exclude:Synchronized",
+    "exclude:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "91"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Synchronized).\"}"
+   }
+  },
+  {
+   "step": 21,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/include",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:include:Synchronized",
+    "include:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "91"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Synchronized).\"}"
+   }
+  },
+  {
+   "step": 22,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/restore_defaults",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restore_defaults:Synchronized",
+    "restore_defaults:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "91"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restore camera defaults while the system is busy (state: Synchronized).\"}"
+   }
+  },
+  {
+   "step": 23,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "covers": [
+    "409:force_ip:Synchronized",
+    "force_ip:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "76"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot Force IP while the system is busy (status=Synchronized).\"}"
+   }
+  },
+  {
+   "step": 24,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Starting"
+    }
+   }
+  },
+  {
+   "step": 25,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "covers": [
+    "409:new_trial:Starting",
+    "new_trial:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "77"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Starting).\"}"
+   }
+  },
+  {
+   "step": 26,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"max_frames\":100}"
+   },
+   "covers": [
+    "409:preview:Starting",
+    "preview:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "77"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Starting).\"}"
+   }
+  },
+  {
+   "step": 27,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/restart_acquisition",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restart_acquisition:Starting",
+    "restart_acquisition:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "83"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restart acquisition while the system is busy (state: Starting).\"}"
+   }
+  },
+  {
+   "step": 28,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/exclude",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:exclude:Starting",
+    "exclude:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "87"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Starting).\"}"
+   }
+  },
+  {
+   "step": 29,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/include",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:include:Starting",
+    "include:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "87"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Starting).\"}"
+   }
+  },
+  {
+   "step": 30,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/restore_defaults",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restore_defaults:Starting",
+    "restore_defaults:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "87"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restore camera defaults while the system is busy (state: Starting).\"}"
+   }
+  },
+  {
+   "step": 31,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "covers": [
+    "409:force_ip:Starting",
+    "force_ip:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "72"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot Force IP while the system is busy (status=Starting).\"}"
+   }
+  },
+  {
+   "step": 32,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Recording"
+    }
+   }
+  },
+  {
+   "step": 33,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "covers": [
+    "409:new_trial:Recording",
+    "new_trial:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "78"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Recording).\"}"
+   }
+  },
+  {
+   "step": 34,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"max_frames\":100}"
+   },
+   "covers": [
+    "409:preview:Recording",
+    "preview:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "78"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Recording).\"}"
+   }
+  },
+  {
+   "step": 35,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/restart_acquisition",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restart_acquisition:Recording",
+    "restart_acquisition:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "84"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restart acquisition while the system is busy (state: Recording).\"}"
+   }
+  },
+  {
+   "step": 36,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/exclude",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:exclude:Recording",
+    "exclude:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "88"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Recording).\"}"
+   }
+  },
+  {
+   "step": 37,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/include",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:include:Recording",
+    "include:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "88"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Recording).\"}"
+   }
+  },
+  {
+   "step": 38,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/restore_defaults",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restore_defaults:Recording",
+    "restore_defaults:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "88"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restore camera defaults while the system is busy (state: Recording).\"}"
+   }
+  },
+  {
+   "step": 39,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "covers": [
+    "409:force_ip:Recording",
+    "force_ip:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "73"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot Force IP while the system is busy (status=Recording).\"}"
+   }
+  },
+  {
+   "step": 40,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Resetting"
+    }
+   }
+  },
+  {
+   "step": 41,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "covers": [
+    "409:new_trial:Resetting",
+    "new_trial:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "78"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Resetting).\"}"
+   }
+  },
+  {
+   "step": 42,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"max_frames\":100}"
+   },
+   "covers": [
+    "409:preview:Resetting",
+    "preview:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "78"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Resetting).\"}"
+   }
+  },
+  {
+   "step": 43,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/restart_acquisition",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restart_acquisition:Resetting",
+    "restart_acquisition:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "84"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restart acquisition while the system is busy (state: Resetting).\"}"
+   }
+  },
+  {
+   "step": 44,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/exclude",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:exclude:Resetting",
+    "exclude:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "88"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Resetting).\"}"
+   }
+  },
+  {
+   "step": 45,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/include",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:include:Resetting",
+    "include:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "88"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Resetting).\"}"
+   }
+  },
+  {
+   "step": 46,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/restore_defaults",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restore_defaults:Resetting",
+    "restore_defaults:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "88"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restore camera defaults while the system is busy (state: Resetting).\"}"
+   }
+  },
+  {
+   "step": 47,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "covers": [
+    "409:force_ip:Resetting",
+    "force_ip:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "73"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot Force IP while the system is busy (status=Resetting).\"}"
+   }
+  },
+  {
+   "step": 48,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Reset complete. Waiting to reconfigure."
+    }
+   }
+  },
+  {
+   "step": 49,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "covers": [
+    "409:new_trial:Reset complete. Waiting to reconfigure.",
+    "new_trial:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "108"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Reset complete. Waiting to reconfigure.).\"}"
+   }
+  },
+  {
+   "step": 50,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"max_frames\":100}"
+   },
+   "covers": [
+    "409:preview:Reset complete. Waiting to reconfigure.",
+    "preview:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "108"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Reset complete. Waiting to reconfigure.).\"}"
+   }
+  },
+  {
+   "step": 51,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/restart_acquisition",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restart_acquisition:Reset complete. Waiting to reconfigure.",
+    "restart_acquisition:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "114"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restart acquisition while the system is busy (state: Reset complete. Waiting to reconfigure.).\"}"
+   }
+  },
+  {
+   "step": 52,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/exclude",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:exclude:Reset complete. Waiting to reconfigure.",
+    "exclude:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "118"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Reset complete. Waiting to reconfigure.).\"}"
+   }
+  },
+  {
+   "step": 53,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/include",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:include:Reset complete. Waiting to reconfigure.",
+    "include:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "118"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Reset complete. Waiting to reconfigure.).\"}"
+   }
+  },
+  {
+   "step": 54,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/restore_defaults",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": [
+    "409:restore_defaults:Reset complete. Waiting to reconfigure.",
+    "restore_defaults:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "118"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot restore camera defaults while the system is busy (state: Reset complete. Waiting to reconfigure.).\"}"
+   }
+  },
+  {
+   "step": 55,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "covers": [
+    "409:force_ip:Reset complete. Waiting to reconfigure.",
+    "force_ip:409_busy"
+   ],
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "103"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Cannot Force IP while the system is busy (status=Reset complete. Waiting to reconfigure.).\"}"
+   }
+  },
+  {
+   "step": 56,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/recording_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "41"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "\"Reset complete. Waiting to reconfigure.\""
+   }
+  },
+  {
+   "step": 57,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/stop",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "sets the latch only",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 58,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/select_camera",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"camera_index\":0}"
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "21"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"selected_camera\":0}"
+   }
+  },
+  {
+   "step": 59,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/camera_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "327"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"SerialNumber\":\"20000001\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":12.0},{\"SerialNumber\":\"20000002\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":-7.0}]"
+   }
+  },
+  {
+   "step": 60,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/current_config",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "11"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "\"rig2.yaml\""
+   }
+  },
+  {
+   "step": 61,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/rig/recalibrate",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": "rig_recalibrate:409",
+   "note": "config-required, not BUSY-guarded (K24)",
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "98"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"No camera config loaded — select a config before marking the rig for recalibration.\"}"
+   }
+  },
+  {
+   "step": 62,
+   "kind": "control",
+   "control": {
+    "state": {
+     "deployment_mode": "network"
+    }
+   }
+  },
+  {
+   "step": 63,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "2"
+     ]
+    ],
+    "body": "{}"
+   },
+   "covers": "force_ip:409_mode",
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "181"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Force IP is only available in laptop deployment mode (current: network). In network mode, fix the upstream DHCP server so the camera receives a lease on its own subnet.\"}"
+   }
+  },
+  {
+   "step": 64,
+   "kind": "control",
+   "control": {
+    "state": {
+     "deployment_mode": "laptop",
+     "recording_status": "Idle"
+    }
+   }
+  },
+  {
+   "step": 65,
+   "kind": "control",
+   "control": {
+    "recorder": {
+     "cams": []
+    }
+   }
+  },
+  {
+   "step": 66,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "covers": "new_trial:409_no_cameras",
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "79"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"No cameras configured — select a config before starting a trial.\"}"
+   }
+  },
+  {
+   "step": 67,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"max_frames\":100}"
+   },
+   "covers": "preview:409_no_cameras",
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "73"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"No cameras configured — select a config before previewing.\"}"
+   }
+  },
+  {
+   "step": 68,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": ""
+    }
+   }
+  },
+  {
+   "step": 69,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "note": "empty status is not BUSY",
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "79"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"No cameras configured — select a config before starting a trial.\"}"
+   }
+  },
+  {
+   "step": 70,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Uninitialized"
+    }
+   }
+  },
+  {
+   "step": 71,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/preview",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "18"
+     ]
+    ],
+    "body": "{\"max_frames\":100}"
+   },
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "73"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"No cameras configured — select a config before previewing.\"}"
+   }
+  },
+  {
+   "step": 72,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Recording"
+    }
+   }
+  },
+  {
+   "step": 73,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "21"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"x\"}"
+   },
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "522"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"3 validation errors: {'type': 'missing', 'loc': ('body', 'recording_filename'), 'msg': 'Field required', 'input': {'recording_dir': 'x'}} {'type': 'missing', 'loc': ('body', 'comment'), 'msg': 'Field required', 'input': {'recording_dir': 'x'}} {'type': 'missing', 'loc': ('body', 'max_frames'), 'msg': 'Field required', 'input': {'recording_dir': 'x'}}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1046, in new_trial   POST /api/v1/new_trial\",\"data\":null}"
+   }
+  },
+  {
+   "step": 74,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/00:11:22:33:44:55/force_ip",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "no body",
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "286"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"1 validation error: {'type': 'missing', 'loc': ('body',), 'msg': 'Field required', 'input': None}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1651, in force_camera_ip   POST /api/v1/cameras/{mac}/force_ip\",\"data\":null}"
+   }
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Recording",
+   "current_session": null,
+   "selected_camera": 0,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": "/configs/rig2.yaml",
+   "cams": [],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": true
+  },
+  "recorder_calls": [
+   {
+    "method": "stop_acquisition",
+    "args": {}
+   }
+  ],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {}
+ }
+}

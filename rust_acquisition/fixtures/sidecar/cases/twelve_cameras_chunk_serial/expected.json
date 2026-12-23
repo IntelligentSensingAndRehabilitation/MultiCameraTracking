@@ -1,0 +1,15 @@
+{
+ "schema": "mct-sidecar-expected",
+ "version": 1,
+ "name": "twelve_cameras_chunk_serial",
+ "outcome": "ok",
+ "exception": null,
+ "json_queue_unfinished_tasks": 0,
+ "files": [
+  {"filename": "fixture_trial_20260716_143000", "path": "files/fixture_trial_20260716_143000.json", "sha256": "c79ac797a9e9b50381d0fbb29b2c316141249ac6bf8db26334b8862e1ecadc06", "size": 34180, "rows": 30, "keys": ["real_times", "timestamps", "frame_id", "sync_wait_cycles", "queue_depths", "sync_bottleneck_cameras", "frame_id_abs", "chunk_serial_data", "serial_msg", "serials", "camera_config_hash", "camera_info", "meta_info", "system_info", "exposure_times", "frame_rates_requested", "frame_rates_binning", "diagnostics_version", "camera_error_summary", "camera_stream_stats", "system_snapshots", "ptp_offset_start", "ptp_offset_end", "camera_temperature_start", "camera_temperature_end", "frame_skip_events", "ptp_jump_events"], "live_config": {"file_index": 0, "present": ["camera_stream_stats", "system_snapshots", "ptp_offset_end", "camera_temperature_end"], "frame_skip_events": 0, "ptp_jump_events": 0, "camera_error_counters": {"21990101": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990118": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990135": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990152": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990169": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990186": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990203": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990220": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990237": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990254": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990271": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}, "21990288": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 30, "frame_id_gaps": 0}}}}
+ ],
+ "records": [
+  {"filename": "fixture_trial_20260716_143000", "timestamp_spread": {"$f64": "3f91af7d30ad4620", "repr": "0.01727099999999926"}, "timestamp_spread_type": "float", "recording_timestamp": {"$datetime": "2026-07-16T14:30:00.284561"}, "duration": {"$f64": "3ff024b018611fd6", "repr": "1.008957"}, "frame_skip_count": 0}
+ ],
+ "stdout_sha256": "3379bdab74e64be91ac748dccf8e931fef84f945b6696e06243c0fe7bf0598d5"
+}

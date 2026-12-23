@@ -1,0 +1,1326 @@
+{
+ "schema": "mct-fixtures-manifest",
+ "fixture_set": "sidecar (B2)",
+ "equivalence_level": "E0",
+ "generator": "rust_acquisition/oracle/gen_sidecar.py",
+ "arguments": [],
+ "generator_sha256": "a38ad0cb312787fc441642cebd987afdf9664b1a9f1b151de9e81e9c78217f19",
+ "format": {
+  "case_schema": "mct-sidecar-case",
+  "expected_schema": "mct-sidecar-expected",
+  "version": 1
+ },
+ "oracle": {
+  "tree": "O = base commit + D2 fix (first-segment-dropped-frame) + D13 fix (stale-stop-latch), plan 2.1",
+  "base_commit": "4e91529",
+  "fix_branches": [
+   "fix/first-segment-dropped-frame",
+   "fix/stale-stop-latch"
+  ],
+  "fix_commits": {
+   "fix/first-segment-dropped-frame": "5fa6e726643fbd7cea0d8a5d2ebf5189091c2c2f",
+   "fix/stale-stop-latch": "5229b9382323fa4eeaf5c8edad2b5566d05d7435"
+  },
+  "patch_sha256sums": [
+   "6a5cb16b498c17d561d731650d7c266ecdd67b94f2ae191cd088bdb7a3e28d8a  0001-first-segment-dropped-frame.patch",
+   "276779082b3359339b0401ee81c0f8e105bdaea0291d179efdd84994ac416af5  0002-stale-stop-latch.patch"
+  ],
+  "pin": "rust_acquisition/fixtures/trace_schema.json x-oracle.o_sha256"
+ },
+ "sources": {
+  "O:multi_camera/acquisition/flir_recording_api.py": "ca25d4e36b4fc2aff3c063f011dd9409f684837430c27c5afe57de4a2293e96b",
+  "O:write_metadata_queue (function source)": "5ec69a67c0554f5051daf81468328bdf57929c14b5b9891c8301fd2182700c66"
+ },
+ "library_versions": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "pyyaml": "6.0.3",
+  "json_c_speedups": true
+ },
+ "provisional": {
+  "D11": "The production acquisition image's pip freeze was not provided. The sidecar bytes depend only on the standard-library json module; the records' timestamp_spread bits also depend on numpy/pandas, so those values are provisional until regenerated with the production versions."
+ },
+ "quirk_decisions": {
+  "D2/K1": "fixed in O; does not touch the JSON writer",
+  "D13/K31": "fixed in O; does not touch the JSON writer",
+  "K8": "live config_metadata replicated; the late-writer cases script it",
+  "K37/DV1": "zero_rows_raises records Python's UnboundLocalError; Rust writes no sidecar (DV1)",
+  "K41/DV23": "records queue is unbounded here; the 1001-record block is a hang class, not a B2 case",
+  "first_bad_frame": "dead code, never emitted, no case"
+ },
+ "matrix": {
+  "grid": "chunk x serial x diagnostics level (0, 1) x 1/2/3 files: grid_*",
+  "compaction": "compaction_*, empty_diag_lists_* (empty lists)",
+  "placeholders": "placeholder_*, nan_spread_single_row_placeholder",
+  "no_config": "no_config_d0, no_config_d1",
+  "salt": "salt_empty, salt_set, excluded_serial",
+  "non_ascii_meta_info": "meta_non_ascii, meta_special_values, meta_scalar_string",
+  "nan_spread": "nan_spread_single_row_placeholder",
+  "negative_gap": "negative_gap",
+  "late_writer_rollover": "rollover_*, late_writer_*, record_count_after_dump"
+ },
+ "cases": [
+  {
+   "name": "grid_plain_d0_seg1",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "74b5f6b14c78dd5d72d65b936c4ed0c88fbdcb0584e06e737f8b660214037e85",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "30194a3a8f960bd873ac5447e5561f7f0018b3c63830de5741d4bdd530b4c081"
+   }
+  },
+  {
+   "name": "grid_plain_d0_seg2",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 2,
+   "case_sha256": "1e38f437695d3391800ba2f7961cfebb55bd4ec9729125e004daa17e8a40517f",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "6e5156660d6bfff8df6917a73590599366a23c1b212358ad49ff39d463ecb73c",
+    "fixture_trial_20260716_143001": "0ef2b37ec5deab64d673a9b3a39b87675ceb3e5b53eb4289aed15b2ce96e1001"
+   }
+  },
+  {
+   "name": "grid_plain_d0_seg3",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "b3ed23bd3f07ee6608ceaf4bdd0fb3d6971bd2c5325a25830442f56c5cfbe90b",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "7ff83f30d75206b06464c8b521f2f8d3ed16166f7ac8a41e3da33e940d56c63f",
+    "fixture_trial_20260716_143001": "c52d4ea35120c4b8f0a5181ff36b7852e57497388ffe71a621b6e1e7d12aa458",
+    "fixture_trial_20260716_143002": "4638ba42afdfd63265546ddecd4fb0802f1cf1d52adfc9ab37789c83ecfb7382"
+   }
+  },
+  {
+   "name": "grid_plain_d1_seg1",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "7302e033845afa8921d3c15dc8203b6a1b5f393d34db6d2e747c7eaabb34e9a9",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "6ab9640038a02671bc271ab5fe5c944d36a95177418d74b2b8e556986aa60eed"
+   }
+  },
+  {
+   "name": "grid_plain_d1_seg2",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 2,
+   "case_sha256": "06b6a79f9b558e4423d51e4a348c82dcee4d62db0bd2bd4c88c412a103892fd7",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "b7ed7320e03e269bc7fb0ee3369d9d67a224fd22caf11e29f123208590521354",
+    "fixture_trial_20260716_143001": "2537609c0914536ca414ffb0763dd1975d89cb7962504ca23acb17b6ad5cf294"
+   }
+  },
+  {
+   "name": "grid_plain_d1_seg3",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "5cc9a25d4740432dd06e26a92ccc4a85adf78b7120a00bdee3be5e98e9ef7c76",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "38bffecc751fa08944fd1b5321080954bc069f8b1e7111f63284d08925ae4e18",
+    "fixture_trial_20260716_143001": "9b9e5055f72ae503e54007b728bfc6263d1af01382af1fdb6f337b15eff3624d",
+    "fixture_trial_20260716_143002": "edb3e1e9b75cccf20ac3fe3a9d6552ded267120aaea4e011d2650395b4aace7b"
+   }
+  },
+  {
+   "name": "grid_chunk_d0_seg1",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "9c9dee44c48473bdd9443a43e7dab37bb0df3c082a419fc6d3160990f6b7d47c",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "67793c2d084c88c7c8c13545dc66d575130a0b883a89c9ec292ae8f4a2346cc1"
+   }
+  },
+  {
+   "name": "grid_chunk_d0_seg2",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 2,
+   "case_sha256": "488f9f762bed7e9e5e6e4e51aa065148c5dbb54082b1c211ddab10502ee3c719",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "479b2ad97da78f1de0ad14aad3af6f959c8c13313d0291fb19a78989e713cf50",
+    "fixture_trial_20260716_143001": "b328c57ee96c470413698532e99c16fb56285f69e7c3c3a288d6e7e7d54ec9b8"
+   }
+  },
+  {
+   "name": "grid_chunk_d0_seg3",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "7ffda9c744c1538313eb9136a74a9f16678e073650ac0aff6054d32f395d6ac9",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "999c711cdf0146771e69b4494aede7d1cd1e57e7d0e12b0c67bce24bb716ca54",
+    "fixture_trial_20260716_143001": "baed76d42df70ba7754e86206067fd25d9e395d8ee78842cee062a111a1c38a6",
+    "fixture_trial_20260716_143002": "0a9619032b546005b5f44f2650e7023ef25a52caee0d10d1d4864c3aa958190b"
+   }
+  },
+  {
+   "name": "grid_chunk_d1_seg1",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "bb19cc480a53bdd4295aacf9ebf76ed7cacd6a7c3cd4c69fa4d14ec9c9b9ae57",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "470a04bc2c8f65d50c048e7acdcda193174b7172c7052628f022bb0a12dd4b35"
+   }
+  },
+  {
+   "name": "grid_chunk_d1_seg2",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 2,
+   "case_sha256": "d781867145078dc11cbef0a28822681f6dedf94e526ca3f95197ce086227cd0a",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "b109c9591827a15cdfe413cb873b8e3159adf2df4b273dc86038cc842e5d08a0",
+    "fixture_trial_20260716_143001": "32740b82f64c61a2e4b53ed22699c659bd5228b67e7ff5f3c862f8b68f399d42"
+   }
+  },
+  {
+   "name": "grid_chunk_d1_seg3",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "61a71a353e3681e13d37ef44bcc923e89ad98312be63e7915c68f582514a9487",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "ba0ed9a764997ffcfba1588686a8dd1a6bbebd77381e564c518ce85b4594e508",
+    "fixture_trial_20260716_143001": "21a91fe4218efce22a0e5796461fd495bf59f80e975e96e9890e7162eec3c81e",
+    "fixture_trial_20260716_143002": "5fe21d1fdb54eea3a73f8fc135e9ca78234b6ae1404d8b0fde683522f793cfe0"
+   }
+  },
+  {
+   "name": "grid_serial_d0_seg1",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "f2088c3c66bb2dd39643b24b0e34546df95158e36cdab1908cabd0a3de2adba0",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "4e39fcd9029de5cf70fca55ac5393a0361a7788b02d1234df9e97d0763973882"
+   }
+  },
+  {
+   "name": "grid_serial_d0_seg2",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 2,
+   "case_sha256": "e1c471fd8cf496fa291f95d6d728e5316e88e6b0fd9cb33c06b0bcc62e0f7680",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "bab79594019648cfda98ff7a86a780eb9043e3f8ff1898fcae01de010b3e0859",
+    "fixture_trial_20260716_143001": "c257c38ad9f3b204548c32b5245ce05f6bd270522faa05517acad55d6ca74b35"
+   }
+  },
+  {
+   "name": "grid_serial_d0_seg3",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "1e4980716de2a6e9e3375945479aed3840dd12810e26c44016e88c1c0a3d946a",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "e0bc06ab77e600a5e696e22a7a03d01c3bfc2f58e6192b53267c6db8605e9921",
+    "fixture_trial_20260716_143001": "99e191dbd3503e241d79fae5ebf0d8b20d570699c81ee2834bed415c17bd93cd",
+    "fixture_trial_20260716_143002": "177faff100304c8d28b19967e9a0eb9e7b0e247308995ba4773670d303f8ad03"
+   }
+  },
+  {
+   "name": "grid_serial_d1_seg1",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "5a2c26ffd2aa367f788c9380ed2340cdd374b66c537cc607b729388e2491b80a",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "b6ef2e26672afb4b06d3ad1dd80979243c018860ce8ebce3333dd48257604f35"
+   }
+  },
+  {
+   "name": "grid_serial_d1_seg2",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 2,
+   "case_sha256": "24d3f0faf994cf58dc3cb03146f9f0ff45bc7568b26752f6b0feb5526f753fc6",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "6ecddf429ac7a65467912e686da41826ed661fb26ee7ba72cccdb8208c435dba",
+    "fixture_trial_20260716_143001": "c60020416051b62d708da23f523b71f5a5bc62588be91bd911c35a6b318da022"
+   }
+  },
+  {
+   "name": "grid_serial_d1_seg3",
+   "covers": [
+    "A.1",
+    "A.2",
+    "A.3",
+    "K2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "47616817fdcbfce5405ae986be524ae030286a1132f2c382a88569dc5c7bc3ec",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "ca5430f6c13f1d576b107561096ae1633f13be863c44b07e9f21d6cd85ad9dc4",
+    "fixture_trial_20260716_143001": "3f24765428897f6b0a808a7cd1eebff22a2a377638cb9b1cc30fafbeb2fc7d58",
+    "fixture_trial_20260716_143002": "7f39eb996d553d32a212d15d691add17e6346170415df27a2569c60383ac5035"
+   }
+  },
+  {
+   "name": "compaction_waits_kept",
+   "covers": [
+    "A.3",
+    "K30"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "cc6c4f7802665f30be921fda5f7e9de3b17253762905837c288b8e31a5655767",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "57692be327614f403e7395d076a7ab1b1d6a52f59ad59a47792549510d262930"
+   }
+  },
+  {
+   "name": "compaction_cross_delta_kept",
+   "covers": [
+    "A.3"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "4787ee6c76a56d5aaada6cb4ef6fe71464bd24d8ea13950499a3f88e00d322ee",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "31cf25ccddf9088b055fc5e1e697a3878b71a17752aae241c18f23833e1d9d5a"
+   }
+  },
+  {
+   "name": "compaction_nothing_deleted",
+   "covers": [
+    "A.3"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "83a6dffd11ceed4e940c4832647c41711f447b7c870ab276e599f097f5bd6455",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "e4fca7eac73643187f54fe2689e1e7b7b111ee0a1d48ab41193693dac404f445"
+   }
+  },
+  {
+   "name": "compaction_per_file",
+   "covers": [
+    "A.3",
+    "K8"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "5a1c79009297d301325324af155357a825871743c2339e2ec90401db403af40c",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "1929d306cda1dc6cf4afc73f50556ea1438f11b25bf582ebdc7e96e3f731cde2",
+    "fixture_trial_20260716_143001": "8d15aa695d590217670317540551b1983416323704a5af3c543c23bb9e2439e5",
+    "fixture_trial_20260716_143002": "dec6ba3d9d79789a64511bbd0956177942e88228cfc688d6ac8db10f43d8e4a1"
+   }
+  },
+  {
+   "name": "empty_diag_lists_1file",
+   "covers": [
+    "A.3"
+   ],
+   "aligner_reachable": false,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "92e4ab453b2f9e2241855bba62f705efa4baa3acb72e754ca132f20fcff6fd11",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "b31fa1b52a899dbc1a2e594087aa24a03a5e6932a196b30504eca721e195eae9"
+   }
+  },
+  {
+   "name": "empty_diag_lists_2files",
+   "covers": [
+    "A.3"
+   ],
+   "aligner_reachable": false,
+   "outcome": "ok",
+   "files": 2,
+   "case_sha256": "bdea8023aa6daee2443e87845da10ec8ae7a8763054a7e5fd5cc1a7736cfd5b2",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "96004ecc5e69d604c277453c2ab664f820d7a12d22a0950d1cff15584d2b2a72",
+    "fixture_trial_20260716_143001": "f9b144766c207afc9a7918cfada58e9ef140f5bab204231acdb7152684e919f6"
+   }
+  },
+  {
+   "name": "placeholder_single",
+   "covers": [
+    "A.1",
+    "K7"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "3943c924a24183250af7449c0f4a730260511b0b63a69bd8d20a7a7065956e94",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "8a47b21d44c2e8fb1c281b31f0273d1181f3225a52fb5a7740bdc9a4ba911abb"
+   }
+  },
+  {
+   "name": "placeholder_run_chunk_serial",
+   "covers": [
+    "A.1",
+    "K7"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "34ae8da4464c0db2cb2fdd9d2a82a90426ab2e4b7feb598f6ff8dbf85d29832c",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "43b8fdfc222f04d985e24baa7977e268875ffa2b9ef7c9a05112e26b06638dd6"
+   }
+  },
+  {
+   "name": "placeholder_k3_break_at_max_frames",
+   "covers": [
+    "K3"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "f33d2a8252061b6f972047b32667cb607327facbe74fe989ce03059b59bf16d5",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "564f9448a22a8443a2a83426a237ab16f1d44aea246fcbfff3e2ec97f45ddbfe"
+   }
+  },
+  {
+   "name": "placeholder_k4_continuous_misaligned",
+   "covers": [
+    "K4",
+    "K44",
+    "K7",
+    "K8"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "925f82a44e1c8a77995a75aa1474d1dcebca8a16dddfcd2f329fd86f77bd548c",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "a241f99141a05961d5661d83cd13e8f29ccb6f6a90347981666d483115ef67a2",
+    "fixture_trial_20260716_143001": "b5f1763f4e4d76a1c83494dbba899effbe83f97e1ab0b2a6739ddbf26af28f9b",
+    "fixture_trial_20260716_143002": "18e3d177079f752ca4e8c7a703a11ccbe39ece317a1f8084010bff42b2482539"
+   }
+  },
+  {
+   "name": "nan_spread_single_row_placeholder",
+   "covers": [
+    "A.5"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 2,
+   "case_sha256": "49fdf505a0959b87e45d012a930142d13a41d24a6f761b3c2a5c968134af06b8",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "b25f4385ad6a0034a11f8bf2ab58922a247cf9b0912b828124e1f73bb9f714c3",
+    "fixture_trial_20260716_143001": "84edbf7380a3dc9b23610c1b1ee1d30fdcccd89469449694b4b46a170b3c6434"
+   }
+  },
+  {
+   "name": "negative_gap",
+   "covers": [
+    "A.1",
+    "K7"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "586440843ab4101e805f3002f28d4d7e2db78244ed02ee9c988c524dd4c00068",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "35427db736d5e4ff0940fd141475bfdc8b6ed532c752baf78add9d8be9c384d8"
+   }
+  },
+  {
+   "name": "no_config_d1",
+   "covers": [
+    "A.2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "0d4f7ebd26babebc3729512a1447f939d994b0310bfab2b34eda086a9b0bfec6",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "25e1418d728eb052354722c6499a6bcbd7238728457df1cdf279a9cf45cdf848"
+   }
+  },
+  {
+   "name": "no_config_d0",
+   "covers": [
+    "A.2"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "f8a0c10eb27c613a1cfe528ee78fe1c6d77b82e182a8bd00cac8498ac668e315",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "d67eb0fb8c6135aa06cd0d5de0cb6682ff0b5bcb765a2d5506a0fcd618eef341"
+   }
+  },
+  {
+   "name": "salt_empty",
+   "covers": [
+    "A.1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "a83f5d0a1b53beefcd5cd9339a79a89c3a55769795a67d9c31cd0e684c29fdcf",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "d4e342cb0fee9441cb2bf3519c6aaaa4718c403ce288748af18e45c5f911d501"
+   }
+  },
+  {
+   "name": "salt_set",
+   "covers": [
+    "A.1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "c221eb99b8ce9ca7fa369f1ad334da66b001dd4ce7b942151802726239245576",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "5d6e72c76b1ca03e00ae366d955a353f186cfa74756d0105295b510b87e9c94e"
+   }
+  },
+  {
+   "name": "excluded_serial",
+   "covers": [
+    "A.1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "077d26f945366d8963439ec3d10e3b185130e38dc04d422e06422398296dd549",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "d69cc66f96a12245b5eb5da45ccadfd164ca589968d4ec1bdb3d8431d766b504"
+   }
+  },
+  {
+   "name": "meta_non_ascii",
+   "covers": [
+    "A.1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "6a317991dfd6d1cece4fd06cec2735ff313981b8d290a4b6c2c423cce8506808",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "d43cfaf7b1844d4b74431d10630ce3c2c156a63bbd9d21316527efb1c5845516"
+   }
+  },
+  {
+   "name": "meta_special_values",
+   "covers": [
+    "A.1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "ae96fd8ca16352acbc1e1563b89d52dbbb582be2b1953216bc250289f0278c4b",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "8afe9939f3810e79a7dc939edfa5a3bba3883646ae2efe5ccc39de1e6247397f"
+   }
+  },
+  {
+   "name": "meta_scalar_string",
+   "covers": [
+    "A.1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "75156cfb3f4198a59ebf7731d647f0ab9eafddd19d63e5d2d169a76ee458047d",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "7a7aacd8a26a5a1cfa2a5a30d119e19241e62e65e70d545602cd9973f3b9b65d"
+   }
+  },
+  {
+   "name": "spread_aligned_exact",
+   "covers": [
+    "A.5"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "2ee1b8e387f8ab3365aa43c4032571a063ffc8e3a50c83cd80d7fdee27274816",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "f33ed369c170bcf20b62afbeeebc7caa496590e4e863e90d7b9be5334eefe6b4"
+   }
+  },
+  {
+   "name": "ptp_jump_forward_backward",
+   "covers": [
+    "A.1",
+    "K7"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "c98fbef13dbc4543b77c4a47113fc2ed7cc680a170225e9e0a1e3d21c4d9edfe",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "313abeb93fb819ce65e2e9d2a7b2ad5bb9666911414fd6b54677c256100e758c"
+   }
+  },
+  {
+   "name": "ptp_jump_segment_relative",
+   "covers": [
+    "K7",
+    "K8"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "e0e51105050c0a253f84f9c207b1223b389950c0a6a0f7a78e631318a01953d1",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "4acc42d352bc19ab096c529249cba753f975a34c018b2417a08a7da326020868",
+    "fixture_trial_20260716_143001": "fc19ae2ef0f65c6725d8b3271321e957f7da15cb9c5549e15bb88f3c1c469524",
+    "fixture_trial_20260716_143002": "75876f5bcdb7b8fcdf7a0a9a5b2e10878e0cbd42cd4f648dde7b769dda706d79"
+   }
+  },
+  {
+   "name": "diag_timeouts_and_alerts",
+   "covers": [
+    "A.1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "ce9e4e604ab34d48fcbf8e2480eefbdfb910117a1c907e9f623d501873e82ce8",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "f32e36d9bbc9fd47d8975e7be599c6dbfe91a33773c21628a29d7af214af9235"
+   }
+  },
+  {
+   "name": "diag_no_monitor",
+   "covers": [
+    "A.1",
+    "K13"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "ce475358167f70d7b6feb2f5fdd093ea2eb9c8efbf5739ad469ff03c4093fdce",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "1bd7fcb8446639851cdf2934007a2cbbd82def30e91bb43d718e18a5566a5846"
+   }
+  },
+  {
+   "name": "diag_unreadable_cameras",
+   "covers": [
+    "A.1",
+    "K14"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "59542460bae4d123d91f862053c10bfadf5dfb49b0a19a38cb64f23e68e9d5f4",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "a488717a87f7da873a7a3d271573b514a89b1830b676eea53d897cfc0c26924e"
+   }
+  },
+  {
+   "name": "diag_error_counters",
+   "covers": [
+    "A.1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "8b29e1b6dcadc0e74800622136eef8d5bf28e25f3d177c348e66c14f729baf7f",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "23a9bb8a0ed55dedeec6b500db1db3bae876f14d3fff6beee0b29d50bcadb163"
+   }
+  },
+  {
+   "name": "one_camera",
+   "covers": [
+    "A.1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "de7c2a3a139fcf9d98b93b093838bbda2eada6138196ebf8db6597564dd4d319",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "095eb949137e392a9f76843867c4b6cbe2ed55438add19e6f9f58f6aa5a33fba"
+   }
+  },
+  {
+   "name": "single_row",
+   "covers": [
+    "A.5"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "4971b7a00e6ff9c6e4a1896da26903b198484a5c9eb1b833fcb9b67f48fc32a4",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "068cf8dd5bbfd2f2da952f7626372afb4e62bd7179ee39341ce73661964b782d"
+   }
+  },
+  {
+   "name": "twelve_cameras_chunk_serial",
+   "covers": [
+    "A.1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 1,
+   "case_sha256": "0ad436a1dad1f1f193d6f40713ac7e94904471668323076c15389871948043cf",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "c79ac797a9e9b50381d0fbb29b2c316141249ac6bf8db26334b8862e1ecadc06"
+   }
+  },
+  {
+   "name": "rollover_live_cumulative",
+   "covers": [
+    "K8",
+    "K7"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "960ee96197605f0f2ba871f91b56b1c2cc004f3cd8c68df9d674a4ba744211fa",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "89721895919ea55686cf27c33952481c01fdc79c36dc92daa64a6f2e54372bd3",
+    "fixture_trial_20260716_143001": "21695473f99883a33ed95ba2172f81141b098f385da1a69fe600531fe0f55989",
+    "fixture_trial_20260716_143002": "b3c2439626d659db2b659db73f672dd2159b49537291a337d4aef7801c5a763a"
+   }
+  },
+  {
+   "name": "rollover_writer_lag",
+   "covers": [
+    "K8"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "f9e60dddcff5ba31375231c8266b787fe468295b82b870b319af267f83324dae",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "b22d414966baaab6bf3fb6b335c431f14ba8074c6dec89a32145ab0e29c646db",
+    "fixture_trial_20260716_143001": "e0fc0866eb962f8eb799f113681021d79cf900d8362cf3f7493f844944cd1070",
+    "fixture_trial_20260716_143002": "3b9440be521ff6fc985a5bb3f7df5ef86a6b4fcf49b1efd22a123d34d5d8239d"
+   }
+  },
+  {
+   "name": "late_writer_all_files",
+   "covers": [
+    "K8"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "d97c4906e7d82eced62044a9b4bfa9a424ec48052f024e429c36b6aca42dabb5",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "f5acc404bb611768d9039ae41fdebf73c3e5d82c792992876c3a88637ddcd2bf",
+    "fixture_trial_20260716_143001": "b530b3c4818d21549c345162d2af3e8455647d08b184c52302794404a3712c1d",
+    "fixture_trial_20260716_143002": "a8bc95cacba2c06e488fe03969f15f50fee4d8bdd832ff4e6684f20a6aa58db3"
+   }
+  },
+  {
+   "name": "late_writer_second_rollover",
+   "covers": [
+    "K8"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "13f4fccb47de4bd98cac7d002a77e9af83a1ce7d6234a7ac9b63b998f3acce60",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "eb68f50f98cbf1f092923e366d0b9afd84bf20e05a196ff7cb99dbf06a3b6c5e",
+    "fixture_trial_20260716_143001": "4b8bdf4b9873718b3da87b8645dc9f68232674b10530db596f3369d5e198cdd4",
+    "fixture_trial_20260716_143002": "99a38b7245be9438e526a4a90f8685cd0c7e15b2c5a7551a5f5a700ba9518f6f"
+   }
+  },
+  {
+   "name": "late_writer_partial_teardown",
+   "covers": [
+    "K8"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "892c01d3b1bf0d153eebd1c53fdc5bb8f651afed33a7418a0c459127730cc803",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "cda8a9a1f23ba601ca1c7b83cb7c42633ee24d17100763546ba1b85602dbff8f",
+    "fixture_trial_20260716_143001": "e9c98fa2d517911cc72275072facfe1ad2b2aa28d0f9174b3266fe7465227fec",
+    "fixture_trial_20260716_143002": "779bc2e7488c9fc3e116e5d25d38df35dfa0a78009afd2bf5495e0a5916caddd"
+   }
+  },
+  {
+   "name": "late_writer_d0",
+   "covers": [
+    "K8"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 2,
+   "case_sha256": "63dacf50d349d16d174b0b13e8add0a1c0d8798a79a0a07462d9207fd93c2df8",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "266084e36c276c311d1550040978302100ceb3a78d0868953098c75d643afc6f",
+    "fixture_trial_20260716_143001": "431f75e888b0b0c5e7b51f105bfdf46822559ea9a01c70e9394004aea81b8cb6"
+   }
+  },
+  {
+   "name": "record_count_after_dump",
+   "covers": [
+    "K8",
+    "A.5"
+   ],
+   "aligner_reachable": true,
+   "outcome": "ok",
+   "files": 3,
+   "case_sha256": "871707192bb2f73574666c1ca2ce09e046ef6e2f8076abaa483a0f337d0700a3",
+   "file_sha256": {
+    "fixture_trial_20260716_143000": "2b5be5c388c3180115bef4e2ae77b043151fa74b87454b8c1f6864b61b227cf1",
+    "fixture_trial_20260716_143001": "cdfa5403253423ab136d6a4bbb8fcf845fc9a08a1317bf5b0aaef0295de25acf",
+    "fixture_trial_20260716_143002": "520ea0a69c6de779c4b2711266d479701e9ba293277a23763c7e2f3ce0d4027b"
+   }
+  },
+  {
+   "name": "zero_rows_raises",
+   "covers": [
+    "K37",
+    "DV1"
+   ],
+   "aligner_reachable": true,
+   "outcome": "raises UnboundLocalError",
+   "files": 0,
+   "case_sha256": "49a75c2eec88a78563fb4437159760d8ac624043e2992402c5b72eef3d745bba",
+   "file_sha256": {}
+  }
+ ],
+ "corpus": {
+  "generator": "rust_acquisition/oracle/corpus_to_trace.py --update-scope",
+  "scope_rule": "in scope = diagnostics_version == 2, key set within Appendix A.1 and in its order, every always-emitted key present, per-row lists consistent (classify())",
+  "phi_note": "Corpus files are PHI and are never committed. Entries are identified by the SHA-256 of the file bytes; paths, cases and re-emitted files stay under the tool's --out directory.",
+  "output_dir_default": "/data/rust-acq-test/corpus",
+  "as_of": "2026-12-09",
+  "sidecars_found": 39,
+  "in_scope_count": 34,
+  "in_scope_reproduced": 34,
+  "excluded_count": 5,
+  "db_spread": {
+   "equal": 32,
+   "differs": 0,
+   "no_unique_recording_row": 2,
+   "not_checked": 0
+  },
+  "library_versions": {
+   "python": "3.10.12",
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "pyyaml": "6.0.3",
+   "json_c_speedups": true
+  },
+  "in_scope": [
+   {
+    "sha256": "038493da328ba85b7d59bfeecdf8470c5d903244e59ccccc43dce0a050b6d605",
+    "size": 34802,
+    "rows": 52,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "no unique recording row"
+   },
+   {
+    "sha256": "057c5a4f380e5139f8c83826eab92db683c0ae0c328242094618b70d232fdc2f",
+    "size": 250310,
+    "rows": 413,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "0868ad6ba9164e287e7f8ad050da0804b6d84c85da80cb84c841b906a53dc453",
+    "size": 41591,
+    "rows": 70,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "1cdc668a7d8c9b0a6b99dd0bdee9669c58c9b7a417ae9b87979a2fb77fe32b0c",
+    "size": 127537,
+    "rows": 212,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "25e772474e9d7a45f43c49da15ad5f19a767315856a00f3ae6ba0071e7592d7c",
+    "size": 24311,
+    "rows": 37,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "292f9cfacd70487c49aeb9a5a2affd3205cab69888536586616ee36da549e8fb",
+    "size": 231874,
+    "rows": 380,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "2a5a84fd043f640abca1018977b3e2568d0b1facb56d278598ec22fdddfa3c21",
+    "size": 349654,
+    "rows": 573,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "30bd8d30cbe4db539acc043bdc818b42c91dccd5334ef4e33d6a34830afa06aa",
+    "size": 145158,
+    "rows": 232,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "365b9ab860286f2ffe6beebe4cae99bf00429b989554cfc0a9c7e74df068cac7",
+    "size": 261812,
+    "rows": 434,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "36734ab1765b215be894f89b85d38371387359a0d38d7c3b06d4a3f339ef12e5",
+    "size": 51698,
+    "rows": 104,
+    "cameras": 9,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "3ff0f624803665130f3e55a47b39d33ab381506ea8523223d7f282fafba36ccf",
+    "size": 261084,
+    "rows": 427,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "451e648b9a49959d766838359af832a588e6a1d9c0203c106c7ad3be32dbf701",
+    "size": 136044,
+    "rows": 284,
+    "cameras": 9,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "4bb518f753ec07728e7558775dd89974090e83e22ea34b384a14730c70907531",
+    "size": 263971,
+    "rows": 439,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "no unique recording row"
+   },
+   {
+    "sha256": "4f45a52648b8da24632f429457b07712ef6942eee9a81ca7f187133604447f0a",
+    "size": 105942,
+    "rows": 169,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "778df4f2594199cf11c9e4736fef00f2457f7606084bf844aac380c33d328b7b",
+    "size": 9414,
+    "rows": 10,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "81818c6538255b98d76354c7483a198c019449bed066c12013a849238e26033c",
+    "size": 108674,
+    "rows": 172,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "8797055dc98e2f94fc1c1e371b37d2b7ab19e435c6a15162d9031235aa77a750",
+    "size": 126558,
+    "rows": 201,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "8a9019a57ce358abae95b026a571684dfb123c4bcf335a70077e313c448f479f",
+    "size": 54347,
+    "rows": 84,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "8cd77d76444879c8adce734d682deded2796b744482f7e41f5955f2af2caa7ac",
+    "size": 152553,
+    "rows": 245,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "8d78691bffca6ef9b5a6f540325ce3b3297410352f584c97044d4f4a776704c1",
+    "size": 72500,
+    "rows": 116,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "8f4a5dd137e08b76ef7e37187850348de5e8e18c5925afd97a69c81e180e95d9",
+    "size": 171584,
+    "rows": 284,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "912a1d5f893719fe10984d6e1246f60b2d62441ed00ed640706fea3a11f69061",
+    "size": 253775,
+    "rows": 423,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "9e78361fad4f36c86e8e8990b275e2ec8c2c30c4c5c2b5517d8a111b95aed934",
+    "size": 175311,
+    "rows": 297,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "a351e67af4701507194fdc12def66c5e7c6d3b567bd4fcd648e372b5b59b79c3",
+    "size": 27830,
+    "rows": 40,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "a608e596d2f7ee70559dbbc9e23d63fe9a79c207c76a650f88dfc57130a902b2",
+    "size": 20129,
+    "rows": 27,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "a85ae89b5e91a5897a72a73531e378df71a4f6ea99f8a218fd0280c3ff21a820",
+    "size": 190204,
+    "rows": 318,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "b9bff10852377d35132de9c19ae28a94fc11bc3f8be91b26a2b913b3673983cb",
+    "size": 297337,
+    "rows": 484,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "bcee4f482817afdf724736dbc318e9a0e98b68a17a72b122e6212c1454766f67",
+    "size": 115774,
+    "rows": 191,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "bd846cddcbab6a0859ba3baeaff9a91f699fc6cab1efd185406d3a6ae777a444",
+    "size": 137434,
+    "rows": 219,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "d65b212cc75bea7932f04f0d78b25d87364b77126065cc78fadf0e7e111358cd",
+    "size": 163283,
+    "rows": 264,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "dbfc386e9c3e5b4cef9a522ebea7a747e76349cef31e60395ca67b416fa5b5e3",
+    "size": 20397,
+    "rows": 30,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "e7f799e634b448e32f350f033ac61a5a99f7829e114d93357474db8cbe572d46",
+    "size": 102669,
+    "rows": 168,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "f493b420942507dfccf7f13e1e10809f3c0748ee281fb902d0bf3a03b14afcd9",
+    "size": 218225,
+    "rows": 364,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   },
+   {
+    "sha256": "fc44c037094ca4fecbeb9ca900d1bc8e82161b49d25c55ba0ebae1a5705e5d11",
+    "size": 296213,
+    "rows": 500,
+    "cameras": 12,
+    "reproduced": true,
+    "db_spread": "equal"
+   }
+  ],
+  "excluded": [
+   {
+    "sha256": "8538c528665b81d917d1420921d4675bde722e06a96bf82d8bc8f3fd57dfb053",
+    "size": 189669,
+    "rows": 395,
+    "cameras": 12,
+    "reason": "pre_v2_writer",
+    "detail": "no diagnostics_version: written before the diagnostics (v2) writer; keys queue_depths, diagnostics_version, camera_error_summary, frame_skip_events, ptp_jump_events are missing",
+    "keys": [
+     "real_times",
+     "timestamps",
+     "frame_id",
+     "frame_id_abs",
+     "chunk_serial_data",
+     "serial_msg",
+     "serials",
+     "camera_config_hash",
+     "camera_info",
+     "meta_info",
+     "system_info",
+     "exposure_times",
+     "frame_rates_requested",
+     "frame_rates_binning"
+    ]
+   },
+   {
+    "sha256": "ac239c231f1bcdeafc7a72c2247d025957b4a62cf82d28ebb81132c65760f01f",
+    "size": 208629,
+    "rows": 440,
+    "cameras": 12,
+    "reason": "pre_v2_writer",
+    "detail": "no diagnostics_version: written before the diagnostics (v2) writer; keys queue_depths, diagnostics_version, camera_error_summary, frame_skip_events, ptp_jump_events are missing",
+    "keys": [
+     "real_times",
+     "timestamps",
+     "frame_id",
+     "frame_id_abs",
+     "chunk_serial_data",
+     "serial_msg",
+     "serials",
+     "camera_config_hash",
+     "camera_info",
+     "meta_info",
+     "system_info",
+     "exposure_times",
+     "frame_rates_requested",
+     "frame_rates_binning"
+    ]
+   },
+   {
+    "sha256": "bf181a11f75d541b2215380d4f2f26f66977874dd83c981f3e36e86b93b9280c",
+    "size": 340040,
+    "rows": 387,
+    "cameras": 12,
+    "reason": "older_v2_writer",
+    "detail": "diagnostics_version 2 but without frame_skip_events, ptp_jump_events, which the current writer always emits (fra:1584-1585): written by an older v2 writer",
+    "keys": [
+     "real_times",
+     "timestamps",
+     "frame_id",
+     "sync_wait_cycles",
+     "queue_depths",
+     "frame_id_cross_delta",
+     "sync_bottleneck_cameras",
+     "frame_id_abs",
+     "chunk_serial_data",
+     "serial_msg",
+     "serials",
+     "camera_config_hash",
+     "camera_info",
+     "meta_info",
+     "system_info",
+     "exposure_times",
+     "frame_rates_requested",
+     "frame_rates_binning",
+     "diagnostics_version",
+     "camera_error_summary",
+     "camera_stream_stats"
+    ]
+   },
+   {
+    "sha256": "e13a05d4bf23d872915ff11b5a60afa8fa616a380b5f70345064cdc1b2caef4e",
+    "size": 196389,
+    "rows": 409,
+    "cameras": 12,
+    "reason": "pre_v2_writer",
+    "detail": "no diagnostics_version: written before the diagnostics (v2) writer; keys queue_depths, diagnostics_version, camera_error_summary, frame_skip_events, ptp_jump_events are missing",
+    "keys": [
+     "real_times",
+     "timestamps",
+     "frame_id",
+     "frame_id_abs",
+     "chunk_serial_data",
+     "serial_msg",
+     "serials",
+     "camera_config_hash",
+     "camera_info",
+     "meta_info",
+     "system_info",
+     "exposure_times",
+     "frame_rates_requested",
+     "frame_rates_binning"
+    ]
+   },
+   {
+    "sha256": "f8a761ac647d67de8a0d9d933576b0b59068a9cae4cef0c9a24d68916f7b5a6b",
+    "size": 175923,
+    "rows": 371,
+    "cameras": 12,
+    "reason": "pre_v2_writer",
+    "detail": "no diagnostics_version: written before the diagnostics (v2) writer; keys queue_depths, diagnostics_version, camera_error_summary, frame_skip_events, ptp_jump_events are missing",
+    "keys": [
+     "real_times",
+     "timestamps",
+     "frame_id",
+     "frame_id_abs",
+     "chunk_serial_data",
+     "serial_msg",
+     "serials",
+     "camera_config_hash",
+     "camera_info",
+     "meta_info",
+     "system_info",
+     "exposure_times",
+     "frame_rates_requested",
+     "frame_rates_binning"
+    ]
+   }
+  ]
+ }
+}

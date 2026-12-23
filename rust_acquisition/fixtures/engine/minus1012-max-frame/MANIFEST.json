@@ -1,0 +1,138 @@
+{
+ "schema": "mct-fixtures-manifest",
+ "fixture_set": "engine (B3)",
+ "fixture_version": 1,
+ "scenario": "minus1012-max-frame",
+ "generator": "rust_acquisition/oracle/gen_engine.py",
+ "generator_sha256": "f4b90a5165efec0ddbeedbac3bbd398e0b6845c5fd23bdf271b39cef9fded24f",
+ "arguments": [
+  "generate",
+  "minus1012-max-frame"
+ ],
+ "recorded_utc": "2026-12-09T08:40:48Z",
+ "equivalence_level": "E1-I (e1i.json.gz: reproduced by every rerun); E1-R (traces, sidecars, records, grab sub-logs, progress: recorded once, changed only by --rerecord)",
+ "scenario_file": "rust_acquisition/fixtures/scenarios/minus1012-max-frame.yaml",
+ "scenario_file_sha256": "af898405a4007f7bf5d2bf6d15b59f827e34819901994b68daaf6a7885a24623",
+ "config_file_sha256": null,
+ "index_entry_sha256": "fe93e894026cee15215fd53571c135f60d7489cc48cbcfdb4133ab7869907790",
+ "harness": {},
+ "oracle": {
+  "base_commit": "4e915291d884c1b8752725721feb5a589822b4c3",
+  "patches": [
+   {
+    "name": "0001-first-segment-dropped-frame.patch",
+    "sha256": "6a5cb16b498c17d561d731650d7c266ecdd67b94f2ae191cd088bdb7a3e28d8a"
+   },
+   {
+    "name": "0002-stale-stop-latch.patch",
+    "sha256": "276779082b3359339b0401ee81c0f8e105bdaea0291d179efdd84994ac416af5"
+   }
+  ],
+  "sources": {
+   "multi_camera/acquisition/flir_recording_api.py": "ca25d4e36b4fc2aff3c063f011dd9409f684837430c27c5afe57de4a2293e96b",
+   "multi_camera/acquisition/diagnostics/system_monitor.py": "33ca7e13211c555c553e34c475d9ebeed2c449dadde5c7e7219724d6e0e4c70f"
+  }
+ },
+ "harness_sources": {
+  "fake_pyspin.py": "3952843dbbf3ab143dfc8917898a649f0a7d36bb284ea9ab80aaa850403fc082",
+  "pixel_code.py": "36ee716f89136923d8f9a1d57d45e04d702ed8d60e2cdaabc7bb8396c53a87d7",
+  "tracing_queue.py": "8441bec6e9ddf811df3a3404d94efe404dcf0501e9d0323b73b901c5a6fe2a5a",
+  "tracing_event.py": "3596725a61c6432212dc944dcc3d39117cbc2005bae45cfe6f91d720e29d6ada",
+  "recording_clock.py": "36d905bd8626bdbad0101003e6c7513ea4310eece476fc359d2c7b734a3650d4",
+  "scenario_runner.py": "fa4369649a1c0843ac201b0c875c6ee7b7f8e938f0e4f0c3a83baa3a75554124",
+  "scenario_schema.py": "9365396c1f60a0bf071fb7ee36175677ec7d2d52ca72eea0d653c7a5db0226f1",
+  "tools/equiv/project.py": "ac9b5b6131895924d33b67b1ee23ed17af41cb39389719ecdfde23125eb47d60"
+ },
+ "fixtures": {
+  "nodemap": {
+   "synthetic_bfs": {
+    "sha256": "672781916f8799c07044c9df788ee1fb9d05b2eea64e6629f18e2d0446eed2fe",
+    "provenance": "synthetic"
+   }
+  },
+  "pyspin_surface.json": "99ff22d44cb10fd3e0e59ccadb6a62b25281210f1e745c35ad76011fb8a83e9e",
+  "trace_schema.json": "3071bdb6efc95ca5fa7ff1a1ce931e78c45a2ed64864ca753c1bb25458b41333"
+ },
+ "library_versions": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "cv2": "5.0.0",
+  "yaml": "6.0.3",
+  "pandas": "2.3.3",
+  "pydantic": "2.14.3",
+  "tqdm": "4.70.1",
+  "simple-pyspin": "0.1.1",
+  "spinnaker-python": "4.2.0.46",
+  "cv2.ffmpeg.avcodec": "62.28.101",
+  "cv2.ffmpeg.avformat": "62.12.101"
+ },
+ "guards": {
+  "installed": true,
+  "no_hw": true,
+  "no_datajoint": true,
+  "pid": 1814736,
+  "guards_dir": "/workspaces/MultiCameraTracking/rust_acquisition/oracle/guards",
+  "home": "/tmp/mct-guards-home-0",
+  "orig_home": "/root",
+  "dj_env": {
+   "DJ_HOST": "127.0.0.1",
+   "DJ_PORT": "9",
+   "DJ_USER": "nobody",
+   "DJ_PASS": ""
+  },
+  "blocked_hosts": [
+   "192.0.2.10",
+   "db-host",
+   "db.example.org"
+  ],
+  "blocked_port": 3306,
+  "log_file": null,
+  "event_counts": {
+   "guard_installed": 1,
+   "fake_pyspin_installed": 1
+  },
+  "violations": 0,
+  "problems": []
+ },
+ "guard_violations": 0,
+ "quirk_decisions": {
+  "K1": "fixed in O (patch 0001)",
+  "K31": "fixed in O (patch 0002)"
+ },
+ "virtual_root": "/mct-fixture",
+ "provisional": [
+  "D11 not provided: library versions are this container's, not production's",
+  "synthetic nodemap fixture: provisional until WP54 (D7) supplies a real dump"
+ ],
+ "files": {
+  "diagnostics.json": "6e10adfdbb54852d7ab8ca557568d1359dc9c1551da33bc32ff8e64f5ab9e9ac",
+  "e1i.json.gz": "190df132f45408f6dad7c99ca43ae26c0317ad795fb8488359df0c0b62f1fbd6",
+  "nodeops/24000001.cst.jsonl": "e15aa29757d7d9bac2430398cb5237aae4edbe30198d0209d8f034ce154c0a80",
+  "nodeops/24000001.grab.jsonl.gz": "fb8c01e96fa0e203bcafa9c14b77eb0d70378dd4bd2262519599d040c1f47431",
+  "nodeops/24000002.cst.jsonl": "96c14ad9ec11ee572fd37f14dc6dbb02cf4a1d2930b5a6be96487e69b3b20f1f",
+  "nodeops/24000002.grab.jsonl.gz": "c026c2661528a8bbffc50898e2d1d40045ff1210429c095c2961f1ae743dfe52",
+  "nodeops/24000003.cst.jsonl": "12199a006bb20c27bc07836042cd1949b86706d8a38222cca20d96c83343abd3",
+  "nodeops/24000003.grab.jsonl.gz": "45e3524aecd456f046e0659f6cfff51577d53e79c09db1e2ec0fffc82f7c5c33",
+  "nodeops/24000004.cst.jsonl": "99731d904a44e418b2f791886a7e2818ff8bdb2e083dfca6cd19109694942dce",
+  "nodeops/24000004.grab.jsonl.gz": "ce2d28b98769ebe0510ff281ff8239acc3393228f8a04c2b17b1f9cbbae300ac",
+  "nodeops/global.jsonl": "7eabf76ee855e992c1d6141ddf8a291ffe6a3543b1bad370f645b7b45cbf05f9",
+  "outcome.json": "c2d943765702988b4003f385e596644634d88856b3bab1529881dd3b867bf30e",
+  "scenario.json": "bb46ad672f6a1606f765f67b47dc20fad9057d2d01c975deda34d5b006f33708",
+  "status.json": "d4d134cceb30593f2e525b40cbfa0050c32efbc89f3f620a0318b1d5d35cd7a1",
+  "steps.json": "fe0db6b6a33213616d58afa9ca90902dec9bf32c33930fd94df29d6600a01f88",
+  "summary.json": "e9afa51cd3e44268a8a439cfbd119485ef3ae936fad21c98cd29372ba61f5337",
+  "trials/0/frame_count_model.json": "a350f2ecdcddfa68c46a97b1502679c69382002edf949e1e071b6d0488bd6ac7",
+  "trials/0/image_queue/24000001.json": "ccc2f70d6ceecc8abcb0a3972108bfcb5c8d1c8bfb0caa2fb4aa94e4d2c58634",
+  "trials/0/image_queue/24000002.json": "ccc2f70d6ceecc8abcb0a3972108bfcb5c8d1c8bfb0caa2fb4aa94e4d2c58634",
+  "trials/0/image_queue/24000003.json": "749f140974bf9a8e840b5f172dccadf1ecb5913b10867413f1285394cd7de4ae",
+  "trials/0/image_queue/24000004.json": "ccc2f70d6ceecc8abcb0a3972108bfcb5c8d1c8bfb0caa2fb4aa94e4d2c58634",
+  "trials/0/records.json": "15687d05cbb7777a7290df718f4599f1c1ae934aca3e342e3cafd425e28b1e48",
+  "trials/0/sidecars/trial0_20260101_120000.json": "89b84e79f94a2177b67053f42a2245d3054c987295e04b0cd77176d1488ce8f3",
+  "trials/0/trace.json.gz": "1f3fcc74de5940727cf631ed3d2179fc7c22108a90cdbfac5ce8b2e75ca39310",
+  "trials/0/trial.json": "22050adabbe7440c57e6b755591421ba66f98273a9088b370c0aab952badaa65",
+  "trials/0/video/24000001.json": "c230288bca80351b6db62be665c18d771a3c18ee246072921fa469b77b8f70bc",
+  "trials/0/video/24000002.json": "1902e96405b8ae04f2a414a8f4841efc15e1a597acb58bf7b7d1aa21cdc16311",
+  "trials/0/video/24000003.json": "bd418595d6c942ffc7ccf392d218b5db7bd941528181e9bfb5bdc5839812bfde",
+  "trials/0/video/24000004.json": "063425f34b5425ab7d8195de27cdf1cf61748aeee5f6716f76e533eec054329f"
+ }
+}

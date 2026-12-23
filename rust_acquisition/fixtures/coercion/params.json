@@ -1,0 +1,210 @@
+{
+ "comment": "Query, path and body parameters per route, in registration order. 'in: body' with a model type means the whole JSON body is that model (not embedded); 'file'/'form' are multipart parts.",
+ "params": [
+  {
+   "route": "POST /api/v1/session",
+   "in": "query",
+   "name": "subject_id",
+   "alias": "subject_id",
+   "type": "str",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/session",
+   "in": "query",
+   "name": "fin",
+   "alias": "fin",
+   "type": "Optional[str]",
+   "required": false,
+   "default": null
+  },
+  {
+   "route": "GET /api/v1/participant_by_fin",
+   "in": "query",
+   "name": "fin",
+   "alias": "fin",
+   "type": "str",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/upload_image",
+   "in": "file",
+   "name": "file",
+   "type": "UploadFile",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/upload_image",
+   "in": "form",
+   "name": "description",
+   "type": "Optional",
+   "required": false,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/new_trial",
+   "in": "body",
+   "name": "data",
+   "type": "NewTrialData",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/preview",
+   "in": "body",
+   "name": "data",
+   "type": "PreviewData",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/update_recording",
+   "in": "body",
+   "name": "recording",
+   "type": "PriorRecordings",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/rename_recording",
+   "in": "body",
+   "name": "data",
+   "type": "RenameRecordingData",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/calibrate",
+   "in": "query",
+   "name": "charuco_flag",
+   "alias": "charuco_flag",
+   "type": "bool",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/calibrate",
+   "in": "body",
+   "name": "recording",
+   "type": "PriorRecordings",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/process_session",
+   "in": "body",
+   "name": "session",
+   "type": "ProcessSession",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/current_config",
+   "in": "body",
+   "name": "config",
+   "type": "ConfigFileData",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/cameras/{serial}/exclude",
+   "in": "path",
+   "name": "serial",
+   "alias": "serial",
+   "type": "str",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/cameras/{serial}/include",
+   "in": "path",
+   "name": "serial",
+   "alias": "serial",
+   "type": "str",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/cameras/{serial}/restore_defaults",
+   "in": "path",
+   "name": "serial",
+   "alias": "serial",
+   "type": "str",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/cameras/{mac}/force_ip",
+   "in": "path",
+   "name": "mac",
+   "alias": "mac",
+   "type": "str",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/cameras/{mac}/force_ip",
+   "in": "body",
+   "name": "data",
+   "type": "ForceIpData",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "POST /api/v1/select_camera",
+   "in": "body",
+   "name": "data",
+   "type": "SelectCameraData",
+   "required": true,
+   "default": null
+  },
+  {
+   "route": "GET /api/v1/mesh",
+   "in": "query",
+   "name": "filename",
+   "alias": "filename",
+   "type": "str",
+   "required": false,
+   "default": null
+  },
+  {
+   "route": "GET /api/v1/mesh",
+   "in": "query",
+   "name": "downsample",
+   "alias": "downsample",
+   "type": "int",
+   "required": false,
+   "default": 5
+  },
+  {
+   "route": "GET /api/v1/smpl_trials",
+   "in": "query",
+   "name": "model",
+   "alias": "model",
+   "type": "str",
+   "required": false,
+   "default": "smpl"
+  },
+  {
+   "route": "GET /api/v1/smpl",
+   "in": "query",
+   "name": "filename",
+   "alias": "filename",
+   "type": "str",
+   "required": false,
+   "default": null
+  },
+  {
+   "route": "GET /api/v1/smpl",
+   "in": "query",
+   "name": "model",
+   "alias": "model",
+   "type": "str",
+   "required": false,
+   "default": "smpl"
+  }
+ ]
+}

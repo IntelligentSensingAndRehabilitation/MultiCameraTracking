@@ -1,0 +1,24 @@
+schema: 1
+id: dv10_current_config_empty
+title: DV10 round 2 - POST /current_config "" (reset, forced health refresh, post_configure_refresh) with concurrent requests
+refs: ["DV10 (b)", "DV10 unchanged: non-BUSY window", "4.2 rule 3(b)", "B:/current_config F", "L2 round-2 additions"]
+dv10: true
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    reset: [{block: 1.2}]
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {control: {state: {recording_status: Idle}}}
+  - {http: "POST /api/v1/current_config", json: {config: ""}, background: true, id: empty_config}
+  - {sleep: 0.3}
+  - {http: "GET /api/v1/recording_status", background: true, id: r_status}
+  - {http: "GET /api/v1/current_config", background: true, id: r_current}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", background: true, id: g_new_trial}
+  - {sleep: 0.4}
+  - {expect_pending: [empty_config, r_status, r_current, g_new_trial], pending: true}
+  - {join: [empty_config, r_status, r_current, g_new_trial]}
+  - {ws_collect: diag, count: 1, id: ws_diag}
+  - {http: "GET /api/v1/health/cameras", id: health_after}
+  - {snapshot: end}

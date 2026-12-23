@@ -1,0 +1,262 @@
+{
+ "schema": 1,
+ "id": "camera_status",
+ "title": "GET /camera_status - sorted list, SyncOffset float coercion, unreadable handle skipped once, latch failure",
+ "refs": [
+  "B:/camera_status",
+  "K17",
+  "C.2 camera_status_unreadable",
+  "7.10 wire: SyncOffset int -> 123.0, negative large offset",
+  "fra:1286-1330"
+ ],
+ "scenario_file": "stub_scenarios/camera_status.yaml",
+ "scenario_sha256": "693c8d4656d12466f2cee483a63f677964d2828c4f258a74e899b3e0a4ddebea",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "ws_open",
+   "name": "diag",
+   "path": "/api/v1/ws/diagnostics",
+   "subprotocol": null
+  },
+  {
+   "step": 1,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/camera_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "covers": "camera_status:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "1005"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"SerialNumber\":\"20000001\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":-123456789012.0},{\"SerialNumber\":\"20000002\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":0.00005555555555555556},{\"SerialNumber\":\"20000004\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerBG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":0.0},{\"SerialNumber\":\"20000005\",\"Status\":\"Initialized\",\"PixelFormat\":\"Mono8\",\"BinningHorizontal\":2,\"BinningVertical\":2,\"Width\":1024,\"Height\":768,\"SyncOffset\":123.0},{\"SerialNumber\":\"20000006\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":1e+16},{\"SerialNumber\":\"20000007\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":null}]"
+   }
+  },
+  {
+   "step": 2,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"warn\",\"code\":\"camera_status_unreadable\",\"message\":\"A camera handle did not respond to a basic status read: Could not read attribute 'PixelFormat'. Try Restart acquisition.\",\"details\":{\"serial\":\"?\"},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ],
+   "covers": "insight:camera_status_unreadable"
+  },
+  {
+   "step": 3,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/camera_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "the diagnostic is deduplicated until the next trial",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "1005"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"SerialNumber\":\"20000001\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":-123456789012.0},{\"SerialNumber\":\"20000002\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":0.00005555555555555556},{\"SerialNumber\":\"20000004\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerBG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":0.0},{\"SerialNumber\":\"20000005\",\"Status\":\"Initialized\",\"PixelFormat\":\"Mono8\",\"BinningHorizontal\":2,\"BinningVertical\":2,\"Width\":1024,\"Height\":768,\"SyncOffset\":123.0},{\"SerialNumber\":\"20000006\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":1e+16},{\"SerialNumber\":\"20000007\",\"Status\":\"Initialized\",\"PixelFormat\":\"BayerRG8\",\"BinningHorizontal\":1,\"BinningVertical\":1,\"Width\":2048,\"Height\":1536,\"SyncOffset\":null}]"
+   }
+  },
+  {
+   "step": 4,
+   "kind": "control",
+   "control": {
+    "recorder": {
+     "cams": []
+    }
+   }
+  },
+  {
+   "step": 5,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/camera_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "no cameras",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[]"
+   }
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Uninitialized",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": "/configs/rig7.yaml",
+   "cams": [],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {
+   "diag": []
+  }
+ }
+}

@@ -1,0 +1,16 @@
+error[E0382]: borrow of moved value: `camera`
+  --> tests/ui/fail_use_after_init.rs:11:13
+   |
+ 8 |     let camera = camera();
+   |         ------ move occurs because `camera` has type `Camera`, which does not implement the `Copy` trait
+ 9 |     let initialised = camera.init();
+   |                              ------ `camera` moved due to this method call
+10 |     // The uninitialised handle was consumed by init().
+11 |     let _ = camera.is_valid();
+   |             ^^^^^^ value borrowed here after move
+   |
+note: `spinnaker::camera::Camera::init` takes ownership of the receiver `self`, which moves `camera`
+  --> src/camera.rs
+   |
+   |     pub fn init(self) -> Result<Camera<Init>, Refused<Self>> {
+   |                 ^^^^

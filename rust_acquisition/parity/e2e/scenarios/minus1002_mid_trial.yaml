@@ -1,0 +1,26 @@
+schema: 1
+id: minus1002_mid_trial
+title: K32/K46 - one of four cameras raises -1002 (handle still readable) at frame 9 of a 30-frame trial; the healthy cameras record all 30
+refs: ["WP48: -1002 mid-trial", "K32", "K46", "K6", "T15", "6.5"]
+engine_scenario: minus1002-max-frame
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: walk, comment: camera error, max_frames: 30}}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_trial}
+  - {http: "GET /api/v1/prior_recordings"}
+  - {http: "GET /api/v1/camera_status"}
+trials:
+  - name: walk
+    base: data/p1/20260307/walk
+    video_sequences: true
+    # K46: the healthy cameras go on to max_frames after the aligner died at row 8.
+    skip_live: [total_acquired_rows]
+    python: {decoded: {"24000001": 30, "24000002": 30, "24000003": 8, "24000004": 30}}
+    rust: {decoded: {"24000001": 30, "24000002": 30, "24000003": 8, "24000004": 30}}

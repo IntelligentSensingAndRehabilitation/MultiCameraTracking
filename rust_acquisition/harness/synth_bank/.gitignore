@@ -1,0 +1,6 @@
+# Exported frames and encodes are large and reproducible; they never belong in the tree.
+*.raw
+*.mkv
+*.mp4
+out/
+__pycache__/

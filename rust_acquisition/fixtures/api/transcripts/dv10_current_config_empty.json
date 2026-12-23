@@ -1,0 +1,482 @@
+{
+ "schema": 1,
+ "id": "dv10_current_config_empty",
+ "title": "DV10 round 2 - POST /current_config \"\" (reset, forced health refresh, post_configure_refresh) with concurrent requests",
+ "refs": [
+  "DV10 (b)",
+  "DV10 unchanged: non-BUSY window",
+  "4.2 rule 3(b)",
+  "B:/current_config F",
+  "L2 round-2 additions"
+ ],
+ "scenario_file": "stub_scenarios/dv10_current_config_empty.yaml",
+ "scenario_sha256": "283cb1485567d865cc80add4d3db1e6560c674dfeebd5d1eff94d0ecc9f8acf5",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "ws_open",
+   "name": "status",
+   "path": "/api/v1/ws",
+   "subprotocol": null
+  },
+  {
+   "step": 1,
+   "kind": "ws_open",
+   "name": "diag",
+   "path": "/api/v1/ws/diagnostics",
+   "subprotocol": null
+  },
+  {
+   "step": 2,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Idle"
+    }
+   }
+  },
+  {
+   "step": 3,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/current_config",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "13"
+     ]
+    ],
+    "body": "{\"config\":\"\"}"
+   },
+   "id": "empty_config",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "32"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status\":\"success\",\"config\":\"\"}"
+   }
+  },
+  {
+   "step": 5,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/recording_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "r_status",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "6"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "\"Idle\""
+   }
+  },
+  {
+   "step": 6,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/current_config",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "r_current",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "\"\""
+   }
+  },
+  {
+   "step": 7,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "id": "g_new_trial",
+   "background": true,
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "79"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"No cameras configured — select a config before starting a trial.\"}"
+   }
+  },
+  {
+   "step": 9,
+   "kind": "expect_pending",
+   "ids": [
+    "empty_config",
+    "r_status",
+    "r_current",
+    "g_new_trial"
+   ],
+   "pending": true
+  },
+  {
+   "step": 10,
+   "kind": "join",
+   "ids": [
+    "empty_config",
+    "r_status",
+    "r_current",
+    "g_new_trial"
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"health_report\",\"level\":\"warn\",\"code\":\"post_configure_refresh\",\"message\":\"Health report updated after camera reconfigure.\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ],
+   "id": "ws_diag"
+  },
+  {
+   "step": 12,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/health/cameras",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "health_after",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "896"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[],\"missing\":[\"20000001\",\"20000002\"],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":false,\"expected\":true,\"excluded\":false,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":false,\"expected\":true,\"excluded\":false,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":true,\"wrong_subnet\":[],\"findings\":[{\"level\":\"warn\",\"code\":\"camera_unreachable\",\"message\":\"Camera 20000001 is not reachable. Check its ethernet cable and power.\",\"details\":{\"serial\":\"20000001\"},\"remediation\":null},{\"level\":\"warn\",\"code\":\"camera_unreachable\",\"message\":\"Camera 20000002 is not reachable. Check its ethernet cable and power.\",\"details\":{\"serial\":\"20000002\"},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 13,
+   "kind": "snapshot",
+   "id": "end",
+   "state": {
+    "recording_status": "Idle",
+    "current_session": null,
+    "selected_camera": null,
+    "last_session_insights": []
+   },
+   "recorder": {
+    "config_file": null,
+    "cams": [],
+    "excluded_serials": [],
+    "salt": "",
+    "stop_latch": false
+   },
+   "recorder_calls": [
+    {
+     "method": "reset",
+     "args": {}
+    }
+   ],
+   "dj_calls": [],
+   "bridge_insight_calls": [],
+   "db": {
+    "exists": true,
+    "schema": [
+     "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+     "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE INDEX ix_imported_id ON imported (id)",
+     "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+     "CREATE INDEX ix_participants_id ON participants (id)",
+     "CREATE INDEX ix_photos_id ON photos (id)",
+     "CREATE INDEX ix_recordings_id ON recordings (id)",
+     "CREATE INDEX ix_sessions_id ON sessions (id)"
+    ],
+    "tables": {
+     "imported": [],
+     "participant_fin": [],
+     "participants": [],
+     "photos": [],
+     "recordings": [],
+     "sessions": []
+    }
+   },
+   "tree": [
+    {
+     "path": "data/recordings.db",
+     "type": "file",
+     "content": "sqlite (see db)"
+    }
+   ]
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Idle",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": null,
+   "cams": [],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [
+   {
+    "method": "reset",
+    "args": {}
+   }
+  ],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {
+   "diag": [],
+   "status": []
+  }
+ }
+}

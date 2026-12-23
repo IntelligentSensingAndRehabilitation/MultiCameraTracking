@@ -1,0 +1,1552 @@
+{
+ "schema": 1,
+ "id": "health_routes",
+ "title": "/health family - TTL cache, forced refresh, and one report per host/DHCP/camera condition of Appendix C.5",
+ "refs": [
+  "B:/health*",
+  "7.11",
+  "C.5",
+  "F.2 test_health_integration",
+  "fa:616-682"
+ ],
+ "scenario_file": "stub_scenarios/health_routes.yaml",
+ "scenario_sha256": "a9e60acbb0d508d5612ae7d1ef561776d2fcdce9d38e8600b31c9cd9dc3426c0",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/health",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "covers": "health:200",
+   "note": "all green; cameras read off the held handles",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2352"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:09.123456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"ok\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":2,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\"],\"missing\":[],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.52\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 1,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/health/dhcp",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "covers": "health_dhcp:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "278"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":2,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/health/cameras",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "covers": "health_cameras:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "686"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\"],\"missing\":[],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.52\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 3,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/health/host_network",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "covers": "health_host_network:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "312"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 4,
+   "kind": "control",
+   "control": {
+    "clock_advance_s": 1
+   }
+  },
+  {
+   "step": 5,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/health",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "within cache_ttl_s (2.0): the cached report, same generated_at",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2352"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:09.123456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"ok\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":2,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\"],\"missing\":[],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.52\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 6,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": "health_refresh:200",
+   "note": "bypasses the cache",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2352"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:10.123456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"ok\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":2,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\"],\"missing\":[],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.52\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 7,
+   "kind": "control",
+   "control": {
+    "clock_advance_s": 2.5
+   }
+  },
+  {
+   "step": 8,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/health",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "TTL expired",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2352"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"ok\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":2,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\"],\"missing\":[],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.52\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 9,
+   "kind": "control",
+   "control": {
+    "health": {
+     "link_state": {
+      "present": true,
+      "carrier": false,
+      "mtu": 1500
+     },
+     "rmem_max": 212992,
+     "power": {
+      "ac_online": false,
+      "battery_percent": 40,
+      "power_profile": "balanced"
+     },
+     "lease_file": null
+    }
+   }
+  },
+  {
+   "step": 10,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "no carrier, MTU, rmem, battery, profile, lease file missing",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "4316"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"error\",\"dhcp\":{\"applicable\":true,\"service_active\":null,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":0,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"warn\",\"code\":\"dhcp_lease_file_missing\",\"message\":\"DHCP lease file not found at <workdir>/dhcpd.leases. If the acquisition stack is running in Docker, confirm that /var/lib/dhcp is bind-mounted from the host.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\"],\"missing\":[],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.52\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":false,\"mtu\":1500,\"expected_mtu\":9000,\"rmem_max\":212992,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"error\",\"code\":\"host_iface_no_carrier\",\"message\":\"Network interface enp5s0 has no link. Check the ethernet cable from the laptop to the network switch, and verify the switch is powered on.\",\"details\":{\"interface\":\"enp5s0\"},\"remediation\":null},{\"level\":\"error\",\"code\":\"host_iface_mtu_mismatch\",\"message\":\"Network interface enp5s0 MTU is 1500, expected 9000. Run: sudo ip link set enp5s0 mtu 9000\",\"details\":{\"interface\":\"enp5s0\",\"actual\":1500,\"expected\":9000},\"remediation\":null},{\"level\":\"error\",\"code\":\"host_rmem_too_low\",\"message\":\"Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000\",\"details\":{\"actual\":212992,\"expected\":10000000},\"remediation\":null}]},\"power\":{\"ac_online\":false,\"battery_percent\":40,\"power_profile\":\"balanced\",\"findings\":[{\"level\":\"error\",\"code\":\"power_on_battery\",\"message\":\"Running on battery (40%). Plug in AC power for full acquisition performance.\",\"details\":{\"ac_online\":false,\"battery_percent\":40},\"remediation\":null},{\"level\":\"warn\",\"code\":\"power_profile_not_performance\",\"message\":\"Power profile is 'balanced', expected 'performance'. Run: powerprofilesctl set performance\",\"details\":{\"power_profile\":\"balanced\"},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"error\",\"code\":\"host_iface_no_carrier\",\"message\":\"Network interface enp5s0 has no link. Check the ethernet cable from the laptop to the network switch, and verify the switch is powered on.\",\"details\":{\"interface\":\"enp5s0\"},\"remediation\":null},{\"level\":\"error\",\"code\":\"host_iface_mtu_mismatch\",\"message\":\"Network interface enp5s0 MTU is 1500, expected 9000. Run: sudo ip link set enp5s0 mtu 9000\",\"details\":{\"interface\":\"enp5s0\",\"actual\":1500,\"expected\":9000},\"remediation\":null},{\"level\":\"error\",\"code\":\"host_rmem_too_low\",\"message\":\"Network receive buffer (net.core.rmem_max) is 212,992 bytes, expected at least 10,000,000. Run: sudo sysctl -w net.core.rmem_max=10000000\",\"details\":{\"actual\":212992,\"expected\":10000000},\"remediation\":null},{\"level\":\"error\",\"code\":\"power_on_battery\",\"message\":\"Running on battery (40%). Plug in AC power for full acquisition performance.\",\"details\":{\"ac_online\":false,\"battery_percent\":40},\"remediation\":null},{\"level\":\"warn\",\"code\":\"dhcp_lease_file_missing\",\"message\":\"DHCP lease file not found at <workdir>/dhcpd.leases. If the acquisition stack is running in Docker, confirm that /var/lib/dhcp is bind-mounted from the host.\",\"details\":{},\"remediation\":null},{\"level\":\"warn\",\"code\":\"power_profile_not_performance\",\"message\":\"Power profile is 'balanced', expected 'performance'. Run: powerprofilesctl set performance\",\"details\":{\"power_profile\":\"balanced\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 11,
+   "kind": "control",
+   "control": {
+    "health": {
+     "link_state": {
+      "present": false,
+      "carrier": null,
+      "mtu": null
+     },
+     "rmem_max": null,
+     "power": {
+      "ac_online": null,
+      "battery_percent": null,
+      "power_profile": null
+     },
+     "ip_addr": "",
+     "lease_file": {
+      "text": "",
+      "age_s": 4000
+     }
+    }
+   }
+  },
+  {
+   "step": 12,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "interface missing, rmem unreadable, no power info, no IPv4, stale empty lease file",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "3503"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"error\",\"dhcp\":{\"applicable\":true,\"service_active\":false,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":0,\"interface_ip\":null,\"findings\":[{\"level\":\"error\",\"code\":\"dhcp_interface_no_ip\",\"message\":\"Network interface enp5s0 has no IPv4 address.\",\"details\":{},\"remediation\":null},{\"level\":\"error\",\"code\":\"dhcp_service_down\",\"message\":\"The camera DHCP server appears to be down (no recent lease activity). Run `make health-fix` to restart it, or `make run` to restart the acquisition stack.\",\"details\":{\"lease_file\":\"<workdir>/dhcpd.leases\",\"lease_count\":0,\"lease_file_mtime\":\"2026-03-07T12:58:32.623456+00:00\"},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\"],\"missing\":[],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.52\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":false,\"carrier_up\":null,\"mtu\":null,\"expected_mtu\":9000,\"rmem_max\":null,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"error\",\"code\":\"host_iface_missing\",\"message\":\"Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.\",\"details\":{\"interface\":\"enp5s0\"},\"remediation\":null},{\"level\":\"warn\",\"code\":\"host_rmem_unreadable\",\"message\":\"Could not read net.core.rmem_max — skipping buffer-size check.\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":null,\"battery_percent\":null,\"power_profile\":null,\"findings\":[{\"level\":\"ok\",\"code\":\"power_check_skipped\",\"message\":\"Power status not available (desktop or no sysfs).\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"error\",\"code\":\"host_iface_missing\",\"message\":\"Network interface enp5s0 not found. Plug the camera-network ethernet adapter into the laptop, or check NETWORK_INTERFACE in .env.\",\"details\":{\"interface\":\"enp5s0\"},\"remediation\":null},{\"level\":\"error\",\"code\":\"dhcp_interface_no_ip\",\"message\":\"Network interface enp5s0 has no IPv4 address.\",\"details\":{},\"remediation\":null},{\"level\":\"error\",\"code\":\"dhcp_service_down\",\"message\":\"The camera DHCP server appears to be down (no recent lease activity). Run `make health-fix` to restart it, or `make run` to restart the acquisition stack.\",\"details\":{\"lease_file\":\"<workdir>/dhcpd.leases\",\"lease_count\":0,\"lease_file_mtime\":\"2026-03-07T12:58:32.623456+00:00\"},\"remediation\":null},{\"level\":\"warn\",\"code\":\"host_rmem_unreadable\",\"message\":\"Could not read net.core.rmem_max — skipping buffer-size check.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_check_skipped\",\"message\":\"Power status not available (desktop or no sysfs).\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 13,
+   "kind": "control",
+   "control": {
+    "health": {
+     "link_state": {
+      "present": true,
+      "carrier": true,
+      "mtu": 9000
+     },
+     "rmem_max": 10000000,
+     "power": {
+      "ac_online": true,
+      "battery_percent": 100,
+      "power_profile": "power-saver"
+     },
+     "ip_addr": "    inet 10.0.0.5/24",
+     "lease_file": {
+      "text": "lease 192.168.1.51 {\n  ends 1 2020/01/01 12:00:00;\n}\n",
+      "age_s": 10
+     }
+    }
+   }
+  },
+  {
+   "step": 14,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "unexpected interface IP, only expired leases but a fresh lease file",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "3547"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"error\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":0,\"interface_ip\":\"10.0.0.5\",\"findings\":[{\"level\":\"error\",\"code\":\"dhcp_interface_ip_unexpected\",\"message\":\"Network interface enp5s0 has IP 10.0.0.5 (expected 192.168.1.1). The DHCP server won't bind to the camera subnet at this address — cameras will not receive leases. Activate the DHCP-Server nmcli profile, or check that the cable is in the configured network port.\",\"details\":{\"actual\":\"10.0.0.5\",\"expected\":\"192.168.1.1\"},\"remediation\":null},{\"level\":\"warn\",\"code\":\"dhcp_no_leases\",\"message\":\"DHCP server is running but no cameras have leases. Cameras may be unplugged or still booting.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\"],\"missing\":[],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.52\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":100,\"power_profile\":\"power-saver\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"warn\",\"code\":\"power_profile_not_performance\",\"message\":\"Power profile is 'power-saver', expected 'performance'. Run: powerprofilesctl set performance\",\"details\":{\"power_profile\":\"power-saver\"},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"error\",\"code\":\"dhcp_interface_ip_unexpected\",\"message\":\"Network interface enp5s0 has IP 10.0.0.5 (expected 192.168.1.1). The DHCP server won't bind to the camera subnet at this address — cameras will not receive leases. Activate the DHCP-Server nmcli profile, or check that the cable is in the configured network port.\",\"details\":{\"actual\":\"10.0.0.5\",\"expected\":\"192.168.1.1\"},\"remediation\":null},{\"level\":\"warn\",\"code\":\"dhcp_no_leases\",\"message\":\"DHCP server is running but no cameras have leases. Cameras may be unplugged or still booting.\",\"details\":{},\"remediation\":null},{\"level\":\"warn\",\"code\":\"power_profile_not_performance\",\"message\":\"Power profile is 'power-saver', expected 'performance'. Run: powerprofilesctl set performance\",\"details\":{\"power_profile\":\"power-saver\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 15,
+   "kind": "control",
+   "control": {
+    "health": {
+     "ip_addr": {
+      "raise": {
+       "class": "OSError",
+       "text": "[Errno 19] No such device"
+      }
+     },
+     "power": {
+      "ac_online": true,
+      "battery_percent": null,
+      "power_profile": "performance"
+     },
+     "lease_file": {
+      "text": "lease 192.168.1.51 {\n  ends never;\n}\n",
+      "age_s": 10
+     }
+    }
+   }
+  },
+  {
+   "step": 16,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "interface check failed",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2477"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"warn\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":1,\"interface_ip\":null,\"findings\":[{\"level\":\"warn\",\"code\":\"dhcp_interface_check_failed\",\"message\":\"Could not read interface enp5s0.\",\"details\":{\"error\":\"[Errno 19] No such device\"},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\"],\"missing\":[],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.52\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"warn\",\"code\":\"dhcp_interface_check_failed\",\"message\":\"Could not read interface enp5s0.\",\"details\":{\"error\":\"[Errno 19] No such device\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 17,
+   "kind": "control",
+   "control": {
+    "health": {
+     "ip_addr": "    inet 192.168.1.1/24"
+    },
+    "recorder": {
+     "cams": [
+      {
+       "serial": "20000001",
+       "ip": "192.168.1.51",
+       "link_speed": 1000000000,
+       "throughput": 125000000
+      },
+      {
+       "serial": "20000002",
+       "ip": "192.168.2.52",
+       "link_speed": 100000000,
+       "throughput": 12500000
+      },
+      {
+       "serial": "20000009",
+       "ip": "192.168.1.59",
+       "link_speed": 1000000000,
+       "throughput": 125000000
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": 18,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "low link speed, throughput outlier, off-subnet IP, unexpected camera",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "5243"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"error\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":1,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\",\"20000009\"],\"missing\":[],\"extra\":[\"20000009\"],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.2.52\",\"link_speed_mbps\":100,\"link_throughput_bytes_per_sec\":12500000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000009\",\"detected\":true,\"expected\":false,\"excluded\":false,\"ip\":\"192.168.1.59\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"warn\",\"code\":\"camera_link_speed_low\",\"message\":\"Camera 20000002 is negotiated at 100 Mbps (expected ≥1000). Check cable/switch.\",\"details\":{\"serial\":\"20000002\",\"link_speed_mbps\":100},\"remediation\":null},{\"level\":\"error\",\"code\":\"camera_throughput_outlier\",\"message\":\"Camera 20000002 link is at ~100 Mbps (others at ~1000 Mbps) — recordings unusable.\",\"details\":{\"serial\":\"20000002\",\"link_throughput_bytes_per_sec\":12500000,\"median_throughput_bytes_per_sec\":125000000},\"remediation\":[\"Unplug and re-plug the camera's ethernet cable at both ends to force PHY renegotiation.\",\"If the issue returns within a session, swap the cable with a known-good one to rule out cable damage.\",\"If a fresh cable doesn't help, move the camera to a different switch port.\"]},{\"level\":\"error\",\"code\":\"camera_off_subnet\",\"message\":\"Camera 20000002 has IP 192.168.2.52, not on the host subnet 192.168.1.0/24. Init() will fail with 'wrong subnet'.\",\"details\":{\"serial\":\"20000002\",\"camera_ip\":\"192.168.2.52\",\"host_subnet\":\"192.168.1.0/24\"},\"remediation\":[\"Run `python3 scripts/acquisition/force_camera_ips.py` inside the test container to ForceIP affected cameras.\",\"Power-cycle the camera so it re-requests a DHCP lease.\",\"If this happens repeatedly, the camera's DHCP request is racing the switch link-up; investigate dhcpd start order.\"]},{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"error\",\"code\":\"camera_throughput_outlier\",\"message\":\"Camera 20000002 link is at ~100 Mbps (others at ~1000 Mbps) — recordings unusable.\",\"details\":{\"serial\":\"20000002\",\"link_throughput_bytes_per_sec\":12500000,\"median_throughput_bytes_per_sec\":125000000},\"remediation\":[\"Unplug and re-plug the camera's ethernet cable at both ends to force PHY renegotiation.\",\"If the issue returns within a session, swap the cable with a known-good one to rule out cable damage.\",\"If a fresh cable doesn't help, move the camera to a different switch port.\"]},{\"level\":\"error\",\"code\":\"camera_off_subnet\",\"message\":\"Camera 20000002 has IP 192.168.2.52, not on the host subnet 192.168.1.0/24. Init() will fail with 'wrong subnet'.\",\"details\":{\"serial\":\"20000002\",\"camera_ip\":\"192.168.2.52\",\"host_subnet\":\"192.168.1.0/24\"},\"remediation\":[\"Run `python3 scripts/acquisition/force_camera_ips.py` inside the test container to ForceIP affected cameras.\",\"Power-cycle the camera so it re-requests a DHCP lease.\",\"If this happens repeatedly, the camera's DHCP request is racing the switch link-up; investigate dhcpd start order.\"]},{\"level\":\"warn\",\"code\":\"camera_link_speed_low\",\"message\":\"Camera 20000002 is negotiated at 100 Mbps (expected ≥1000). Check cable/switch.\",\"details\":{\"serial\":\"20000002\",\"link_speed_mbps\":100},\"remediation\":null},{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"cameras_ok\",\"message\":\"All 2 expected cameras are reachable.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 19,
+   "kind": "control",
+   "control": {
+    "recorder": {
+     "cams": [
+      {
+       "serial": "20000001",
+       "ip": "192.168.1.51",
+       "link_speed": 1000000000,
+       "throughput": 125000000
+      }
+     ],
+     "excluded_serials": [
+      "20000002"
+     ]
+    }
+   }
+  },
+  {
+   "step": 20,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "the missing camera is operator-excluded",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2840"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"warn\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":1,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\"],\"missing\":[\"20000002\"],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":125000000,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":false,\"expected\":true,\"excluded\":true,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"warn\",\"code\":\"camera_unreachable\",\"message\":\"Camera 20000002 is not reachable. Check its ethernet cable and power.\",\"details\":{\"serial\":\"20000002\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"camera_reachable\",\"message\":\"Camera 20000001 is reachable at 1000 Mbps.\",\"details\":{\"serial\":\"20000001\",\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"warn\",\"code\":\"camera_unreachable\",\"message\":\"Camera 20000002 is not reachable. Check its ethernet cable and power.\",\"details\":{\"serial\":\"20000002\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"camera_reachable\",\"message\":\"Camera 20000001 is reachable at 1000 Mbps.\",\"details\":{\"serial\":\"20000001\",\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 21,
+   "kind": "control",
+   "control": {
+    "recorder": {
+     "excluded_serials": [],
+     "cams": [
+      {
+       "serial": "20000001"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": 22,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "one camera missing; the other with unreadable IP and link nodes",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2780"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"warn\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":1,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\"],\"missing\":[\"20000002\"],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":false,\"expected\":true,\"excluded\":false,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[{\"level\":\"warn\",\"code\":\"camera_unreachable\",\"message\":\"Camera 20000002 is not reachable. Check its ethernet cable and power.\",\"details\":{\"serial\":\"20000002\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"camera_reachable\",\"message\":\"Camera 20000001 is reachable.\",\"details\":{\"serial\":\"20000001\",\"ip\":null,\"link_speed_mbps\":null},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"warn\",\"code\":\"camera_unreachable\",\"message\":\"Camera 20000002 is not reachable. Check its ethernet cable and power.\",\"details\":{\"serial\":\"20000002\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"camera_reachable\",\"message\":\"Camera 20000001 is reachable.\",\"details\":{\"serial\":\"20000001\",\"ip\":null,\"link_speed_mbps\":null},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 23,
+   "kind": "control",
+   "control": {
+    "recorder": {
+     "cams": []
+    },
+    "health": {
+     "enumerated": [
+      {
+       "serial": "20000001",
+       "ip": "192.168.1.51",
+       "link_speed_mbps": 1000
+      },
+      {
+       "serial": "20000077",
+       "ip": "192.168.1.77",
+       "link_speed_mbps": 100
+      }
+     ],
+     "wrong_subnet": [
+      {
+       "mac": "00:11:22:33:44:55",
+       "current_ip": "169.254.12.7",
+       "model": "Blackfly S BFS-PGE-31S4C"
+      },
+      {
+       "mac": "00:11:22:33:44:66"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": 24,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "enumerated: one expected camera missing, one extra, two wrong-subnet cameras",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "5267"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"error\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":1,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000077\"],\"missing\":[\"20000002\"],\"extra\":[\"20000077\"],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":false,\"expected\":true,\"excluded\":false,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000077\",\"detected\":true,\"expected\":false,\"excluded\":false,\"ip\":\"192.168.1.77\",\"link_speed_mbps\":100,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":true,\"wrong_subnet\":[{\"mac\":\"00:11:22:33:44:55\",\"current_ip\":\"169.254.12.7\",\"model\":\"Blackfly S BFS-PGE-31S4C\"},{\"mac\":\"00:11:22:33:44:66\",\"current_ip\":null,\"model\":null}],\"findings\":[{\"level\":\"warn\",\"code\":\"camera_unreachable\",\"message\":\"Camera 20000002 is not reachable. Check its ethernet cable and power.\",\"details\":{\"serial\":\"20000002\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"camera_reachable\",\"message\":\"Camera 20000001 is reachable at 1000 Mbps.\",\"details\":{\"serial\":\"20000001\",\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000},\"remediation\":null},{\"level\":\"warn\",\"code\":\"camera_link_speed_low\",\"message\":\"Camera 20000077 is negotiated at 100 Mbps (expected ≥1000). Check cable/switch.\",\"details\":{\"serial\":\"20000077\",\"link_speed_mbps\":100},\"remediation\":null},{\"level\":\"error\",\"code\":\"camera_wrong_subnet\",\"message\":\"Camera 00:11:22:33:44:55 is visible to the GigE interface but on the wrong subnet (current IP 169.254.12.7).\",\"details\":{\"mac\":\"00:11:22:33:44:55\",\"current_ip\":\"169.254.12.7\",\"model\":\"Blackfly S BFS-PGE-31S4C\"},\"remediation\":[\"Click 'Force IP' on this camera's row to re-IP it onto the camera subnet.\",\"If Force IP fails, run `make reset` to power-cycle the camera.\"]},{\"level\":\"error\",\"code\":\"camera_wrong_subnet\",\"message\":\"Camera 00:11:22:33:44:66 is visible to the GigE interface but on the wrong subnet (current IP unknown).\",\"details\":{\"mac\":\"00:11:22:33:44:66\",\"current_ip\":null,\"model\":null},\"remediation\":[\"Click 'Force IP' on this camera's row to re-IP it onto the camera subnet.\",\"If Force IP fails, run `make reset` to power-cycle the camera.\"]}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"error\",\"code\":\"camera_wrong_subnet\",\"message\":\"Camera 00:11:22:33:44:55 is visible to the GigE interface but on the wrong subnet (current IP 169.254.12.7).\",\"details\":{\"mac\":\"00:11:22:33:44:55\",\"current_ip\":\"169.254.12.7\",\"model\":\"Blackfly S BFS-PGE-31S4C\"},\"remediation\":[\"Click 'Force IP' on this camera's row to re-IP it onto the camera subnet.\",\"If Force IP fails, run `make reset` to power-cycle the camera.\"]},{\"level\":\"error\",\"code\":\"camera_wrong_subnet\",\"message\":\"Camera 00:11:22:33:44:66 is visible to the GigE interface but on the wrong subnet (current IP unknown).\",\"details\":{\"mac\":\"00:11:22:33:44:66\",\"current_ip\":null,\"model\":null},\"remediation\":[\"Click 'Force IP' on this camera's row to re-IP it onto the camera subnet.\",\"If Force IP fails, run `make reset` to power-cycle the camera.\"]},{\"level\":\"warn\",\"code\":\"camera_unreachable\",\"message\":\"Camera 20000002 is not reachable. Check its ethernet cable and power.\",\"details\":{\"serial\":\"20000002\"},\"remediation\":null},{\"level\":\"warn\",\"code\":\"camera_link_speed_low\",\"message\":\"Camera 20000077 is negotiated at 100 Mbps (expected ≥1000). Check cable/switch.\",\"details\":{\"serial\":\"20000077\",\"link_speed_mbps\":100},\"remediation\":null},{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"camera_reachable\",\"message\":\"Camera 20000001 is reachable at 1000 Mbps.\",\"details\":{\"serial\":\"20000001\",\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 25,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/health/cameras",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2317"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000077\"],\"missing\":[\"20000002\"],\"extra\":[\"20000077\"],\"cameras\":[{\"serial\":\"20000001\",\"detected\":true,\"expected\":true,\"excluded\":false,\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000002\",\"detected\":false,\"expected\":true,\"excluded\":false,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null},{\"serial\":\"20000077\",\"detected\":true,\"expected\":false,\"excluded\":false,\"ip\":\"192.168.1.77\",\"link_speed_mbps\":100,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":null}],\"enumerated\":true,\"wrong_subnet\":[{\"mac\":\"00:11:22:33:44:55\",\"current_ip\":\"169.254.12.7\",\"model\":\"Blackfly S BFS-PGE-31S4C\"},{\"mac\":\"00:11:22:33:44:66\",\"current_ip\":null,\"model\":null}],\"findings\":[{\"level\":\"warn\",\"code\":\"camera_unreachable\",\"message\":\"Camera 20000002 is not reachable. Check its ethernet cable and power.\",\"details\":{\"serial\":\"20000002\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"camera_reachable\",\"message\":\"Camera 20000001 is reachable at 1000 Mbps.\",\"details\":{\"serial\":\"20000001\",\"ip\":\"192.168.1.51\",\"link_speed_mbps\":1000},\"remediation\":null},{\"level\":\"warn\",\"code\":\"camera_link_speed_low\",\"message\":\"Camera 20000077 is negotiated at 100 Mbps (expected ≥1000). Check cable/switch.\",\"details\":{\"serial\":\"20000077\",\"link_speed_mbps\":100},\"remediation\":null},{\"level\":\"error\",\"code\":\"camera_wrong_subnet\",\"message\":\"Camera 00:11:22:33:44:55 is visible to the GigE interface but on the wrong subnet (current IP 169.254.12.7).\",\"details\":{\"mac\":\"00:11:22:33:44:55\",\"current_ip\":\"169.254.12.7\",\"model\":\"Blackfly S BFS-PGE-31S4C\"},\"remediation\":[\"Click 'Force IP' on this camera's row to re-IP it onto the camera subnet.\",\"If Force IP fails, run `make reset` to power-cycle the camera.\"]},{\"level\":\"error\",\"code\":\"camera_wrong_subnet\",\"message\":\"Camera 00:11:22:33:44:66 is visible to the GigE interface but on the wrong subnet (current IP unknown).\",\"details\":{\"mac\":\"00:11:22:33:44:66\",\"current_ip\":null,\"model\":null},\"remediation\":[\"Click 'Force IP' on this camera's row to re-IP it onto the camera subnet.\",\"If Force IP fails, run `make reset` to power-cycle the camera.\"]}]}"
+   }
+  },
+  {
+   "step": 26,
+   "kind": "control",
+   "control": {
+    "health": {
+     "enumerated": {
+      "raise": {
+       "class": "RuntimeError",
+       "text": "Spinnaker: enumeration failed [-1001]"
+      }
+     },
+     "wrong_subnet": []
+    }
+   }
+  },
+  {
+   "step": 27,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "enumeration failed",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2530"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"error\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":1,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[],\"missing\":[\"20000001\",\"20000002\"],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":false,\"expected\":true,\"excluded\":false,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":\"Spinnaker: enumeration failed [-1001]\"},{\"serial\":\"20000002\",\"detected\":false,\"expected\":true,\"excluded\":false,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":\"Spinnaker: enumeration failed [-1001]\"}],\"enumerated\":true,\"wrong_subnet\":[],\"findings\":[{\"level\":\"error\",\"code\":\"camera_enumeration_failed\",\"message\":\"Could not enumerate cameras via PySpin.\",\"details\":{\"error\":\"Spinnaker: enumeration failed [-1001]\"},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Uninitialized\",\"findings\":[{\"level\":\"error\",\"code\":\"camera_enumeration_failed\",\"message\":\"Could not enumerate cameras via PySpin.\",\"details\":{\"error\":\"Spinnaker: enumeration failed [-1001]\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 28,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": "Recording"
+    }
+   }
+  },
+  {
+   "step": 29,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "busy: cameras.enumerated false, detected = expected",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "1704"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"ok\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":1,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[\"20000001\",\"20000002\"],\"missing\":[],\"extra\":[],\"cameras\":[],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Recording\",\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 30,
+   "kind": "control",
+   "control": {
+    "state": {
+     "recording_status": ""
+    }
+   }
+  },
+  {
+   "step": 31,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "empty status reports recording_state Idle",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2521"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"error\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":1,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[\"20000001\",\"20000002\"],\"detected\":[],\"missing\":[\"20000001\",\"20000002\"],\"extra\":[],\"cameras\":[{\"serial\":\"20000001\",\"detected\":false,\"expected\":true,\"excluded\":false,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":\"Spinnaker: enumeration failed [-1001]\"},{\"serial\":\"20000002\",\"detected\":false,\"expected\":true,\"excluded\":false,\"ip\":null,\"link_speed_mbps\":null,\"link_throughput_bytes_per_sec\":null,\"locked_by_other_process\":false,\"last_error\":\"Spinnaker: enumeration failed [-1001]\"}],\"enumerated\":true,\"wrong_subnet\":[],\"findings\":[{\"level\":\"error\",\"code\":\"camera_enumeration_failed\",\"message\":\"Could not enumerate cameras via PySpin.\",\"details\":{\"error\":\"Spinnaker: enumeration failed [-1001]\"},\"remediation\":null}]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Idle\",\"findings\":[{\"level\":\"error\",\"code\":\"camera_enumeration_failed\",\"message\":\"Could not enumerate cameras via PySpin.\",\"details\":{\"error\":\"Spinnaker: enumeration failed [-1001]\"},\"remediation\":null},{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 32,
+   "kind": "control",
+   "control": {
+    "recorder": {
+     "camera_config": null
+    },
+    "state": {
+     "recording_status": "Idle"
+    }
+   }
+  },
+  {
+   "step": 33,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "nothing to enumerate against",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "1657"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"laptop\",\"overall\":\"ok\",\"dhcp\":{\"applicable\":true,\"service_active\":true,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":1,\"interface_ip\":\"192.168.1.1\",\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[],\"detected\":[],\"missing\":[],\"extra\":[],\"cameras\":[],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Idle\",\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_ok\",\"message\":\"DHCP server is healthy.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 34,
+   "kind": "control",
+   "control": {
+    "state": {
+     "deployment_mode": "network"
+    }
+   }
+  },
+  {
+   "step": 35,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/health/refresh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "report.deployment_mode and the DHCP arm follow health_config",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "1734"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"generated_at\":\"2026-03-07T14:05:12.623456Z\",\"deployment_mode\":\"network\",\"overall\":\"ok\",\"dhcp\":{\"applicable\":false,\"service_active\":null,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":0,\"interface_ip\":null,\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_not_applicable\",\"message\":\"Running in network mode — DHCP is managed upstream.\",\"details\":{},\"remediation\":null}]},\"cameras\":{\"expected\":[],\"detected\":[],\"missing\":[],\"extra\":[],\"cameras\":[],\"enumerated\":false,\"wrong_subnet\":[],\"findings\":[]},\"host_network\":{\"interface\":\"enp5s0\",\"interface_present\":true,\"carrier_up\":true,\"mtu\":9000,\"expected_mtu\":9000,\"rmem_max\":10000000,\"expected_rmem_max\":10000000,\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null}]},\"power\":{\"ac_online\":true,\"battery_percent\":null,\"power_profile\":\"performance\",\"findings\":[{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]},\"recording_state\":\"Idle\",\"findings\":[{\"level\":\"ok\",\"code\":\"host_network_ok\",\"message\":\"Host network is configured correctly (MTU 9000, rmem_max 10,000,000).\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"dhcp_not_applicable\",\"message\":\"Running in network mode — DHCP is managed upstream.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_ac_connected\",\"message\":\"Running on AC power.\",\"details\":{},\"remediation\":null},{\"level\":\"ok\",\"code\":\"power_profile_ok\",\"message\":\"Power profile: performance.\",\"details\":{},\"remediation\":null}]}"
+   }
+  },
+  {
+   "step": 36,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/health/dhcp",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "312"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"applicable\":false,\"service_active\":null,\"lease_file_path\":\"<workdir>/dhcpd.leases\",\"lease_count\":0,\"interface_ip\":null,\"findings\":[{\"level\":\"ok\",\"code\":\"dhcp_not_applicable\",\"message\":\"Running in network mode — DHCP is managed upstream.\",\"details\":{},\"remediation\":null}]}"
+   }
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Idle",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": "/configs/rig2.yaml",
+   "cams": [],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {}
+ }
+}

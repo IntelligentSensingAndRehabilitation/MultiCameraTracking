@@ -1,0 +1,17 @@
+{
+ "schema": "mct-sidecar-case",
+ "version": 1,
+ "name": "zero_rows_raises",
+ "description": "K37: the aligner emitted no row, so the writer only receives None and raises UnboundLocalError at `json_data[\"serials\"] = frame[...]` without calling task_done() (json_queue.join() would hang: json_queue_unfinished_tasks is 1). No file, no record. Rust does not replicate this (DV1): it writes no sidecar and returns no records.",
+ "covers": ["K37", "DV1"],
+ "aligner_reachable": true,
+ "cam_serials": ["21990101", "21990118", "21990135"],
+ "camera_config_yaml": "camera-info:\n  21990101:\n    lens_info: F1.4/6mm\n  21990118:\n    lens_info: F1.4/6mm\n  21990135:\n    lens_info: F1.4/6mm\nacquisition-type: max-frame\nacquisition-settings:\n  exposure_time: 15000\n  frame_rate: 30\n  video_segment_len: 15\n  chunk_data: []\ngpio-settings:\n  line0: 'Off'\n  line1: 'Off'\n  line2: 3V3_Enable\n  line3: 'Off'\nmeta-info:\n  system: Fixture-Rig\n  location: Test Lab\n",
+ "config_hash_salt": "",
+ "diagnostics_level": 1,
+ "json_file": "fixture_trial_20260716_143000",
+ "config_metadata": {"meta_info": {"system": "Fixture-Rig", "location": "Test Lab"}, "camera_info": {"$intkeys": {"21990101": {"lens_info": "F1.4/6mm"}, "21990118": {"lens_info": "F1.4/6mm"}, "21990135": {"lens_info": "F1.4/6mm"}}}, "camera_config_hash": "2a44998f69", "acquisition_type": "max-frame", "video_segment_len": 1, "system_info": {"system": "Linux", "hostname": "acq-fixture-host", "release": "6.8.0-139-generic", "version": "#149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 2 12:00:00 UTC 2026", "architecture": "x86_64", "processor": "Intel(R) Core(TM) i9-14900K"}, "chunk_data": [], "serial_enabled": false, "frame_skip_events": [], "ptp_jump_events": [], "camera_error_counters": {"21990101": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 0, "frame_id_gaps": 0}, "21990118": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 0, "frame_id_gaps": 0}, "21990135": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 0, "frame_id_gaps": 0}}, "ptp_offset_start": {"21990101": 0, "21990118": -8, "21990135": -16}, "camera_temperature_start": {"21990101": {"$f64": "4048f00000000000", "repr": "49.875"}, "21990118": {"$f64": "4048c00000000000", "repr": "49.5"}, "21990135": {"$f64": "4048900000000000", "repr": "49.125"}}},
+ "events": [
+  {"kind": "json_get", "item": null}
+ ]
+}

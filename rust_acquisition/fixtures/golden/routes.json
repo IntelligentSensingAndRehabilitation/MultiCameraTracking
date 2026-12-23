@@ -1,0 +1,1053 @@
+{
+ "comment": "Route registrations of multi_camera.backend.fastapi in the order the router tries them. resolution[METHOD].effective is the first-wins result, measured by dispatching a probe through the real application (K17). wire_profile: see fixtures/wire.",
+ "app": {
+  "title": "FastAPI",
+  "version": "0.1.0",
+  "openapi_version": "3.1.0",
+  "openapi_url": "/openapi.json",
+  "docs_url": "/docs",
+  "redoc_url": "/redoc",
+  "swagger_ui_oauth2_redirect_url": "/docs/oauth2-redirect",
+  "redirect_slashes": true
+ },
+ "routes": [
+  {
+   "path": "/openapi.json",
+   "kind": "http",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "handler": "openapi",
+   "source": null,
+   "class": "Route",
+   "include_in_schema": false,
+   "order": 0,
+   "resolution": {
+    "GET": {
+     "effective": true
+    },
+    "HEAD": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/docs",
+   "kind": "http",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "handler": "swagger_ui_html",
+   "source": null,
+   "class": "Route",
+   "include_in_schema": false,
+   "order": 1,
+   "resolution": {
+    "GET": {
+     "effective": true
+    },
+    "HEAD": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/docs/oauth2-redirect",
+   "kind": "http",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "handler": "swagger_ui_redirect",
+   "source": null,
+   "class": "Route",
+   "include_in_schema": false,
+   "order": 2,
+   "resolution": {
+    "GET": {
+     "effective": true
+    },
+    "HEAD": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/redoc",
+   "kind": "http",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "handler": "redoc_html",
+   "source": null,
+   "class": "Route",
+   "include_in_schema": false,
+   "order": 3,
+   "resolution": {
+    "GET": {
+     "effective": true
+    },
+    "HEAD": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "read_root",
+   "source": "multi_camera/backend/fastapi.py:559",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 4,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/camera_status",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_camera_status",
+   "source": "multi_camera/backend/fastapi.py:609",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "List[multi_camera.acquisition.flir_recording_api.CameraStatus]",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 5,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/health",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_health",
+   "source": "multi_camera/backend/fastapi.py:654",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "HealthCheckReport",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 6,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/health/dhcp",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_health_dhcp",
+   "source": "multi_camera/backend/fastapi.py:660",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "DhcpServerStatus",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 7,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/health/cameras",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_health_cameras",
+   "source": "multi_camera/backend/fastapi.py:666",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "CameraReachabilityReport",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 8,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/health/host_network",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_health_host_network",
+   "source": "multi_camera/backend/fastapi.py:672",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "HostNetworkStatus",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 9,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/health/refresh",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "refresh_health",
+   "source": "multi_camera/backend/fastapi.py:678",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "HealthCheckReport",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 10,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/health/session_summary",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_session_summary",
+   "source": "multi_camera/backend/fastapi.py:798",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "SessionSummaryReport",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 11,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/stop",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "stop_recording",
+   "source": "multi_camera/backend/fastapi.py:813",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 12,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/session",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "set_session",
+   "source": "multi_camera/backend/fastapi.py:820",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "Session",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 13,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/session",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_session",
+   "source": "multi_camera/backend/fastapi.py:883",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "Session",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 14,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/participant_by_fin",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "participant_by_fin",
+   "source": "multi_camera/backend/fastapi.py:891",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "ParticipantByFinOut",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 15,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/upload_image",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "upload_image",
+   "source": "multi_camera/backend/fastapi.py:940",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "ImageUploadResponse",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 16,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/status",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_status",
+   "source": "multi_camera/backend/fastapi.py:1030",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "Dict",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 17,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/new_trial",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "new_trial",
+   "source": "multi_camera/backend/fastapi.py:1046",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 18,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/preview",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "preview",
+   "source": "multi_camera/backend/fastapi.py:1181",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 19,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/stop",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "stop",
+   "source": "multi_camera/backend/fastapi.py:1213",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 20,
+   "resolution": {
+    "POST": {
+     "effective": false,
+     "shadowed_by_order": 12
+    }
+   },
+   "effective": false
+  },
+  {
+   "path": "/api/v1/validate_sync",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "validate_sync",
+   "source": "multi_camera/backend/fastapi.py:1221",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 21,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/prior_recordings",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_prior_recordings",
+   "source": "multi_camera/backend/fastapi.py:1228",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "List[multi_camera.backend.fastapi.PriorRecordings]",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 22,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/update_recording",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "update_recording",
+   "source": "multi_camera/backend/fastapi.py:1265",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 23,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/rename_recording",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "rename_recording",
+   "source": "multi_camera/backend/fastapi.py:1295",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 24,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/calibrate",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "update_recording",
+   "source": "multi_camera/backend/fastapi.py:1307",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 25,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/process_session",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "update_recording",
+   "source": "multi_camera/backend/fastapi.py:1351",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 26,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/recording_db",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_recording_db",
+   "source": "multi_camera/backend/fastapi.py:1359",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "List[multi_camera.backend.recording_db.ParticipantOut]",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 27,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/configs",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_configs",
+   "source": "multi_camera/backend/fastapi.py:1364",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 28,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/current_config",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_current_config",
+   "source": "multi_camera/backend/fastapi.py:1373",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "str",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 29,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/current_config",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "update_config",
+   "source": "multi_camera/backend/fastapi.py:1463",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 30,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/reset_cameras",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "reset_cameras",
+   "source": "multi_camera/backend/fastapi.py:1483",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 31,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/cameras/{serial}/exclude",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "exclude_camera",
+   "source": "multi_camera/backend/fastapi.py:1532",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 32,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/cameras/{serial}/include",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "include_camera",
+   "source": "multi_camera/backend/fastapi.py:1546",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 33,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/cameras/{serial}/restore_defaults",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "restore_camera_defaults",
+   "source": "multi_camera/backend/fastapi.py:1554",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 34,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/rig/recalibrate",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "mark_rig_recalibrate",
+   "source": "multi_camera/backend/fastapi.py:1603",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 35,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/cameras/{mac}/force_ip",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "force_camera_ip",
+   "source": "multi_camera/backend/fastapi.py:1651",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 36,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/restart_acquisition",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "restart_acquisition",
+   "source": "multi_camera/backend/fastapi.py:1738",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 37,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/camera_status",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_camera_status",
+   "source": "multi_camera/backend/fastapi.py:1784",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "List[multi_camera.acquisition.flir_recording_api.CameraStatus]",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 38,
+   "resolution": {
+    "GET": {
+     "effective": false,
+     "shadowed_by_order": 5
+    }
+   },
+   "effective": false
+  },
+  {
+   "path": "/api/v1/ws",
+   "kind": "websocket",
+   "methods": [],
+   "handler": "websocket_endpoint",
+   "source": "multi_camera/backend/fastapi.py:1791",
+   "class": "APIWebSocketRoute",
+   "include_in_schema": false,
+   "order": 39,
+   "resolution": {
+    "WEBSOCKET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/ws/diagnostics",
+   "kind": "websocket",
+   "methods": [],
+   "handler": "diagnostics_websocket_endpoint",
+   "source": "multi_camera/backend/fastapi.py:1825",
+   "class": "APIWebSocketRoute",
+   "include_in_schema": false,
+   "order": 40,
+   "resolution": {
+    "WEBSOCKET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/select_camera",
+   "kind": "http",
+   "methods": [
+    "POST"
+   ],
+   "handler": "select_camera",
+   "source": "multi_camera/backend/fastapi.py:1851",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": null,
+   "wire_profile": "rest-jsonable",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 41,
+   "resolution": {
+    "POST": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/recording_status",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_recording_status",
+   "source": "multi_camera/backend/fastapi.py:1858",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "str",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 42,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/video_ws",
+   "kind": "websocket",
+   "methods": [],
+   "handler": "video_websocket_endpoint",
+   "source": "multi_camera/backend/fastapi.py:1987",
+   "class": "APIWebSocketRoute",
+   "include_in_schema": false,
+   "order": 43,
+   "resolution": {
+    "WEBSOCKET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/mesh",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_mesh",
+   "source": "multi_camera/backend/fastapi.py:2018",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "SMPLData",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 44,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/smpl_trials",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_smpl_trials",
+   "source": "multi_camera/backend/fastapi.py:2038",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "List[multi_camera.backend.fastapi.ReconstructionTrials]",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 45,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  },
+  {
+   "path": "/api/v1/smpl",
+   "kind": "http",
+   "methods": [
+    "GET"
+   ],
+   "handler": "get_smpl",
+   "source": "multi_camera/backend/fastapi.py:2050",
+   "class": "APIRoute",
+   "include_in_schema": true,
+   "response_model": "SMPLData",
+   "wire_profile": "rest-pydantic",
+   "is_coroutine": true,
+   "status_code": null,
+   "order": 46,
+   "resolution": {
+    "GET": {
+     "effective": true
+    }
+   },
+   "effective": true
+  }
+ ],
+ "duplicates": [
+  {
+   "method": "POST",
+   "path": "/api/v1/stop",
+   "registrations": [
+    12,
+    20
+   ],
+   "winner_order": 12
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/camera_status",
+   "registrations": [
+    5,
+    38
+   ],
+   "winner_order": 5
+  }
+ ]
+}

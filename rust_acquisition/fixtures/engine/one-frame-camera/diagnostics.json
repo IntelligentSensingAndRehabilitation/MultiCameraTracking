@@ -1,0 +1,11 @@
+[
+ {
+  "level": "error",
+  "code": "stream_aborted",
+  "message": "Camera 24000002 stream was aborted. The camera may have lost link or been reset.",
+  "details": {
+   "serial": "24000002",
+   "spinnaker_error": "Spinnaker: Stream has been aborted. [-1012]"
+  }
+ }
+]

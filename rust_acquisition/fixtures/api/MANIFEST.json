@@ -1,0 +1,1145 @@
+{
+ "fixture_set": "B5 API transcripts (plan 8 L-B, L-API L2 inputs)",
+ "generator": "rust_acquisition/oracle/gen_api_transcripts.py",
+ "arguments": "(none: all scenarios)",
+ "equivalence_level": "E0 per transcript with the declared normalisers",
+ "status": "PROVISIONAL (owner decision D11 not provided): generated with the dev-container library versions recorded here, not the production acquisition image's. Regenerate with the production pip freeze before these goldens are final.",
+ "oracle": {
+  "oracle_tree": "working tree (multi_camera/ == base commit)",
+  "base_commit": "4e91529",
+  "sources_sha256": {
+   "multi_camera/backend/fastapi.py": "fc8303545101761ab67ba9eaa117de653a7c67cc8c571cbe4d1a07843dbc6608",
+   "multi_camera/backend/recording_db.py": "1ac52bfa35857600ea544b18cad98cd48f9adff72595c75ba60136c8af8ffc7a",
+   "multi_camera/backend/templates/index.html": "c3ca266a8ccbb023544b5cb842da182632bd62e302d20f45206a3db367c744b3",
+   "multi_camera/acquisition/health.py": "7134425761dcc77bb3ebc9a4ef123f11b1849485467a6d72c3ab592527f70578",
+   "multi_camera/acquisition/flir_recording_api.py": "199d4800035e644559109a40925abf55d5ca662f2ef60340a36765ae400b6efb",
+   "multi_camera/acquisition/diagnostics/json_parser.py": "3e5414bb4280f8f15716a3102a0a09c93f4bc38113597974ed594f05eb60f311"
+  },
+  "imported_from": {
+   "fastapi.py": "multi_camera/backend/fastapi.py",
+   "health.py": "multi_camera/acquisition/health.py"
+  },
+  "multi_camera_equals_base_commit": true,
+  "head": "4e915291d884c1b8752725721feb5a589822b4c3",
+  "o_patches_sha256": {
+   "0001-first-segment-dropped-frame.patch": "6a5cb16b498c17d561d731650d7c266ecdd67b94f2ae191cd088bdb7a3e28d8a",
+   "0002-stale-stop-latch.patch": "276779082b3359339b0401ee81c0f8e105bdaea0291d179efdd84994ac416af5"
+  },
+  "o_patches_note": "The two O patches (plan 2.1) change only write_image_queue and the first statements of start_acquisition in flir_recording_api.py. The API oracle never executes either: StubRecorder overrides start_acquisition (and reproduces the K31 latch clear). fastapi.py, health.py and recording_db.py are identical in O and the base commit."
+ },
+ "library_versions": {
+  "python": "3.10.12",
+  "fastapi": "0.162.2",
+  "starlette": "1.7.0",
+  "pydantic": "2.14.3",
+  "pydantic-core": "2.50.4",
+  "uvicorn": "0.54.0",
+  "websockets": "16.1.1",
+  "httptools": "0.9.0",
+  "uvloop": "0.23.0",
+  "h11": "0.16.0",
+  "anyio": "4.16.0",
+  "python-multipart": "0.0.32",
+  "jinja2": "3.1.6",
+  "sqlalchemy": "2.0.57",
+  "pyyaml": "6.0.3",
+  "opencv-python": "5.0.0.93",
+  "numpy": "2.2.6",
+  "httpx": "0.28.1",
+  "wsproto": null
+ },
+ "uvicorn_settings": [
+  {
+   "http": "auto",
+   "loop": "auto",
+   "ws": "auto",
+   "ws_ping_interval": 20.0,
+   "ws_ping_timeout": 20.0
+  }
+ ],
+ "decisions": {
+  "D2/K1": "fixed in O (not exercised by the API layer)",
+  "D13/K31": "fixed in O; StubRecorder.start_acquisition clears the stop latch first",
+  "D14": "responsive server: Rust expectations for concurrent requests are in responsive_expect/",
+  "D11": "not provided: provisional library versions"
+ },
+ "normalisers": [
+  {
+   "name": "date_header",
+   "rule": "the value of every response 'date' header is recorded as '<date>'"
+  },
+  {
+   "name": "host",
+   "rule": "requests carry 'Host: testserver'; absolute redirect Locations therefore read http://testserver/..."
+  },
+  {
+   "name": "repo_root",
+   "rule": "the repository root inside bodies and WS text (only tracebacks contain it) is recorded as '<repo>'"
+  },
+  {
+   "name": "workdir",
+   "rule": "the scratch working directory (the server's CWD, production '/') is recorded as '<workdir>'; it appears only in dhcp.lease_file_path because the harness sets DHCP_LEASE_FILE=<workdir>/dhcpd.leases"
+  },
+  {
+   "name": "insight_set_order",
+   "rule": "the session_insight envelopes of one post-trial pass come from iterating a Python set of str (fa:779): their relative order is arbitrary (recorded with PYTHONHASHSEED=0); compare them as a multiset"
+  },
+  {
+   "name": "validation_source_location",
+   "rule": "10422 messages of this FastAPI version end with 'File \"<repo>/multi_camera/backend/fastapi.py\", line N, in <handler>   <METHOD> <route>'; production's path prefix is /Mocap (see MANIFEST status: provisional)"
+  },
+  {
+   "name": "traceback",
+   "rule": "details.traceback of trial_failed envelopes is recorded verbatim but must be masked when comparing (DV11)"
+  },
+  {
+   "name": "db_masked",
+   "rule": "participant_fin.created_at/updated_at are recorded as '<masked>' (SQLAlchemy column defaults read the real clock)"
+  },
+  {
+   "name": "jpeg",
+   "rule": "/video_ws frames are recorded as sha256, length and decoded size/mean; pixel parity is tolerance-based (plan 7.10: MAE <= 2, SSIM >= 0.98)"
+  },
+  {
+   "name": "delivery_time",
+   "rule": "no timestamps or durations are recorded; 'expect_pending' events record only whether a concurrent request was still unanswered at that point"
+  }
+ ],
+ "transcript_schema": 1,
+ "scenario_schema": 1,
+ "scenario_library_sha256": "d776b45085e21ea9ed74e6463e5463ddcc39940f296cf94e6d0adddf7f2aa310",
+ "scenarios": {
+  "camera_status": {
+   "scenario_sha256": "693c8d4656d12466f2cee483a63f677964d2828c4f258a74e899b3e0a4ddebea",
+   "title": "GET /camera_status - sorted list, SyncOffset float coercion, unreadable handle skipped once, latch failure",
+   "refs": [
+    "B:/camera_status",
+    "K17",
+    "C.2 camera_status_unreadable",
+    "7.10 wire: SyncOffset int -> 123.0, negative large offset",
+    "fra:1286-1330"
+   ],
+   "dv10": false,
+   "events": 6
+  },
+  "configs_routes": {
+   "scenario_sha256": "6a007fd15e7578cf966a0bf24428d5bb9c8e02be9ddd6b512416ffe880fe1875",
+   "title": "/configs listing, GET/POST /current_config - configure, PTP wait, reset on \"\", failure leaves Configuring (K19)",
+   "refs": [
+    "B:/configs",
+    "B:/current_config",
+    "K19",
+    "K21",
+    "7.10 /configs listing",
+    "C.4 post_configure_refresh"
+   ],
+   "dv10": false,
+   "events": 25
+  },
+  "contract_static": {
+   "scenario_sha256": "55292c48f5c1ceec736b725bd257c62e72b50915a579b52d2c912409cfd898a0",
+   "title": "Static documents, 404/405/307, HEAD, CORS preflight, malformed bodies, unknown WebSocket paths",
+   "refs": [
+    "B:/",
+    "B:/openapi.json,/docs,/redoc",
+    "7.10 Errors",
+    "7.10 CORS",
+    "K20",
+    "DV8"
+   ],
+   "dv10": false,
+   "events": 33
+  },
+  "dj_errors": {
+   "scenario_sha256": "1710dfcb032df81d9e782b20ca209f8199fae1498527560091df5d03a0c7f7a4",
+   "title": "DataJoint routes whose DataJoint call raises - text 500 without CORS (K20); a failing calibration is invisible",
+   "refs": [
+    "B:/process_session DJ errors",
+    "B:/mesh DJ errors",
+    "K20",
+    "5.3 proxy behaviour"
+   ],
+   "dv10": false,
+   "events": 5
+  },
+  "dj_stubbed": {
+   "scenario_sha256": "ef698003ed54e55af9e51e9514747b9ac14f8263542f75ee56cc466083d103dd",
+   "title": "The five DataJoint routes with DataJoint stubbed - bodies the bridge must relay, lax charuco_flag",
+   "refs": [
+    "B:/calibrate",
+    "B:/process_session",
+    "B:/mesh",
+    "B:/smpl_trials",
+    "B:/smpl",
+    "5.3 handlers",
+    "F.2 test_calibrate_accepts_container_body"
+   ],
+   "dv10": false,
+   "events": 16
+  },
+  "dj_unreachable": {
+   "scenario_sha256": "36c4a03f403b5e2fad85d6001a75ad6474791f870aca6b48886f882b31567540",
+   "title": "The five DataJoint routes and the startup sync with DataJoint unreachable (real code under the no-DataJoint guard)",
+   "refs": [
+    "B5 DJ unreachable",
+    "5.3 unreachable bridge -> 500",
+    "9.0 no-DataJoint guard",
+    "DV7",
+    "fa:507-512"
+   ],
+   "dv10": false,
+   "events": 8
+  },
+  "dv10_configure_guarded_ptp": {
+   "scenario_sha256": "a999df7561ef3846cd56f9f5e3b2866024f7f09b43fc831667fd11bdca3b0e0d",
+   "title": "DV10 - BUSY-guarded routes issued during configure; Python defers them to the PTP sleep and answers 409 Synchronizing",
+   "refs": [
+    "DV10 (a)",
+    "4.2 rule 3",
+    "K35"
+   ],
+   "dv10": true,
+   "events": 12
+  },
+  "dv10_configure_new_trial_deferred": {
+   "scenario_sha256": "ac2a24788c047bc389a2946b7619bab6c16787b53efcffb19cfb7434b560a92b",
+   "title": "DV10 - /new_trial issued during a configure without PTP wait; Python defers it past the frozen span and starts a trial",
+   "refs": [
+    "DV10 (a)",
+    "4.2 rule 3",
+    "K35",
+    "L2 round-1 additions"
+   ],
+   "dv10": true,
+   "events": 11
+  },
+  "dv10_configure_reads": {
+   "scenario_sha256": "204edc669956a784f0ba1093dfd9a9110b46c6a423b5fd03ebb441a2c8974af5",
+   "title": "DV10 - read routes issued while configure_cameras blocks the Python event loop",
+   "refs": [
+    "DV10 (b)",
+    "DV10 (c)",
+    "4.2 rules 5-7",
+    "K35",
+    "L2 round-1 additions"
+   ],
+   "dv10": true,
+   "events": 15
+  },
+  "dv10_current_config_empty": {
+   "scenario_sha256": "283cb1485567d865cc80add4d3db1e6560c674dfeebd5d1eff94d0ecc9f8acf5",
+   "title": "DV10 round 2 - POST /current_config \"\" (reset, forced health refresh, post_configure_refresh) with concurrent requests",
+   "refs": [
+    "DV10 (b)",
+    "DV10 unchanged: non-BUSY window",
+    "4.2 rule 3(b)",
+    "B:/current_config F",
+    "L2 round-2 additions"
+   ],
+   "dv10": true,
+   "events": 12
+  },
+  "dv10_dj_reads_slow": {
+   "scenario_sha256": "03d88b639069ffc7d4b8e4c6d399c856136ddbd06ff8b955c3967d3519f2eac2",
+   "title": "DV10 round 2 - status reads issued while /mesh, /smpl_trials, /smpl and the /calibrate import block the Python loop",
+   "refs": [
+    "DV10 (b)",
+    "B:/mesh F",
+    "B:/smpl_trials F",
+    "B:/smpl F",
+    "B:/calibrate F (import phase)",
+    "L2 round-2 additions"
+   ],
+   "dv10": true,
+   "events": 16
+  },
+  "dv10_done_callback_slow": {
+   "scenario_sha256": "9251b960ab1e5894b60636a7a5884e2ed266078511f9ae243b656fceb70dc3a8",
+   "title": "DV10 round 2 - a status read issued while the trial done-callback (rows, slow insights) blocks the Python loop",
+   "refs": [
+    "DV10 (b)",
+    "DV10 (c)",
+    "DV5",
+    "4.2 rule 8",
+    "B: done-callback F",
+    "L2 round-2 additions"
+   ],
+   "dv10": true,
+   "events": 11
+  },
+  "dv10_k21_during_trial": {
+   "scenario_sha256": "d038a30fab8c7a63c24c451780ec3a28b8410716d368b1f1fc1c5a126990708d",
+   "title": "DV10 - an unguarded K21 route (POST /current_config \"\") arriving during a trial",
+   "refs": [
+    "DV10 strictly better: K21 route during a trial waits on ctl",
+    "4.2 rules 2 and 4",
+    "K21"
+   ],
+   "dv10": true,
+   "events": 13
+  },
+  "dv10_process_session_slow": {
+   "scenario_sha256": "9bd32f9663b45e12292595313920fd98cd52aabb5f0970439345bf755cbace9a",
+   "title": "DV10 round 2 - a status read, WS progress and the post-trial insights produced while /process_session blocks the Python loop",
+   "refs": [
+    "DV10 (b)",
+    "DV10 (c)",
+    "DV10 (d)",
+    "5.3 bridge responsiveness",
+    "B:/process_session F",
+    "L2 round-2 additions"
+   ],
+   "dv10": true,
+   "events": 14
+  },
+  "dv10_reset_cameras": {
+   "scenario_sha256": "36254e65b0027221890e683b63193f92092b0701eef1c7cc0c59779038cfdb10",
+   "title": "DV10 - requests issued while reset_cameras blocks the loop (Resetting, then the Reset complete sleep)",
+   "refs": [
+    "DV10 (a)",
+    "DV10 (b)",
+    "4.2 rule 6 camera-status cache",
+    "K25",
+    "L2 round-1 additions"
+   ],
+   "dv10": true,
+   "events": 13
+  },
+  "dv10_second_configure_k21": {
+   "scenario_sha256": "3a7a525fd69d12634af601713b382f13f4efbc6e86a055e0071dd891add87dbc",
+   "title": "DV10 - a second POST /current_config (K21, unguarded) issued while the first one is configuring",
+   "refs": [
+    "DV10 unchanged: K21 routes queue",
+    "4.2 rule 4",
+    "K21",
+    "L2 round-1 additions"
+   ],
+   "dv10": true,
+   "events": 10
+  },
+  "exclude_include": {
+   "scenario_sha256": "39d0e757afbc43e77591b68667527bde759ec929738af9e475911d203b834fe2",
+   "title": "POST /cameras/{serial}/exclude and /include - sorted exclusion list, reconfigure, reconfigure_failed 500",
+   "refs": [
+    "B:/cameras/{serial}/exclude",
+    "B:/cameras/{serial}/include",
+    "C.4 camera_excluded/camera_included/reconfigure_failed",
+    "fa:1426-1530"
+   ],
+   "dv10": false,
+   "events": 19
+  },
+  "force_ip": {
+   "scenario_sha256": "2cf6d702b3e0a62f8ce0436e3a350838459612bea9e6c66c2acb0ded3c3c9003",
+   "title": "POST /cameras/{mac}/force_ip - auto and override, 404, JSON 500 with force_ip_failed, mode 409",
+   "refs": [
+    "B:/cameras/{mac}/force_ip",
+    "C.4 force_ip_started/failed/complete",
+    "F.2 test_force_ip_endpoint",
+    "fa:1651-1735"
+   ],
+   "dv10": false,
+   "events": 14
+  },
+  "health_poller": {
+   "scenario_sha256": "13ae41e6c095a4e917c6000a2df5edcd6cedea706abaa9309a862985be1f15d6",
+   "title": "Idle health poller - starts after the first non-empty configure, broadcasts only on a severity change",
+   "refs": [
+    "7.11 poller",
+    "C.1 layer 2",
+    "C.4 health_report",
+    "fa:300-326",
+    "h:1510-1582"
+   ],
+   "dv10": false,
+   "events": 8
+  },
+  "health_routes": {
+   "scenario_sha256": "a9e60acbb0d508d5612ae7d1ef561776d2fcdce9d38e8600b31c9cd9dc3426c0",
+   "title": "/health family - TTL cache, forced refresh, and one report per host/DHCP/camera condition of Appendix C.5",
+   "refs": [
+    "B:/health*",
+    "7.11",
+    "C.5",
+    "F.2 test_health_integration",
+    "fa:616-682"
+   ],
+   "dv10": false,
+   "events": 37
+  },
+  "insights_after_trial": {
+   "scenario_sha256": "38ced6f482e0f649d540812816ac4276576cc0ef9ab95eb322aaa5cac03c9979",
+   "title": "camera_missing preflight insight, post-trial insights set-diffed across trials, reset by POST /session",
+   "refs": [
+    "C.4 camera_missing",
+    "C.4 trial_symptom_detected/session_pattern_detected",
+    "C.1 layer 2",
+    "fa:737-795",
+    "5.1 /internal/session_insights"
+   ],
+   "dv10": false,
+   "events": 12
+  },
+  "lifespan_sync_failure": {
+   "scenario_sha256": "2f8d9b034aa674b42852d13aefd13f572e56967a7328c828cdf93c064aad87e3",
+   "title": "Startup with synchronize_to_datajoint raising - logged, the server still starts (DV7 background sync in Rust)",
+   "refs": [
+    "DV7",
+    "fa:505-512",
+    "5.1 /internal/synchronize_to_datajoint"
+   ],
+   "dv10": false,
+   "events": 3
+  },
+  "matrix_409": {
+   "scenario_sha256": "543622b81b34d7fba0f734756363eef5392d1624f9e3f215664856d1aecdb9df",
+   "title": "The 409 matrix - 7 BUSY states x 7 guarded routes, guard order, config-required and unguarded routes (K21)",
+   "refs": [
+    "7.10 409 matrix",
+    "B: Guard column",
+    "fa:1388-1398",
+    "K21",
+    "K24",
+    "DV10 (a) wording"
+   ],
+   "dv10": false,
+   "events": 75
+  },
+  "new_trial_happy": {
+   "scenario_sha256": "f9ab59248e6d194982d9f7420bc34fc8088abdd72c18ecd8c3de3a0b7047a8e3",
+   "title": "Session, configure, one clean trial - response, silent Starting (K18), WS order, rows before insights",
+   "refs": [
+    "B:/new_trial",
+    "B:/current_config",
+    "B:/prior_recordings",
+    "K18",
+    "DV5",
+    "7.10 /new_trial steps 1-7"
+   ],
+   "dv10": false,
+   "events": 20
+  },
+  "preview_and_select": {
+   "scenario_sha256": "ecf784be328a9537c6852ac6c378e36f751dbffa379e6d1889a0b13ed7d9c58c",
+   "title": "POST /preview returns after the preview ends (K22), clears selected_camera; /select_camera; /video_ws frames",
+   "refs": [
+    "B:/preview",
+    "B:/select_camera",
+    "B:/video_ws",
+    "K22",
+    "7.10 /video_ws preview"
+   ],
+   "dv10": false,
+   "events": 18
+  },
+  "recordings_routes": {
+   "scenario_sha256": "9e4a236d3859626518f130d41508928d95651e60a079f7aa40a121d6ebc169bd",
+   "title": "/prior_recordings, /update_recording, /rename_recording (K29) and /recording_db with every documented error",
+   "refs": [
+    "B:/prior_recordings",
+    "B:/update_recording",
+    "B:/rename_recording",
+    "B:/recording_db",
+    "K29",
+    "rdb:387-453",
+    "7.10 wire: datetime with and without microseconds"
+   ],
+   "dv10": false,
+   "events": 28
+  },
+  "reset_cameras": {
+   "scenario_sha256": "35e756b4c24aeaf38a173d5909f044416117fcca29c0e475fee0ba91abbf75c7",
+   "title": "POST /reset_cameras - Resetting, Reset complete, reconfigure; no saved config leaves the BUSY status; failure 500",
+   "refs": [
+    "B:/reset_cameras",
+    "K21",
+    "K25",
+    "fra:2470-2535"
+   ],
+   "dv10": false,
+   "events": 12
+  },
+  "restart_acquisition": {
+   "scenario_sha256": "190c19bedc01741c72b86cde825c015131cc23cb850916111a379cd230c918cc",
+   "title": "POST /restart_acquisition - reset then reconfigure, reconfigure failure 500, no saved config",
+   "refs": [
+    "B:/restart_acquisition",
+    "C.4 restart_started/restart_complete/reconfigure_failed",
+    "F.2 test_restart_acquisition"
+   ],
+   "dv10": false,
+   "events": 14
+  },
+  "restore_defaults": {
+   "scenario_sha256": "77123290128fef26441c4cc00c21ef7ab76138867d9005e6df54de3e53634caf",
+   "title": "POST /cameras/{serial}/restore_defaults - success, unknown serial 404, RuntimeError is a text 500 (K39)",
+   "refs": [
+    "B:/cameras/{serial}/restore_defaults",
+    "K39",
+    "C.4 restore_defaults_started/complete",
+    "fra:2288-2311"
+   ],
+   "dv10": false,
+   "events": 10
+  },
+  "rig_recalibrate": {
+   "scenario_sha256": "2abfd943136c17d202373b1cea80c398641fa2c47220218f546d932bf265d612",
+   "title": "POST /rig/recalibrate rotates the hash salt, persists it per session; POST /session restores it",
+   "refs": [
+    "B:/rig/recalibrate",
+    "B:/session salt restore",
+    "K24",
+    "E0 .config_hash_salt",
+    "fa:108-141",
+    "F.2 test_session_salt_persistence"
+   ],
+   "dv10": false,
+   "events": 15
+  },
+  "session_routes": {
+   "scenario_sha256": "9c0150580b13db54efc194cd7792806f2a20a7fe0ac33c09954d3e0d7e2efec0",
+   "title": "POST/GET /session and /participant_by_fin, happy paths and every documented error",
+   "refs": [
+    "B:/session",
+    "B:/participant_by_fin",
+    "7.10 wire: non-ASCII participant"
+   ],
+   "dv10": false,
+   "events": 19
+  },
+  "session_summary": {
+   "scenario_sha256": "b464fc6d9f0ca740e8fd3e5c1b315a143927f0cf3d2349782e995eef36132d3c",
+   "title": "GET /health/session_summary - 404 without a session, empty session, findings from sidecars (bridge-served in Rust)",
+   "refs": [
+    "B:/health/session_summary",
+    "5.1 /internal/session_summary",
+    "F.2 test_session_summary",
+    "fa:684-809"
+   ],
+   "dv10": false,
+   "events": 8
+  },
+  "status_disk": {
+   "scenario_sha256": "5ce02a55a283d781dd8d85bd421c1dd7b0f71f79d844a70dc4f7121eb2d96c92",
+   "title": "GET /status disk-space arithmetic, the 50 GB warning boundary and the error fallback",
+   "refs": [
+    "B:/status",
+    "fa:363-392"
+   ],
+   "dv10": false,
+   "events": 11
+  },
+  "stop_route": {
+   "scenario_sha256": "1f73b469349e3309ef74997e53bdd34e61116be9801e599106f3c380fd9481dd",
+   "title": "POST /stop sets the latch only (first registration wins, K17); stale stop does not end the next trial (K31 fixed in O)",
+   "refs": [
+    "B:/stop",
+    "K17",
+    "K31",
+    "2.1 patch 2",
+    "B3 stale-stop"
+   ],
+   "dv10": false,
+   "events": 12
+  },
+  "trial_failed_rows": {
+   "scenario_sha256": "43d37bc778e53863c689bd71adfc1c5f171a2b3e5dffa20215213e497a32f471",
+   "title": "Every trial_failed row of plan 7.10 (DV11) - exception_type, str(e), Idle before the envelope",
+   "refs": [
+    "DV11",
+    "K23",
+    "K32",
+    "7.10 trial_failed table",
+    "fa:1131-1178",
+    "C.4 trial_failed"
+   ],
+   "dv10": false,
+   "events": 25
+  },
+  "upload_image": {
+   "scenario_sha256": "cab3b557f11537bf89d7873bff8b715765412feaef28132ad2999833d130e12c",
+   "title": "POST /upload_image - no session, bad type, size limit boundary, filename sanitising, DB row",
+   "refs": [
+    "B:/upload_image",
+    "fa:929-1027"
+   ],
+   "dv10": false,
+   "events": 16
+  },
+  "validate_sync": {
+   "scenario_sha256": "2319c1acf91aeb1c49064d1a128a41502eff2793e29e32fb727698024c715d8e",
+   "title": "POST /validate_sync - result body (pyjson floats), engine error 500, NaN in a REST body is a 500 (K20)",
+   "refs": [
+    "B:/validate_sync",
+    "K20",
+    "K21",
+    "DV4",
+    "7.10 wire: NaN in a REST body"
+   ],
+   "dv10": false,
+   "events": 7
+  },
+  "ws_sequences": {
+   "scenario_sha256": "221f4c3146c787af9fb453bd8f3d11f89277c605b1b0c7bdf4cd8f584e727a6d",
+   "title": "/ws and /ws/diagnostics fan-out - several clients, client messages ignored, WS float profile incl. NaN (K36)",
+   "refs": [
+    "B:/ws",
+    "B:/ws/diagnostics",
+    "K36",
+    "7.10 wire: WS progress goldens",
+    "F.2 test_main_ws_broadcast",
+    "C.1 wire shape"
+   ],
+   "dv10": false,
+   "events": 19
+  }
+ },
+ "coverage": {
+  "409:exclude:Configuring": [
+   "matrix_409#4"
+  ],
+  "409:exclude:Recording": [
+   "matrix_409#36"
+  ],
+  "409:exclude:Reset complete. Waiting to reconfigure.": [
+   "matrix_409#52"
+  ],
+  "409:exclude:Resetting": [
+   "matrix_409#44"
+  ],
+  "409:exclude:Starting": [
+   "matrix_409#28"
+  ],
+  "409:exclude:Synchronized": [
+   "matrix_409#20"
+  ],
+  "409:exclude:Synchronizing": [
+   "matrix_409#12"
+  ],
+  "409:force_ip:Configuring": [
+   "matrix_409#7"
+  ],
+  "409:force_ip:Recording": [
+   "matrix_409#39"
+  ],
+  "409:force_ip:Reset complete. Waiting to reconfigure.": [
+   "matrix_409#55"
+  ],
+  "409:force_ip:Resetting": [
+   "matrix_409#47"
+  ],
+  "409:force_ip:Starting": [
+   "matrix_409#31"
+  ],
+  "409:force_ip:Synchronized": [
+   "matrix_409#23"
+  ],
+  "409:force_ip:Synchronizing": [
+   "matrix_409#15"
+  ],
+  "409:include:Configuring": [
+   "matrix_409#5"
+  ],
+  "409:include:Recording": [
+   "matrix_409#37"
+  ],
+  "409:include:Reset complete. Waiting to reconfigure.": [
+   "matrix_409#53"
+  ],
+  "409:include:Resetting": [
+   "matrix_409#45"
+  ],
+  "409:include:Starting": [
+   "matrix_409#29"
+  ],
+  "409:include:Synchronized": [
+   "matrix_409#21"
+  ],
+  "409:include:Synchronizing": [
+   "matrix_409#13"
+  ],
+  "409:new_trial:Configuring": [
+   "matrix_409#1"
+  ],
+  "409:new_trial:Recording": [
+   "matrix_409#33"
+  ],
+  "409:new_trial:Reset complete. Waiting to reconfigure.": [
+   "matrix_409#49"
+  ],
+  "409:new_trial:Resetting": [
+   "matrix_409#41"
+  ],
+  "409:new_trial:Starting": [
+   "matrix_409#25"
+  ],
+  "409:new_trial:Synchronized": [
+   "matrix_409#17"
+  ],
+  "409:new_trial:Synchronizing": [
+   "matrix_409#9"
+  ],
+  "409:preview:Configuring": [
+   "matrix_409#2"
+  ],
+  "409:preview:Recording": [
+   "matrix_409#34"
+  ],
+  "409:preview:Reset complete. Waiting to reconfigure.": [
+   "matrix_409#50"
+  ],
+  "409:preview:Resetting": [
+   "matrix_409#42"
+  ],
+  "409:preview:Starting": [
+   "matrix_409#26"
+  ],
+  "409:preview:Synchronized": [
+   "matrix_409#18"
+  ],
+  "409:preview:Synchronizing": [
+   "matrix_409#10"
+  ],
+  "409:restart_acquisition:Configuring": [
+   "matrix_409#3"
+  ],
+  "409:restart_acquisition:Recording": [
+   "matrix_409#35"
+  ],
+  "409:restart_acquisition:Reset complete. Waiting to reconfigure.": [
+   "matrix_409#51"
+  ],
+  "409:restart_acquisition:Resetting": [
+   "matrix_409#43"
+  ],
+  "409:restart_acquisition:Starting": [
+   "matrix_409#27"
+  ],
+  "409:restart_acquisition:Synchronized": [
+   "matrix_409#19"
+  ],
+  "409:restart_acquisition:Synchronizing": [
+   "matrix_409#11"
+  ],
+  "409:restore_defaults:Configuring": [
+   "matrix_409#6"
+  ],
+  "409:restore_defaults:Recording": [
+   "matrix_409#38"
+  ],
+  "409:restore_defaults:Reset complete. Waiting to reconfigure.": [
+   "matrix_409#54"
+  ],
+  "409:restore_defaults:Resetting": [
+   "matrix_409#46"
+  ],
+  "409:restore_defaults:Starting": [
+   "matrix_409#30"
+  ],
+  "409:restore_defaults:Synchronized": [
+   "matrix_409#22"
+  ],
+  "409:restore_defaults:Synchronizing": [
+   "matrix_409#14"
+  ],
+  "calibrate:200": [
+   "dj_stubbed#0"
+  ],
+  "calibrate:422_missing_flag": [
+   "dj_stubbed#4"
+  ],
+  "calibrate:500_unreachable": [
+   "dj_unreachable#2"
+  ],
+  "camera_status:200": [
+   "camera_status#1"
+  ],
+  "configs:200": [
+   "configs_routes#0"
+  ],
+  "cors_preflight:200": [
+   "contract_static#19"
+  ],
+  "current_config_get:200": [
+   "configs_routes#1"
+  ],
+  "current_config_post:200": [
+   "new_trial_happy#4"
+  ],
+  "current_config_post:200_empty": [
+   "configs_routes#8"
+  ],
+  "current_config_post:500": [
+   "configs_routes#16"
+  ],
+  "docs:200": [
+   "contract_static#2"
+  ],
+  "docs_oauth2_redirect:200": [
+   "contract_static#3"
+  ],
+  "done_callback:rows_then_insights": [
+   "new_trial_happy#11"
+  ],
+  "exclude:200": [
+   "exclude_include#2"
+  ],
+  "exclude:409_busy": [
+   "matrix_409#4",
+   "matrix_409#12",
+   "matrix_409#20",
+   "matrix_409#28",
+   "matrix_409#36",
+   "matrix_409#44",
+   "matrix_409#52"
+  ],
+  "exclude:500": [
+   "exclude_include#10"
+  ],
+  "force_ip:200": [
+   "force_ip#2"
+  ],
+  "force_ip:404": [
+   "force_ip#6"
+  ],
+  "force_ip:409_busy": [
+   "matrix_409#7",
+   "matrix_409#15",
+   "matrix_409#23",
+   "matrix_409#31",
+   "matrix_409#39",
+   "matrix_409#47",
+   "matrix_409#55"
+  ],
+  "force_ip:409_mode": [
+   "matrix_409#63"
+  ],
+  "force_ip:500": [
+   "force_ip#8"
+  ],
+  "head:405": [
+   "contract_static#11"
+  ],
+  "health:200": [
+   "health_routes#0"
+  ],
+  "health_cameras:200": [
+   "health_routes#2"
+  ],
+  "health_dhcp:200": [
+   "health_routes#1"
+  ],
+  "health_host_network:200": [
+   "health_routes#3"
+  ],
+  "health_refresh:200": [
+   "health_routes#6"
+  ],
+  "health_report:poller_severity_change": [
+   "health_poller#4"
+  ],
+  "health_report:post_configure_refresh": [
+   "new_trial_happy#6"
+  ],
+  "include:200": [
+   "exclude_include#8"
+  ],
+  "include:409_busy": [
+   "matrix_409#5",
+   "matrix_409#13",
+   "matrix_409#21",
+   "matrix_409#29",
+   "matrix_409#37",
+   "matrix_409#45",
+   "matrix_409#53"
+  ],
+  "insight:camera_missing": [
+   "insights_after_trial#4"
+  ],
+  "insight:camera_status_unreadable": [
+   "camera_status#2"
+  ],
+  "insight:force_ip_failed": [
+   "force_ip#9"
+  ],
+  "insight:reconfigure_failed": [
+   "exclude_include#11"
+  ],
+  "insight:trial_symptom_or_session_pattern": [
+   "insights_after_trial#4"
+  ],
+  "mesh:200": [
+   "dj_stubbed#10"
+  ],
+  "mesh:500": [
+   "dj_errors#2"
+  ],
+  "mesh:500_unreachable": [
+   "dj_unreachable#4"
+  ],
+  "method_not_allowed:405": [
+   "contract_static#8"
+  ],
+  "new_trial:200": [
+   "new_trial_happy#8"
+  ],
+  "new_trial:409_busy": [
+   "matrix_409#1",
+   "matrix_409#9",
+   "matrix_409#17",
+   "matrix_409#25",
+   "matrix_409#33",
+   "matrix_409#41",
+   "matrix_409#49"
+  ],
+  "new_trial:409_no_cameras": [
+   "matrix_409#66"
+  ],
+  "openapi:200": [
+   "contract_static#1"
+  ],
+  "participant_by_fin:200": [
+   "session_routes#7"
+  ],
+  "participant_by_fin:404": [
+   "session_routes#10"
+  ],
+  "participant_by_fin:422_empty": [
+   "session_routes#8"
+  ],
+  "participant_by_fin:422_too_long": [
+   "session_routes#9"
+  ],
+  "preview:200": [
+   "preview_and_select#8"
+  ],
+  "preview:409_busy": [
+   "matrix_409#2",
+   "matrix_409#10",
+   "matrix_409#18",
+   "matrix_409#26",
+   "matrix_409#34",
+   "matrix_409#42",
+   "matrix_409#50"
+  ],
+  "preview:409_no_cameras": [
+   "matrix_409#67"
+  ],
+  "prior_recordings:200": [
+   "new_trial_happy#13"
+  ],
+  "prior_recordings:200_no_session": [
+   "recordings_routes#0"
+  ],
+  "process_session:200": [
+   "dj_stubbed#8"
+  ],
+  "process_session:500": [
+   "dj_errors#1"
+  ],
+  "process_session:500_unreachable": [
+   "dj_unreachable#3"
+  ],
+  "recording_db:200": [
+   "session_routes#18"
+  ],
+  "recording_status:200": [
+   "new_trial_happy#2"
+  ],
+  "redoc:200": [
+   "contract_static#4"
+  ],
+  "rename_recording:200": [
+   "recordings_routes#15"
+  ],
+  "rename_recording:404": [
+   "recordings_routes#21"
+  ],
+  "rename_recording:409_db": [
+   "recordings_routes#18"
+  ],
+  "rename_recording:409_disk": [
+   "recordings_routes#20"
+  ],
+  "reset_cameras:200": [
+   "reset_cameras#2"
+  ],
+  "reset_cameras:500": [
+   "reset_cameras#9"
+  ],
+  "restart_acquisition:200": [
+   "restart_acquisition#2"
+  ],
+  "restart_acquisition:409_busy": [
+   "matrix_409#3",
+   "matrix_409#11",
+   "matrix_409#19",
+   "matrix_409#27",
+   "matrix_409#35",
+   "matrix_409#43",
+   "matrix_409#51"
+  ],
+  "restart_acquisition:500": [
+   "restart_acquisition#5"
+  ],
+  "restore_defaults:200": [
+   "restore_defaults#2"
+  ],
+  "restore_defaults:404": [
+   "restore_defaults#5"
+  ],
+  "restore_defaults:409_busy": [
+   "matrix_409#6",
+   "matrix_409#14",
+   "matrix_409#22",
+   "matrix_409#30",
+   "matrix_409#38",
+   "matrix_409#46",
+   "matrix_409#54"
+  ],
+  "restore_defaults:500": [
+   "restore_defaults#7"
+  ],
+  "rig_recalibrate:200": [
+   "rig_recalibrate#5"
+  ],
+  "rig_recalibrate:409": [
+   "matrix_409#61"
+  ],
+  "root:200": [
+   "contract_static#0"
+  ],
+  "select_camera:200": [
+   "preview_and_select#0"
+  ],
+  "session_get:200": [
+   "session_routes#5"
+  ],
+  "session_get:404": [
+   "session_routes#0"
+  ],
+  "session_post:200": [
+   "session_routes#4"
+  ],
+  "session_post:422_fin_too_long": [
+   "session_routes#2"
+  ],
+  "session_post:422_validation": [
+   "session_routes#1"
+  ],
+  "session_summary:200": [
+   "session_summary#4"
+  ],
+  "session_summary:404": [
+   "session_summary#0"
+  ],
+  "smpl:200": [
+   "dj_stubbed#16"
+  ],
+  "smpl:500_unreachable": [
+   "dj_unreachable#6"
+  ],
+  "smpl_trials:200": [
+   "dj_stubbed#14"
+  ],
+  "smpl_trials:500_unreachable": [
+   "dj_unreachable#5"
+  ],
+  "status:200": [
+   "status_disk#0"
+  ],
+  "status:200_error_zeros": [
+   "status_disk#10"
+  ],
+  "stop:200": [
+   "stop_route#2"
+  ],
+  "trailing_slash:307": [
+   "contract_static#15"
+  ],
+  "trial_failed:AttributeError": [
+   "trial_failed_rows#3"
+  ],
+  "trial_failed:CameraError": [
+   "trial_failed_rows#10"
+  ],
+  "trial_failed:IntegrityError": [
+   "trial_failed_rows#17"
+  ],
+  "trial_failed:OperationalError": [
+   "trial_failed_rows#23"
+  ],
+  "trial_failed:RuntimeError": [
+   "trial_failed_rows#7"
+  ],
+  "trial_failed:SpinnakerException": [
+   "trial_failed_rows#13"
+  ],
+  "unknown_path:404": [
+   "contract_static#5"
+  ],
+  "update_recording:200": [
+   "recordings_routes#9"
+  ],
+  "update_recording:404": [
+   "recordings_routes#12"
+  ],
+  "upload_image:200": [
+   "upload_image#7"
+  ],
+  "upload_image:400_too_large": [
+   "upload_image#4"
+  ],
+  "upload_image:400_type": [
+   "upload_image#2"
+  ],
+  "upload_image:404_no_session": [
+   "upload_image#0"
+  ],
+  "validate_sync:200": [
+   "validate_sync#1"
+  ],
+  "validate_sync:500": [
+   "validate_sync#4"
+  ],
+  "validation_envelope:422": [
+   "session_routes#1"
+  ],
+  "video_ws:frames": [
+   "preview_and_select#10"
+  ],
+  "ws_client_messages_ignored": [
+   "ws_sequences#4"
+  ],
+  "ws_diagnostics:sequence": [
+   "exclude_include#3",
+   "insights_after_trial#4"
+  ],
+  "ws_status:sequence": [
+   "new_trial_happy#11"
+  ],
+  "ws_unknown_path:403": [
+   "contract_static#31"
+  ]
+ },
+ "dv10_responsive_expect": [
+  "dv10_configure_guarded_ptp",
+  "dv10_configure_new_trial_deferred",
+  "dv10_configure_reads",
+  "dv10_current_config_empty",
+  "dv10_dj_reads_slow",
+  "dv10_done_callback_slow",
+  "dv10_k21_during_trial",
+  "dv10_process_session_slow",
+  "dv10_reset_cameras",
+  "dv10_second_configure_k21"
+ ],
+ "guard_evidence": {
+  "guard_installed_processes": 38,
+  "port_3306_attempts": 0,
+  "socket_blocked": 0,
+  "dns_blocked": 0,
+  "pyspin_blocked": 0,
+  "dj_blocked": 6
+ }
+}

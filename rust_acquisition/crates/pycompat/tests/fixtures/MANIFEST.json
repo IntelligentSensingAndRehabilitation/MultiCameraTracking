@@ -1,0 +1,89 @@
+{
+ "files": {
+  "datetime.jsonl": {
+   "bytes": 1399600,
+   "sha256": "bb46d7aa3997fd99a7ea4e843c45833334e3d4f2ea760f79897b723c84cd3058"
+  },
+  "float_repr.json": {
+   "bytes": 337933,
+   "sha256": "e5d7846b4cf01c2c463b82adec1b166c92c441f3329a8be7c78874581246f282"
+  },
+  "json_loads.jsonl": {
+   "bytes": 782860,
+   "sha256": "082b4386414bcd27c7b356f1fec94e5a2ed6edfd7d83a0f98416090280c3d46d"
+  },
+  "strptime.jsonl": {
+   "bytes": 241558,
+   "sha256": "dc388d2a269c759072aa9b66c22bb8053000a14998794633ccb551b8f183ed6b"
+  },
+  "yaml_docs_00.jsonl": {
+   "bytes": 2999374,
+   "sha256": "1f42062d37f1afacfea430be05ba925cc54e408416c701450e1510ae17d0049b"
+  },
+  "yaml_docs_01.jsonl": {
+   "bytes": 1668012,
+   "sha256": "4bc4d5e75cfd3511804d37144c7db9f2cbb84286e3c420569d7f120e30b3271a"
+  },
+  "yaml_scalars.jsonl": {
+   "bytes": 3264418,
+   "sha256": "320dd54ed2ab1166ce73415f17c51d765244ffb63141336ce8a93a0aa2bbb914"
+  }
+ },
+ "fixture_set": "pycompat supplementary goldens",
+ "generator": "rust_acquisition/crates/pycompat/tests/gen/gen_fixtures.py",
+ "generator_sha256": "c8a452aae3928ebd8402283e3d03afb594d3724d81539f62dc725fc2bb70bbc6",
+ "inputs": {
+  "fixtures/pure/MANIFEST.json sha256": "144767a4a405ff17dae5d80b0ccf7f8dcb70287f61d3edc27037fa8bb17cb69f",
+  "fixtures/stub_scenarios": "the *.yaml files, as a YAML corpus"
+ },
+ "libraries": {
+  "PyYAML": "6.0.3",
+  "float_repr_style": "short",
+  "libc": "glibc 2.35",
+  "python": "3.10.12",
+  "python_implementation": "cpython",
+  "yaml_loader": "yaml.safe_load (pure-Python SafeLoader)"
+ },
+ "provisional": "D11 (production pip freeze) is not provided; PyYAML and CPython versions are the development container's",
+ "sets": {
+  "datetime": {
+   "datetime_cases": 3014,
+   "strptime_cases": 3088,
+   "strptime_errors": 1250
+  },
+  "float_repr": {
+   "cases": 1000000,
+   "explicit": 4434
+  },
+  "json_loads": {
+   "cases": 6091,
+   "errors": 4548
+  },
+  "yaml_docs": {
+   "cases": 17194,
+   "corpus:value": 88,
+   "grammar:error": 2389,
+   "grammar:fail_closed": 1272,
+   "grammar:value": 3034,
+   "grammar_mutation:error": 821,
+   "grammar_mutation:fail_closed": 108,
+   "grammar_mutation:value": 487,
+   "hand:error": 56,
+   "hand:fail_closed": 21,
+   "hand:value": 100,
+   "mutation:error": 473,
+   "mutation:fail_closed": 1,
+   "mutation:value": 560,
+   "soup:error": 4599,
+   "soup:fail_closed": 39,
+   "soup:value": 3146
+  },
+  "yaml_scalars": {
+   "cases": 24891,
+   "scalar:error": 714,
+   "scalar:fail_closed": 3819,
+   "scalar:value": 20358
+  }
+ },
+ "work_package": "WP10"
+}

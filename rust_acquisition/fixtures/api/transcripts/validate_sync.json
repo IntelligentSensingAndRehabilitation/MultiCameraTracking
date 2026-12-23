@@ -1,0 +1,396 @@
+{
+ "schema": 1,
+ "id": "validate_sync",
+ "title": "POST /validate_sync - result body (pyjson floats), engine error 500, NaN in a REST body is a 500 (K20)",
+ "refs": [
+  "B:/validate_sync",
+  "K20",
+  "K21",
+  "DV4",
+  "7.10 wire: NaN in a REST body"
+ ],
+ "scenario_file": "stub_scenarios/validate_sync.yaml",
+ "scenario_sha256": "2319c1acf91aeb1c49064d1a128a41502eff2793e29e32fb727698024c715d8e",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "ws_open",
+   "name": "status",
+   "path": "/api/v1/ws",
+   "subprotocol": null
+  },
+  {
+   "step": 1,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/validate_sync",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": "validate_sync:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "185"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"passed\":true,\"n_frames\":100,\"max_timespread_ms\":0.0481,\"timespread_alert_count\":0,\"ptp_offsets\":{\"20000001\":12,\"20000002\":-7},\"camera_temperatures\":{\"20000001\":41.5,\"20000002\":39.25}}"
+   }
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/validate_sync",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "float repr profile of an un-annotated route",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "245"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"passed\":false,\"n_frames\":100,\"max_timespread_ms\":5.555555555555556e-05,\"timespread_alert_count\":3,\"ptp_offsets\":{\"20000001\":-123456789012,\"20000002\":10000000000000000},\"camera_temperatures\":{\"20000001\":1e+16,\"20000002\":1e-07,\"20000003\":100.0}}"
+   }
+  },
+  {
+   "step": 3,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/validate_sync",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "note": "NaN: JSONResponse(allow_nan=False) raises: 500 text, no CORS",
+   "response": {
+    "status": 500,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "21"
+     ],
+     [
+      "content-type",
+      "text/plain; charset=utf-8"
+     ]
+    ],
+    "body": "Internal Server Error"
+   }
+  },
+  {
+   "step": 4,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/validate_sync",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": "validate_sync:500",
+   "response": {
+    "status": 500,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "21"
+     ],
+     [
+      "content-type",
+      "text/plain; charset=utf-8"
+     ]
+    ],
+    "body": "Internal Server Error"
+   }
+  },
+  {
+   "step": 5,
+   "kind": "ws_collect",
+   "name": "status",
+   "messages": [
+    {
+     "text": "{\"status\":\"Recording\"}"
+    },
+    {
+     "text": "{\"status\":\"Idle\"}"
+    },
+    {
+     "text": "{\"status\":\"Recording\"}"
+    },
+    {
+     "text": "{\"status\":\"Idle\"}"
+    },
+    {
+     "text": "{\"status\":\"Recording\"}"
+    },
+    {
+     "text": "{\"status\":\"Idle\"}"
+    },
+    {
+     "text": "{\"status\":\"Recording\"}"
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/recording_status",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "left at Recording by the failed call",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "11"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "\"Recording\""
+   }
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Recording",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": "/configs/rig2.yaml",
+   "cams": [
+    "20000001",
+    "20000002"
+   ],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [
+   {
+    "method": "validate_sync",
+    "args": {
+     "n_frames": 100
+    }
+   },
+   {
+    "method": "validate_sync",
+    "args": {
+     "n_frames": 100
+    }
+   },
+   {
+    "method": "validate_sync",
+    "args": {
+     "n_frames": 100
+    }
+   },
+   {
+    "method": "validate_sync",
+    "args": {
+     "n_frames": 100
+    }
+   }
+  ],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {
+   "status": []
+  }
+ }
+}

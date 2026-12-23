@@ -12,6 +12,17 @@
 #
 # This script should be run from the MultiCameraTracking repository root
 # on the Ubuntu laptop used for acquisition (HOST system, not inside container)
+#
+# Recordings are recognised in both containers: `.mp4` (Python engine, and the
+# DataJoint bridge's remuxed copies) and `.mkv` (Rust engine, H.265).
+#
+# Environment overrides (used by offline tests; not needed in normal use):
+#   ACQ_DIAG_OUTPUT_DIR  directory for the log and tarball
+#                        (default ./diagnostics_output in the repo root)
+#   TMPDIR               parent of the scratch directory (default /tmp)
+#
+# The file can be sourced (`source acquisition_diagnostics.sh [-v]`) to load
+# its functions without running the diagnostics.
 ################################################################################
 
 # Anchor all cwd-relative paths (.env, ./diagnostics_output) to the repo root
@@ -50,10 +61,10 @@ BOLD='\033[1m'
 
 # Generate timestamp for log file
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-OUTPUT_DIR="./diagnostics_output"
+OUTPUT_DIR="${ACQ_DIAG_OUTPUT_DIR:-./diagnostics_output}"
 LOG_FILE="${OUTPUT_DIR}/acquisition_diagnostics_${TIMESTAMP}.log"
 TARBALL="${OUTPUT_DIR}/acquisition_diagnostics_${TIMESTAMP}.tar.gz"
-TEMP_DIR="/tmp/acquisition_diagnostics_${TIMESTAMP}"
+TEMP_DIR="${TMPDIR:-/tmp}/acquisition_diagnostics_${TIMESTAMP}"
 
 # Error counters
 ERROR_COUNT=0
@@ -117,6 +128,72 @@ run_command() {
     echo "$ ${cmd}" >> "${LOG_FILE}"
     eval "${cmd}" 2>&1 | tee -a "${LOG_FILE}"
     echo "" >> "${LOG_FILE}"
+}
+
+################################################################################
+# Recording Video Discovery
+################################################################################
+
+# Container extensions a recording's per-camera video can have:
+#   mp4 - Python engine (mp4v) and the DataJoint bridge's remuxed copies
+#   mkv - Rust engine (H.265 in Matroska)
+RECORDING_VIDEO_EXTENSIONS=(mp4 mkv)
+
+# Build the `find` name test matching every recording video extension into the
+# global array RECORDING_VIDEO_FIND_EXPR: ( -name *.mp4 -o -name *.mkv )
+RECORDING_VIDEO_FIND_EXPR=()
+_build_recording_video_find_expr() {
+    local ext
+    RECORDING_VIDEO_FIND_EXPR=( "(" )
+    for ext in "${RECORDING_VIDEO_EXTENSIONS[@]}"; do
+        if [ "${#RECORDING_VIDEO_FIND_EXPR[@]}" -gt 1 ]; then
+            RECORDING_VIDEO_FIND_EXPR+=( -o )
+        fi
+        RECORDING_VIDEO_FIND_EXPR+=( -name "*.${ext}" )
+    done
+    RECORDING_VIDEO_FIND_EXPR+=( ")" )
+}
+_build_recording_video_find_expr
+
+# Print the directory holding the most recently modified recording video
+# under <root> (searched to depth 3, as sessions are <root>/<subject>/<date>).
+# Prints nothing if there is none.
+find_recent_recording_dir() {
+    local root="$1"
+    find "${root}" -maxdepth 3 -type f "${RECORDING_VIDEO_FIND_EXPR[@]}" \
+        -printf '%T@ %h\n' 2>/dev/null | sort -rn | head -1 | cut -d' ' -f2-
+}
+
+# Print the recording videos directly inside <dir>, one path per line, sorted.
+list_recording_videos() {
+    local dir="$1"
+    find "${dir}" -maxdepth 1 -type f "${RECORDING_VIDEO_FIND_EXPR[@]}" 2>/dev/null | sort
+}
+
+# `ls -lh` of the recording videos directly inside <dir> (no output if none).
+list_recording_videos_long() {
+    local dir="$1"
+    find "${dir}" -maxdepth 1 -type f "${RECORDING_VIDEO_FIND_EXPR[@]}" \
+        -exec ls -lh {} + 2>/dev/null
+}
+
+# Print recording videos under <dir> that `find -size -1M` selects (possibly
+# incomplete). Same test as before the .mkv support was added: find rounds
+# sizes up to whole MiB, so in practice this selects empty files.
+find_small_recording_videos() {
+    local dir="$1"
+    find "${dir}" -type f "${RECORDING_VIDEO_FIND_EXPR[@]}" -size -1M 2>/dev/null | sort
+}
+
+# Print "<n> .mp4, <m> .mkv" for a newline-separated list of video paths.
+summarize_recording_video_counts() {
+    local videos="$1"
+    local ext count summary=""
+    for ext in "${RECORDING_VIDEO_EXTENSIONS[@]}"; do
+        count=$(printf '%s\n' "${videos}" | grep -c "\.${ext}\$")
+        summary="${summary:+${summary}, }${count} .${ext}"
+    done
+    echo "${summary}"
 }
 
 ################################################################################
@@ -473,7 +550,7 @@ check_recent_recordings() {
 
     # Find most recent directory with recordings (look for directories with timestamps)
     local recent_dir
-    recent_dir=$(find "${DATA_VOLUME}" -maxdepth 3 -type f -name "*.mp4" -printf '%T@ %h\n' 2>/dev/null | sort -rn | head -1 | cut -d' ' -f2)
+    recent_dir=$(find_recent_recording_dir "${DATA_VOLUME}")
 
     if [ -n "${recent_dir}" ]; then
         echo "Most recent recording directory: ${recent_dir}" >> "${LOG_FILE}"
@@ -484,25 +561,30 @@ check_recent_recordings() {
         # List video files (always to log)
         echo "" >> "${LOG_FILE}"
         echo "Video files in recent directory:" >> "${LOG_FILE}"
-        ls -lh "${recent_dir}"/*.mp4 2>/dev/null >> "${LOG_FILE}"
-        local num_videos
-        num_videos=$(ls -1 "${recent_dir}"/*.mp4 2>/dev/null | wc -l)
+        list_recording_videos_long "${recent_dir}" >> "${LOG_FILE}"
+        local recent_videos num_videos=0
+        recent_videos=$(list_recording_videos "${recent_dir}")
+        if [ -n "${recent_videos}" ]; then
+            num_videos=$(printf '%s\n' "${recent_videos}" | wc -l)
+        fi
 
         if [ "$VERBOSE" = true ]; then
             print_info ""
             print_info "Video files in recent directory:"
-            ls -lh "${recent_dir}"/*.mp4 2>/dev/null
+            list_recording_videos_long "${recent_dir}"
         fi
 
         if [ "${num_videos}" -gt 0 ]; then
-            echo "Found ${num_videos} video file(s)" >> "${LOG_FILE}"
+            local video_counts
+            video_counts=$(summarize_recording_video_counts "${recent_videos}")
+            echo "Found ${num_videos} video file(s) (${video_counts})" >> "${LOG_FILE}"
             if [ "$VERBOSE" = true ]; then
-                print_success "Found ${num_videos} video file(s)"
+                print_success "Found ${num_videos} video file(s) (${video_counts})"
             fi
 
             # Check file sizes - warn if any are suspiciously small
             local small_videos
-            small_videos=$(find "${recent_dir}" -name "*.mp4" -size -1M 2>/dev/null)
+            small_videos=$(find_small_recording_videos "${recent_dir}")
             if [ -n "${small_videos}" ]; then
                 echo "WARNING: Some video files are smaller than 1MB (may be incomplete):" >> "${LOG_FILE}"
                 echo "${small_videos}" >> "${LOG_FILE}"
@@ -851,7 +933,9 @@ main() {
     fi
 }
 
-# Run main function
-main
-
-exit 0
+# Run main only when executed, not when sourced (sourcing loads the functions
+# for offline tests of e.g. the recording discovery helpers).
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main
+    exit 0
+fi

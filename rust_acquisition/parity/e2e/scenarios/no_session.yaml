@@ -1,0 +1,24 @@
+schema: 1
+id: no_session
+title: K23 - /new_trial without a session records the trial and fails after it; a session then makes the next trial normal
+refs: ["WP48: no-session", "K23", "B:/new_trial", "7.10 /new_trial"]
+engine_scenario: clean-2cam
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data, recording_filename: orphan, comment: no session, max_frames: 8}}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_orphan_trial}
+  - {http: "GET /api/v1/recording_status"}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: walk, comment: with session, max_frames: 8}}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_trial}
+trials:
+  - {name: orphan, base: data/orphan, video_sequences: true, python: {sidecars: 1, records: 0}, rust: {sidecars: 1, records: 0}}
+  - {name: walk, base: data/p1/20260307/walk, video_sequences: true}

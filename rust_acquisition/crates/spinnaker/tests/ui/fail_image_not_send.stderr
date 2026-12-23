@@ -1,0 +1,23 @@
+error[E0277]: `*mut c_void` cannot be sent between threads safely
+  --> tests/ui/fail_image_not_send.rs:13:21
+   |
+13 |         scope.spawn(move || image.release());
+   |               ----- -------^^^^^^^^^^^^^^^^
+   |               |     |
+   |               |     `*mut c_void` cannot be sent between threads safely
+   |               |     within this `{closure@$DIR/tests/ui/fail_image_not_send.rs:13:21: 13:28}`
+   |               required by a bound introduced by this call
+   |
+   = help: within `{closure@$DIR/tests/ui/fail_image_not_send.rs:13:21: 13:28}`, the trait `Send` is not implemented for `*mut c_void`
+note: required because it appears within the type `Image<'_>`
+  --> src/image.rs
+   |
+   | pub struct Image<'s> {
+   |            ^^^^^
+note: required because `image` is used within this closure
+  --> tests/ui/fail_image_not_send.rs:13:29
+   |
+13 |         scope.spawn(move || image.release());
+   |                             ^^^^^
+note: required by a bound in `Scope::<'scope, 'env>::spawn`
+  --> $RUST/std/src/thread/scoped.rs

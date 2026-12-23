@@ -1,0 +1,40 @@
+{
+ "name": "k28-string-yaml-keys",
+ "description": "K28: camera-info keys that are YAML strings: init_camera's camera_info[int(serial)] raises KeyError (the flip_image lookup). One camera on purpose: with several, init runs in a pool and executor.map cancels the futures that have not started when the first one raises, so how far the other cameras' init got is interleaving-dependent.",
+ "deadline_s": 60,
+ "rig": {
+  "pacing": {
+   "mode": "realtime",
+   "rate_hz": 100.0
+  },
+  "cameras": [
+   {
+    "serial": "24000001",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 0,
+    "ptp_offsets_ns": [
+     10,
+     20
+    ],
+    "temperatures_c": [
+     40.0,
+     41.5
+    ]
+   }
+  ]
+ },
+ "config_file": "configs/k28_string_keys.yaml",
+ "steps": [
+  {
+   "op": "configure",
+   "continue_on_error": true
+  },
+  {
+   "op": "close",
+   "continue_on_error": true
+  }
+ ]
+}

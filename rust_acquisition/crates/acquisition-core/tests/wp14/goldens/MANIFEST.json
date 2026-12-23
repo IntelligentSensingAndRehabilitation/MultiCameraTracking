@@ -1,0 +1,68 @@
+{
+ "console_coverage": {
+  "covered": 61,
+  "print_sites_in_oracle": 65,
+  "uncovered": {
+   "print('reset')": "__main__ only",
+   "print(args.config)": "__main__ only",
+   "print(asyncio.run(acquisition.get_camera_status()))": "__main__ only",
+   "print(self.camera_config)": "repr() of the whole parsed YAML dict; WP21 owns that value"
+  }
+ },
+ "counts": {
+  "console_lines": 241,
+  "diag_sites": 22,
+  "fire_once": 20,
+  "grab_error": 27,
+  "throttle": 77
+ },
+ "error_print_interval_s": {
+  "f": "4014000000000000"
+ },
+ "files": {
+  "console_lines.jsonl": "6446b771de6a8b45133580381c060c9b14cdf606efd18facbf4519819e04f450",
+  "diag_sites.jsonl": "dff2be1fca9d9ea782ffcd96e10c83a169ba62ea5d1e4fd54ceec3e07472459d",
+  "fire_once.jsonl": "125dd1c0d9615bb716c60785ad95ff3299df7ee7e83bb34256cc6deacea5cc4e",
+  "grab_error.jsonl": "13773ac410cbea2fca28204b042b1defd405fe103a45debd4f3213bac1a988ab",
+  "throttle.jsonl": "df577a8e336c9df2f7b9506a5814b45e8ed43aaea976a1b6ba2aa81be745ea53"
+ },
+ "function_source_sha256": {
+  "_fire_diagnostic_once": "6705a1b4a76dde73655f6615f0b6fa1824505a52d04660160afdd42f9f588b31",
+  "classify_spinnaker_error": "5ca5716c9fb02bbf1ca8b515df7f14985ed82cb2f98b442d2cc544361d052ace",
+  "throttled_print": "96e3a2ae091da3dca5aeb371d814ed944e6fd73c772cd22bb1b00153276a2735"
+ },
+ "generator": "rust_acquisition/crates/acquisition-core/tests/wp14/gen_goldens.py",
+ "generator_sha256": "0619c924bffc537b828278c67beb5276bc7357fad6d2f47b47edcf72391f0a42",
+ "numpy": "2.2.6",
+ "oracle": {
+  "base_commit": "4e915291d884c1b8752725721feb5a589822b4c3",
+  "definition": "O = base_commit + patches, otherwise unmodified (plan 2.1)",
+  "patches": [
+   {
+    "fixes": "K1",
+    "id": "0001",
+    "sha256": "6a5cb16b498c17d561d731650d7c266ecdd67b94f2ae191cd088bdb7a3e28d8a",
+    "source": "rust_acquisition/oracle/patches/0001-first-segment-dropped-frame.patch"
+   },
+   {
+    "fixes": "K31",
+    "id": "0002",
+    "sha256": "276779082b3359339b0401ee81c0f8e105bdaea0291d179efdd84994ac416af5",
+    "source": "rust_acquisition/oracle/patches/0002-stale-stop-latch.patch"
+   }
+  ],
+  "sources": {
+   "multi_camera/acquisition/diagnostics/system_monitor.py": {
+    "sha256": "33ca7e13211c555c553e34c475d9ebeed2c449dadde5c7e7219724d6e0e4c70f",
+    "sha256_at_base": "33ca7e13211c555c553e34c475d9ebeed2c449dadde5c7e7219724d6e0e4c70f"
+   },
+   "multi_camera/acquisition/flir_recording_api.py": {
+    "sha256": "ca25d4e36b4fc2aff3c063f011dd9409f684837430c27c5afe57de4a2293e96b",
+    "sha256_at_base": "199d4800035e644559109a40925abf55d5ca662f2ef60340a36765ae400b6efb"
+   }
+  }
+ },
+ "provisional": "D11 (production pip freeze) not provided; the texts depend only on CPython and numpy float formatting",
+ "python": "3.10.12",
+ "schema": "mct-wp14-goldens/1"
+}

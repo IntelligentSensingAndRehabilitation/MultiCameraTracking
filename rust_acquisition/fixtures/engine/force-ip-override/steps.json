@@ -1,0 +1,15 @@
+[
+ {
+  "step": 0,
+  "op": "force_ip",
+  "returned": {
+   "mac": "00:11:1c:00:00:01",
+   "ip": "192.168.1.77"
+  }
+ },
+ {
+  "step": 1,
+  "op": "close",
+  "returned": null
+ }
+]

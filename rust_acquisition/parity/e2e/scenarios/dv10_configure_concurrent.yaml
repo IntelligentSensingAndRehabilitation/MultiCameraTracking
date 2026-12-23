@@ -1,0 +1,30 @@
+schema: 1
+id: dv10_configure_concurrent
+title: DV10 - read requests issued while a slow configure holds the cameras; Python answers after it, Rust at arrival
+refs: ["WP48: configure with concurrent requests", "DV10 (b)", "4.2 rules 5-7", "K35"]
+engine_scenario: clean-2cam
+dv10: true
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {stall: {op: Init, seconds: 0.8}, note: "each camera's Init takes 0.8 s: 1.6 s in Configuring"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}, background: true, id: configure}
+  - {sleep: 0.4}
+  - {http: "GET /api/v1/recording_status", background: true, id: r_status}
+  - {http: "GET /api/v1/camera_status", background: true, id: r_cameras}
+  - {http: "GET /api/v1/configs", background: true, id: r_configs}
+  - {http: "GET /api/v1/status", background: true, id: r_disk}
+  - {sleep: 0.4}
+  - {expect_pending: [configure, r_status, r_cameras, r_configs, r_disk], pending: true}
+  - {join: [r_status, r_cameras, r_configs, r_disk]}
+  - {join: [configure]}
+  - {stall: {op: Init, seconds: null}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: walk, comment: after a slow configure, max_frames: 8}}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_trial}
+trials:
+  - {name: walk, base: data/p1/20260307/walk, video_sequences: true}

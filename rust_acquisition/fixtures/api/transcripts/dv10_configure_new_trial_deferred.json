@@ -1,0 +1,651 @@
+{
+ "schema": 1,
+ "id": "dv10_configure_new_trial_deferred",
+ "title": "DV10 - /new_trial issued during a configure without PTP wait; Python defers it past the frozen span and starts a trial",
+ "refs": [
+  "DV10 (a)",
+  "4.2 rule 3",
+  "K35",
+  "L2 round-1 additions"
+ ],
+ "scenario_file": "stub_scenarios/dv10_configure_new_trial_deferred.yaml",
+ "scenario_sha256": "ac2a24788c047bc389a2946b7619bab6c16787b53efcffb19cfb7434b560a92b",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "ws_open",
+   "name": "status",
+   "path": "/api/v1/ws",
+   "subprotocol": null
+  },
+  {
+   "step": 1,
+   "kind": "ws_open",
+   "name": "diag",
+   "path": "/api/v1/ws/diagnostics",
+   "subprotocol": null
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/session?subject_id=p1",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "89"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"participant_name\":\"p1\",\"session_date\":\"2026-03-07\",\"recording_path\":\"data/p1/20260307\"}"
+   }
+  },
+  {
+   "step": 3,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/current_config",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "22"
+     ]
+    ],
+    "body": "{\"config\":\"rig2.yaml\"}"
+   },
+   "id": "configure",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "41"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status\":\"success\",\"config\":\"rig2.yaml\"}"
+   }
+  },
+  {
+   "step": 5,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "id": "g_new_trial",
+   "background": true,
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "188"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"recording_file_name\":\"data/p1/20260307/walk_20260307_140509\",\"disk_space_gb_remaining\":372.53,\"disk_space_percent_remaining\":40.0,\"disk_space_warning\":false,\"disk_space_total_gb\":931.32}"
+   }
+  },
+  {
+   "step": 7,
+   "kind": "expect_pending",
+   "ids": [
+    "configure",
+    "g_new_trial"
+   ],
+   "pending": true
+  },
+  {
+   "step": 8,
+   "kind": "join",
+   "ids": [
+    "configure",
+    "g_new_trial"
+   ]
+  },
+  {
+   "step": 9,
+   "kind": "wait_status",
+   "status": "Idle"
+  },
+  {
+   "step": 10,
+   "kind": "ws_collect",
+   "name": "status",
+   "messages": [
+    {
+     "text": "{\"status\":\"Configuring\"}"
+    },
+    {
+     "text": "{\"status\":\"Synchronized\"}"
+    },
+    {
+     "text": "{\"status\":\"Idle\"}"
+    },
+    {
+     "text": "{\"status\":\"Recording\"}"
+    },
+    {
+     "text": "{\"status\":\"Recording\",\"progress\":0.0}"
+    },
+    {
+     "text": "{\"status\":\"Recording\",\"progress\":0.5}"
+    },
+    {
+     "text": "{\"status\":\"Recording\",\"progress\":1.0}"
+    },
+    {
+     "text": "{\"status\":\"Idle\"}"
+    }
+   ],
+   "id": "ws_status"
+  },
+  {
+   "step": 11,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"health_report\",\"level\":\"ok\",\"code\":\"post_configure_refresh\",\"message\":\"Health report updated after camera reconfigure.\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "snapshot",
+   "id": "end",
+   "state": {
+    "recording_status": "Idle",
+    "current_session": {
+     "participant_name": "p1",
+     "session_date": "2026-03-07",
+     "recording_path": "data/p1/20260307"
+    },
+    "selected_camera": null,
+    "last_session_insights": []
+   },
+   "recorder": {
+    "config_file": "/configs/rig2.yaml",
+    "cams": [
+     "20000001",
+     "20000002"
+    ],
+    "excluded_serials": [],
+    "salt": "",
+    "stop_latch": false
+   },
+   "recorder_calls": [
+    {
+     "method": "set_salt",
+     "args": {
+      "salt": ""
+     }
+    },
+    {
+     "method": "configure_cameras",
+     "args": {
+      "config_file": "/configs/rig2.yaml"
+     }
+    },
+    {
+     "method": "start_acquisition",
+     "args": {
+      "recording_path": "data/p1/20260307/walk_20260307_140509",
+      "max_frames": 300,
+      "diagnostics_level": 1,
+      "frame_skip_recovery": true,
+      "preview": true
+     }
+    }
+   ],
+   "dj_calls": [],
+   "bridge_insight_calls": [
+    {
+     "via": "session_insights",
+     "session_dir": "data/p1/20260307",
+     "found": true,
+     "n_trials": 1,
+     "session": [],
+     "recommendations": [],
+     "per_trial": []
+    }
+   ],
+   "db": {
+    "exists": true,
+    "schema": [
+     "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+     "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE INDEX ix_imported_id ON imported (id)",
+     "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+     "CREATE INDEX ix_participants_id ON participants (id)",
+     "CREATE INDEX ix_photos_id ON photos (id)",
+     "CREATE INDEX ix_recordings_id ON recordings (id)",
+     "CREATE INDEX ix_sessions_id ON sessions (id)"
+    ],
+    "tables": {
+     "imported": [],
+     "participant_fin": [],
+     "participants": [
+      {
+       "id": [
+        "integer",
+        1
+       ],
+       "name": [
+        "text",
+        "p1"
+       ]
+      }
+     ],
+     "photos": [],
+     "recordings": [
+      {
+       "id": [
+        "integer",
+        1
+       ],
+       "session_id": [
+        "integer",
+        1
+       ],
+       "filename": [
+        "text",
+        "data/p1/20260307/walk_20260307_140509"
+       ],
+       "recording_timestamp": [
+        "text",
+        "2026-03-07 14:05:10.250000"
+       ],
+       "comment": [
+        "null",
+        null
+       ],
+       "config_file": [
+        "text",
+        "rig2.yaml"
+       ],
+       "should_process": [
+        "integer",
+        1
+       ],
+       "timestamp_spread": [
+        "real",
+        0.0481
+       ],
+       "recording_metadata": [
+        "text",
+        "{\"comment\": \"first trial\"}"
+       ],
+       "duration": [
+        "real",
+        3.4056
+       ]
+      }
+     ],
+     "sessions": [
+      {
+       "id": [
+        "integer",
+        1
+       ],
+       "session_date": [
+        "text",
+        "2026-03-07"
+       ],
+       "session_path": [
+        "text",
+        "data/p1/20260307"
+       ],
+       "participant_id": [
+        "integer",
+        1
+       ],
+       "fin": [
+        "null",
+        null
+       ]
+      }
+     ]
+    }
+   },
+   "tree": [
+    {
+     "path": "data/p1/",
+     "type": "dir"
+    },
+    {
+     "path": "data/p1/20260307/",
+     "type": "dir"
+    },
+    {
+     "path": "data/p1/20260307/walk_20260307_140509.json",
+     "type": "file",
+     "size": 2044,
+     "sha256": "d84a1c5ff61c298d4445af644531472055056686cbb1f498fa995e1705c7cf0f"
+    },
+    {
+     "path": "data/recordings.db",
+     "type": "file",
+     "content": "sqlite (see db)"
+    }
+   ]
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Idle",
+   "current_session": {
+    "participant_name": "p1",
+    "session_date": "2026-03-07",
+    "recording_path": "data/p1/20260307"
+   },
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": "/configs/rig2.yaml",
+   "cams": [
+    "20000001",
+    "20000002"
+   ],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [
+   {
+    "method": "set_salt",
+    "args": {
+     "salt": ""
+    }
+   },
+   {
+    "method": "configure_cameras",
+    "args": {
+     "config_file": "/configs/rig2.yaml"
+    }
+   },
+   {
+    "method": "start_acquisition",
+    "args": {
+     "recording_path": "data/p1/20260307/walk_20260307_140509",
+     "max_frames": 300,
+     "diagnostics_level": 1,
+     "frame_skip_recovery": true,
+     "preview": true
+    }
+   }
+  ],
+  "dj_calls": [],
+  "bridge_insight_calls": [
+   {
+    "via": "session_insights",
+    "session_dir": "data/p1/20260307",
+    "found": true,
+    "n_trials": 1,
+    "session": [],
+    "recommendations": [],
+    "per_trial": []
+   }
+  ],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [
+     {
+      "id": [
+       "integer",
+       1
+      ],
+      "name": [
+       "text",
+       "p1"
+      ]
+     }
+    ],
+    "photos": [],
+    "recordings": [
+     {
+      "id": [
+       "integer",
+       1
+      ],
+      "session_id": [
+       "integer",
+       1
+      ],
+      "filename": [
+       "text",
+       "data/p1/20260307/walk_20260307_140509"
+      ],
+      "recording_timestamp": [
+       "text",
+       "2026-03-07 14:05:10.250000"
+      ],
+      "comment": [
+       "null",
+       null
+      ],
+      "config_file": [
+       "text",
+       "rig2.yaml"
+      ],
+      "should_process": [
+       "integer",
+       1
+      ],
+      "timestamp_spread": [
+       "real",
+       0.0481
+      ],
+      "recording_metadata": [
+       "text",
+       "{\"comment\": \"first trial\"}"
+      ],
+      "duration": [
+       "real",
+       3.4056
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "id": [
+       "integer",
+       1
+      ],
+      "session_date": [
+       "text",
+       "2026-03-07"
+      ],
+      "session_path": [
+       "text",
+       "data/p1/20260307"
+      ],
+      "participant_id": [
+       "integer",
+       1
+      ],
+      "fin": [
+       "null",
+       null
+      ]
+     }
+    ]
+   }
+  },
+  "tree": [
+   {
+    "path": "data/p1/",
+    "type": "dir"
+   },
+   {
+    "path": "data/p1/20260307/",
+    "type": "dir"
+   },
+   {
+    "path": "data/p1/20260307/walk_20260307_140509.json",
+    "type": "file",
+    "size": 2044,
+    "sha256": "d84a1c5ff61c298d4445af644531472055056686cbb1f498fa995e1705c7cf0f"
+   },
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {
+   "diag": [],
+   "status": []
+  }
+ }
+}

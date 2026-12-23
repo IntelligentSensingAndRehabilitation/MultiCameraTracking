@@ -1,0 +1,105 @@
+{
+ "kind": "hang",
+ "reason": "all steps finished but non-daemon threads are still blocked",
+ "site": "process-exit",
+ "step": 4,
+ "threads": [
+  {
+   "name": "MainThread",
+   "site": "scenario_runner.py:712 thread_report",
+   "daemon": false,
+   "stack": [
+    "scenario_runner.py:712 thread_report",
+    "scenario_runner.py:768 hang",
+    "gen_engine.py:1545 hang",
+    "scenario_runner.py:821 child_main",
+    "gen_engine.py:1548 child_main",
+    "gen_engine.py:2663 main",
+    "gen_engine.py:2725 <module>"
+   ]
+  },
+  {
+   "name": "write_image_24000001",
+   "site": "O:532",
+   "daemon": false,
+   "function": "write_image_queue",
+   "stack": [
+    "threading.py:320 wait",
+    "queue.py:171 get",
+    "flir_recording_api.py:532 write_image_queue",
+    "threading.py:953 run",
+    "threading.py:1016 _bootstrap_inner",
+    "threading.py:973 _bootstrap"
+   ]
+  },
+  {
+   "name": "write_image_24000002",
+   "site": "O:532",
+   "daemon": false,
+   "function": "write_image_queue",
+   "stack": [
+    "threading.py:320 wait",
+    "queue.py:171 get",
+    "flir_recording_api.py:532 write_image_queue",
+    "threading.py:953 run",
+    "threading.py:1016 _bootstrap_inner",
+    "threading.py:973 _bootstrap"
+   ]
+  },
+  {
+   "name": "write_metadata",
+   "site": "fra:771",
+   "daemon": false,
+   "function": "write_metadata_queue",
+   "stack": [
+    "threading.py:320 wait",
+    "queue.py:171 get",
+    "flir_recording_api.py:740 write_metadata_queue",
+    "threading.py:953 run",
+    "threading.py:1016 _bootstrap_inner",
+    "threading.py:973 _bootstrap"
+   ]
+  }
+ ],
+ "before_hang": {
+  "kind": "raise",
+  "step": 1,
+  "op": "start",
+  "exception": {
+   "type": "CameraError",
+   "message": "Camera property 'ExposureTime' is not readable"
+  }
+ },
+ "files_written": [
+  "rec/trial0_20260101_120000.24000001.mp4",
+  "rec/trial0_20260101_120000.24000002.mp4"
+ ],
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle",
+  "Recording"
+ ],
+ "diagnostics": [
+  "camera_disconnected",
+  "camera_status_unreadable"
+ ],
+ "stdout_tail": [
+  "24000001: 29.08, 29.08, 15000.0, 125000000 ",
+  "Frame Size: 128 96",
+  "9000, 25000",
+  "24000002: 29.08, 29.08, 15000.0, 125000000 ",
+  "Frame Size: 128 96",
+  "9000, 25000",
+  "Writing FPS: 29.08",
+  "Writing FPS: 29.08",
+  "24000002: Failed to get image — Spinnaker: Camera is no longer valid. [-1002]",
+  "Finished recording",
+  "Closing camera 24000001",
+  "Closing camera ?",
+  "DeInit on ? raised (continuing): Spinnaker: Camera is no longer valid. [-1002]",
+  "close on ? raised (continuing): Spinnaker: Camera is no longer valid. [-1002]",
+  "PySpin system released"
+ ]
+}

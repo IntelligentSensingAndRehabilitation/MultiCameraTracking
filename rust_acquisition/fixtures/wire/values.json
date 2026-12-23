@@ -1,0 +1,250 @@
+{
+ "comment": "datetimes: {key: value} returned from a route without a response model (rest-jsonable: jsonable_encoder isoformat) and from one with a model field of that type (rest-pydantic). response_model_coercion: a value assigned to a float-typed response-model field (plan 7.10: int -> 123.0). containers: dict key order is insertion order in every profile.",
+ "datetimes": [
+  {
+   "case": "datetime_no_microseconds",
+   "python": "datetime(2026,3,7,14,5,10)",
+   "rest-jsonable": "{\"timestamp\":\"2026-03-07T14:05:10\"}",
+   "rest-pydantic": "{\"timestamp\":\"2026-03-07T14:05:10\"}"
+  },
+  {
+   "case": "datetime_microseconds",
+   "python": "datetime(2026,3,7,14,5,10,250000)",
+   "rest-jsonable": "{\"timestamp\":\"2026-03-07T14:05:10.250000\"}",
+   "rest-pydantic": "{\"timestamp\":\"2026-03-07T14:05:10.250000\"}"
+  },
+  {
+   "case": "datetime_1_microsecond",
+   "python": "datetime(2026,3,7,14,5,10,1)",
+   "rest-jsonable": "{\"timestamp\":\"2026-03-07T14:05:10.000001\"}",
+   "rest-pydantic": "{\"timestamp\":\"2026-03-07T14:05:10.000001\"}"
+  },
+  {
+   "case": "datetime_utc",
+   "python": "datetime(2026,3,7,14,5,10,123456,tzinfo=utc)",
+   "rest-jsonable": "{\"timestamp\":\"2026-03-07T14:05:10.123456+00:00\"}",
+   "rest-pydantic": "{\"timestamp\":\"2026-03-07T14:05:10.123456Z\"}"
+  },
+  {
+   "case": "datetime_utc_no_microseconds",
+   "python": "datetime(2026,3,7,15,0,0,tzinfo=utc)",
+   "rest-jsonable": "{\"timestamp\":\"2026-03-07T15:00:00+00:00\"}",
+   "rest-pydantic": "{\"timestamp\":\"2026-03-07T15:00:00Z\"}"
+  },
+  {
+   "case": "datetime_plus_0530",
+   "python": "datetime(2026,3,7,14,5,10,tzinfo=+05:30)",
+   "rest-jsonable": "{\"timestamp\":\"2026-03-07T14:05:10+05:30\"}",
+   "rest-pydantic": "{\"timestamp\":\"2026-03-07T14:05:10+05:30\"}"
+  },
+  {
+   "case": "datetime_midnight",
+   "python": "datetime(2026,3,7)",
+   "rest-jsonable": "{\"timestamp\":\"2026-03-07T00:00:00\"}",
+   "rest-pydantic": "{\"timestamp\":\"2026-03-07T00:00:00\"}"
+  },
+  {
+   "case": "date",
+   "python": "date(2026,3,7)",
+   "rest-jsonable": "{\"session_date\":\"2026-03-07\"}",
+   "rest-pydantic": "{\"session_date\":\"2026-03-07\"}"
+  },
+  {
+   "case": "date_year_999",
+   "python": "date(999,1,2)",
+   "rest-jsonable": "{\"session_date\":\"0999-01-02\"}",
+   "rest-pydantic": "{\"session_date\":\"0999-01-02\"}"
+  }
+ ],
+ "response_model_coercion": [
+  {
+   "case": "int_123",
+   "value_json": "123",
+   "into": "SyncOffset: float",
+   "response": {
+    "status": 200,
+    "body": "{\"SyncOffset\":123.0}"
+   }
+  },
+  {
+   "case": "int_0",
+   "value_json": "0",
+   "into": "SyncOffset: float",
+   "response": {
+    "status": 200,
+    "body": "{\"SyncOffset\":0.0}"
+   }
+  },
+  {
+   "case": "int_negative_large",
+   "value_json": "-123456789012",
+   "into": "SyncOffset: float",
+   "response": {
+    "status": 200,
+    "body": "{\"SyncOffset\":-123456789012.0}"
+   }
+  },
+  {
+   "case": "int_2_pow_53_plus_1",
+   "value_json": "9007199254740993",
+   "into": "SyncOffset: float",
+   "response": {
+    "status": 200,
+    "body": "{\"SyncOffset\":9007199254740992.0}"
+   }
+  },
+  {
+   "case": "float_12_5",
+   "value_json": "12.5",
+   "into": "SyncOffset: float",
+   "response": {
+    "status": 200,
+    "body": "{\"SyncOffset\":12.5}"
+   }
+  },
+  {
+   "case": "bool_true",
+   "value_json": "true",
+   "into": "SyncOffset: float",
+   "response": {
+    "status": 200,
+    "body": "{\"SyncOffset\":1.0}"
+   }
+  },
+  {
+   "case": "str_7",
+   "value_json": "\"7\"",
+   "into": "SyncOffset: float",
+   "response": {
+    "status": 200,
+    "body": "{\"SyncOffset\":7.0}"
+   }
+  },
+  {
+   "case": "str_1e3",
+   "value_json": "\"1e3\"",
+   "into": "SyncOffset: float",
+   "response": {
+    "status": 200,
+    "body": "{\"SyncOffset\":1000.0}"
+   }
+  },
+  {
+   "case": "nan",
+   "value_json": "NaN",
+   "into": "SyncOffset: float",
+   "response": {
+    "status": 200,
+    "body": "{\"SyncOffset\":null}"
+   }
+  },
+  {
+   "case": "none",
+   "value_json": "null",
+   "into": "SyncOffset: float",
+   "response": {
+    "status": 500,
+    "body": "Internal Server Error",
+    "k20_text_500": true
+   }
+  },
+  {
+   "case": "none",
+   "value_json": "null",
+   "into": "duration: Optional[float]",
+   "response": {
+    "status": 200,
+    "body": "{\"duration\":null}"
+   }
+  },
+  {
+   "case": "int_3",
+   "value_json": "3",
+   "into": "duration: Optional[float]",
+   "response": {
+    "status": 200,
+    "body": "{\"duration\":3.0}"
+   }
+  },
+  {
+   "case": "float_3_4056",
+   "value_json": "3.4056",
+   "into": "duration: Optional[float]",
+   "response": {
+    "status": 200,
+    "body": "{\"duration\":3.4056}"
+   }
+  }
+ ],
+ "containers": [
+  {
+   "case": "ints",
+   "python": "[0, -1, 2147483648, 9007199254740993, 9223372036854775808, 18446744073709551616, -9223372036854775809, 1000000000000000000000000000000]",
+   "ws": "[0,-1,2147483648,9007199254740993,9223372036854775808,18446744073709551616,-9223372036854775809,1000000000000000000000000000000]",
+   "rest-jsonable": "[0,-1,2147483648,9007199254740993,9223372036854775808,18446744073709551616,-9223372036854775809,1000000000000000000000000000000]",
+   "rest-pydantic": "[0,-1,2147483648,9007199254740993,9223372036854775808,18446744073709551616,-9223372036854775809,1000000000000000000000000000000]"
+  },
+  {
+   "case": "bools_none",
+   "python": "[True, False, None]",
+   "ws": "[true,false,null]",
+   "rest-jsonable": "[true,false,null]",
+   "rest-pydantic": "[true,false,null]"
+  },
+  {
+   "case": "nested",
+   "python": "{'b': 1, 'a': {'z': [1, 2.5, None], 'y': 'é'}, '10mwt_time': None}",
+   "ws": "{\"b\":1,\"a\":{\"z\":[1,2.5,null],\"y\":\"é\"},\"10mwt_time\":null}",
+   "rest-jsonable": "{\"b\":1,\"a\":{\"z\":[1,2.5,null],\"y\":\"é\"},\"10mwt_time\":null}",
+   "rest-pydantic": "{\"b\":1,\"a\":{\"z\":[1,2.5,null],\"y\":\"é\"},\"10mwt_time\":null}"
+  },
+  {
+   "case": "empty",
+   "python": "{'list': [], 'dict': {}, 'str': ''}",
+   "ws": "{\"list\":[],\"dict\":{},\"str\":\"\"}",
+   "rest-jsonable": "{\"list\":[],\"dict\":{},\"str\":\"\"}",
+   "rest-pydantic": "{\"list\":[],\"dict\":{},\"str\":\"\"}"
+  },
+  {
+   "case": "int_keys",
+   "python": "{1: 'c', 2.5: 'b', None: 'd'}",
+   "ws": "{\"1\":\"c\",\"2.5\":\"b\",\"null\":\"d\"}",
+   "rest-jsonable": "{\"1\":\"c\",\"2.5\":\"b\",\"null\":\"d\"}",
+   "rest-pydantic": "{\"1\":\"c\",\"2.5\":\"b\",\"None\":\"d\"}"
+  },
+  {
+   "case": "tuple_and_set_of_one",
+   "python": "{'t': (1, 2), 's': {3}}",
+   "ws": {
+    "error": "TypeError"
+   },
+   "rest-jsonable": "{\"t\":[1,2],\"s\":[3]}",
+   "rest-pydantic": "{\"t\":[1,2],\"s\":[3]}"
+  },
+  {
+   "case": "float_values",
+   "python": "{'a': 0.1, 'b': 1e+16, 'c': 5.555555555555556e-05, 'd': 40.0}",
+   "ws": "{\"a\":0.1,\"b\":1e+16,\"c\":5.555555555555556e-05,\"d\":40.0}",
+   "rest-jsonable": "{\"a\":0.1,\"b\":1e+16,\"c\":5.555555555555556e-05,\"d\":40.0}",
+   "rest-pydantic": "{\"a\":0.1,\"b\":1e+16,\"c\":0.00005555555555555556,\"d\":40.0}"
+  },
+  {
+   "case": "nan_in_dict",
+   "python": "{'x': nan}",
+   "ws": "{\"x\":NaN}",
+   "rest-jsonable": {
+    "status": 500
+   },
+   "rest-pydantic": "{\"x\":null}"
+  },
+  {
+   "case": "inf_in_list",
+   "python": "[inf, -inf]",
+   "ws": "[Infinity,-Infinity]",
+   "rest-jsonable": {
+    "status": 500
+   },
+   "rest-pydantic": "[null,null]"
+  }
+ ]
+}

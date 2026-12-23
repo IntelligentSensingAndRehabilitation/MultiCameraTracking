@@ -1,0 +1,834 @@
+{
+ "comment": "Plan Appendix F: the final mapping from every function of the eleven Python endpoint/unit test files to its L3 port (parity/l3, run on backend in {python, rust}), a named Rust test, and/or L2 transcript steps. test_l3_map.py checks that the keys are exactly the functions of those files and that every target exists. 'missing' entries have no Rust counterpart yet and are reported as strict xfails.",
+ "files": [
+  "tests/acquisition/test_recording_api.py",
+  "tests/acquisition/test_session_summary.py",
+  "tests/acquisition/test_health_integration.py",
+  "tests/acquisition/test_restart_acquisition.py",
+  "tests/acquisition/test_health_poller_busy_states.py",
+  "tests/acquisition/test_force_ip_endpoint.py",
+  "tests/acquisition/test_session_salt_persistence.py",
+  "tests/acquisition/test_main_ws_broadcast.py",
+  "tests/acquisition/test_diagnostics_manager.py",
+  "tests/backend/test_recording_db.py",
+  "tests/backend/test_recording_db_migration.py"
+ ],
+ "functions": {
+  "tests/acquisition/test_recording_api.py::test_prior_recordings_returns_metadata_container_and_duration": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_recording_api.py::test_prior_recordings_returns_metadata_container_and_duration"
+  },
+  "tests/acquisition/test_recording_api.py::test_update_recording_round_trips_whole_container": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_recording_api.py::test_update_recording_round_trips_whole_container"
+  },
+  "tests/acquisition/test_recording_api.py::test_update_recording_unknown_filename_returns_404": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_recording_api.py::test_update_recording_unknown_filename_returns_404"
+  },
+  "tests/acquisition/test_recording_api.py::test_calibrate_accepts_container_body": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_recording_api.py::test_calibrate_accepts_container_body"
+  },
+  "tests/acquisition/test_recording_api.py::test_participant_by_fin_returns_most_recent_match": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_recording_api.py::test_participant_by_fin_returns_most_recent_match"
+  },
+  "tests/acquisition/test_recording_api.py::test_participant_by_fin_unseen_returns_404": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_recording_api.py::test_participant_by_fin_unseen_returns_404"
+  },
+  "tests/acquisition/test_recording_api.py::test_participant_by_fin_rejects_empty_and_overlong": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_recording_api.py::test_participant_by_fin_rejects_empty_and_overlong"
+  },
+  "tests/acquisition/test_session_summary.py::test_session_summary_endpoint_returns_insights_list": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_session_summary.py::test_session_summary_endpoint_returns_insights_list"
+  },
+  "tests/acquisition/test_session_summary.py::test_session_summary_includes_session_header": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_session_summary.py::test_session_summary_includes_session_header"
+  },
+  "tests/acquisition/test_session_summary.py::test_session_summary_returns_404_without_session": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_session_summary.py::test_session_summary_returns_404_without_session"
+  },
+  "tests/acquisition/test_session_summary.py::test_session_summary_returns_empty_when_no_trials_yet": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_session_summary.py::test_session_summary_returns_empty_when_no_trials_yet"
+  },
+  "tests/acquisition/test_health_integration.py::test_get_health_returns_ok_when_all_green": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_health_integration.py::test_get_health_returns_ok_when_all_green"
+  },
+  "tests/acquisition/test_health_integration.py::test_get_health_dhcp_narrow": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_health_integration.py::test_get_health_dhcp_narrow"
+  },
+  "tests/acquisition/test_health_integration.py::test_get_health_cameras_narrow": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_health_integration.py::test_get_health_cameras_narrow"
+  },
+  "tests/acquisition/test_health_integration.py::test_cache_returns_identical_report_within_ttl": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_health_integration.py::test_cache_returns_identical_report_within_ttl"
+  },
+  "tests/acquisition/test_health_integration.py::test_refresh_bypasses_cache": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_health_integration.py::test_refresh_bypasses_cache"
+  },
+  "tests/acquisition/test_health_integration.py::test_cache_expires_after_ttl": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_health_integration.py::test_cache_expires_after_ttl"
+  },
+  "tests/acquisition/test_restart_acquisition.py::test_restart_when_idle_resets_then_reconfigures": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_restart_acquisition.py::test_restart_when_idle_resets_then_reconfigures"
+  },
+  "tests/acquisition/test_restart_acquisition.py::test_restart_returns_409_while_recording": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_restart_acquisition.py::test_restart_returns_409_while_recording"
+  },
+  "tests/acquisition/test_restart_acquisition.py::test_restore_defaults_runs_then_reinits": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_restart_acquisition.py::test_restore_defaults_runs_then_reinits"
+  },
+  "tests/acquisition/test_restart_acquisition.py::test_restore_defaults_returns_404_for_unknown_serial": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_restart_acquisition.py::test_restore_defaults_returns_404_for_unknown_serial"
+  },
+  "tests/acquisition/test_restart_acquisition.py::test_restore_defaults_returns_409_while_recording": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_restart_acquisition.py::test_restore_defaults_returns_409_while_recording"
+  },
+  "tests/acquisition/test_restart_acquisition.py::test_exclude_camera_sets_then_reconfigures": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_restart_acquisition.py::test_exclude_camera_sets_then_reconfigures"
+  },
+  "tests/acquisition/test_restart_acquisition.py::test_include_camera_clears_exclusion": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_restart_acquisition.py::test_include_camera_clears_exclusion"
+  },
+  "tests/acquisition/test_restart_acquisition.py::test_exclude_returns_409_while_recording": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_restart_acquisition.py::test_exclude_returns_409_while_recording"
+  },
+  "tests/acquisition/test_restart_acquisition.py::test_restart_without_saved_config_skips_configure": {
+   "disposition": "ported",
+   "l3": "l3/test_l3_restart_acquisition.py::test_restart_without_saved_config_skips_configure"
+  },
+  "tests/acquisition/test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_skip_during_busy": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/health/tests/poller_busy_states.rs",
+     "fn": "test_skip_during_busy"
+    }
+   ]
+  },
+  "tests/acquisition/test_health_poller_busy_states.py::TestShouldSkipCameraEnumeration::test_do_not_skip_when_free": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/health/tests/poller_busy_states.rs",
+     "fn": "test_do_not_skip_when_free"
+    }
+   ]
+  },
+  "tests/acquisition/test_health_poller_busy_states.py::TestFlirRecorderConfigureCameras::test_configure_cameras_flips_to_configuring_before_pyspin_work": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/acquisition-core/src/configure.rs",
+     "fn": "console_output_equals_the_oracle_stdout"
+    }
+   ],
+   "note": "The Rust engine has no monkeypatchable set_status; the oracle console golden pins 'setting status:  Configuring' as the first line of every configure, before any camera work."
+  },
+  "tests/acquisition/test_health_poller_busy_states.py::TestFlirRecorderConfigureCameras::test_reset_cameras_does_not_read_attributes_off_self_cams": {
+   "disposition": "missing",
+   "owner": "acquisition-core (engine packages)",
+   "what": "No Rust test asserts that reset_cameras does not read attributes of held (possibly dead) camera handles before re-enumerating."
+  },
+  "tests/acquisition/test_health_poller_busy_states.py::TestOperatorActionGuards::test_restart_acquisition_409": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ctl.rs",
+     "fn": "busy_routes_409_immediately"
+    }
+   ],
+   "l2": [
+    {
+     "transcript": "matrix_409",
+     "covers": [
+      "409:restart_acquisition:Configuring",
+      "409:restart_acquisition:Synchronizing",
+      "409:restart_acquisition:Synchronized",
+      "409:restart_acquisition:Starting",
+      "409:restart_acquisition:Recording",
+      "409:restart_acquisition:Resetting",
+      "409:restart_acquisition:Reset complete. Waiting to reconfigure."
+     ]
+    }
+   ]
+  },
+  "tests/acquisition/test_health_poller_busy_states.py::TestOperatorActionGuards::test_restore_camera_defaults_409": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ctl.rs",
+     "fn": "busy_routes_409_immediately"
+    }
+   ],
+   "l2": [
+    {
+     "transcript": "matrix_409",
+     "covers": [
+      "409:restore_defaults:Configuring",
+      "409:restore_defaults:Synchronizing",
+      "409:restore_defaults:Synchronized",
+      "409:restore_defaults:Starting",
+      "409:restore_defaults:Recording",
+      "409:restore_defaults:Resetting",
+      "409:restore_defaults:Reset complete. Waiting to reconfigure."
+     ]
+    }
+   ]
+  },
+  "tests/acquisition/test_health_poller_busy_states.py::TestOperatorActionGuards::test_set_camera_excluded_409": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ctl.rs",
+     "fn": "busy_routes_409_immediately"
+    }
+   ],
+   "l2": [
+    {
+     "transcript": "matrix_409",
+     "covers": [
+      "409:exclude:Configuring",
+      "409:exclude:Synchronizing",
+      "409:exclude:Synchronized",
+      "409:exclude:Starting",
+      "409:exclude:Recording",
+      "409:exclude:Resetting",
+      "409:exclude:Reset complete. Waiting to reconfigure."
+     ]
+    }
+   ]
+  },
+  "tests/acquisition/test_health_poller_busy_states.py::TestPollerDeferredStart::test_update_config_with_a_yaml_starts_the_poller": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/routes/health.rs",
+     "fn": "the_poller_starts_once_and_registers_its_shutdown_hook"
+    },
+    {
+     "file": "crates/health/tests/poller_busy_states.rs",
+     "fn": "the_poller_runs_only_after_start"
+    }
+   ],
+   "l2": [
+    {
+     "transcript": "health_poller",
+     "covers": [
+      "health_report:poller_severity_change"
+     ]
+    }
+   ]
+  },
+  "tests/acquisition/test_health_poller_busy_states.py::TestPollerDeferredStart::test_update_config_empty_string_does_not_start_the_poller": {
+   "disposition": "missing",
+   "owner": "routes/config.rs (WP44/WP45a)",
+   "what": "No Rust test asserts that POST /current_config with an empty config leaves the poller unstarted; the L2 scenarios with an empty config do not observe the poller.",
+   "l2": [
+    {
+     "transcript": "configs_routes",
+     "covers": [
+      "current_config_post:200_empty"
+     ]
+    }
+   ]
+  },
+  "tests/acquisition/test_force_ip_endpoint.py::TestDeploymentModeGate::test_endpoint_refuses_in_network_mode": {
+   "disposition": "not_portable",
+   "l2": [
+    {
+     "transcript": "matrix_409",
+     "covers": [
+      "force_ip:409_mode"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/force_ip.rs for the non-HTTP remainder; that file does not exist. Every function here is HTTP-observable and is covered by the listed transcript steps."
+  },
+  "tests/acquisition/test_force_ip_endpoint.py::TestDeploymentModeGate::test_endpoint_allows_in_laptop_mode": {
+   "disposition": "not_portable",
+   "l2": [
+    {
+     "transcript": "force_ip",
+     "covers": [
+      "force_ip:200"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/force_ip.rs for the non-HTTP remainder; that file does not exist. Every function here is HTTP-observable and is covered by the listed transcript steps."
+  },
+  "tests/acquisition/test_force_ip_endpoint.py::TestDeploymentModeGate::test_endpoint_refuses_when_health_config_missing": {
+   "disposition": "not_portable",
+   "l2": [
+    {
+     "transcript": "force_ip",
+     "covers": [
+      "force_ip:200"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/force_ip.rs for the non-HTTP remainder; that file does not exist. Every function here is HTTP-observable and is covered by the listed transcript steps. The Rust server cannot be without a health configuration (HealthService is created on first use, default mode laptop); the default-configuration success is the same step."
+  },
+  "tests/acquisition/test_force_ip_endpoint.py::TestBusyStateGate::test_endpoint_refuses_in_pyspin_busy_state": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ctl.rs",
+     "fn": "busy_routes_409_immediately"
+    }
+   ],
+   "l2": [
+    {
+     "transcript": "matrix_409",
+     "covers": [
+      "force_ip:409_busy",
+      "409:force_ip:Configuring",
+      "409:force_ip:Synchronizing",
+      "409:force_ip:Synchronized",
+      "409:force_ip:Starting",
+      "409:force_ip:Recording",
+      "409:force_ip:Resetting",
+      "409:force_ip:Reset complete. Waiting to reconfigure."
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/force_ip.rs for the non-HTTP remainder; that file does not exist. Every function here is HTTP-observable and is covered by the listed transcript steps."
+  },
+  "tests/acquisition/test_force_ip_endpoint.py::TestBusyStateGate::test_endpoint_proceeds_in_idle_or_uninitialized": {
+   "disposition": "not_portable",
+   "l2": [
+    {
+     "transcript": "force_ip",
+     "covers": [
+      "force_ip:200"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/force_ip.rs for the non-HTTP remainder; that file does not exist. Every function here is HTTP-observable and is covered by the listed transcript steps."
+  },
+  "tests/acquisition/test_force_ip_endpoint.py::TestForceCameraIpInvocation::test_no_body_passes_only_mac": {
+   "disposition": "not_portable",
+   "l2": [
+    {
+     "transcript": "force_ip",
+     "covers": [
+      "force_ip:200"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/force_ip.rs for the non-HTTP remainder; that file does not exist. Every function here is HTTP-observable and is covered by the listed transcript steps. The arguments are compared through the recorder call log of the snapshots."
+  },
+  "tests/acquisition/test_force_ip_endpoint.py::TestForceCameraIpInvocation::test_full_body_passes_all_fields": {
+   "disposition": "not_portable",
+   "l2": [
+    {
+     "transcript": "force_ip",
+     "covers": [
+      "force_ip:200"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/force_ip.rs for the non-HTTP remainder; that file does not exist. Every function here is HTTP-observable and is covered by the listed transcript steps. The arguments are compared through the recorder call log of the snapshots."
+  },
+  "tests/acquisition/test_force_ip_endpoint.py::TestForceCameraIpInvocation::test_value_error_becomes_404": {
+   "disposition": "not_portable",
+   "l2": [
+    {
+     "transcript": "force_ip",
+     "covers": [
+      "force_ip:404"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/force_ip.rs for the non-HTTP remainder; that file does not exist. Every function here is HTTP-observable and is covered by the listed transcript steps."
+  },
+  "tests/acquisition/test_force_ip_endpoint.py::TestForceCameraIpInvocation::test_other_exception_becomes_500": {
+   "disposition": "not_portable",
+   "l2": [
+    {
+     "transcript": "force_ip",
+     "covers": [
+      "force_ip:500",
+      "insight:force_ip_failed"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/force_ip.rs for the non-HTTP remainder; that file does not exist. Every function here is HTTP-observable and is covered by the listed transcript steps."
+  },
+  "tests/acquisition/test_session_salt_persistence.py::TestSidecarRoundTrip::test_persist_then_load": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/routes/session.rs",
+     "fn": "salt_persist_then_load"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/salt.rs; the ports live in the unit tests of routes/session.rs."
+  },
+  "tests/acquisition/test_session_salt_persistence.py::TestSidecarRoundTrip::test_load_returns_empty_when_no_sidecar": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/routes/session.rs",
+     "fn": "salt_load_returns_empty_when_no_sidecar"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/salt.rs; the ports live in the unit tests of routes/session.rs."
+  },
+  "tests/acquisition/test_session_salt_persistence.py::TestSidecarRoundTrip::test_helpers_noop_when_session_is_none": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/routes/session.rs",
+     "fn": "salt_helpers_noop_when_session_is_none"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/salt.rs; the ports live in the unit tests of routes/session.rs."
+  },
+  "tests/acquisition/test_session_salt_persistence.py::TestEndpointPersistsSalt::test_recalibrate_writes_sidecar": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/routes/session.rs",
+     "fn": "salt_recalibrate_writes_sidecar"
+    },
+    {
+     "file": "crates/api-server/src/routes/session.rs",
+     "fn": "rig_recalibrate_transcript_salt_handling"
+    }
+   ],
+   "l2": [
+    {
+     "transcript": "rig_recalibrate",
+     "covers": [
+      "rig_recalibrate:200"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/salt.rs; the ports live in the unit tests of routes/session.rs."
+  },
+  "tests/acquisition/test_session_salt_persistence.py::TestEndpointPersistsSalt::test_recalibrate_without_active_session_does_not_crash": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/routes/session.rs",
+     "fn": "salt_helpers_noop_when_session_is_none"
+    }
+   ],
+   "l2": [
+    {
+     "transcript": "rig_recalibrate",
+     "covers": [
+      "rig_recalibrate:200"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/salt.rs; the ports live in the unit tests of routes/session.rs."
+  },
+  "tests/acquisition/test_session_salt_persistence.py::TestEndpointPersistsSalt::test_recalibrate_409_when_no_config_loaded": {
+   "disposition": "not_portable",
+   "l2": [
+    {
+     "transcript": "matrix_409",
+     "covers": [
+      "rig_recalibrate:409"
+     ]
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/salt.rs; the ports live in the unit tests of routes/session.rs."
+  },
+  "tests/acquisition/test_session_salt_persistence.py::TestSetSessionRestoresSalt::test_set_session_restores_existing_salt": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/routes/session.rs",
+     "fn": "set_session_restores_existing_salt"
+    }
+   ],
+   "l2": [
+    {
+     "transcript": "rig_recalibrate",
+     "covers": []
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/salt.rs; the ports live in the unit tests of routes/session.rs."
+  },
+  "tests/acquisition/test_session_salt_persistence.py::TestSetSessionRestoresSalt::test_set_session_clears_salt_when_no_sidecar": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/routes/session.rs",
+     "fn": "set_session_clears_salt_when_no_sidecar"
+    }
+   ],
+   "l2": [
+    {
+     "transcript": "rig_recalibrate",
+     "covers": []
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/salt.rs; the ports live in the unit tests of routes/session.rs."
+  },
+  "tests/backend/test_recording_db.py::test_add_recording_wraps_comment_and_stores_duration": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "add_recording_wraps_comment_and_stores_duration"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db.py::test_get_recordings_exposes_metadata_and_duration": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "get_recordings_exposes_metadata_and_duration"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db.py::test_recording_to_out_falls_back_to_legacy_comment": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "recording_to_out_falls_back_to_legacy_comment"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db.py::test_modify_recording_entry_replaces_container_and_preserves_unknown_keys": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "modify_recording_entry_replaces_container_and_preserves_unknown_keys"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db.py::test_modify_recording_entry_raises_when_recording_missing": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "modify_recording_entry_raises_when_recording_missing"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db.py::test_get_participant_by_fin_returns_participant_and_date": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "get_participant_by_fin_returns_participant_and_date"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db.py::test_get_participant_by_fin_unseen_returns_none": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "get_participant_by_fin_unseen_returns_none"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db.py::test_get_participant_by_fin_most_recent_session_wins": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "get_participant_by_fin_most_recent_session_wins"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db.py::test_get_participant_by_fin_same_date_prefers_latest_row": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "get_participant_by_fin_same_date_prefers_latest_row"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db.py::test_push_to_datajoint_tuple_shapes": {
+   "disposition": "not_reimplemented",
+   "python_test": "tests/backend/test_recording_db.py::test_push_to_datajoint_tuple_shapes",
+   "note": "push_to_datajoint is not re-implemented in Rust: it stays in Python behind the DataJoint bridge (plan 5), so the original test remains its test."
+  },
+  "tests/backend/test_recording_db_migration.py::test_migration_adds_columns_and_backfills": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "migration_adds_columns_and_backfills"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db_migration.py::test_migration_is_idempotent": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "migration_is_idempotent"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db_migration.py::test_migration_noop_without_recordings_table": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/tests/python_ports.rs",
+     "fn": "migration_noop_without_recordings_table"
+    }
+   ]
+  },
+  "tests/backend/test_recording_db_migration.py::test_wrap_legacy_comment": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/recdb/src/migrations.rs",
+     "fn": "wrap_legacy_comment_cases"
+    },
+    {
+     "file": "crates/recdb/tests/pure_goldens.rs",
+     "fn": "wrap_legacy_comment_equals_python"
+    }
+   ]
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestConnectionManagerLifecycle::test_connect_accepts_and_registers_with_lock": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "connect_accepts_and_registers",
+     "instantiated_in": "main_ws_broadcast"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestConnectionManagerLifecycle::test_disconnect_unregisters_and_drops_lock": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "disconnect_unregisters_and_drops_lock",
+     "instantiated_in": "main_ws_broadcast"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestConnectionManagerLifecycle::test_disconnect_is_idempotent": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "disconnect_is_idempotent",
+     "instantiated_in": "main_ws_broadcast"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestConnectionManagerBroadcast::test_broadcast_reaches_all_connections": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "broadcast_reaches_all_connections",
+     "instantiated_in": "main_ws_broadcast"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestConnectionManagerBroadcast::test_broadcast_with_no_connections_is_a_noop": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "broadcast_with_no_connections_is_a_noop",
+     "instantiated_in": "main_ws_broadcast"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestConnectionManagerBroadcast::test_dead_connection_is_dropped": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "dead_connection_is_dropped",
+     "instantiated_in": "main_ws_broadcast"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestConnectionManagerBroadcast::test_per_connection_lock_serializes_concurrent_broadcasts": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "per_connection_lock_serializes_concurrent_broadcasts",
+     "instantiated_in": "main_ws_broadcast"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestReceiveStatusCrossThread::test_status_callback_from_worker_thread_reaches_main_ws": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "status_callback_from_worker_thread_reaches_main_ws"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestReceiveStatusCrossThread::test_status_callback_from_loop_thread_reaches_main_ws": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "status_callback_from_loop_thread_reaches_main_ws"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestReceiveStatusCrossThread::test_progress_update_includes_progress_field": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "progress_update_includes_progress_field"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_main_ws_broadcast.py::TestLifespanCapturesRunningLoop::test_lifespan_rebinds_loop_to_running_loop": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "lifespan_rebinds_loop_to_running_loop"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_diagnostics_manager.py::TestConnectionLifecycle::test_connect_accepts_and_registers": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "connect_accepts_and_registers",
+     "instantiated_in": "diagnostics_manager"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_diagnostics_manager.py::TestConnectionLifecycle::test_disconnect_unregisters_and_drops_lock": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "disconnect_unregisters_and_drops_lock",
+     "instantiated_in": "diagnostics_manager"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_diagnostics_manager.py::TestConnectionLifecycle::test_disconnect_is_idempotent": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "disconnect_is_idempotent",
+     "instantiated_in": "diagnostics_manager"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_diagnostics_manager.py::TestBroadcast::test_broadcast_reaches_all_connections": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "broadcast_reaches_all_connections",
+     "instantiated_in": "diagnostics_manager"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_diagnostics_manager.py::TestBroadcast::test_broadcast_with_no_connections_is_a_noop": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "broadcast_with_no_connections_is_a_noop",
+     "instantiated_in": "diagnostics_manager"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_diagnostics_manager.py::TestBroadcast::test_dead_connection_is_dropped": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "dead_connection_is_dropped",
+     "instantiated_in": "diagnostics_manager"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_diagnostics_manager.py::TestBroadcast::test_per_connection_lock_serializes_concurrent_broadcasts": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "per_connection_lock_serializes_concurrent_broadcasts",
+     "instantiated_in": "diagnostics_manager"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_diagnostics_manager.py::TestBroadcastEvent::test_broadcast_event_from_loop_thread": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "broadcast_event_from_loop_thread"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  },
+  "tests/acquisition/test_diagnostics_manager.py::TestBroadcastEvent::test_broadcast_event_from_non_asyncio_thread": {
+   "disposition": "not_portable",
+   "rust": [
+    {
+     "file": "crates/api-server/src/ws.rs",
+     "fn": "broadcast_event_from_non_asyncio_thread"
+    }
+   ],
+   "note": "Plan F.2 names crates/api-server/tests/ws_hub.rs; the ports live in the unit tests of ws.rs."
+  }
+ }
+}

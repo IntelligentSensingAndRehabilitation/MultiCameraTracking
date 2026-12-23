@@ -1,0 +1,23 @@
+{
+ "trial": 0,
+ "step": 3,
+ "op": "start",
+ "recording": true,
+ "stop_raced": false,
+ "ended_by": "return",
+ "cam_serials": [],
+ "recording_path": "/mct-fixture/rec/trial0_20260101_120000",
+ "rows": 0,
+ "sidecars": [],
+ "during_fired": [],
+ "during_results": [],
+ "camera_error_counters": {},
+ "timespread_alerts": {},
+ "trace": {
+  "file": null,
+  "events": null,
+  "problems": null,
+  "unknown_sites": [],
+  "error": "no trace: the trial ended before cam_serials was set"
+ }
+}

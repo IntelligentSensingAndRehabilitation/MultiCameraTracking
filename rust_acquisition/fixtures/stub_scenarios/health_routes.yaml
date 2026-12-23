@@ -1,0 +1,87 @@
+schema: 1
+id: health_routes
+title: /health family - TTL cache, forced refresh, and one report per host/DHCP/camera condition of Appendix C.5
+refs: ["B:/health*", "7.11", "C.5", "F.2 test_health_integration", "fa:616-682"]
+recorder:
+  initial: "@recorders.configured_two"
+steps:
+  - {http: "GET /api/v1/health", covers: "health:200", note: "all green; cameras read off the held handles"}
+  - {http: "GET /api/v1/health/dhcp", covers: "health_dhcp:200"}
+  - {http: "GET /api/v1/health/cameras", covers: "health_cameras:200"}
+  - {http: "GET /api/v1/health/host_network", covers: "health_host_network:200"}
+  - {control: {clock_advance_s: 1}}
+  - {http: "GET /api/v1/health", note: "within cache_ttl_s (2.0): the cached report, same generated_at"}
+  - {http: "POST /api/v1/health/refresh", covers: "health_refresh:200", note: "bypasses the cache"}
+  - {control: {clock_advance_s: 2.5}}
+  - {http: "GET /api/v1/health", note: "TTL expired"}
+  # Host network and power findings.
+  - control:
+      health:
+        link_state: {present: true, carrier: false, mtu: 1500}
+        rmem_max: 212992
+        power: {ac_online: false, battery_percent: 40, power_profile: balanced}
+        lease_file: null
+  - {http: "POST /api/v1/health/refresh", note: "no carrier, MTU, rmem, battery, profile, lease file missing"}
+  - control:
+      health:
+        link_state: {present: false, carrier: null, mtu: null}
+        rmem_max: null
+        power: {ac_online: null, battery_percent: null, power_profile: null}
+        ip_addr: ""
+        lease_file: {text: "", age_s: 4000}
+  - {http: "POST /api/v1/health/refresh", note: "interface missing, rmem unreadable, no power info, no IPv4, stale empty lease file"}
+  - control:
+      health:
+        link_state: {present: true, carrier: true, mtu: 9000}
+        rmem_max: 10000000
+        power: {ac_online: true, battery_percent: 100, power_profile: power-saver}
+        ip_addr: "    inet 10.0.0.5/24"
+        lease_file: {text: "lease 192.168.1.51 {\n  ends 1 2020/01/01 12:00:00;\n}\n", age_s: 10}
+  - {http: "POST /api/v1/health/refresh", note: "unexpected interface IP, only expired leases but a fresh lease file"}
+  - control:
+      health:
+        ip_addr: {raise: {class: OSError, text: "[Errno 19] No such device"}}
+        power: {ac_online: true, battery_percent: null, power_profile: performance}
+        lease_file: {text: "lease 192.168.1.51 {\n  ends never;\n}\n", age_s: 10}
+  - {http: "POST /api/v1/health/refresh", note: "interface check failed"}
+  # Camera findings from held handles.
+  - control:
+      health: {ip_addr: "    inet 192.168.1.1/24"}
+      recorder:
+        cams:
+          - {serial: "20000001", ip: 192.168.1.51, link_speed: 1000000000, throughput: 125000000}
+          - {serial: "20000002", ip: 192.168.2.52, link_speed: 100000000, throughput: 12500000}
+          - {serial: "20000009", ip: 192.168.1.59, link_speed: 1000000000, throughput: 125000000}
+  - {http: "POST /api/v1/health/refresh", note: "low link speed, throughput outlier, off-subnet IP, unexpected camera"}
+  - control:
+      recorder:
+        cams:
+          - {serial: "20000001", ip: 192.168.1.51, link_speed: 1000000000, throughput: 125000000}
+        excluded_serials: ["20000002"]
+  - {http: "POST /api/v1/health/refresh", note: "the missing camera is operator-excluded"}
+  - {control: {recorder: {excluded_serials: [], cams: [{serial: "20000001"}]}}}
+  - {http: "POST /api/v1/health/refresh", note: "one camera missing; the other with unreadable IP and link nodes"}
+  # No handles: fresh enumeration through the transport layer.
+  - control:
+      recorder: {cams: []}
+      health:
+        enumerated:
+          - {serial: "20000001", ip: 192.168.1.51, link_speed_mbps: 1000}
+          - {serial: "20000077", ip: 192.168.1.77, link_speed_mbps: 100}
+        wrong_subnet: [{mac: "00:11:22:33:44:55", current_ip: 169.254.12.7, model: Blackfly S BFS-PGE-31S4C}, {mac: "00:11:22:33:44:66"}]
+  - {http: "POST /api/v1/health/refresh", note: "enumerated: one expected camera missing, one extra, two wrong-subnet cameras"}
+  - {http: "GET /api/v1/health/cameras"}
+  - {control: {health: {enumerated: {raise: {class: RuntimeError, text: "Spinnaker: enumeration failed [-1001]"}}, wrong_subnet: []}}}
+  - {http: "POST /api/v1/health/refresh", note: "enumeration failed"}
+  # BUSY: enumeration is skipped (7.11), DHCP and host arms still run.
+  - {control: {state: {recording_status: Recording}}}
+  - {http: "POST /api/v1/health/refresh", note: "busy: cameras.enumerated false, detected = expected"}
+  - {control: {state: {recording_status: ""}}}
+  - {http: "POST /api/v1/health/refresh", note: "empty status reports recording_state Idle"}
+  # No config and no handles.
+  - {control: {recorder: {camera_config: null}, state: {recording_status: Idle}}}
+  - {http: "POST /api/v1/health/refresh", note: "nothing to enumerate against"}
+  # Network deployment mode.
+  - {control: {state: {deployment_mode: network}}}
+  - {http: "POST /api/v1/health/refresh", note: "report.deployment_mode and the DHCP arm follow health_config"}
+  - {http: "GET /api/v1/health/dhcp"}

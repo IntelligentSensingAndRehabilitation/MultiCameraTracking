@@ -1,0 +1,263 @@
+Thread 0x000074351d7fa640 (most recent call first):
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 2015 in process_synchronized_metadata
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074351dffb640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074351e7fc640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074351effd640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074351f7fe640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074351ffff640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/fake_pyspin.py", line 1189 in _wait
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/fake_pyspin.py", line 1216 in next_image
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/fake_pyspin.py", line 1423 in GetNextImage
+  File "/usr/local/lib/python3.10/dist-packages/simple_pyspin/__init__.py", line 202 in get_image
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1750 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074353cff9640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074353d7fa640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074353dffb640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074353e7fc640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074353effd640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074353ffff640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074353f7fe640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 140 in put
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 1947 in get_camera_image
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 83 in _worker
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x0000743560ff9640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 324 in wait
+  File "/usr/lib/python3.10/threading.py", line 607 in wait
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/diagnostics/system_monitor.py", line 211 in _loop
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007435617fa640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 740 in write_metadata_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x0000743561ffb640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007435627fc640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x0000743562ffd640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007435637fe640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x0000743563fff640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074358092a640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074358112b640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074358192c640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074358212d640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000074358292e640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x0000743583930640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x0000743584131640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Current thread 0x00007436a1433640 (most recent call first):
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/scenario_runner.py", line 765 in hang
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/gen_engine.py", line 1545 in hang
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/scenario_runner.py", line 793 in run
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007436a2099000 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 1116 in _wait_for_tstate_lock
+  File "/usr/lib/python3.10/threading.py", line 1096 in join
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 235 in shutdown
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 649 in __exit__
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 2128 in start_acquisition
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/scenario_runner.py", line 624 in step_start
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/scenario_runner.py", line 482 in run
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/scenario_runner.py", line 805 in child_main
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/gen_engine.py", line 1548 in child_main
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/gen_engine.py", line 2663 in main
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/gen_engine.py", line 2725 in <module>

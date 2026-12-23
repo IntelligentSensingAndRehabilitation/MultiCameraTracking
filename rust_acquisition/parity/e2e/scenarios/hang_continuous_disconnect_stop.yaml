@@ -1,0 +1,26 @@
+schema: 1
+id: hang_continuous_disconnect_stop
+class: hang
+title: DV2 - continuous, one camera raises -1002 at frame 9, Stop after 1.5 s; Python's stop is never read, Rust stops
+refs: ["WP48: hang-class continuous+disconnect+stop", "DV2", "K6", "K46", "B3 continuous-disconnect-stop"]
+engine_scenario: continuous-disconnect-stop
+expect:
+  golden: continuous-disconnect-stop
+  base: data/p1/20260307/walk
+
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: walk, comment: disconnect then stop, max_frames: 50}}
+  - {sleep: 1.5}
+  - {http: "POST /api/v1/stop"}
+  - {hang_check: {deadline: 8, settle: 1.0}}
+  # From here on only the Rust server is driven (Python is hung, or its process cannot
+  # exit); every request must be answered.
+  - {http: "GET /api/v1/recording_status"}
+  - {http: "GET /api/v1/prior_recordings"}
+  - {http: "GET /api/v1/camera_status"}

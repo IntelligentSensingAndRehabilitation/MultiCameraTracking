@@ -1,0 +1,1116 @@
+{
+ "schema": 1,
+ "id": "dj_stubbed",
+ "title": "The five DataJoint routes with DataJoint stubbed - bodies the bridge must relay, lax charuco_flag",
+ "refs": [
+  "B:/calibrate",
+  "B:/process_session",
+  "B:/mesh",
+  "B:/smpl_trials",
+  "B:/smpl",
+  "5.3 handlers",
+  "F.2 test_calibrate_accepts_container_body"
+ ],
+ "scenario_file": "stub_scenarios/dj_stubbed.yaml",
+ "scenario_sha256": "ef698003ed54e55af9e51e9514747b9ac14f8263542f75ee56cc466083d103dd",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/calibrate?charuco_flag=true",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "234"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"calibration\"},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":0.0481}"
+   },
+   "id": "cal_true",
+   "covers": "calibrate:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 1,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/calibrate?charuco_flag=false",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "234"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"calibration\"},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":0.0481}"
+   },
+   "id": "cal_false",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/calibrate?charuco_flag=yes",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "234"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"calibration\"},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":0.0481}"
+   },
+   "id": "cal_yes",
+   "note": "lax bool",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 3,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/calibrate?charuco_flag=0",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "234"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"calibration\"},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":0.0481}"
+   },
+   "id": "cal_zero",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 4,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/calibrate",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "234"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"calibration\"},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":0.0481}"
+   },
+   "covers": "calibrate:422_missing_flag",
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "290"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"1 validation error: {'type': 'missing', 'loc': ('query', 'charuco_flag'), 'msg': 'Field required', 'input': None}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1307, in update_recording   POST /api/v1/calibrate\",\"data\":null}"
+   }
+  },
+  {
+   "step": 5,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/calibrate?charuco_flag=maybe",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "234"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"calibration\"},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":0.0481}"
+   },
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "342"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"1 validation error: {'type': 'bool_parsing', 'loc': ('query', 'charuco_flag'), 'msg': 'Input should be a valid boolean, unable to interpret input', 'input': 'maybe'}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1307, in update_recording   POST /api/v1/calibrate\",\"data\":null}"
+   }
+  },
+  {
+   "step": 6,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/calibrate?charuco_flag=true",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "20"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\"}"
+   },
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "755"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"5 validation errors: {'type': 'missing', 'loc': ('body', 'filename'), 'msg': 'Field required', 'input': {'participant': 'p1'}} {'type': 'missing', 'loc': ('body', 'recording_timestamp'), 'msg': 'Field required', 'input': {'participant': 'p1'}} {'type': 'missing', 'loc': ('body', 'config_file'), 'msg': 'Field required', 'input': {'participant': 'p1'}} {'type': 'missing', 'loc': ('body', 'should_process'), 'msg': 'Field required', 'input': {'participant': 'p1'}} {'type': 'missing', 'loc': ('body', 'timestamp_spread'), 'msg': 'Field required', 'input': {'participant': 'p1'}}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1307, in update_recording   POST /api/v1/calibrate\",\"data\":null}"
+   }
+  },
+  {
+   "step": 8,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/process_session",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "76"
+     ]
+    ],
+    "body": "{\"participant_name\":\"p1\",\"session_date\":\"2026-03-07\",\"video_project\":\"CUET\"}"
+   },
+   "id": "process",
+   "covers": "process_session:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 9,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/process_session",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "76"
+     ]
+    ],
+    "body": "{\"participant_name\":\"p1\",\"session_date\":\"07/03/2026\",\"video_project\":\"CUET\"}"
+   },
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "422"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"1 validation error: {'type': 'date_from_datetime_parsing', 'loc': ('body', 'session_date'), 'msg': 'Input should be a valid date or datetime, invalid character in year', 'input': '07/03/2026', 'ctx': {'error': 'invalid character in year'}}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1351, in update_recording   POST /api/v1/process_session\",\"data\":null}"
+   }
+  },
+  {
+   "step": 10,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/mesh?filename=walk_20260307_140509&downsample=2",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "mesh2",
+   "covers": "mesh:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "84"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"ids\":[0,1],\"frames\":3,\"type\":\"smpl\",\"faces\":[[0,1,2],[2,3,0]],\"meshes\":\"QUJDRA==\"}"
+   }
+  },
+  {
+   "step": 11,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/mesh?filename=walk_20260307_140509",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "mesh_default",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "84"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"ids\":[0,1],\"frames\":3,\"type\":\"smpl\",\"faces\":[[0,1,2],[2,3,0]],\"meshes\":\"QUJDRA==\"}"
+   }
+  },
+  {
+   "step": 12,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/mesh",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "mesh_nofile",
+   "note": "filename defaults to None",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "84"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"ids\":[0,1],\"frames\":3,\"type\":\"smpl\",\"faces\":[[0,1,2],[2,3,0]],\"meshes\":\"QUJDRA==\"}"
+   }
+  },
+  {
+   "step": 13,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/mesh?filename=x&downsample=two",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "334"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"1 validation error: {'type': 'int_parsing', 'loc': ('query', 'downsample'), 'msg': 'Input should be a valid integer, unable to parse string as an integer', 'input': 'two'}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 2018, in get_mesh   GET /api/v1/mesh\",\"data\":null}"
+   }
+  },
+  {
+   "step": 14,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/smpl_trials",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "trials",
+   "covers": "smpl_trials:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "196"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"participant_id\":\"p1\",\"session_date\":\"2026-03-07\",\"video_base_filename\":\"walk_20260307_140509\"},{\"participant_id\":\"Zoë\",\"session_date\":\"2026-03-08\",\"video_base_filename\":\"tug_20260308_090000\"}]"
+   }
+  },
+  {
+   "step": 15,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/smpl_trials?model=smplx",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "trials_smplx",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "196"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"participant_id\":\"p1\",\"session_date\":\"2026-03-07\",\"video_base_filename\":\"walk_20260307_140509\"},{\"participant_id\":\"Zoë\",\"session_date\":\"2026-03-08\",\"video_base_filename\":\"tug_20260308_090000\"}]"
+   }
+  },
+  {
+   "step": 16,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/smpl?filename=walk_20260307_140509&model=smpl",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "id": "smpl",
+   "covers": "smpl:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "71"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"ids\":[0],\"frames\":-1,\"type\":\"smpl\",\"faces\":[[0,1,2]],\"meshes\":\"QUJD\"}"
+   }
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Uninitialized",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": null,
+   "cams": [],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [],
+  "dj_calls": [
+   {
+    "fn": "run_calibration",
+    "args": {
+     "vid_base": "calib_20260307_140509",
+     "vid_path": "data/p1/20260307",
+     "checkerboard_size": 109.0,
+     "checkerboard_dim": [
+      5,
+      7
+     ],
+     "charuco": true
+    }
+   },
+   {
+    "fn": "run_calibration",
+    "args": {
+     "vid_base": "calib_20260307_140509",
+     "vid_path": "data/p1/20260307",
+     "checkerboard_size": 110.0,
+     "checkerboard_dim": [
+      4,
+      6
+     ],
+     "charuco": false
+    }
+   },
+   {
+    "fn": "run_calibration",
+    "args": {
+     "vid_base": "calib_20260307_140509",
+     "vid_path": "data/p1/20260307",
+     "checkerboard_size": 109.0,
+     "checkerboard_dim": [
+      5,
+      7
+     ],
+     "charuco": true
+    }
+   },
+   {
+    "fn": "run_calibration",
+    "args": {
+     "vid_base": "calib_20260307_140509",
+     "vid_path": "data/p1/20260307",
+     "checkerboard_size": 110.0,
+     "checkerboard_dim": [
+      4,
+      6
+     ],
+     "charuco": false
+    }
+   },
+   {
+    "fn": "push_to_datajoint",
+    "args": [
+     "p1",
+     "2026-03-07",
+     "CUET"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "get_mesh",
+    "args": [
+     "walk_20260307_140509",
+     2
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "get_mesh",
+    "args": [
+     "walk_20260307_140509",
+     5
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "get_mesh",
+    "args": [
+     null,
+     5
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "get_smpl_trials",
+    "args": [
+     "smpl"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "get_smpl_trials",
+    "args": [
+     "smplx"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "get_smpl_trajectory",
+    "args": [
+     "walk_20260307_140509",
+     "smpl"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {}
+ }
+}

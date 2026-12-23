@@ -1,0 +1,607 @@
+{
+ "fixture_set": "B1 pure functions",
+ "work_package": "WP03",
+ "equivalence_level": "E0",
+ "generator": "rust_acquisition/oracle/gen_pure.py",
+ "generator_sha256": "6bb54945c11de513be1c93864d952ff42197f1ba5a2bfcc8da1fbcab25b432b3",
+ "arguments": {
+  "pyjson_trees": 10000,
+  "pyround_cases": 50000,
+  "timespread_property_cases": 100000,
+  "seeds": {
+   "hash": "4d43545f48415348",
+   "pyjson": "4d43545f4a534f4e",
+   "pyround": "4d43545f524f554e",
+   "timespread": "4d43545f54535f31",
+   "serial_decode": "4d43545f53455231",
+   "sysmon_cpu": "4d43545f43505531"
+  }
+ },
+ "regeneration": "python3 rust_acquisition/oracle/gen_pure.py --check  (byte-identical no-op expected)",
+ "oracle": {
+  "definition": "O = base_commit + patches, otherwise unmodified (plan 2.1)",
+  "base_commit": "4e915291d884c1b8752725721feb5a589822b4c3",
+  "patches": [
+   {
+    "id": "0001",
+    "fixes": "K1",
+    "source": "rust_acquisition/oracle/patches/0001-first-segment-dropped-frame.patch",
+    "sha256": "6a5cb16b498c17d561d731650d7c266ecdd67b94f2ae191cd088bdb7a3e28d8a"
+   },
+   {
+    "id": "0002",
+    "fixes": "K31",
+    "source": "rust_acquisition/oracle/patches/0002-stale-stop-latch.patch",
+    "sha256": "276779082b3359339b0401ee81c0f8e105bdaea0291d179efdd84994ac416af5"
+   }
+  ],
+  "sources": {
+   "multi_camera/acquisition/flir_recording_api.py": {
+    "sha256": "ca25d4e36b4fc2aff3c063f011dd9409f684837430c27c5afe57de4a2293e96b",
+    "sha256_at_base": "199d4800035e644559109a40925abf55d5ca662f2ef60340a36765ae400b6efb"
+   },
+   "multi_camera/acquisition/diagnostics/system_monitor.py": {
+    "sha256": "33ca7e13211c555c553e34c475d9ebeed2c449dadde5c7e7219724d6e0e4c70f",
+    "sha256_at_base": "33ca7e13211c555c553e34c475d9ebeed2c449dadde5c7e7219724d6e0e4c70f"
+   }
+  },
+  "function_source_sha256": {
+   "flir_recording_api.calculate_timespread_drift": "9c70a31dda341544d3f987edcdeb7380be472c81a696039b6bfb5e1ce6d58ef5",
+   "flir_recording_api.classify_spinnaker_error": "5ca5716c9fb02bbf1ca8b515df7f14985ed82cb2f98b442d2cc544361d052ace",
+   "flir_recording_api.FlirRecorder.get_config_hash": "ef09bb913c70fbd5df3ad873d353759f80d003d8e22be31aec9e64aaff7efd06",
+   "flir_recording_api.FlirRecorder.get_system_info": "203ef217c6aea373e0831c5cb2d7f28e6b6a23facda198542a590e62a92ca0c5",
+   "flir_recording_api.FlirRecorder.get_detailed_processor_info": "bcd3e18f097aafb5e0f7201b5ddf3bdc10f109e47888bcd6881debfaabd6f1a2",
+   "flir_recording_api.FlirRecorder.update_filename": "0f3702b0539552afaa1055abb671462738a84df97be824a891f3f36a85143a9a",
+   "flir_recording_api.FlirRecorder.process_serial_data": "36ae5eb238270c662c38f927443b77aa107f8d1f94ab0d6f2bb0675a33b5499d",
+   "system_monitor.read_nic_stats": "c59b517eadab9071e9ce6aff25fe125be12e5c29cba9e22d6216d1c65c63cbf4",
+   "system_monitor.read_cpu_ticks": "50e83d8aef439bd8439d7d93d6fad6cf84be22a0d96817fa9cab14c0370a7c70",
+   "system_monitor.compute_cpu_utilization": "ce560b9bdd2d89b835614b3e3c9a6b14eb65a7b026f0b1e843f6ba83374c8212",
+   "system_monitor.detect_network_interface": "f5c7a696b828252f5661d127618f72c56facd3847a98fe584048488288e211d5",
+   "system_monitor.SystemMonitor": "2f39945b7cd6452e35541d75662849a56921af074da79a8282278eb209db768b"
+  },
+  "pyspin": "inert stub; no function exercised by B1 touches PySpin"
+ },
+ "guards": {
+  "no_hw": true,
+  "no_datajoint": true
+ },
+ "libraries": {
+  "python": "3.10.12",
+  "python_implementation": "CPython",
+  "json_c_accelerator": true,
+  "float_repr_style": "short",
+  "preferred_encoding": "UTF-8",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "bottleneck": null,
+  "numexpr": null,
+  "PyYAML": "6.0.3",
+  "libyaml": true,
+  "starlette": "1.7.0"
+ },
+ "provisional": {
+  "status": "provisional",
+  "reason": "D11 (pip freeze of the production acquisition image) has not been provided. These goldens were generated with the development container's packages listed under 'libraries'.",
+  "version_sensitive_sets": {
+   "timespread": [
+    "pandas",
+    "numpy"
+   ],
+   "hash": [
+    "PyYAML",
+    "libyaml"
+   ],
+   "pyjson": [
+    "starlette (compact profiles only)"
+   ]
+  },
+  "version_insensitive_sets": [
+   "pyround",
+   "update_filename",
+   "serial_decode",
+   "classify",
+   "sysmon",
+   "system_info"
+  ],
+  "action": "when D11 arrives, rerun the generator in a venv pinned to it; any changed file goes through the plan 11 rework protocol"
+ },
+ "quirk_decisions": {
+  "K1": "fixed in O (D2); not exercised by B1",
+  "K31": "fixed in O (D13); not exercised by B1",
+  "K9": "update_filename chains record every successive name, so a double call is two steps",
+  "K10": "acquisition_frame_rate is an input of the update_filename cases",
+  "K11": "round() is ties-to-even; tie cases are tagged K11",
+  "K13": "detect_network_interface: first 'up' non-lo entry in readdir order, else the first candidate; readdir order is explicit in every fixture tree",
+  "K16": "excluded serials are removed from camera-info before hashing",
+  "K36": "compact (WebSocket) allows NaN; compact_strict (REST) fails with ValueError"
+ },
+ "sets": {
+  "hash": {
+   "configs": 55,
+   "salts": [
+    "",
+    "0f1e2d3c4b5a6978",
+    "00000000deadbeef",
+    "s\u00e5lt \u2713 \u65e5\u672c"
+   ],
+   "exclusion_cases": 898,
+   "hashes": 3592,
+   "functions": [
+    "FlirRecorder.get_config_hash",
+    "yaml.safe_load",
+    "json.dumps(sort_keys=True)"
+   ],
+   "depends_on": [
+    "PyYAML",
+    "libyaml",
+    "cpython json"
+   ]
+  },
+  "pyjson": {
+   "trees": 10000,
+   "files": [
+    "pyjson/trees_00.jsonl",
+    "pyjson/trees_01.jsonl",
+    "pyjson/trees_02.jsonl"
+   ],
+   "classes": {
+    "exotic_keys": 334,
+    "fixed": 27,
+    "float_list": 1642,
+    "int_keys": 642,
+    "int_list": 693,
+    "mixed_keys": 448,
+    "nested": 2473,
+    "scalar": 528,
+    "sidecar_like": 929,
+    "special_floats": 365,
+    "strings": 1380,
+    "surrogates": 539
+   },
+   "error_outcomes": {
+    "sidecar_sorted": 214,
+    "compact": 243,
+    "compact_strict": 772
+   },
+   "profiles": {
+    "sidecar": "json.dump(value, file) with defaults (fra write_metadata_queue); the file adds no newline here",
+    "sidecar_sorted": "json.dumps(value, sort_keys=True) (get_config_hash pre-image)",
+    "compact": "starlette WebSocket.send_json text, UTF-8 encoded (plan 7.10 pyjson-compact, K36)",
+    "compact_strict": "starlette JSONResponse.render (plan 7.10 pyjson-compact-strict, K20)"
+   },
+   "functions": [
+    "json.dump",
+    "json.dumps",
+    "starlette.responses.JSONResponse.render",
+    "starlette.websockets.WebSocket.send_json"
+   ],
+   "depends_on": [
+    "cpython json",
+    "starlette"
+   ]
+  },
+  "pyround": {
+   "cases": 50000,
+   "by_ndigits": {
+    "-1": 3134,
+    "-2": 3079,
+    "0": 3174,
+    "1": 9349,
+    "2": 6109,
+    "3": 9480,
+    "4": 3089,
+    "6": 3147,
+    "none": 9439
+   },
+   "functions": [
+    "round(float)",
+    "round(float, int)"
+   ],
+   "depends_on": [
+    "cpython float"
+   ]
+  },
+  "timespread": {
+   "edge_cases": 834,
+   "edge_outcomes": {
+    "float": 692,
+    "int_minus_one": 140,
+    "error": 2
+   },
+   "property_cases": 100000,
+   "property_outcomes": {
+    "float": 87946,
+    "int_minus_one": 12054,
+    "error": 0,
+    "zero_spread": 16502
+   },
+   "property_generator": "timespread_property_case() in the generator; SplitMix64, integer-only (README)",
+   "functions": [
+    "calculate_timespread_drift"
+   ],
+   "depends_on": [
+    "pandas",
+    "numpy"
+   ]
+  },
+  "update_filename": {
+   "cases": 109,
+   "errors": 14,
+   "functions": [
+    "FlirRecorder.update_filename",
+    "datetime.strptime",
+    "round"
+   ],
+   "depends_on": [
+    "cpython datetime"
+   ],
+   "quirks": [
+    "K9",
+    "K10",
+    "K11"
+   ]
+  },
+  "serial_decode": {
+   "cases": 453,
+   "raw_model_cases": 430,
+   "raw_model": "NUL-terminated buffer, UTF-8 decoded with surrogateescape (plan 7.6; SWIG string conversion). The str-level input ('data') is the oracle's real input; the byte level is a model to confirm on hardware.",
+   "functions": [
+    "FlirRecorder.process_serial_data"
+   ],
+   "depends_on": [
+    "cpython str"
+   ]
+  },
+  "classify": {
+   "cases": 72,
+   "by_code": {
+    "None": 18,
+    "camera_handle_invalid": 4,
+    "camera_wrong_subnet": 16,
+    "gpio_linemode_rejected": 15,
+    "ptp_node_not_writable": 17,
+    "pyspin_system_uninitialized": 2
+   },
+   "functions": [
+    "classify_spinnaker_error"
+   ],
+   "depends_on": [
+    "cpython str.lower"
+   ]
+  },
+  "sysmon": {
+   "read_nic_stats": 28,
+   "read_cpu_ticks": 21,
+   "compute_cpu_utilization": 2012,
+   "detect_network_interface": 24,
+   "system_monitor": 21,
+   "cross_checked_against_real_filesystem": {
+    "nic": 26,
+    "cpu_ticks": 20,
+    "detect": 23,
+    "monitor": 20
+   },
+   "functions": [
+    "read_nic_stats",
+    "read_cpu_ticks",
+    "compute_cpu_utilization",
+    "detect_network_interface",
+    "SystemMonitor._loop",
+    "SystemMonitor._take_snapshot"
+   ],
+   "depends_on": [
+    "cpython int/str/round",
+    "utf-8 locale"
+   ],
+   "quirks": [
+    "K13"
+   ]
+  },
+  "system_info": {
+   "cases": 24,
+   "functions": [
+    "FlirRecorder.get_system_info",
+    "FlirRecorder.get_detailed_processor_info"
+   ],
+   "depends_on": [
+    "cpython str",
+    "utf-8 locale"
+   ],
+   "note": "platform.* and /proc/cpuinfo are scripted; no value of the generating host is recorded"
+  }
+ },
+ "files": {
+  "classify/cases.jsonl": {
+   "bytes": 37328,
+   "sha256": "e53b8ccaac0b3199cdbe792782c1d7d9dbd6c555499050fc21458faa3642774c"
+  },
+  "hash/cases.jsonl": {
+   "bytes": 673555,
+   "sha256": "bacba779e7049a0ca8fcdcfda20856cbcf585b8f76790f4e4abdf834fab7aeae"
+  },
+  "hash/configs/ambulation_lab_config_10MWT.yaml": {
+   "bytes": 1532,
+   "sha256": "76cc183303a33804d7d25fb9195b18b16d5d16808606cda63d8c2e793adae928"
+  },
+  "hash/configs/ambulation_lab_config_12_cam.yaml": {
+   "bytes": 1737,
+   "sha256": "550d77fc511ae1980fa87fb593689c529398fc029867ed6c5172c813e83c748a"
+  },
+  "hash/configs/ambulation_lab_config_6_cam.yaml": {
+   "bytes": 1485,
+   "sha256": "c4a7a065286f9dbbd671a67e80f4007f8fde318d4411d142260cab147d3bdead"
+  },
+  "hash/configs/ambulation_lab_config_8_cam.yaml": {
+   "bytes": 1753,
+   "sha256": "b34f8c7bc1965759f49c8cb5e1cab61e980d4e0d1c0d92d6e73628479d853ca4"
+  },
+  "hash/configs/ambulation_lab_config_circuts.yaml": {
+   "bytes": 1745,
+   "sha256": "4834ffe3dad7bf6acc4247cb5b1e3372dc0b8b99cd6522321ec6256f310e990d"
+  },
+  "hash/configs/archive/ambulation_lab_22421978.yaml": {
+   "bytes": 181,
+   "sha256": "2b2a3edaa1e92c2f033111bc9947c0b5ffa11c0e91bc3b515c27c90ce0406b32"
+  },
+  "hash/configs/archive/ambulation_lab_22421979.yaml": {
+   "bytes": 181,
+   "sha256": "a16ad0ea0ffa4ac8f2755b89ea869f3c72ab5dd0795cc55701f23057903ee3c4"
+  },
+  "hash/configs/archive/ambulation_lab_22421983.yaml": {
+   "bytes": 181,
+   "sha256": "f048e0372aaaaf1cd6b2229b700cb977e345bfc7a491148d84e98c73c1dfb906"
+  },
+  "hash/configs/archive/ambulation_lab_23106542.yaml": {
+   "bytes": 181,
+   "sha256": "95a30fa4f611dd115cc9087dbbdd40614f748e3e1963b87e170642a9a42f8fe4"
+  },
+  "hash/configs/archive/ambulation_lab_23106548.yaml": {
+   "bytes": 181,
+   "sha256": "b88adc3adb9d867c2dd939c8b939031e9f428ba4d17a3d8ea1e1519acf06b6b9"
+  },
+  "hash/configs/archive/ambulation_lab_config_20230706.yaml": {
+   "bytes": 549,
+   "sha256": "9c1479d2c52d06056c7cc2ba56415abb123525ae409b7a1ceaad1e042f881d94"
+  },
+  "hash/configs/archive/ambulation_lab_config_6_cam.yaml": {
+   "bytes": 403,
+   "sha256": "485ffd84e8360fdc9fe820a3a3ab1b89c62293f86b2345cdbff8417c068a31a3"
+  },
+  "hash/configs/archive/cotton_lab_config_10_cam.yaml": {
+   "bytes": 572,
+   "sha256": "3c29d04cf9874344c0a909b75ab2937b557d1c273f5979a26f5feba597cc843d"
+  },
+  "hash/configs/archive/cotton_lab_config_11_cam.yaml": {
+   "bytes": 619,
+   "sha256": "6cd028331971cce4b23a42cadb785811458ec60d89dce71f457ff63d84e9bf56"
+  },
+  "hash/configs/archive/cotton_lab_config_12_cam.yaml": {
+   "bytes": 662,
+   "sha256": "39c59e91ad4d77945fe07feb7c0ba6a7720ada0ac70d1a40105fd3c95fcb93a3"
+  },
+  "hash/configs/archive/cotton_lab_config_13_cam.yaml": {
+   "bytes": 572,
+   "sha256": "3c29d04cf9874344c0a909b75ab2937b557d1c273f5979a26f5feba597cc843d"
+  },
+  "hash/configs/archive/mobile_system_config_20230801.yaml": {
+   "bytes": 481,
+   "sha256": "12b6b144601a53d686740cf69a012de0341feed745d87518962a6ea3a3ec235b"
+  },
+  "hash/configs/archive/test_config_20230825.yaml": {
+   "bytes": 481,
+   "sha256": "12b6b144601a53d686740cf69a012de0341feed745d87518962a6ea3a3ec235b"
+  },
+  "hash/configs/baby_oscar_confg.yaml": {
+   "bytes": 1528,
+   "sha256": "ceda57c14974d8b32af15c123436184cb7e06ff43a2dc6c3f55e6de1f1751610"
+  },
+  "hash/configs/cotton_lab_config_10_cam.yaml": {
+   "bytes": 1647,
+   "sha256": "ef2ff347f4791e58cc2ffe02a87bc49b26e3f50a43de6ba7c6d13bfdde252eb4"
+  },
+  "hash/configs/cotton_lab_config_11_cam.yaml": {
+   "bytes": 1748,
+   "sha256": "c1bbaedff00510c35dcc2887f1823be198eb06a23bbd09fa304f8bf7652d5590"
+  },
+  "hash/configs/cotton_lab_config_12_cam.yaml": {
+   "bytes": 1744,
+   "sha256": "910129a036f04a34bdb0372a42723a18df646ab05b4d6bf2f313c3e9dd4cc484"
+  },
+  "hash/configs/cotton_lab_config_2_cam_continuous.yaml": {
+   "bytes": 1721,
+   "sha256": "e1b44747702a8a0565b82f16f573d8032dd54c51d6f1be4a7f0b4b0ad9c5c2c5"
+  },
+  "hash/configs/cotton_lab_led_test_config.yaml": {
+   "bytes": 1238,
+   "sha256": "26bfcbb4e99c938760733e38d26f6910f315dc8013790711b25493105e747524"
+  },
+  "hash/configs/ir_cam_test_config_27S5MC.yaml": {
+   "bytes": 1266,
+   "sha256": "6d6f74a91b7b34ada36c68532a021c18e700fb8124053fb0a51a9f0f1e300a11"
+  },
+  "hash/configs/ir_cam_test_config_50S5MC.yaml": {
+   "bytes": 1266,
+   "sha256": "982263c10a2b7193472ce64d6c74b9741c9987fa10c45cddec7bd6bbde0b3ac7"
+  },
+  "hash/configs/ir_cam_test_config_both.yaml": {
+   "bytes": 1308,
+   "sha256": "49af5e7118838cfeb7f3aaa87f104ac2295a85aaf7ecc7b157068a6694328e05"
+  },
+  "hash/configs/marathon_config_11cam.yaml": {
+   "bytes": 1932,
+   "sha256": "c74d6ce718b0603f766f0d31c975d5aeaf3243beeb2c96564d4786f5ee4e4bf6"
+  },
+  "hash/configs/mobile_system_25E_20240425_config.yaml": {
+   "bytes": 1718,
+   "sha256": "b55a4662ad9e36917baf9ab23511dee434921f981cc6bb66168ff43865718fc7"
+  },
+  "hash/configs/multi_camera_configs/ambulation_lab_config_20230518_10_cam.yaml": {
+   "bytes": 512,
+   "sha256": "e2a94a2b23252efc966a6dc79dc49f55b9a5c2e93c5d632dd8d937694c0246e3"
+  },
+  "hash/configs/multi_camera_configs/ambulation_lab_config_20230518_8_cam.yaml": {
+   "bytes": 472,
+   "sha256": "2e220681506c0d600503f7587e178e9fd072f0319e58572c9a2886ecbecd24e5"
+  },
+  "hash/configs/multi_camera_configs/ambulation_lab_config_20230629_test.yaml": {
+   "bytes": 486,
+   "sha256": "2ee863f9690fe6f244317e68f8b88aaed30e739b35e476a34f60d446410a128d"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20221102.yaml": {
+   "bytes": 238,
+   "sha256": "cc4882e11576a12dbf2052c151e68b714dd0ea61ed400960e0e53680bc10a764"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20221207.yaml": {
+   "bytes": 240,
+   "sha256": "93c34884abcd36052588cdfbb690241b8a53c40534ffb0aca1af9d7f72996c57"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20221220.yaml": {
+   "bytes": 334,
+   "sha256": "8e874d83925676732621c34b23f83e53350a1ac74a1838471b9f6d40e5f7c81d"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230112.yaml": {
+   "bytes": 472,
+   "sha256": "2e220681506c0d600503f7587e178e9fd072f0319e58572c9a2886ecbecd24e5"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230215.yaml": {
+   "bytes": 609,
+   "sha256": "f203a9f849dadca1886b494ca35677a2016df0ad6e5ed88bd81f9e39edc0ae04"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230215a.yaml": {
+   "bytes": 609,
+   "sha256": "f203a9f849dadca1886b494ca35677a2016df0ad6e5ed88bd81f9e39edc0ae04"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230215b.yaml": {
+   "bytes": 653,
+   "sha256": "ef276cc497e3d7f0bdbeeb27338972530d12b0f50ad5c34479d653bd0a971ba3"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230215c.yaml": {
+   "bytes": 653,
+   "sha256": "07ace31aee4291ebfa1e4690f36765acb715ea87c97c92bf88f2c1887700d143"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230301_test.yaml": {
+   "bytes": 423,
+   "sha256": "fb6d6554cb2412418715c0302ea1d9bc1a58d3b2a56aadbd47b5c8be030eca10"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230302_testa.yaml": {
+   "bytes": 423,
+   "sha256": "d9980998f6f1373853dec2e9db89893aebe88b6d399df0685f9e3a8eaa10e6e7"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230302_testb.yaml": {
+   "bytes": 423,
+   "sha256": "54fa648f7ed4dab03155dee3b5e3176679f5c926e3c1c9e51dfb334c7de809a9"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230302_testc.yaml": {
+   "bytes": 423,
+   "sha256": "83cbf89a2b270933e972d7572febc73e677849933a4b4b56d2f6b17753d5b34b"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230302a.yaml": {
+   "bytes": 653,
+   "sha256": "b37ef06a2329de11f829a95d92444d533dcb579a86a905a602107e9fded189d1"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230324_test.yaml": {
+   "bytes": 563,
+   "sha256": "9bd1c59cc77e1cb821558c5e88f464a2c76c387806e9c7d9412d6c9a1c985a88"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_20230331_test.yaml": {
+   "bytes": 561,
+   "sha256": "dca6b7d32697a0d3b5998454d37f5375e1170945c610d9abc8f6427c91114664"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_focusing.yaml": {
+   "bytes": 156,
+   "sha256": "f88a2ba476e4d598ef54b52ac7f99ec683f73678f2ac8285cb7ff3a4c6f6e823"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_focusing2.yaml": {
+   "bytes": 156,
+   "sha256": "2f7c672667bfc95fcbe351ad4156ec5cc192637fd24e525c3b34ae37b609dd38"
+  },
+  "hash/configs/multi_camera_configs/config_archive/ambulation_lab_config_test.yaml": {
+   "bytes": 512,
+   "sha256": "e2a94a2b23252efc966a6dc79dc49f55b9a5c2e93c5d632dd8d937694c0246e3"
+  },
+  "hash/configs/multi_camera_configs/config_archive/cotton_lab_config_20221109.yaml": {
+   "bytes": 498,
+   "sha256": "14a150ca2c35fd3fdf570c8fd0f41f8b0e6498d38e0836c1c6e74fd7b8dadddd"
+  },
+  "hash/configs/multi_camera_configs/config_archive/cotton_lab_config_20230301_test.yaml": {
+   "bytes": 498,
+   "sha256": "c6d78a28162bc2c4027c23d2c5e1ed53d38904f4c89b0312bfc0c063b6326a69"
+  },
+  "hash/configs/multi_camera_configs/config_archive/cotton_lab_config_20230324_test.yaml": {
+   "bytes": 498,
+   "sha256": "14a150ca2c35fd3fdf570c8fd0f41f8b0e6498d38e0836c1c6e74fd7b8dadddd"
+  },
+  "hash/configs/multi_camera_configs/config_archive/cotton_lab_config_test.yaml": {
+   "bytes": 500,
+   "sha256": "8d0f7079696280e45f284cfd2d56ada0e93c97c11ffec3f678a32b45d5c159f1"
+  },
+  "hash/configs/multi_camera_configs/cotton_lab_config_20230404.yaml": {
+   "bytes": 498,
+   "sha256": "35e05e1c785c22dc07abef0f42c3c02fa32e7085f532f60b114dd73b8e2bfe91"
+  },
+  "pyjson/trees_00.jsonl": {
+   "bytes": 3498553,
+   "sha256": "ff3727378ad3d79158397f81af026ff03a17bd686b30134ed1e1107841e62be6"
+  },
+  "pyjson/trees_01.jsonl": {
+   "bytes": 3497131,
+   "sha256": "a5bb82ca925db317da6bfcfbb9a6b2ffdde4a658a97fed7168513796f78155aa"
+  },
+  "pyjson/trees_02.jsonl": {
+   "bytes": 1902990,
+   "sha256": "771e8c9b700d428cb1695c75e9a768b2abeecc0cc451f61a400deb811aa3407e"
+  },
+  "pyround/cases.jsonl": {
+   "bytes": 2166541,
+   "sha256": "27e6fb3089c9ace27d4142262df48f8ebf26c8788a499a986024cf2497767aae"
+  },
+  "serial_decode/cases.jsonl": {
+   "bytes": 111744,
+   "sha256": "47e3a60c99bd6796dcdc3c9bfbff2f300b60f321e8d0242d30b78d4d356a6a7f"
+  },
+  "sysmon/compute_cpu_utilization.jsonl": {
+   "bytes": 852477,
+   "sha256": "3d49d159710ea962e48a688cf55337acc869a9319933ec181a9e4d2d6f2ba631"
+  },
+  "sysmon/detect_network_interface.jsonl": {
+   "bytes": 19423,
+   "sha256": "6dc10b1acf78c94c4812e56f530e33a662ae3bec0e10e07682895f718436a634"
+  },
+  "sysmon/read_cpu_ticks.jsonl": {
+   "bytes": 5606,
+   "sha256": "79be0b0c1004387ca46bd97319b750636d700210d9b78f4d04bea1b9b3b3a3c9"
+  },
+  "sysmon/read_nic_stats.jsonl": {
+   "bytes": 20357,
+   "sha256": "2e491b6f71ca35c15d90ff5fbde6599bf1bdcbf3210b032ece5a311ae59090ed"
+  },
+  "sysmon/system_monitor.jsonl": {
+   "bytes": 44216,
+   "sha256": "7647dd3b1e77157803fb4ad616b3dba2bfa0389fa45e86e6d24fdc9ddfe9a44f"
+  },
+  "system_info/cases.jsonl": {
+   "bytes": 17952,
+   "sha256": "2e23607b668e94c1540ce7af7bfdeef6dbd988588289337e619eb6980aa165f5"
+  },
+  "timespread/edge_cases.jsonl": {
+   "bytes": 547503,
+   "sha256": "e135c335a74e574e1556e6634e1c9439cfae85605b8fe14e8da8e421e88e9cff"
+  },
+  "timespread/property_digests.json": {
+   "bytes": 7193,
+   "sha256": "4a6f7e65e02ccc00eeacf88d9ca6e13f99f3f86c7c848392d2bf89b736a49d30"
+  },
+  "timespread/property_expected.txt": {
+   "bytes": 1731244,
+   "sha256": "331a1d61bfad3ef47c8b8f8fa5af6259e5290d7f235288db38dd77c396b8efe5"
+  },
+  "timespread/property_first_cases.jsonl": {
+   "bytes": 113398,
+   "sha256": "8d6d00184b2ef2de727ab1fa5676b6adb81caf6f1b4e5dda173566d6b6f7390b"
+  },
+  "update_filename/cases.jsonl": {
+   "bytes": 39061,
+   "sha256": "6cb614d49cd8faf644856aa39732497e14a2cba1811526c31d49a9321aa934b0"
+  }
+ }
+}

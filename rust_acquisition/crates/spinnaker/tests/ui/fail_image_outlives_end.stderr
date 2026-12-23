@@ -1,0 +1,12 @@
+error[E0505]: cannot move out of `streaming` because it is borrowed
+  --> tests/ui/fail_image_outlives_end.rs:12:30
+   |
+ 9 |     let mut streaming = streaming();
+   |         ------------- binding `streaming` declared here
+10 |     let image = streaming.next_image(GrabTimeout::ENGINE).unwrap();
+   |                 --------- borrow of `streaming` occurs here
+11 |     // EndAcquisition (explicit) while the image is still in use.
+12 |     let (_camera, _result) = streaming.end();
+   |                              ^^^^^^^^^ move out of `streaming` occurs here
+13 |     let _ = image.frame_id();
+   |             ----- borrow later used here

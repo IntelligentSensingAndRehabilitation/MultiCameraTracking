@@ -1,0 +1,35 @@
+schema: 1
+id: session_summary
+title: GET /health/session_summary - 404 without a session, empty session, findings from sidecars (bridge-served in Rust)
+refs: ["B:/health/session_summary", "5.1 /internal/session_summary", "F.2 test_session_summary", "fa:684-809"]
+bridge:
+  # GET /internal/session_summary?session_dir=data/p1/20260307 must answer with these bodies.
+  proxied:
+    empty:
+      status: 200
+      content_type: application/json
+      body: '{"n_trials":0,"insights":[],"recommendations":[],"trial_findings":[],"session_header":"Session: p1 — 2026-03-07 (no trials yet)","generated_at":"2026-03-07T14:05:09.123456Z"}'
+    one_clean:
+      status: 200
+      content_type: application/json
+      body: '{"n_trials":1,"insights":[],"recommendations":[],"trial_findings":[],"session_header":"Session: p1 — 2026-03-07 (1 trial, 14:05:00 → 14:05:00)","generated_at":"2026-03-07T14:05:09.123456Z"}'
+    three_trials:
+      status: 200
+      content_type: application/json
+      body: '{"n_trials":3,"insights":[],"recommendations":[],"trial_findings":["Repeat offender cameras: cam 20000002: 2/2 trials","Per-camera drift frequency:\n    cam 20000002: 2 / 2 drift trials"],"session_header":"Session: p1 — 2026-03-07 (3 trials, 14:05:00 → 14:15:00)","generated_at":"2026-03-07T15:00:00Z"}'
+steps:
+  - {http: "GET /api/v1/health/session_summary", covers: "session_summary:404"}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "GET /api/v1/health/session_summary", id: empty, note: "no trials yet"}
+  - control:
+      files:
+        - {path: data/p1/20260307/walk_20260307_140500.json, sidecar: {serials: ["20000001", "20000002"], n_frames: 30}}
+  - {http: "GET /api/v1/health/session_summary", id: one_clean, covers: "session_summary:200"}
+  - {control: {clock: "2026-03-07T15:00:00"}}
+  - control:
+      files:
+        - {path: data/p1/20260307/walk_20260307_140600.json,
+           sidecar: {serials: ["20000001", "20000002"], n_frames: 30, frame_id_offsets: [{frame: 10, cam: 1, add: 3}]}}
+        - {path: data/p1/20260307/tug_20260307_141500.json,
+           sidecar: {serials: ["20000001", "20000002"], n_frames: 30, frame_id_offsets: [{frame: 3, cam: 1, add: 1}, {frame: 20, cam: 1, add: 2}]}}
+  - {http: "GET /api/v1/health/session_summary", id: three_trials, note: "generated_at without microseconds, UTC"}

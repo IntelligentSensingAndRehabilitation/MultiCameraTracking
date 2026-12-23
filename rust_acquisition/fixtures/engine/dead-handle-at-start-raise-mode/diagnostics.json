@@ -1,0 +1,18 @@
+[
+ {
+  "level": "warn",
+  "code": "camera_status_unreadable",
+  "message": "A camera handle did not respond to a basic status read: Spinnaker: Camera is no longer valid. [-1002]. Try Restart acquisition.",
+  "details": {
+   "serial": "?"
+  }
+ },
+ {
+  "level": "warn",
+  "code": "camera_handle_invalid",
+  "message": "A camera handle was dead at start of trial (skipping it): Spinnaker: Camera is no longer valid. [-1002]. Click Restart acquisition to bring it back in.",
+  "details": {
+   "serial": "?"
+  }
+ }
+]

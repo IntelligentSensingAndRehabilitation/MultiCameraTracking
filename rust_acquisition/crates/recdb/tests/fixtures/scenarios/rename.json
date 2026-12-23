@@ -1,0 +1,163 @@
+{
+"base": null,
+"ops": [
+{
+"op": "add_recording",
+"participant_name": "p1",
+"session_date": "2026-02-03",
+"session_path": "data/p1/20260203",
+"filename": "data/p1/20260203/trial_a",
+"recording_timestamp": "2026-02-03T10:00:00",
+"comment": "a"
+},
+{
+"op": "add_recording",
+"participant_name": "p1",
+"session_date": "2026-02-03",
+"session_path": "data/p1/20260203",
+"filename": "data/p1/20260203/trial_b",
+"recording_timestamp": "2026-02-03T10:01:00",
+"comment": "b"
+},
+{
+"op": "add_recording",
+"participant_name": "p2",
+"session_date": "2026-02-03",
+"session_path": "data/p2/20260203",
+"filename": "data/p2/20260203/trial_a",
+"recording_timestamp": "2026-02-03T10:02:00",
+"comment": "c"
+},
+{
+"op": "add_recording",
+"participant_name": "p1",
+"session_date": "2026-02-03",
+"session_path": "data/p1/20260203",
+"filename": "data/p1/20260203/top",
+"recording_timestamp": "2026-02-03T10:03:00",
+"comment": "d"
+},
+{
+"op": "sql",
+"script": "UPDATE recordings SET filename = 'toplevel' WHERE id = 4;"
+},
+{
+"op": "mkdir",
+"path": "data/p1/20260203/trial_a"
+},
+{
+"op": "touch",
+"path": "data/p1/20260203/trial_a/cam0.mkv"
+},
+{
+"op": "mkdir",
+"path": "data/p1/20260203/occupied"
+},
+{
+"op": "touch",
+"path": "data/p1/20260203/trial_b.json"
+},
+{
+"op": "tree"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260203/trial_a",
+"new_filename": "/data/p1/20260203/x"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260203/trial_a",
+"new_filename": "data/p1/20260203/../20260203/x"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260203/trial_a",
+"new_filename": "data/p1/x"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260203/trial_a",
+"new_filename": "x"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p3",
+"filename": "data/p1/20260203/trial_a",
+"new_filename": "data/p1/20260203/x"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260203/nope",
+"new_filename": "data/p1/20260203/x"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260203/trial_a",
+"new_filename": "data/p1/20260203/trial_b"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260203/trial_a",
+"new_filename": "data/p1/20260203/trial_a"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260203/trial_a",
+"new_filename": "data/p1/20260203/occupied"
+},
+{
+"op": "tree"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260203/trial_a",
+"new_filename": "data/p1/20260203/renamed \u00e9"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "data/p1/20260203/trial_b",
+"new_filename": "data/p1/20260203/trial_a"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "toplevel",
+"new_filename": "top2"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p1",
+"filename": "top2",
+"new_filename": ""
+},
+{
+"op": "rename_recording_entry",
+"participant": "p2",
+"filename": "data/p2/20260203/trial_a",
+"new_filename": "data/p2/20260203//y"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p2",
+"filename": "data/p2/20260203//y",
+"new_filename": "data/p2/20260203/"
+},
+{
+"op": "tree"
+},
+{
+"op": "get_recordings"
+}
+]
+}

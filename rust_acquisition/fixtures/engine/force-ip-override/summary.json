@@ -1,0 +1,43 @@
+{
+ "scenario": "force-ip-override",
+ "outcome": {
+  "kind": "return"
+ },
+ "statuses": [
+  "Uninitialized"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "force_ip",
+   "returned": {
+    "mac": "00:11:1c:00:00:01",
+    "ip": "192.168.1.77"
+   }
+  },
+  {
+   "step": 1,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "Clear": 2,
+  "GetByIndex": 2,
+  "GetInstance": 1,
+  "GetInterfaces": 1,
+  "GetNode": 6,
+  "ReleaseInstance": 1,
+  "discover": 2,
+  "exec": 1,
+  "read": 2,
+  "write": 3
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": []
+}

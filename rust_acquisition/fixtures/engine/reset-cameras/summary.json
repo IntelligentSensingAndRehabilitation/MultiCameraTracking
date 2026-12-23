@@ -1,0 +1,71 @@
+{
+ "scenario": "reset-cameras",
+ "outcome": {
+  "kind": "return"
+ },
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle",
+  "Resetting",
+  "Reset complete. Waiting to reconfigure.",
+  "Configuring",
+  "Synchronized",
+  "Idle"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "configure",
+   "waits_requested_s": [],
+   "returned": null
+  },
+  {
+   "step": 1,
+   "op": "reset_cameras",
+   "waits_requested_s": [
+    0.1,
+    15
+   ],
+   "returned": null
+  },
+  {
+   "step": 2,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "Clear": 9,
+  "DeInit": 7,
+  "GetByIndex": 3,
+  "GetBySerial": 8,
+  "GetInstance": 3,
+  "GetInterfaces": 2,
+  "GetNodeMap": 4,
+  "GetNodes": 4,
+  "Init": 7,
+  "IsCameraInUse": 2,
+  "IsValid": 4,
+  "ReleaseInstance": 3,
+  "UpdateCameras": 2,
+  "discover": 9,
+  "exec": 3,
+  "is_readable": 32,
+  "is_writable": 80,
+  "read": 35,
+  "write": 86
+ },
+ "reset_serials": [
+  "24000001",
+  "24000002",
+  "24000003"
+ ],
+ "guard_violations": 0,
+ "trials": []
+}

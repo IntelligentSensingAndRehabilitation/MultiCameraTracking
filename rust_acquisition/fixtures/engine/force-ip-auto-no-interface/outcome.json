@@ -1,0 +1,9 @@
+{
+ "kind": "raise",
+ "step": 0,
+ "op": "force_ip",
+ "exception": {
+  "type": "RuntimeError",
+  "message": "Cannot auto-pick an IP: $NETWORK_INTERFACE not set. Pass an explicit ip=... or set NETWORK_INTERFACE."
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "schema": 1,
+ "transcript": "dv10_configure_guarded_ptp",
+ "comment": "Hand-written (plan DV10, the only sanctioned non-oracle expectation). Each entry states what the responsive Rust server returns for one event of the Python transcript and cites the DV10 clause. Every event, header and byte that is not listed, and every entry with rust.same_as_python, must equal the Python transcript. See ../README.md for the schema.",
+ "expect": [
+  {
+   "event": "configure",
+   "dv10": "unchanged",
+   "python": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"config\":\"rig2.yaml\"}"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "not a concurrent request"
+  },
+  {
+   "event": "g_new_trial",
+   "dv10": "a",
+   "python": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Synchronizing).\"}"
+   },
+   "rust": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Configuring).\"}"
+   },
+   "timing": "immediate",
+   "why": "BUSY-guarded route arriving while the status is Configuring: the busy 409 with state = status at arrival"
+  },
+  {
+   "event": "g_preview",
+   "dv10": "a",
+   "python": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Synchronizing).\"}"
+   },
+   "rust": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Configuring).\"}"
+   },
+   "timing": "immediate",
+   "why": "as g_new_trial (/preview shares the text)"
+  },
+  {
+   "event": "g_restart",
+   "dv10": "a",
+   "python": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot restart acquisition while the system is busy (state: Synchronizing).\"}"
+   },
+   "rust": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot restart acquisition while the system is busy (state: Configuring).\"}"
+   },
+   "timing": "immediate",
+   "why": "as g_new_trial"
+  },
+  {
+   "event": "g_exclude",
+   "dv10": "a",
+   "python": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Synchronizing).\"}"
+   },
+   "rust": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot change camera exclusion while the system is busy (state: Configuring).\"}"
+   },
+   "timing": "immediate",
+   "why": "as g_new_trial"
+  },
+  {
+   "event": "g_restore",
+   "dv10": "a",
+   "python": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot restore camera defaults while the system is busy (state: Synchronizing).\"}"
+   },
+   "rust": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot restore camera defaults while the system is busy (state: Configuring).\"}"
+   },
+   "timing": "immediate",
+   "why": "as g_new_trial"
+  },
+  {
+   "event": "g_force_ip",
+   "dv10": "a",
+   "python": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot Force IP while the system is busy (status=Synchronizing).\"}"
+   },
+   "rust": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot Force IP while the system is busy (status=Configuring).\"}"
+   },
+   "timing": "immediate",
+   "why": "as g_new_trial (force_ip has its own text)"
+  },
+  {
+   "ws": "status",
+   "dv10": "c",
+   "rust": {
+    "same_as_python": true
+   },
+   "delivery": "live",
+   "why": "same four messages in the same order"
+  },
+  {
+   "final": true,
+   "dv10": "unchanged",
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "no guarded route ran in either implementation"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "sidecar-io-failure-enospc",
+ "python_oracle": {
+  "outcome_kind": "hang",
+  "hang_site": "fra:2230",
+  "hang_function": "start_acquisition",
+  "blocked_threads": {},
+  "statuses": [
+   "Uninitialized",
+   "Configuring",
+   "Synchronized",
+   "Idle",
+   "Recording"
+  ]
+ },
+ "deviation": "DV19",
+ "quirks": [],
+ "decision": "D16",
+ "decision_status": "provisional: council recommendation applied, owner sign-off pending",
+ "rust": {
+  "outcome": "return, then trial_failed",
+  "hang": false,
+  "sidecar_writer": "stops at the first error; no further sidecars; teardown does not hang",
+  "records": "the records completed before the error (none here)",
+  "final_status": "Idle",
+  "videos": "finalized, decoded = total_acquired",
+  "rows_inserted": "rows already recorded are inserted",
+  "trial_failed": {
+   "exception_type": "OSError",
+   "message": "Recording failed: [Errno 28] No space left on device: '<recording base>.json'"
+  }
+ },
+ "notes": [
+  "D16 is pending; the council recommends the liveness fix + trial_failed encoded here.",
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

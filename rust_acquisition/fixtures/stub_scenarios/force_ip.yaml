@@ -1,0 +1,31 @@
+schema: 1
+id: force_ip
+title: POST /cameras/{mac}/force_ip - auto and override, 404, JSON 500 with force_ip_failed, mode 409
+refs: ["B:/cameras/{mac}/force_ip", "C.4 force_ip_started/failed/complete", "F.2 test_force_ip_endpoint", "fa:1651-1735"]
+health:
+  wrong_subnet: [{mac: "00:11:22:33:44:55", current_ip: 169.254.12.7, model: Blackfly S BFS-PGE-31S4C}]
+recorder:
+  methods:
+    force_camera_ip:
+      calls:
+        - - {block: 0.1}
+          - {return: {mac: "$mac", ip: 192.168.1.240}}
+        - - {return: {mac: "$mac", ip: "$ip"}}
+        - - {raise: {class: ValueError, text: "No camera with MAC 00:11:22:33:44:66 found on re-enumeration"}}
+        - - {raise: {class: RuntimeError, text: "Camera 00:11:22:33:44:55 still off-subnet 5.0s after ForceIP. The camera is ignoring GVCP (stale switch ARP or dormant state). Try `sudo service isc-dhcp-server restart`, then retry; power-cycle as a last resort."}}
+steps:
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "GET /api/v1/health/cameras", note: "no config and no handles: camera enumeration is skipped, so the wrong-subnet camera is not reported"}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, covers: "force_ip:200"}
+  - {ws_collect: diag, until: {code: force_ip_complete}}
+  - {http: "POST /api/v1/cameras/00%3A11%3A22%3A33%3A44%3A55/force_ip", note: "percent-encoded MAC; explicit target",
+     json: {ip: 192.168.1.77, mask: 255.255.255.0, gateway: 192.168.1.1}}
+  - {ws_collect: diag, until: {code: force_ip_complete}}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:66/force_ip", json: {ip: null}, covers: "force_ip:404"}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}, covers: "force_ip:500"}
+  - {ws_collect: diag, until: {code: force_ip_failed}, covers: "insight:force_ip_failed"}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {ip: 5}}
+  - {control: {state: {deployment_mode: network}}}
+  - {http: "POST /api/v1/cameras/00:11:22:33:44:55/force_ip", json: {}}
+  - {snapshot: end}

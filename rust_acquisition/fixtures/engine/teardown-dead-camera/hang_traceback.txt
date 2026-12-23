@@ -1,0 +1,37 @@
+Thread 0x00007ef40a12f640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 740 in write_metadata_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007ef40a930640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007ef40b131640 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/queue.py", line 171 in get
+  File "/tmp/claude-0/-workspaces-MultiCameraTracking/8c5c12f6-092f-4c4c-8de5-b88e532d7426/scratchpad/O/multi_camera/acquisition/flir_recording_api.py", line 532 in write_image_queue
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007ef52877a640 (most recent call first):
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/scenario_runner.py", line 792 in run
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Current thread 0x00007ef5293e0000 (most recent call first):
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/scenario_runner.py", line 765 in hang
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/gen_engine.py", line 1545 in hang
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/scenario_runner.py", line 821 in child_main
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/gen_engine.py", line 1548 in child_main
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/gen_engine.py", line 2663 in main
+  File "/workspaces/MultiCameraTracking/rust_acquisition/oracle/gen_engine.py", line 2725 in <module>

@@ -1,0 +1,283 @@
+-- mct sqldump v1
+-- pragma
+journal_mode=delete
+user_version=0
+application_id=0
+encoding=UTF-8
+foreign_keys=0
+-- schema
+index|ix_imported_id|imported|CREATE INDEX ix_imported_id ON imported (id)
+index|ix_participant_fin_id|participant_fin|CREATE INDEX ix_participant_fin_id ON participant_fin (id)
+index|ix_participants_id|participants|CREATE INDEX ix_participants_id ON participants (id)
+index|ix_photos_id|photos|CREATE INDEX ix_photos_id ON photos (id)
+index|ix_recordings_id|recordings|CREATE INDEX ix_recordings_id ON recordings (id)
+index|ix_sessions_id|sessions|CREATE INDEX ix_sessions_id ON sessions (id)
+index|sqlite_autoindex_participant_fin_1|participant_fin|NULL
+table|imported|imported|CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|participant_fin|participant_fin|CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+table|participants|participants|CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+)
+table|photos|photos|CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|recordings|recordings|CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, duration FLOAT, recording_metadata JSON, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+)
+table|sessions|sessions|CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, 
+	fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+)
+-- iterdump
+BEGIN TRANSACTION;
+CREATE TABLE imported (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "imported" VALUES(1,2);
+CREATE TABLE participant_fin (
+	id INTEGER NOT NULL, 
+	participant_id INTEGER NOT NULL, 
+	fin VARCHAR NOT NULL, 
+	created_at DATETIME, 
+	updated_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (participant_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+CREATE TABLE participants (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	PRIMARY KEY (id)
+);
+INSERT INTO "participants" VALUES(1,'p101');
+INSERT INTO "participants" VALUES(2,'t7');
+INSERT INTO "participants" VALUES(3,'TF47');
+INSERT INTO "participants" VALUES(4,'Zoë');
+INSERT INTO "participants" VALUES(5,'tie');
+CREATE TABLE photos (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	original_filename VARCHAR, 
+	saved_path VARCHAR, 
+	description VARCHAR, 
+	file_size_mb FLOAT, 
+	upload_timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "photos" VALUES(1,1,'093000_p101.jpg','IMG 0.jpg','data/p101/20251103/images/093000_p101.jpg',NULL,1.234,'2025-11-03 09:00:30.000000');
+INSERT INTO "photos" VALUES(2,3,'093000_t7.jpg','IMG 1.jpg','data/t7/20251110/images/093000_t7.jpg','wristband',2.234,'2025-11-03 09:00:31.000000');
+INSERT INTO "photos" VALUES(3,4,'093000_TF47.jpg','IMG 2.jpg','data/TF47/20251103/images/093000_TF47.jpg',NULL,3.234,'2025-11-03 09:00:32.000000');
+INSERT INTO "photos" VALUES(4,6,'093000_TF47.jpg','IMG 2.jpg','data/TF47/20251117/images/093000_TF47.jpg',NULL,3.234,'2025-11-03 09:00:32.000000');
+INSERT INTO "photos" VALUES(5,11,'p.jpg','b','s',NULL,1.5,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(6,11,'p.jpg','a','s','d',1.5,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(7,11,'p.jpg','a','s',NULL,1.5,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(8,11,'p.jpg','a','s',NULL,1.0,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(9,11,'p.jpg','a','r',NULL,2.0,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(10,11,'p.jpg','a','s',NULL,1.0,'2026-05-01 10:00:00.000000');
+INSERT INTO "photos" VALUES(11,11,'a.jpg','z','z','z',9.0,'2026-05-01 11:00:00.000000');
+INSERT INTO "photos" VALUES(12,11,'p.jpg','a','s',NULL,1.0,'2026-05-01 11:00:00.000000');
+CREATE TABLE recordings (
+	id INTEGER NOT NULL, 
+	session_id INTEGER, 
+	filename VARCHAR, 
+	recording_timestamp DATETIME, 
+	comment VARCHAR, 
+	config_file VARCHAR, 
+	should_process BOOLEAN, 
+	timestamp_spread INTEGER, duration FLOAT, recording_metadata JSON, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES sessions (id)
+);
+INSERT INTO "recordings" VALUES(1,1,'data/p101/20251103/trial0_20251103_090000','2025-11-03 09:00:00.000000','baseline 10MWT: 12.34s',NULL,0,NULL,NULL,'{"comment": "edited after migration", "10mwt_time": 11.5}');
+INSERT INTO "recordings" VALUES(2,2,'data/t7/20251103/trial0_20251103_090000','2025-11-03 09:01:00.000250',NULL,'cotton_lab_config_12_cam.yaml',1,12,NULL,'{"comment": ""}');
+INSERT INTO "recordings" VALUES(3,2,'data/t7/20251103/trial1_20251103_090000','2025-11-03 09:02:00.000500','plain walking note','',1,3.75,NULL,'{"comment": "plain walking note"}');
+INSERT INTO "recordings" VALUES(4,3,'data/t7/20251110/trial0_20251103_090000','2025-11-03 09:03:00.000750','10MWT: 9.87s 10MWT: 12.34s',NULL,0,-1,NULL,'{"comment": "", "10mwt_time": 12.34}');
+INSERT INTO "recordings" VALUES(5,3,'data/t7/20251110/trial1_20251103_090000','2025-11-03 09:04:00.001000','fast walk 10mwt: 5.50s','cotton_lab_config_12_cam.yaml',1,0,NULL,'{"comment": "fast walk", "10mwt_time": 5.5}');
+INSERT INTO "recordings" VALUES(6,3,'data/t7/20251110/trial2_20251103_090000','2025-11-03 09:05:00.001250','','',1,NULL,NULL,'{"comment": ""}');
+INSERT INTO "recordings" VALUES(7,4,'data/TF47/20251103/trial0_20251103_090000','2025-11-03 09:06:00.001500','10MWT: 1.2.3s',NULL,1,12,NULL,'{"comment": "10MWT: 1.2.3s"}');
+INSERT INTO "recordings" VALUES(8,4,'data/TF47/20251103/trial1_20251103_090000','2025-11-03 09:07:00.001750','charuco','cotton_lab_config_12_cam.yaml',0,3.75,NULL,'{"comment": "charuco"}');
+INSERT INTO "recordings" VALUES(9,4,'data/TF47/20251103/trial2_20251103_090000','2025-11-03 09:08:00.002000','Zoë''s trial 😀 "quoted"','',1,-1,NULL,'{"comment": "Zo\u00eb''s trial \ud83d\ude00 \"quoted\""}');
+INSERT INTO "recordings" VALUES(10,5,'data/TF47/20251110/trial0_20251103_090000','2025-11-03 09:09:00.002250','  spaced   out 10MWT: 7١.5 S  end ',NULL,1,0,NULL,'{"comment": "spaced out end", "10mwt_time": 71.5}');
+INSERT INTO "recordings" VALUES(11,6,'data/TF47/20251117/trial0_20251103_090000','2025-11-03 09:10:00.002500','calibration','cotton_lab_config_12_cam.yaml',1,NULL,NULL,'{"comment": "calibration"}');
+INSERT INTO "recordings" VALUES(12,6,'data/TF47/20251117/trial1_20251103_090000','2025-11-03 09:11:00.002750','10MWT: 5ſ tail','',0,12,NULL,'{"comment": "tail", "10mwt_time": 5.0}');
+INSERT INTO "recordings" VALUES(13,7,'data/Zoë/20251103/trial0_20251103_090000','2025-11-03 09:12:00.003000','baseline 10MWT: 12.34s',NULL,1,3.75,NULL,'{"comment": "baseline", "10mwt_time": 12.34}');
+INSERT INTO "recordings" VALUES(14,NULL,'data/orphan/rec','2025-10-01 08:00:00.000000','10MWT: 3s orphan',NULL,1,NULL,NULL,'{"comment": "orphan", "10mwt_time": 3.0}');
+INSERT INTO "recordings" VALUES(15,1,'data/p101/20251103/after_migration','2026-06-01 10:00:00.000000',NULL,NULL,1,1.5,2.5,'{"comment": "new row"}');
+INSERT INTO "recordings" VALUES(16,11,'tie_renamed','2026-05-01 11:00:00.000000',NULL,NULL,0,NULL,NULL,'{"comment": "modified", "10mwt_time": null}');
+INSERT INTO "recordings" VALUES(17,11,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,1.5,'{"comment": "m0"}');
+INSERT INTO "recordings" VALUES(18,11,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,0.5,'{"comment": "m2"}');
+INSERT INTO "recordings" VALUES(19,11,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,5.5,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(20,11,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,5,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(21,11,'tie','2026-05-01 11:00:00.000000',NULL,NULL,2,NULL,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(22,11,'tie','2026-05-01 11:00:00.000000',NULL,NULL,0,NULL,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(23,11,'tie','2026-05-01 11:00:00.000000',NULL,NULL,0.5,NULL,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(24,11,'tie','2026-05-01 11:00:00.000000',NULL,'b.yaml',1,NULL,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(25,11,'tie','2026-05-01 11:00:00.000000',NULL,'a.yaml',1,NULL,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(26,11,'tie','2026-05-01 11:00:00.000000',NULL,'',1,NULL,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(27,11,'tie','2026-05-01 11:00:00.000000','x',NULL,1,NULL,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(28,11,'tie','2026-05-01 11:00:00.000000','',NULL,1,NULL,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(29,11,'tie','2026-05-01 10:00:00.000000','zz','zz',1,9,9.0,'{"comment": "zz"}');
+INSERT INTO "recordings" VALUES(30,11,'tie','2026-05-01',NULL,NULL,1,NULL,NULL,'{"comment": "date only"}');
+INSERT INTO "recordings" VALUES(31,11,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,NULL,'{"comment": "m1"}');
+INSERT INTO "recordings" VALUES(32,11,'tie ','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,NULL,'{"comment": "trailing space"}');
+INSERT INTO "recordings" VALUES(33,11,'TIE','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,NULL,'{"comment": "upper"}');
+INSERT INTO "recordings" VALUES(34,11,'tié','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,NULL,'{"comment": "accent"}');
+INSERT INTO "recordings" VALUES(35,11,'ti','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,NULL,'{"comment": "prefix"}');
+INSERT INTO "recordings" VALUES(36,11,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,NULL,NULL);
+INSERT INTO "recordings" VALUES(37,11,'tie','2026-05-01 11:00:00.000000',NULL,NULL,1,NULL,0.0,'{"comment": "m1"}');
+CREATE TABLE sessions (
+	id INTEGER NOT NULL, 
+	session_date DATE, 
+	session_path VARCHAR, 
+	participant_id INTEGER, 
+	fin VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id)
+);
+INSERT INTO "sessions" VALUES(1,'2025-11-03','data/p101/20251103',1,'FIN0001');
+INSERT INTO "sessions" VALUES(2,'2025-11-03','data/t7/20251103',2,'NEWFIN');
+INSERT INTO "sessions" VALUES(3,'2025-11-10','data/t7/20251110',2,NULL);
+INSERT INTO "sessions" VALUES(4,'2025-11-03','data/TF47/20251103',3,NULL);
+INSERT INTO "sessions" VALUES(5,'2025-11-10','data/TF47/20251110',3,'FIN-TF47');
+INSERT INTO "sessions" VALUES(6,'2025-11-17','data/TF47/20251117',3,NULL);
+INSERT INTO "sessions" VALUES(7,'2025-11-03','data/Zoë/20251103',4,NULL);
+INSERT INTO "sessions" VALUES(8,'2025-10-01','data/orphan/20251001',NULL,NULL);
+INSERT INTO "sessions" VALUES(9,'2025-10-02','data/orphan/20251002',NULL,NULL);
+INSERT INTO "sessions" VALUES(10,'2026-05-02','tie/z',5,NULL);
+INSERT INTO "sessions" VALUES(11,'2026-05-01','tie/main',5,'B');
+INSERT INTO "sessions" VALUES(12,'2026-05-01','tie/main',5,NULL);
+INSERT INTO "sessions" VALUES(13,'2026-05-01','tie/a',5,'Z');
+INSERT INTO "sessions" VALUES(14,'2026-04-30','tie/zz',5,NULL);
+INSERT INTO "sessions" VALUES(15,'2026-05-01','tie/main',5,'A');
+INSERT INTO "sessions" VALUES(16,'2026-05-01','tie/main',5,'B');
+INSERT INTO "sessions" VALUES(17,'2026-05-01','tie/Main',5,NULL);
+CREATE INDEX ix_participants_id ON participants (id);
+CREATE INDEX ix_sessions_id ON sessions (id);
+CREATE INDEX ix_participant_fin_id ON participant_fin (id);
+CREATE INDEX ix_recordings_id ON recordings (id);
+CREATE INDEX ix_imported_id ON imported (id);
+CREATE INDEX ix_photos_id ON photos (id);
+COMMIT;
+-- typeof
+table imported (id, session_id)
+  integer:1 | integer:2
+table participant_fin (id, participant_id, fin, created_at, updated_at)
+table participants (id, name)
+  integer:1 | text:'p101'
+  integer:2 | text:'t7'
+  integer:3 | text:'TF47'
+  integer:4 | text:'Zoë'
+  integer:5 | text:'tie'
+table photos (id, session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp)
+  integer:1 | integer:1 | text:'093000_p101.jpg' | text:'IMG 0.jpg' | text:'data/p101/20251103/images/093000_p101.jpg' | null:NULL | real:1.234 | text:'2025-11-03 09:00:30.000000'
+  integer:2 | integer:3 | text:'093000_t7.jpg' | text:'IMG 1.jpg' | text:'data/t7/20251110/images/093000_t7.jpg' | text:'wristband' | real:2.234 | text:'2025-11-03 09:00:31.000000'
+  integer:3 | integer:4 | text:'093000_TF47.jpg' | text:'IMG 2.jpg' | text:'data/TF47/20251103/images/093000_TF47.jpg' | null:NULL | real:3.234 | text:'2025-11-03 09:00:32.000000'
+  integer:4 | integer:6 | text:'093000_TF47.jpg' | text:'IMG 2.jpg' | text:'data/TF47/20251117/images/093000_TF47.jpg' | null:NULL | real:3.234 | text:'2025-11-03 09:00:32.000000'
+  integer:5 | integer:11 | text:'p.jpg' | text:'b' | text:'s' | null:NULL | real:1.5 | text:'2026-05-01 11:00:00.000000'
+  integer:6 | integer:11 | text:'p.jpg' | text:'a' | text:'s' | text:'d' | real:1.5 | text:'2026-05-01 11:00:00.000000'
+  integer:7 | integer:11 | text:'p.jpg' | text:'a' | text:'s' | null:NULL | real:1.5 | text:'2026-05-01 11:00:00.000000'
+  integer:8 | integer:11 | text:'p.jpg' | text:'a' | text:'s' | null:NULL | real:1.0 | text:'2026-05-01 11:00:00.000000'
+  integer:9 | integer:11 | text:'p.jpg' | text:'a' | text:'r' | null:NULL | real:2.0 | text:'2026-05-01 11:00:00.000000'
+  integer:10 | integer:11 | text:'p.jpg' | text:'a' | text:'s' | null:NULL | real:1.0 | text:'2026-05-01 10:00:00.000000'
+  integer:11 | integer:11 | text:'a.jpg' | text:'z' | text:'z' | text:'z' | real:9.0 | text:'2026-05-01 11:00:00.000000'
+  integer:12 | integer:11 | text:'p.jpg' | text:'a' | text:'s' | null:NULL | real:1.0 | text:'2026-05-01 11:00:00.000000'
+table recordings (id, session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, duration, recording_metadata)
+  integer:1 | integer:1 | text:'data/p101/20251103/trial0_20251103_090000' | text:'2025-11-03 09:00:00.000000' | text:'baseline 10MWT: 12.34s' | null:NULL | integer:0 | null:NULL | null:NULL | text:'{"comment": "edited after migration", "10mwt_time": 11.5}'
+  integer:2 | integer:2 | text:'data/t7/20251103/trial0_20251103_090000' | text:'2025-11-03 09:01:00.000250' | null:NULL | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:12 | null:NULL | text:'{"comment": ""}'
+  integer:3 | integer:2 | text:'data/t7/20251103/trial1_20251103_090000' | text:'2025-11-03 09:02:00.000500' | text:'plain walking note' | text:'' | integer:1 | real:3.75 | null:NULL | text:'{"comment": "plain walking note"}'
+  integer:4 | integer:3 | text:'data/t7/20251110/trial0_20251103_090000' | text:'2025-11-03 09:03:00.000750' | text:'10MWT: 9.87s 10MWT: 12.34s' | null:NULL | integer:0 | integer:-1 | null:NULL | text:'{"comment": "", "10mwt_time": 12.34}'
+  integer:5 | integer:3 | text:'data/t7/20251110/trial1_20251103_090000' | text:'2025-11-03 09:04:00.001000' | text:'fast walk 10mwt: 5.50s' | text:'cotton_lab_config_12_cam.yaml' | integer:1 | integer:0 | null:NULL | text:'{"comment": "fast walk", "10mwt_time": 5.5}'
+  integer:6 | integer:3 | text:'data/t7/20251110/trial2_20251103_090000' | text:'2025-11-03 09:05:00.001250' | text:'' | text:'' | integer:1 | null:NULL | null:NULL | text:'{"comment": ""}'
+  integer:7 | integer:4 | text:'data/TF47/20251103/trial0_20251103_090000' | text:'2025-11-03 09:06:00.001500' | text:'10MWT: 1.2.3s' | null:NULL | integer:1 | integer:12 | null:NULL | text:'{"comment": "10MWT: 1.2.3s"}'
+  integer:8 | integer:4 | text:'data/TF47/20251103/trial1_20251103_090000' | text:'2025-11-03 09:07:00.001750' | text:'charuco' | text:'cotton_lab_config_12_cam.yaml' | integer:0 | real:3.75 | null:NULL | text:'{"comment": "charuco"}'
+  integer:9 | integer:4 | text:'data/TF47/20251103/trial2_20251103_090000' | text:'2025-11-03 09:08:00.002000' | text:'Zoë''s trial 😀 "quoted"' | text:'' | integer:1 | integer:-1 | null:NULL | text:'{"comment": "Zo\u00eb''s trial \ud83d\ude00 \"quoted\""}'
+  integer:10 | integer:5 | text:'data/TF47/20251110/trial0_20251103_090000' | text:'2025-11-03 09:09:00.002250' | text:'  spaced   out 10MWT: 7١.5 S  end ' | null:NULL | integer:1 | integer:0 | null:NULL | text:'{"comment": "spaced out end", "10mwt_time": 71.5}'
+  integer:11 | integer:6 | text:'data/TF47/20251117/trial0_20251103_090000' | text:'2025-11-03 09:10:00.002500' | text:'calibration' | text:'cotton_lab_config_12_cam.yaml' | integer:1 | null:NULL | null:NULL | text:'{"comment": "calibration"}'
+  integer:12 | integer:6 | text:'data/TF47/20251117/trial1_20251103_090000' | text:'2025-11-03 09:11:00.002750' | text:'10MWT: 5ſ tail' | text:'' | integer:0 | integer:12 | null:NULL | text:'{"comment": "tail", "10mwt_time": 5.0}'
+  integer:13 | integer:7 | text:'data/Zoë/20251103/trial0_20251103_090000' | text:'2025-11-03 09:12:00.003000' | text:'baseline 10MWT: 12.34s' | null:NULL | integer:1 | real:3.75 | null:NULL | text:'{"comment": "baseline", "10mwt_time": 12.34}'
+  integer:14 | null:NULL | text:'data/orphan/rec' | text:'2025-10-01 08:00:00.000000' | text:'10MWT: 3s orphan' | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "orphan", "10mwt_time": 3.0}'
+  integer:15 | integer:1 | text:'data/p101/20251103/after_migration' | text:'2026-06-01 10:00:00.000000' | null:NULL | null:NULL | integer:1 | real:1.5 | real:2.5 | text:'{"comment": "new row"}'
+  integer:16 | integer:11 | text:'tie_renamed' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:0 | null:NULL | null:NULL | text:'{"comment": "modified", "10mwt_time": null}'
+  integer:17 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | real:1.5 | text:'{"comment": "m0"}'
+  integer:18 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | real:0.5 | text:'{"comment": "m2"}'
+  integer:19 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | real:5.5 | null:NULL | text:'{"comment": "m1"}'
+  integer:20 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | integer:5 | null:NULL | text:'{"comment": "m1"}'
+  integer:21 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:2 | null:NULL | null:NULL | text:'{"comment": "m1"}'
+  integer:22 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:0 | null:NULL | null:NULL | text:'{"comment": "m1"}'
+  integer:23 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | real:0.5 | null:NULL | null:NULL | text:'{"comment": "m1"}'
+  integer:24 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | text:'b.yaml' | integer:1 | null:NULL | null:NULL | text:'{"comment": "m1"}'
+  integer:25 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | text:'a.yaml' | integer:1 | null:NULL | null:NULL | text:'{"comment": "m1"}'
+  integer:26 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | text:'' | integer:1 | null:NULL | null:NULL | text:'{"comment": "m1"}'
+  integer:27 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | text:'x' | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "m1"}'
+  integer:28 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | text:'' | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "m1"}'
+  integer:29 | integer:11 | text:'tie' | text:'2026-05-01 10:00:00.000000' | text:'zz' | text:'zz' | integer:1 | integer:9 | real:9.0 | text:'{"comment": "zz"}'
+  integer:30 | integer:11 | text:'tie' | text:'2026-05-01' | null:NULL | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "date only"}'
+  integer:31 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "m1"}'
+  integer:32 | integer:11 | text:'tie ' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "trailing space"}'
+  integer:33 | integer:11 | text:'TIE' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "upper"}'
+  integer:34 | integer:11 | text:'tié' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "accent"}'
+  integer:35 | integer:11 | text:'ti' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | null:NULL | text:'{"comment": "prefix"}'
+  integer:36 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | null:NULL | null:NULL
+  integer:37 | integer:11 | text:'tie' | text:'2026-05-01 11:00:00.000000' | null:NULL | null:NULL | integer:1 | null:NULL | real:0.0 | text:'{"comment": "m1"}'
+table sessions (id, session_date, session_path, participant_id, fin)
+  integer:1 | text:'2025-11-03' | text:'data/p101/20251103' | integer:1 | text:'FIN0001'
+  integer:2 | text:'2025-11-03' | text:'data/t7/20251103' | integer:2 | text:'NEWFIN'
+  integer:3 | text:'2025-11-10' | text:'data/t7/20251110' | integer:2 | null:NULL
+  integer:4 | text:'2025-11-03' | text:'data/TF47/20251103' | integer:3 | null:NULL
+  integer:5 | text:'2025-11-10' | text:'data/TF47/20251110' | integer:3 | text:'FIN-TF47'
+  integer:6 | text:'2025-11-17' | text:'data/TF47/20251117' | integer:3 | null:NULL
+  integer:7 | text:'2025-11-03' | text:'data/Zoë/20251103' | integer:4 | null:NULL
+  integer:8 | text:'2025-10-01' | text:'data/orphan/20251001' | null:NULL | null:NULL
+  integer:9 | text:'2025-10-02' | text:'data/orphan/20251002' | null:NULL | null:NULL
+  integer:10 | text:'2026-05-02' | text:'tie/z' | integer:5 | null:NULL
+  integer:11 | text:'2026-05-01' | text:'tie/main' | integer:5 | text:'B'
+  integer:12 | text:'2026-05-01' | text:'tie/main' | integer:5 | null:NULL
+  integer:13 | text:'2026-05-01' | text:'tie/a' | integer:5 | text:'Z'
+  integer:14 | text:'2026-04-30' | text:'tie/zz' | integer:5 | null:NULL
+  integer:15 | text:'2026-05-01' | text:'tie/main' | integer:5 | text:'A'
+  integer:16 | text:'2026-05-01' | text:'tie/main' | integer:5 | text:'B'
+  integer:17 | text:'2026-05-01' | text:'tie/Main' | integer:5 | null:NULL

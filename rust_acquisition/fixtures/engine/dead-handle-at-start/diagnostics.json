@@ -1,0 +1,18 @@
+[
+ {
+  "level": "warn",
+  "code": "camera_status_unreadable",
+  "message": "A camera handle did not respond to a basic status read: Camera property 'DeviceSerialNumber' is not readable. Try Restart acquisition.",
+  "details": {
+   "serial": "?"
+  }
+ },
+ {
+  "level": "warn",
+  "code": "camera_handle_invalid",
+  "message": "A camera handle was dead at start of trial (skipping it): Camera property 'DeviceSerialNumber' is not readable. Click Restart acquisition to bring it back in.",
+  "details": {
+   "serial": "?"
+  }
+ }
+]

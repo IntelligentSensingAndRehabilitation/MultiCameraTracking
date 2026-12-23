@@ -124,7 +124,39 @@ def test_flir_recording_no_config(num_cams, max_frames):
     assert test_failures == 0, f"Quality Test Failures: {test_failures}/{num_repetitions}"
 
 
+# Containers a per-camera recording can be in: ``.mkv`` (Rust engine, H.265)
+# or ``.mp4`` (Python engine mp4v, and the DataJoint bridge's remuxed copies).
+VIDEO_EXTENSIONS = (".mkv", ".mp4")
+
+
+def find_recording_videos(recording_path):
+    """Per-camera videos of one recording, in either container.
+
+    ``recording_path`` is the base path passed to ``start_acquisition`` (no
+    extension); the files are ``{recording_path}.{serial}.mkv`` or ``.mp4``.
+    Returns a sorted list of paths. Files the Rust engine wrote after an
+    encoder failure (``{base}.{serial}.encfail{n}.mkv``) are not per-camera
+    recordings and are left out.
+    """
+    directory, base = os.path.split(recording_path)
+    videos = []
+    for filename in os.listdir(directory or "."):
+        stem, ext = os.path.splitext(filename)
+        if ext not in VIDEO_EXTENSIONS or not stem.startswith(base + "."):
+            continue
+        serial = stem[len(base) + 1:]
+        if not serial or "." in serial:
+            continue
+        videos.append(os.path.join(directory, filename))
+    return sorted(videos)
+
+
 def video_quality_test(video_path):
+    ext = os.path.splitext(video_path)[1]
+    if ext not in VIDEO_EXTENSIONS:
+        print(f"Unsupported video extension {ext!r} (expected one of {VIDEO_EXTENSIONS}): {video_path}")
+        return
+
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
         print(f"Error opening video file: {video_path}")
@@ -395,13 +427,12 @@ def json_quality_test(json_path, num_cams, max_frames):
 #     # Check the quality of the recorded video
 
 #     # read the video files and check how many frames are in each and the fps
-#     # the video filenames are test_recording.cam_id.mp4
+#     # the video filenames are test_recording.cam_id.mkv or test_recording.cam_id.mp4
 
 #     test_data_dir = '/Mocap/tests/testdata'
 
-#     # for filename in os.listdir(test_data_dir):
-#     #     if filename.endswith(".mp4"):
-#     #         video_quality_test(os.path.join(test_data_dir, filename))
+#     # for video in find_recording_videos(os.path.join(test_data_dir, 'test_recording')):
+#     #     video_quality_test(video)
 
 
 #     json_quality_test(os.path.join(test_data_dir, 'test_recording.json'))

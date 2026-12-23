@@ -1,0 +1,26 @@
+---
+ camera-info:
+   23106516:
+     lens_info: "F1.4/6mm"
+   23106523:
+     lens_info: "F1.4/6mm"
+   23106526:
+     lens_info: "F1.4/6mm"
+   23106528:
+     lens_info: "F1.4/6mm"
+   23106529:
+     lens_info: "F1.4/6mm"
+   23106530:
+     lens_info: "F1.4/6mm"
+   23106532:
+     lens_info: "F1.4/6mm"
+   23106539:
+     lens_info: "F1.4/6mm"
+
+ acquisition-settings:
+    exposure_time: 15000
+    frame_rate: 30
+
+ meta-info:
+   environment: "Mobile System"
+   

@@ -1,0 +1,4 @@
+# Generated test goldens: collapsed in GitHub diffs, and never converted.
+fixtures/** linguist-generated=true -text
+crates/*/tests/fixtures/** linguist-generated=true -text
+crates/*/tests/*/goldens/** linguist-generated=true -text

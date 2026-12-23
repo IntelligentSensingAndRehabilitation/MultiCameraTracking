@@ -1,0 +1,643 @@
+{
+ "scenario": "aligner-stall",
+ "outcome": {
+  "kind": "return"
+ },
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle",
+  "Recording",
+  "Idle"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "configure",
+   "waits_requested_s": [],
+   "returned": null
+  },
+  {
+   "step": 1,
+   "op": "start",
+   "trial": 0,
+   "returned": {
+    "records": [
+     {
+      "filename": "/mct-fixture/rec/trial0_20260101_120000",
+      "timestamp_spread": 0.01100000000064938,
+      "recording_timestamp": "2026-12-09T02:41:30.992453",
+      "duration": 9.974046,
+      "frame_skip_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "step": 2,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "BeginAcquisition": 12,
+  "Clear": 14,
+  "DeInit": 12,
+  "EndAcquisition": 12,
+  "GetBySerial": 24,
+  "GetInstance": 1,
+  "GetInterfaces": 1,
+  "GetNextImage": 12000,
+  "GetNodeMap": 12,
+  "GetNodes": 12,
+  "Init": 12,
+  "IsCameraInUse": 1,
+  "IsValid": 12,
+  "Release": 12000,
+  "ReleaseInstance": 1,
+  "UpdateCameras": 1,
+  "discover": 14,
+  "exec": 26,
+  "is_readable": 577,
+  "is_writable": 240,
+  "read": 577,
+  "write": 247
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": [
+  {
+   "trial": 0,
+   "op": "start",
+   "recording": true,
+   "stop_raced": false,
+   "ended_by": "return",
+   "stop_fired": false,
+   "during": [],
+   "during_results": [],
+   "cam_serials": [
+    "24000001",
+    "24000002",
+    "24000003",
+    "24000004",
+    "24000005",
+    "24000006",
+    "24000007",
+    "24000008",
+    "24000009",
+    "24000010",
+    "24000011",
+    "24000012"
+   ],
+   "rows": 1000,
+   "n_sidecars": 1,
+   "sidecar_rows": [
+    1000
+   ],
+   "records": [
+    "trial0_20260101_120000"
+   ],
+   "n_records": 1,
+   "record_names": [
+    "trial0_20260101_120000"
+   ],
+   "final_keys": [
+    "camera_config_hash",
+    "camera_error_summary",
+    "camera_info",
+    "camera_stream_stats",
+    "camera_temperature_end",
+    "camera_temperature_start",
+    "diagnostics_version",
+    "exposure_times",
+    "frame_id",
+    "frame_rates_binning",
+    "frame_rates_requested",
+    "frame_skip_events",
+    "meta_info",
+    "ptp_jump_events",
+    "ptp_offset_end",
+    "ptp_offset_start",
+    "queue_depths",
+    "real_times",
+    "serials",
+    "sync_bottleneck_cameras",
+    "sync_wait_cycles",
+    "system_info",
+    "system_snapshots",
+    "timestamps"
+   ],
+   "rollover_keys": [],
+   "all_keys": [
+    "camera_config_hash",
+    "camera_error_summary",
+    "camera_info",
+    "camera_stream_stats",
+    "camera_temperature_end",
+    "camera_temperature_start",
+    "diagnostics_version",
+    "exposure_times",
+    "frame_id",
+    "frame_rates_binning",
+    "frame_rates_requested",
+    "frame_skip_events",
+    "meta_info",
+    "ptp_jump_events",
+    "ptp_offset_end",
+    "ptp_offset_start",
+    "queue_depths",
+    "real_times",
+    "serials",
+    "sync_bottleneck_cameras",
+    "sync_wait_cycles",
+    "system_info",
+    "system_snapshots",
+    "timestamps"
+   ],
+   "config_hash": "1e6c46180a",
+   "exposure_times": [
+    15000,
+    15000,
+    15000,
+    15000,
+    15000,
+    15000,
+    15000,
+    15000,
+    15000,
+    15000,
+    15000,
+    15000
+   ],
+   "frame_rates_requested": [
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "counters": {
+    "24000001": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000002": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000003": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000004": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000005": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000006": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000007": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000008": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000009": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000010": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000011": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    },
+    "24000012": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 1000,
+     "frame_id_gaps": 0
+    }
+   },
+   "total_acquired": {
+    "24000001": 1000,
+    "24000002": 1000,
+    "24000003": 1000,
+    "24000004": 1000,
+    "24000005": 1000,
+    "24000006": 1000,
+    "24000007": 1000,
+    "24000008": 1000,
+    "24000009": 1000,
+    "24000010": 1000,
+    "24000011": 1000,
+    "24000012": 1000
+   },
+   "extra_after_put": {
+    "24000001": 0,
+    "24000002": 0,
+    "24000003": 0,
+    "24000004": 0,
+    "24000005": 0,
+    "24000006": 0,
+    "24000007": 0,
+    "24000008": 0,
+    "24000009": 0,
+    "24000010": 0,
+    "24000011": 0,
+    "24000012": 0
+   },
+   "skip_events": [],
+   "ptp_jump_events": [],
+   "timespread_alerts": {
+    "count": 0,
+    "first_frame": -1,
+    "last_frame": -1,
+    "max_spread_ms": 0.0
+   },
+   "n_sync_timeouts": 0,
+   "stream_stats": {
+    "24000001": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000002": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000003": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000004": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000005": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000006": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000007": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000008": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000009": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000010": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000011": {
+     "TransferQueueOverflowCount": 0
+    },
+    "24000012": {
+     "TransferQueueOverflowCount": 0
+    }
+   },
+   "stream_stats_keys": {
+    "24000001": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000002": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000003": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000004": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000005": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000006": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000007": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000008": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000009": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000010": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000011": [
+     "TransferQueueOverflowCount"
+    ],
+    "24000012": [
+     "TransferQueueOverflowCount"
+    ]
+   },
+   "max_sync_wait_cycles": 1,
+   "max_queue_depth": {
+    "24000001": 12,
+    "24000002": 12,
+    "24000003": 12,
+    "24000004": 12,
+    "24000005": 12,
+    "24000006": 12,
+    "24000007": 12,
+    "24000008": 12,
+    "24000009": 12,
+    "24000010": 12,
+    "24000011": 12,
+    "24000012": 12
+   },
+   "cross_delta_max": {
+    "24000001": 0,
+    "24000002": 0,
+    "24000003": 0,
+    "24000004": 0,
+    "24000005": 0,
+    "24000006": 0,
+    "24000007": 0,
+    "24000008": 0,
+    "24000009": 0,
+    "24000010": 0,
+    "24000011": 0,
+    "24000012": 0
+   },
+   "bottleneck_cameras": [
+    "24000001",
+    "24000002",
+    "24000003",
+    "24000004",
+    "24000005",
+    "24000006",
+    "24000007",
+    "24000008",
+    "24000009",
+    "24000010",
+    "24000011",
+    "24000012"
+   ],
+   "orphan_video_bases": [],
+   "image_queue": {
+    "24000001": 1000,
+    "24000002": 1000,
+    "24000003": 1000,
+    "24000004": 1000,
+    "24000005": 1000,
+    "24000006": 1000,
+    "24000007": 1000,
+    "24000008": 1000,
+    "24000009": 1000,
+    "24000010": 1000,
+    "24000011": 1000,
+    "24000012": 1000
+   },
+   "placeholders": {
+    "24000001": 0,
+    "24000002": 0,
+    "24000003": 0,
+    "24000004": 0,
+    "24000005": 0,
+    "24000006": 0,
+    "24000007": 0,
+    "24000008": 0,
+    "24000009": 0,
+    "24000010": 0,
+    "24000011": 0,
+    "24000012": 0
+   },
+   "meta_placeholders": {},
+   "lane_puts": {
+    "24000001": 1000,
+    "24000002": 1000,
+    "24000003": 1000,
+    "24000004": 1000,
+    "24000005": 1000,
+    "24000006": 1000,
+    "24000007": 1000,
+    "24000009": 1000,
+    "24000008": 1000,
+    "24000010": 1000,
+    "24000011": 1000,
+    "24000012": 1000
+   },
+   "n_skip_events_trace": 0,
+   "n_videos": 12,
+   "files_per_serial": {
+    "24000001": 1,
+    "24000002": 1,
+    "24000003": 1,
+    "24000004": 1,
+    "24000005": 1,
+    "24000006": 1,
+    "24000007": 1,
+    "24000008": 1,
+    "24000009": 1,
+    "24000010": 1,
+    "24000011": 1,
+    "24000012": 1
+   },
+   "frames_per_file": {
+    "24000001": [
+     1000
+    ],
+    "24000002": [
+     1000
+    ],
+    "24000003": [
+     1000
+    ],
+    "24000004": [
+     1000
+    ],
+    "24000005": [
+     1000
+    ],
+    "24000006": [
+     1000
+    ],
+    "24000007": [
+     1000
+    ],
+    "24000008": [
+     1000
+    ],
+    "24000009": [
+     1000
+    ],
+    "24000010": [
+     1000
+    ],
+    "24000011": [
+     1000
+    ],
+    "24000012": [
+     1000
+    ]
+   },
+   "decoded": {
+    "24000001": 1000,
+    "24000002": 1000,
+    "24000003": 1000,
+    "24000004": 1000,
+    "24000005": 1000,
+    "24000006": 1000,
+    "24000007": 1000,
+    "24000008": 1000,
+    "24000009": 1000,
+    "24000010": 1000,
+    "24000011": 1000,
+    "24000012": 1000
+   },
+   "video_first_ids": {
+    "24000001": [
+     1
+    ],
+    "24000002": [
+     1
+    ],
+    "24000003": [
+     1
+    ],
+    "24000004": [
+     1
+    ],
+    "24000005": [
+     1
+    ],
+    "24000006": [
+     1
+    ],
+    "24000007": [
+     1
+    ],
+    "24000008": [
+     1
+    ],
+    "24000009": [
+     1
+    ],
+    "24000010": [
+     1
+    ],
+    "24000011": [
+     1
+    ],
+    "24000012": [
+     1
+    ]
+   },
+   "video_bases": {
+    "24000001": [
+     "trial0_20260101_120000"
+    ],
+    "24000002": [
+     "trial0_20260101_120000"
+    ],
+    "24000003": [
+     "trial0_20260101_120000"
+    ],
+    "24000004": [
+     "trial0_20260101_120000"
+    ],
+    "24000005": [
+     "trial0_20260101_120000"
+    ],
+    "24000006": [
+     "trial0_20260101_120000"
+    ],
+    "24000007": [
+     "trial0_20260101_120000"
+    ],
+    "24000008": [
+     "trial0_20260101_120000"
+    ],
+    "24000009": [
+     "trial0_20260101_120000"
+    ],
+    "24000010": [
+     "trial0_20260101_120000"
+    ],
+    "24000011": [
+     "trial0_20260101_120000"
+    ],
+    "24000012": [
+     "trial0_20260101_120000"
+    ]
+   },
+   "preview_calls": 0,
+   "preview_empty": 0,
+   "preview_last_is_none": false,
+   "discover_ops": 0,
+   "model": "pass",
+   "trace_ok": true,
+   "trace_absent_before_start": false,
+   "trace_events": 54405
+  }
+ ]
+}

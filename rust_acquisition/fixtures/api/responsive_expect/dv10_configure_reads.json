@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "transcript": "dv10_configure_reads",
+ "comment": "Hand-written (plan DV10, the only sanctioned non-oracle expectation). Each entry states what the responsive Rust server returns for one event of the Python transcript and cites the DV10 clause. Every event, header and byte that is not listed, and every entry with rust.same_as_python, must equal the Python transcript. See ../README.md for the schema.",
+ "expect": [
+  {
+   "event": "configure",
+   "dv10": "unchanged",
+   "python": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"config\":\"rig2.yaml\"}"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "the configure itself is not a concurrent request; same response after the same script"
+  },
+  {
+   "event": "r_status",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "\"Synchronizing\""
+   },
+   "rust": {
+    "status": 200,
+    "body": "\"Configuring\""
+   },
+   "timing": "immediate",
+   "why": "issued 0.3 s into the 1.2 s Configuring span; Python answered at the PTP sleep, Rust answers with the status at arrival"
+  },
+  {
+   "event": "r_health",
+   "dv10": "b",
+   "python": {
+    "status": 200
+   },
+   "timing": "immediate",
+   "rust": {
+    "status": 200,
+    "body_merge_patch": {
+     "recording_state": "Configuring"
+    }
+   },
+   "why": "same report (camera enumeration is skipped in both: Configuring and Synchronizing are BUSY, 7.11); only recording_state is the status at arrival"
+  },
+  {
+   "event": "r_cameras",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "[]"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "immediate",
+   "why": "4.2 rule 6: during a ctl operation the cached snapshot is returned; no handles existed before this configure, so it is []"
+  },
+  {
+   "event": "r_configs",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "[\"\",\"rig2.yaml\"]"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "immediate",
+   "why": "state-independent read"
+  },
+  {
+   "event": "r_current",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "\"rig2.yaml\""
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "immediate",
+   "why": "the scenario sets config_file before the blocking span, so the current value at arrival is already rig2.yaml"
+  },
+  {
+   "event": "r_disk",
+   "dv10": "b",
+   "python": {
+    "status": 200
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "immediate",
+   "why": "state-independent read"
+  },
+  {
+   "ws": "status",
+   "dv10": "c",
+   "rust": {
+    "same_as_python": true
+   },
+   "delivery": "live",
+   "why": "Configuring, Synchronizing, Synchronized, Idle in the same order; Python delivered Configuring only at the PTP sleep"
+  },
+  {
+   "ws": "diag",
+   "dv10": "c",
+   "rust": {
+    "same_as_python": true
+   },
+   "delivery": "live",
+   "why": "post_configure_refresh after the configure, level ok"
+  },
+  {
+   "final": true,
+   "dv10": "unchanged",
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "state, recorder calls, database and file tree are equal"
+  }
+ ]
+}

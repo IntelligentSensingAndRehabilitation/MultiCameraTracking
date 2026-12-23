@@ -1,0 +1,78 @@
+{
+ "scenario": "configure-matrix-03",
+ "outcome": {
+  "kind": "return"
+ },
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle"
+ ],
+ "diag": [],
+ "steps": [
+  {
+   "step": 0,
+   "op": "configure",
+   "waits_requested_s": [],
+   "returned": null
+  },
+  {
+   "step": 1,
+   "op": "camera_status",
+   "returned": [
+    {
+     "SerialNumber": "24000001",
+     "Status": "Initialized",
+     "PixelFormat": "BayerRG8",
+     "BinningHorizontal": 2,
+     "BinningVertical": 2,
+     "Width": 64,
+     "Height": 48,
+     "SyncOffset": 10
+    },
+    {
+     "SerialNumber": "24000003",
+     "Status": "Initialized",
+     "PixelFormat": "BayerRG8",
+     "BinningHorizontal": 2,
+     "BinningVertical": 2,
+     "Width": 64,
+     "Height": 48,
+     "SyncOffset": 12
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [],
+ "thread_functions": {},
+ "thread_sites": {},
+ "ops": {
+  "Clear": 4,
+  "DeInit": 2,
+  "GetBySerial": 4,
+  "GetInstance": 1,
+  "GetInterfaces": 1,
+  "GetNodeMap": 2,
+  "GetNodes": 2,
+  "Init": 2,
+  "IsCameraInUse": 1,
+  "IsValid": 2,
+  "ReleaseInstance": 1,
+  "UpdateCameras": 1,
+  "discover": 4,
+  "exec": 2,
+  "is_readable": 32,
+  "is_writable": 44,
+  "read": 32,
+  "write": 47
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": []
+}

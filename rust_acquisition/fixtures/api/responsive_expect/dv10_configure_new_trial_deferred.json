@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "transcript": "dv10_configure_new_trial_deferred",
+ "comment": "Hand-written (plan DV10, the only sanctioned non-oracle expectation). Each entry states what the responsive Rust server returns for one event of the Python transcript and cites the DV10 clause. Every event, header and byte that is not listed, and every entry with rust.same_as_python, must equal the Python transcript. See ../README.md for the schema.",
+ "expect": [
+  {
+   "event": "configure",
+   "dv10": "unchanged",
+   "python": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"config\":\"rig2.yaml\"}"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "not a concurrent request"
+  },
+  {
+   "event": "g_new_trial",
+   "dv10": "a",
+   "python": {
+    "status": 200
+   },
+   "rust": {
+    "status": 409,
+    "body": "{\"detail\":\"Cannot start a trial while the system is busy (state: Configuring).\"}"
+   },
+   "timing": "immediate",
+   "why": "Python deferred the request past the frozen configure (no PTP sleep in this script), found Idle and started a trial; Rust answers the busy 409 at arrival and starts nothing"
+  },
+  {
+   "ws": "status",
+   "dv10": [
+    "a",
+    "c"
+   ],
+   "delivery": "live",
+   "rust": {
+    "messages": [
+     "{\"status\":\"Configuring\"}",
+     "{\"status\":\"Synchronized\"}",
+     "{\"status\":\"Idle\"}"
+    ]
+   },
+   "why": "consequence of g_new_trial: the configure's three messages in Python's order, and no trial messages because no trial starts"
+  },
+  {
+   "ws": "diag",
+   "dv10": "c",
+   "rust": {
+    "same_as_python": true
+   },
+   "delivery": "live",
+   "why": "post_configure_refresh only; Python's trial produced no insight envelope either"
+  },
+  {
+   "final": true,
+   "dv10": "a",
+   "rust": {
+    "differs": [
+     {
+      "path": "recorder_calls",
+      "value": [
+       {
+        "method": "set_salt",
+        "args": {
+         "salt": ""
+        }
+       },
+       {
+        "method": "configure_cameras",
+        "args": {
+         "config_file": "/configs/rig2.yaml"
+        }
+       }
+      ]
+     },
+     {
+      "path": "bridge_insight_calls",
+      "value": []
+     },
+     {
+      "path": "db.tables.participants",
+      "value": []
+     },
+     {
+      "path": "db.tables.sessions",
+      "value": []
+     },
+     {
+      "path": "db.tables.recordings",
+      "value": []
+     },
+     {
+      "path": "tree",
+      "remove": [
+       "data/p1/20260307/walk_20260307_140509.json"
+      ]
+     }
+    ]
+   },
+   "why": "consequence of g_new_trial: no start_acquisition, no sidecar, no participants, sessions or recordings row, no insight pass; everything else is equal (the 'end' snapshot differs the same way)"
+  }
+ ]
+}

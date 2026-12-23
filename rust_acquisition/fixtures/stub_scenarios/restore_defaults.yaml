@@ -1,0 +1,23 @@
+schema: 1
+id: restore_defaults
+title: POST /cameras/{serial}/restore_defaults - success, unknown serial 404, RuntimeError is a text 500 (K39)
+refs: ["B:/cameras/{serial}/restore_defaults", "K39", "C.4 restore_defaults_started/complete", "fra:2288-2311"]
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    configure_cameras: [{use: configure_two}]
+    restore_camera_defaults:
+      calls:
+        - [{block: 0.1}]
+        - [{raise: {class: RuntimeError, text: "Camera 20000001: UserSetSelector not writable (camera busy?)"}}]
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/cameras/20000001/restore_defaults", covers: "restore_defaults:200"}
+  - {ws_collect: diag, until: {code: restore_defaults_complete}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "POST /api/v1/cameras/99999999/restore_defaults", covers: "restore_defaults:404"}
+  - {ws_collect: diag, count: 1, note: "started, and nothing else"}
+  - {http: "POST /api/v1/cameras/20000001/restore_defaults", covers: "restore_defaults:500"}
+  - {ws_collect: diag, count: 1}
+  - {snapshot: after_failed_restore}

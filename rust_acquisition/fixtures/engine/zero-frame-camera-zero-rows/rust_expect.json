@@ -1,0 +1,40 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "zero-frame-camera-zero-rows",
+ "python_oracle": {
+  "outcome_kind": "hang",
+  "hang_site": "fra:2230",
+  "hang_function": "start_acquisition",
+  "blocked_threads": {},
+  "statuses": [
+   "Uninitialized",
+   "Configuring",
+   "Synchronized",
+   "Idle",
+   "Recording"
+  ]
+ },
+ "deviation": "DV1",
+ "quirks": [
+  "K37"
+ ],
+ "decision": "D6",
+ "decision_status": "provisional: council recommendation applied, owner sign-off pending",
+ "rust": {
+  "outcome": "return",
+  "hang": false,
+  "sidecars": "none",
+  "records": [],
+  "final_status": "Idle",
+  "videos": {
+   "24000001": "finalized, decoded = total_acquired",
+   "24000002": "no file (0 frames)"
+  }
+ },
+ "notes": [
+  "Zero synced rows: Rust writes no sidecar and returns records = [].",
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

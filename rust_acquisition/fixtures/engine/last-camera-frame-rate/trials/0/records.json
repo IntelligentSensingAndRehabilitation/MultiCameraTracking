@@ -1,0 +1,30 @@
+[
+ {
+  "filename": "/mct-fixture/rec/trial0_20260101_120000",
+  "timestamp_spread": 2500.001,
+  "recording_timestamp": "2026-12-09T02:40:37.706328",
+  "duration": 0.000202,
+  "frame_skip_count": 0
+ },
+ {
+  "filename": "/mct-fixture/rec/trial0_20260101_120006",
+  "timestamp_spread": 5500.000999999999,
+  "recording_timestamp": "2026-12-09T02:40:37.808221",
+  "duration": 0.000251,
+  "frame_skip_count": 0
+ },
+ {
+  "filename": "/mct-fixture/rec/trial0_20260101_120012",
+  "timestamp_spread": 8500.000999999998,
+  "recording_timestamp": "2026-12-09T02:40:37.908776",
+  "duration": 0.007937,
+  "frame_skip_count": 0
+ },
+ {
+  "filename": "/mct-fixture/rec/trial0_20260101_120018",
+  "timestamp_spread": 11500.000999999998,
+  "recording_timestamp": "2026-12-09T02:40:37.916876",
+  "duration": 0.003091,
+  "frame_skip_count": 0
+ }
+]

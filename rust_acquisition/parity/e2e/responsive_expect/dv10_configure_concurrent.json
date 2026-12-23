@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "transcript": "dv10_configure_concurrent",
+ "comment": "Hand-written (plan DV10, the only sanctioned non-oracle expectation of a non-hang scenario). Each entry states what the responsive Rust server returns for one event of the live Python run and cites the DV10 clause. Every event, header and byte that is not listed, and every entry with rust.same_as_python, must equal the Python run. Schema: fixtures/api/responsive_expect/README.md.",
+ "expect": [
+  {
+   "event": "configure",
+   "dv10": "unchanged",
+   "python": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"config\":\"rig.yaml\"}"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "why": "the configure itself is not a concurrent request; same response after the same camera script"
+  },
+  {
+   "event": "r_status",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "\"Idle\""
+   },
+   "rust": {
+    "status": 200,
+    "body": "\"Configuring\""
+   },
+   "timing": "immediate",
+   "why": "issued 0.4 s into the 1.6 s of camera Init (Configuring). Python's event loop is blocked by configure_cameras (K35) and answers after the configure with the status then; Rust answers with the status at arrival"
+  },
+  {
+   "event": "r_cameras",
+   "dv10": "b",
+   "python": {
+    "status": 200
+   },
+   "rust": {
+    "status": 200,
+    "body": "[]"
+   },
+   "timing": "immediate",
+   "why": "4.2 rule 6: during a ctl operation the cached camera snapshot is returned; no handles existed before this first configure, so it is []. Python answers after the configure with the freshly configured cameras"
+  },
+  {
+   "event": "r_configs",
+   "dv10": "b",
+   "python": {
+    "status": 200,
+    "body": "[\"\",\"rig.yaml\"]"
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "immediate",
+   "why": "a directory listing; independent of the recorder"
+  },
+  {
+   "event": "r_disk",
+   "dv10": "b",
+   "python": {
+    "status": 200
+   },
+   "rust": {
+    "same_as_python": true
+   },
+   "timing": "immediate",
+   "why": "disk figures; independent of the recorder"
+  }
+ ]
+}

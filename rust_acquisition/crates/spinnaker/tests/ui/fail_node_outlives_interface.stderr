@@ -1,0 +1,12 @@
+error[E0505]: cannot move out of `interface` because it is borrowed
+  --> tests/ui/fail_node_outlives_interface.rs:13:10
+   |
+ 9 |     let interface = interface();
+   |         --------- binding `interface` declared here
+10 |     let map = interface.tl_node_map().unwrap();
+   |               --------- borrow of `interface` occurs here
+...
+13 |     drop(interface);
+   |          ^^^^^^^^^ move out of `interface` occurs here
+14 |     let _ = node.execute();
+   |             ---- borrow later used here

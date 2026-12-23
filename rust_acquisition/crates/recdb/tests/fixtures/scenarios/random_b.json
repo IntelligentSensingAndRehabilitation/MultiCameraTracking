@@ -1,0 +1,2037 @@
+{
+"base": null,
+"ops": [
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2026-04-08",
+"session_path": "data/TF47/20260408",
+"filename": "data/TF47/20260408/trial0_20260401_080040",
+"recording_timestamp": "2026-04-01T08:00:40",
+"config_file": null,
+"comment": null,
+"timestamp_spread": NaN,
+"duration": 3
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20260408/trial0_20260401_080040",
+"metadata": {
+"comment": "c",
+"10mwt_time": 12.34
+},
+"should_process": true
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-01",
+"session_path": "data/x'y\"z/20260401",
+"filename": "data/x'y\"z/20260401/trial4_20260401_085830",
+"recording_timestamp": "2026-04-01T08:58:30.999999",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "",
+"timestamp_spread": 0.0,
+"duration": 14.2
+},
+{
+"op": "get_recordings",
+"participant_name": "x'y\"z"
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-01",
+"session_path": "data/Zo\u00eb/20260401",
+"filename": "data/Zo\u00eb/20260401/trial6_20260401_094156",
+"recording_timestamp": "2026-04-01T09:41:56.999999",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "q\"uote",
+"timestamp_spread": null,
+"duration": 59.999999,
+"should_process": false
+},
+{
+"op": "get_fin",
+"participant_name": "TF47",
+"session_date": "2025-12-31"
+},
+{
+"op": "modify_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20260408/trial0_20260401_080040",
+"metadata": {
+"comment": "c",
+"10mwt_time": 12.34
+},
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-01",
+"session_path": "data/p101/20260401",
+"filename": "data/p101/20260401/trial9_20260401_100353",
+"recording_timestamp": "2026-04-01T10:03:53.999999",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "10MWT: 12.34s",
+"timestamp_spread": 123456.789,
+"duration": 3600.5,
+"should_process": true
+},
+{
+"op": "store_fin",
+"participant_name": "TF47",
+"session_date": "2026-04-01",
+"session_path": "data/TF47/20260401",
+"fin": "F1"
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2026-04-08",
+"session_path": "data/t7/20260408",
+"filename": "data/t7/20260408/trial11_20260401_103221",
+"recording_timestamp": "2026-04-01T10:32:21",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "Zo\u00eb \ud83d\ude00",
+"timestamp_spread": 0.0,
+"duration": 1e-07,
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-01",
+"session_path": "data/p 5/20260401",
+"filename": "data/p 5/20260401/trial12_20260401_112643",
+"recording_timestamp": "2026-04-01T11:26:43.250000",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "calibration aruco",
+"timestamp_spread": 1e+19,
+"duration": null,
+"should_process": true
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2025-12-31",
+"session_path": "data/Zo\u00eb/20251231",
+"filename": "data/Zo\u00eb/20251231/trial13_20260401_121822",
+"recording_timestamp": "2026-04-01T12:18:22.250000",
+"config_file": "",
+"comment": "back\\slash",
+"timestamp_spread": 9.5e+18,
+"duration": null
+},
+{
+"op": "get_recordings",
+"participant_name": "Zo\u00eb"
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-01",
+"session_path": "data/p 5/20260401",
+"filename": "data/p 5/20260401/trial15_20260401_124217",
+"recording_timestamp": "2026-04-01T12:42:17.250000",
+"config_file": null,
+"comment": "line\nbreak",
+"timestamp_spread": 1099511627776,
+"duration": 59.999999,
+"should_process": true
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2025-12-31",
+"session_path": "data/p 5/20251231",
+"filename": "data/p 5/20251231/trial16_20260401_132901",
+"recording_timestamp": "2026-04-01T13:29:01.500000",
+"config_file": "",
+"comment": null,
+"timestamp_spread": 1099511627776,
+"duration": null,
+"should_process": true
+},
+{
+"op": "sql",
+"script": "INSERT INTO imported (session_id) VALUES (8);"
+},
+{
+"op": "get_participant_by_fin",
+"fin": "12345678901234567890"
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-02",
+"session_path": "data/x'y\"z/20260402",
+"filename": "data/x'y\"z/20260402/trial19_20260401_133729",
+"recording_timestamp": "2026-04-01T13:37:29.500000",
+"config_file": null,
+"comment": "",
+"timestamp_spread": 3.25,
+"duration": 0.0
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2025-12-31",
+"session_path": "data/Zo\u00eb/20251231",
+"filename": "data/Zo\u00eb/20251231/trial20_20260401_141925",
+"recording_timestamp": "2026-04-01T14:19:25.500001",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": null,
+"timestamp_spread": 123456.789,
+"duration": 3,
+"should_process": false
+},
+{
+"op": "store_fin",
+"participant_name": "t7",
+"session_date": "2025-12-31",
+"session_path": "data/t7/20251231",
+"fin": "F1"
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-02",
+"session_path": "data/x'y\"z/20260402",
+"filename": "data/x'y\"z/20260402/trial22_20260401_143604",
+"recording_timestamp": "2026-04-01T14:36:04.500001",
+"config_file": null,
+"comment": "10MWT: 12.34s",
+"timestamp_spread": NaN,
+"duration": 14.2
+},
+{
+"op": "add_photo",
+"participant_name": "t7",
+"session_date": "2025-12-31",
+"session_path": "data/t7/20251231",
+"filename": "23_photo.jpg",
+"original_filename": "IMG 23.JPG",
+"saved_path": "data/t7/20251231/images/23_photo.jpg",
+"file_size_mb": 0.001,
+"upload_timestamp": "2026-04-01T14:36:27.500001",
+"description": ""
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-02",
+"session_path": "data/p 5/20260402",
+"filename": "data/p 5/20260402/trial24_20260401_150951",
+"recording_timestamp": "2026-04-01T15:09:51.750001",
+"config_file": "configs/a b.yaml",
+"comment": "10MWT: 12.34s",
+"timestamp_spread": 0,
+"duration": 3,
+"should_process": true
+},
+{
+"op": "rename_recording_entry",
+"participant": "p 5",
+"filename": "data/p 5/20260402/trial24_20260401_150951",
+"new_filename": "data/p 5/20260402/renamed25"
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-01",
+"session_path": "data/x'y\"z/20260401",
+"filename": "data/x'y\"z/20260401/trial26_20260401_160411",
+"recording_timestamp": "2026-04-01T16:04:11.750002",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "  padded  ",
+"timestamp_spread": 12.0,
+"duration": 3600.5,
+"should_process": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "Zo\u00eb",
+"filename": "data/Zo\u00eb/20260401/trial6_20260401_094156",
+"metadata": {
+"10mwt_time": true
+},
+"should_process": true
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2025-12-31",
+"session_path": "data/TF47/20251231",
+"filename": "data/TF47/20251231/trial28_20260401_165002",
+"recording_timestamp": "2026-04-01T16:50:02.000002",
+"config_file": "",
+"comment": "charuco",
+"timestamp_spread": 0.001,
+"duration": 59.999999
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-01",
+"session_path": "data/p 5/20260401",
+"filename": "data/p 5/20260401/trial29_20260401_172918",
+"recording_timestamp": "2026-04-01T17:29:18.250002",
+"config_file": "configs/a b.yaml",
+"comment": "",
+"timestamp_spread": 9.5e+18,
+"duration": 3
+},
+{
+"op": "get_participant_by_fin",
+"fin": "12345678901234567890"
+},
+{
+"op": "store_fin",
+"participant_name": "TF47",
+"session_date": "2026-04-08",
+"session_path": "data/TF47/20260408",
+"fin": "12345678901234567890"
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2025-12-31",
+"session_path": "data/TF47/20251231",
+"filename": "data/TF47/20251231/trial33_20260401_183113",
+"recording_timestamp": "2026-04-01T18:31:13.250002",
+"config_file": null,
+"comment": "line\nbreak",
+"timestamp_spread": 1e-09,
+"duration": 0.0,
+"should_process": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20260408/trial0_20260401_080040",
+"metadata": {
+"comment": "edited"
+},
+"should_process": true
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2025-12-31",
+"session_path": "data/x'y\"z/20251231",
+"filename": "data/x'y\"z/20251231/trial35_20260401_184237",
+"recording_timestamp": "2026-04-01T18:42:37.250002",
+"config_file": null,
+"comment": "q\"uote",
+"timestamp_spread": -1,
+"duration": 0.30000000000000004,
+"should_process": true
+},
+{
+"op": "add_photo",
+"participant_name": "Zo\u00eb",
+"session_date": "2025-12-31",
+"session_path": "data/Zo\u00eb/20251231",
+"filename": "36_photo.jpg",
+"original_filename": "IMG 36.JPG",
+"saved_path": "data/Zo\u00eb/20251231/images/36_photo.jpg",
+"file_size_mb": 0.0,
+"upload_timestamp": "2026-04-01T18:43:13.250002",
+"description": "wristband"
+},
+{
+"op": "rename_recording_entry",
+"participant": "t7",
+"filename": "data/t7/20260408/trial11_20260401_103221",
+"new_filename": "data/Zo\u00eb/20260401/trial6_20260401_094156"
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-08",
+"session_path": "data/p101/20260408",
+"filename": "data/p101/20260408/trial38_20260401_192456",
+"recording_timestamp": "2026-04-01T19:24:56.250003",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "charuco",
+"timestamp_spread": 9.5e+18,
+"duration": 59.999999
+},
+{
+"op": "store_fin",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-08",
+"session_path": "data/Zo\u00eb/20260408",
+"fin": "f1"
+},
+{
+"op": "get_fin",
+"participant_name": "p 5",
+"session_date": "2025-12-31"
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-01",
+"session_path": "data/x'y\"z/20260401",
+"filename": "data/x'y\"z/20260401/trial41_20260401_201951",
+"recording_timestamp": "2026-04-01T20:19:51.250004",
+"config_file": "configs/a b.yaml",
+"comment": "walk",
+"timestamp_spread": 9.5e+18,
+"duration": 59.999999
+},
+{
+"op": "add_photo",
+"participant_name": "p101",
+"session_date": "2025-12-31",
+"session_path": "data/p101/20251231",
+"filename": "42_photo.jpg",
+"original_filename": "IMG 42.JPG",
+"saved_path": "data/p101/20251231/images/42_photo.jpg",
+"file_size_mb": 0.0,
+"upload_timestamp": "2026-04-01T20:20:33.250004",
+"description": null
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "reopen"
+},
+{
+"op": "rename_recording_entry",
+"participant": "Zo\u00eb",
+"filename": "data/Zo\u00eb/20251231/trial13_20260401_121822",
+"new_filename": "data/Zo\u00eb/20251231/renamed45"
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2025-12-31",
+"session_path": "data/TF47/20251231",
+"filename": "data/TF47/20251231/trial46_20260401_203140",
+"recording_timestamp": "2026-04-01T20:31:40.250003",
+"config_file": "configs/a b.yaml",
+"comment": "10MWT: 12.34s",
+"timestamp_spread": 1099511627776,
+"duration": 1e-07,
+"should_process": false
+},
+{
+"op": "modify_recording_entry",
+"participant": "p101",
+"filename": "data/p101/20260401/trial9_20260401_100353",
+"metadata": {
+"10mwt_time": "slow"
+},
+"should_process": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20251231/trial33_20260401_183113",
+"metadata": {
+"comment": "Zo\u00eb",
+"\u00e9": 1.5,
+"big": 18446744073709551616
+},
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2025-12-31",
+"session_path": "data/x'y\"z/20251231",
+"filename": "data/x'y\"z/20251231/trial49_20260401_205937",
+"recording_timestamp": "2026-04-01T20:59:37.250004",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "q\"uote",
+"timestamp_spread": 9.5e+18,
+"duration": 14.2
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-01",
+"session_path": "data/p101/20260401",
+"filename": "data/p101/20260401/trial50_20260401_215014",
+"recording_timestamp": "2026-04-01T21:50:14.250004",
+"config_file": "configs/a b.yaml",
+"comment": "  padded  ",
+"timestamp_spread": 9.5e+18,
+"duration": 1e-07
+},
+{
+"op": "modify_recording_entry",
+"participant": "x'y\"z",
+"filename": "data/x'y\"z/20260402/trial19_20260401_133729",
+"metadata": {
+"10mwt_time": true
+},
+"should_process": false
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "rename_recording_entry",
+"participant": "p 5",
+"filename": "data/p 5/20260401/trial15_20260401_124217",
+"new_filename": "data/p 5/20260401/renamed53"
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-08",
+"session_path": "data/x'y\"z/20260408",
+"filename": "data/x'y\"z/20260408/trial54_20260401_225514",
+"recording_timestamp": "2026-04-01T22:55:14.250004",
+"config_file": "",
+"comment": null,
+"timestamp_spread": 1e+19,
+"duration": 0
+},
+{
+"op": "get_participant_by_fin",
+"fin": "F1"
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-08",
+"session_path": "data/Zo\u00eb/20260408",
+"filename": "data/Zo\u00eb/20260408/trial56_20260401_225520",
+"recording_timestamp": "2026-04-01T22:55:20.250004",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": null,
+"timestamp_spread": 123456.789,
+"duration": 3
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "Zo\u00eb",
+"filename": "data/Zo\u00eb/20260401/trial6_20260401_094156",
+"metadata": {
+"comment": "",
+"10mwt_time": null,
+"10mwt_time_unit": "s"
+},
+"should_process": true
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-01",
+"session_path": "data/p101/20260401",
+"filename": "data/p101/20260401/trial60_20260401_230934",
+"recording_timestamp": "2026-04-01T23:09:34.250004",
+"config_file": "",
+"comment": "  padded  ",
+"timestamp_spread": NaN,
+"duration": 0.30000000000000004
+},
+{
+"op": "rename_recording_entry",
+"participant": "p101",
+"filename": "data/p101/20260408/trial38_20260401_192456",
+"new_filename": "data/p101/20260408/renamed61"
+},
+{
+"op": "modify_recording_entry",
+"participant": "p 5",
+"filename": "data/p 5/20260401/renamed53",
+"metadata": {
+"10mwt_time": "slow"
+},
+"should_process": false
+},
+{
+"op": "add_photo",
+"participant_name": "t7",
+"session_date": "2025-12-31",
+"session_path": "data/t7/20251231",
+"filename": "63_photo.jpg",
+"original_filename": "IMG 63.JPG",
+"saved_path": "data/t7/20251231/images/63_photo.jpg",
+"file_size_mb": 5,
+"upload_timestamp": "2026-04-01T23:10:37.250004",
+"description": ""
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2026-04-02",
+"session_path": "data/TF47/20260402",
+"filename": "data/TF47/20260402/trial64_20260401_232219",
+"recording_timestamp": "2026-04-01T23:22:19.250004",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": null,
+"timestamp_spread": 9.5e+18,
+"duration": 1e-07
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-01",
+"session_path": "data/x'y\"z/20260401",
+"filename": "data/x'y\"z/20260401/trial65_20260402_002537",
+"recording_timestamp": "2026-04-02T00:25:37.250005",
+"config_file": null,
+"comment": "Zo\u00eb \ud83d\ude00",
+"timestamp_spread": -1.0,
+"duration": null
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-01",
+"session_path": "data/p 5/20260401",
+"filename": "data/p 5/20260401/trial66_20260402_010046",
+"recording_timestamp": "2026-04-02T01:00:46.500005",
+"config_file": null,
+"comment": "q\"uote",
+"timestamp_spread": -1.0,
+"duration": null
+},
+{
+"op": "sql",
+"script": "INSERT INTO imported (session_id) VALUES (4);"
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2025-12-31",
+"session_path": "data/TF47/20251231",
+"filename": "data/TF47/20251231/trial68_20260402_012358",
+"recording_timestamp": "2026-04-02T01:23:58.500005",
+"config_file": "",
+"comment": "charuco",
+"timestamp_spread": 1099511627776,
+"duration": 0,
+"should_process": true
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2026-04-08",
+"session_path": "data/TF47/20260408",
+"filename": "data/TF47/20260408/trial69_20260402_015459",
+"recording_timestamp": "2026-04-02T01:54:59.750005",
+"config_file": null,
+"comment": "  padded  ",
+"timestamp_spread": 1e+19,
+"duration": 0.30000000000000004,
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-02",
+"session_path": "data/p 5/20260402",
+"filename": "data/p 5/20260402/trial70_20260402_023506",
+"recording_timestamp": "2026-04-02T02:35:06.750006",
+"config_file": null,
+"comment": "walk",
+"timestamp_spread": 3.25,
+"duration": null
+},
+{
+"op": "rename_recording_entry",
+"participant": "p 5",
+"filename": "data/p 5/20260401/trial29_20260401_172918",
+"new_filename": "elsewhere/renamed71"
+},
+{
+"op": "add_photo",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-01",
+"session_path": "data/x'y\"z/20260401",
+"filename": "72_photo.jpg",
+"original_filename": "IMG 72.JPG",
+"saved_path": "data/x'y\"z/20260401/images/72_photo.jpg",
+"file_size_mb": 0.0,
+"upload_timestamp": "2026-04-02T02:36:18.750006",
+"description": null
+},
+{
+"op": "get_fin",
+"participant_name": "t7",
+"session_date": "2025-12-31"
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2025-12-31",
+"session_path": "data/t7/20251231",
+"filename": "data/t7/20251231/trial74_20260402_025940",
+"recording_timestamp": "2026-04-02T02:59:40.000006",
+"config_file": null,
+"comment": "",
+"timestamp_spread": 12.0,
+"duration": 3600.5,
+"should_process": false
+},
+{
+"op": "modify_recording_entry",
+"participant": "p 5",
+"filename": "data/p 5/20260401/trial66_20260402_010046",
+"metadata": {},
+"should_process": false
+},
+{
+"op": "get_recordings",
+"participant_name": "x'y\"z",
+"filter_by_session_date": "2026-04-08"
+},
+{
+"op": "modify_recording_entry",
+"participant": "p 5",
+"filename": "data/p 5/20260401/renamed53",
+"metadata": {
+"10mwt_time": "7.5"
+},
+"should_process": true
+},
+{
+"op": "get_recordings",
+"participant_name": "t7"
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-01",
+"session_path": "data/Zo\u00eb/20260401",
+"filename": "data/Zo\u00eb/20260401/trial79_20260402_033146",
+"recording_timestamp": "2026-04-02T03:31:46.000006",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "  padded  ",
+"timestamp_spread": NaN,
+"duration": 0.30000000000000004
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2026-04-01",
+"session_path": "data/TF47/20260401",
+"filename": "data/TF47/20260401/trial80_20260402_040051",
+"recording_timestamp": "2026-04-02T04:00:51.000005",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "q\"uote",
+"timestamp_spread": 0.0,
+"duration": 59.999999
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2026-04-02",
+"session_path": "data/t7/20260402",
+"filename": "data/t7/20260402/trial81_20260402_040846",
+"recording_timestamp": "2026-04-02T04:08:46.000006",
+"config_file": "configs/a b.yaml",
+"comment": "  padded  ",
+"timestamp_spread": 9.5e+18,
+"duration": 0.30000000000000004,
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2026-04-08",
+"session_path": "data/t7/20260408",
+"filename": "data/t7/20260408/trial82_20260402_041242",
+"recording_timestamp": "2026-04-02T04:12:42.000007",
+"config_file": null,
+"comment": null,
+"timestamp_spread": 0.0,
+"duration": null
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-01",
+"session_path": "data/x'y\"z/20260401",
+"filename": "data/x'y\"z/20260401/trial83_20260402_050800",
+"recording_timestamp": "2026-04-02T05:08:00.000008",
+"config_file": "",
+"comment": "  padded  ",
+"timestamp_spread": 1e-09,
+"duration": 0.0
+},
+{
+"op": "reopen"
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-02",
+"session_path": "data/Zo\u00eb/20260402",
+"filename": "data/Zo\u00eb/20260402/trial85_20260402_054158",
+"recording_timestamp": "2026-04-02T05:41:58.000007",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "",
+"timestamp_spread": NaN,
+"duration": 59.999999
+},
+{
+"op": "add_photo",
+"participant_name": "p101",
+"session_date": "2025-12-31",
+"session_path": "data/p101/20251231",
+"filename": "86_photo.jpg",
+"original_filename": "IMG 86.JPG",
+"saved_path": "data/p101/20251231/images/86_photo.jpg",
+"file_size_mb": 1.234,
+"upload_timestamp": "2026-04-02T05:43:24.000007",
+"description": ""
+},
+{
+"op": "get_participant_by_fin",
+"fin": "12345678901234567890"
+},
+{
+"op": "get_recordings",
+"participant_name": "p 5",
+"filter_by_session_date": "2026-04-02"
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-08",
+"session_path": "data/p101/20260408",
+"filename": "data/p101/20260408/trial89_20260402_061542",
+"recording_timestamp": "2026-04-02T06:15:42.000008",
+"config_file": "configs/a b.yaml",
+"comment": "10MWT: 12.34s",
+"timestamp_spread": NaN,
+"duration": 14.2
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-01",
+"session_path": "data/p101/20260401",
+"filename": "data/p101/20260401/trial90_20260402_063715",
+"recording_timestamp": "2026-04-02T06:37:15.000008",
+"config_file": "configs/a b.yaml",
+"comment": "charuco",
+"timestamp_spread": null,
+"duration": 3,
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2025-12-31",
+"session_path": "data/p101/20251231",
+"filename": "data/p101/20251231/trial91_20260402_065725",
+"recording_timestamp": "2026-04-02T06:57:25.000008",
+"config_file": "configs/a b.yaml",
+"comment": "10MWT: 12.34s",
+"timestamp_spread": 0.0,
+"duration": 3600.5
+},
+{
+"op": "store_fin",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-01",
+"session_path": "data/Zo\u00eb/20260401",
+"fin": "12345678901234567890"
+},
+{
+"op": "rename_recording_entry",
+"participant": "Zo\u00eb",
+"filename": "data/Zo\u00eb/20260401/trial79_20260402_033146",
+"new_filename": "data/Zo\u00eb/20260401/renamed93"
+},
+{
+"op": "rename_recording_entry",
+"participant": "p101",
+"filename": "data/p101/20260401/trial9_20260401_100353",
+"new_filename": "data/p101/20260401/../x94"
+},
+{
+"op": "store_fin",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-02",
+"session_path": "data/x'y\"z/20260402",
+"fin": "F1"
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2026-04-02",
+"session_path": "data/TF47/20260402",
+"filename": "data/TF47/20260402/trial96_20260402_070139",
+"recording_timestamp": "2026-04-02T07:01:39.000008",
+"config_file": null,
+"comment": "  padded  ",
+"timestamp_spread": 12.0,
+"duration": 0.0,
+"should_process": true
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2025-12-31",
+"session_path": "data/x'y\"z/20251231",
+"filename": "data/x'y\"z/20251231/trial97_20260402_071947",
+"recording_timestamp": "2026-04-02T07:19:47.000008",
+"config_file": "",
+"comment": "line\nbreak",
+"timestamp_spread": null,
+"duration": 1e-07,
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-01",
+"session_path": "data/Zo\u00eb/20260401",
+"filename": "data/Zo\u00eb/20260401/trial98_20260402_074636",
+"recording_timestamp": "2026-04-02T07:46:36.000009",
+"config_file": "configs/a b.yaml",
+"comment": "10MWT: 12.34s",
+"timestamp_spread": -1.0,
+"duration": 1e-07
+},
+{
+"op": "rename_recording_entry",
+"participant": "p101",
+"filename": "data/p101/20260401/trial60_20260401_230934",
+"new_filename": "data/p101/20260401/renamed99"
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-08",
+"session_path": "data/Zo\u00eb/20260408",
+"filename": "data/Zo\u00eb/20260408/trial100_20260402_075427",
+"recording_timestamp": "2026-04-02T07:54:27.000009",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "back\\slash",
+"timestamp_spread": 0.0,
+"duration": 3
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2025-12-31",
+"session_path": "data/TF47/20251231",
+"filename": "data/TF47/20251231/trial101_20260402_082431",
+"recording_timestamp": "2026-04-02T08:24:31.000010",
+"config_file": "",
+"comment": "back\\slash",
+"timestamp_spread": null,
+"duration": 0.30000000000000004
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-01",
+"session_path": "data/p101/20260401",
+"filename": "data/p101/20260401/trial102_20260402_082659",
+"recording_timestamp": "2026-04-02T08:26:59.250010",
+"config_file": "configs/a b.yaml",
+"comment": "Zo\u00eb \ud83d\ude00",
+"timestamp_spread": 1099511627776,
+"duration": 59.999999,
+"should_process": true
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2026-04-01",
+"session_path": "data/TF47/20260401",
+"filename": "data/TF47/20260401/trial103_20260402_084517",
+"recording_timestamp": "2026-04-02T08:45:17.250011",
+"config_file": "",
+"comment": "Zo\u00eb \ud83d\ude00",
+"timestamp_spread": 0.0,
+"duration": 0.0
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2025-12-31",
+"session_path": "data/TF47/20251231",
+"filename": "data/TF47/20251231/trial104_20260402_094656",
+"recording_timestamp": "2026-04-02T09:46:56.500011",
+"config_file": null,
+"comment": "charuco",
+"timestamp_spread": 1e-09,
+"duration": 3
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2026-04-01",
+"session_path": "data/TF47/20260401",
+"filename": "data/TF47/20260401/trial106_20260402_100245",
+"recording_timestamp": "2026-04-02T10:02:45.750011",
+"config_file": null,
+"comment": "back\\slash",
+"timestamp_spread": -1,
+"duration": 0.30000000000000004
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-02",
+"session_path": "data/Zo\u00eb/20260402",
+"filename": "data/Zo\u00eb/20260402/trial107_20260402_105516",
+"recording_timestamp": "2026-04-02T10:55:16.750011",
+"config_file": "configs/a b.yaml",
+"comment": "q\"uote",
+"timestamp_spread": 1,
+"duration": 3
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-01",
+"session_path": "data/x'y\"z/20260401",
+"filename": "data/x'y\"z/20260401/trial109_20260402_112931",
+"recording_timestamp": "2026-04-02T11:29:31.750011",
+"config_file": null,
+"comment": "  padded  ",
+"timestamp_spread": NaN,
+"duration": 3,
+"should_process": true
+},
+{
+"op": "get_fin",
+"participant_name": "p 5",
+"session_date": "2026-04-08"
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-01",
+"session_path": "data/p101/20260401",
+"filename": "data/p101/20260401/trial111_20260402_123431",
+"recording_timestamp": "2026-04-02T12:34:31.000011",
+"config_file": null,
+"comment": "walk",
+"timestamp_spread": 1,
+"duration": 0
+},
+{
+"op": "add_photo",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-02",
+"session_path": "data/Zo\u00eb/20260402",
+"filename": "112_photo.jpg",
+"original_filename": "IMG 112.JPG",
+"saved_path": "data/Zo\u00eb/20260402/images/112_photo.jpg",
+"file_size_mb": 1.234,
+"upload_timestamp": "2026-04-02T12:36:23.000011",
+"description": "wristband"
+},
+{
+"op": "add_photo",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-08",
+"session_path": "data/x'y\"z/20260408",
+"filename": "113_photo.jpg",
+"original_filename": "IMG 113.JPG",
+"saved_path": "data/x'y\"z/20260408/images/113_photo.jpg",
+"file_size_mb": 0.0,
+"upload_timestamp": "2026-04-02T12:36:24.000011",
+"description": "wristband"
+},
+{
+"op": "rename_recording_entry",
+"participant": "Zo\u00eb",
+"filename": "data/Zo\u00eb/20260402/trial107_20260402_105516",
+"new_filename": "data/Zo\u00eb/20260402/../x114"
+},
+{
+"op": "sql",
+"script": "INSERT INTO imported (session_id) VALUES (8);"
+},
+{
+"op": "rename_recording_entry",
+"participant": "Zo\u00eb",
+"filename": "data/Zo\u00eb/20260408/trial100_20260402_075427",
+"new_filename": "data/Zo\u00eb/20260401/trial98_20260402_074636"
+},
+{
+"op": "rename_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20251231/trial28_20260401_165002",
+"new_filename": "data/TF47/20251231/renamed117"
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-08",
+"session_path": "data/p101/20260408",
+"filename": "data/p101/20260408/trial118_20260402_124617",
+"recording_timestamp": "2026-04-02T12:46:17.250011",
+"config_file": "configs/a b.yaml",
+"comment": "q\"uote",
+"timestamp_spread": 123456.789,
+"duration": 1e-07,
+"should_process": false
+},
+{
+"op": "modify_recording_entry",
+"participant": "t7",
+"filename": "data/t7/20260408/trial11_20260401_103221",
+"metadata": {},
+"should_process": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "Zo\u00eb",
+"filename": "data/Zo\u00eb/20260408/trial56_20260401_225520",
+"metadata": {
+"comment": "edited"
+},
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-02",
+"session_path": "data/x'y\"z/20260402",
+"filename": "data/x'y\"z/20260402/trial121_20260402_130624",
+"recording_timestamp": "2026-04-02T13:06:24.250012",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "calibration aruco",
+"timestamp_spread": 0,
+"duration": null
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2025-12-31",
+"session_path": "data/x'y\"z/20251231",
+"filename": "data/x'y\"z/20251231/trial122_20260402_131033",
+"recording_timestamp": "2026-04-02T13:10:33.250012",
+"config_file": "configs/a b.yaml",
+"comment": null,
+"timestamp_spread": 3.25,
+"duration": 59.999999
+},
+{
+"op": "get_recordings",
+"participant_name": "TF47"
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-08",
+"session_path": "data/x'y\"z/20260408",
+"filename": "data/x'y\"z/20260408/trial124_20260402_135506",
+"recording_timestamp": "2026-04-02T13:55:06.250013",
+"config_file": null,
+"comment": "back\\slash",
+"timestamp_spread": -1,
+"duration": 1e-07
+},
+{
+"op": "sql",
+"script": "INSERT INTO imported (session_id) VALUES (2);"
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-02",
+"session_path": "data/p 5/20260402",
+"filename": "data/p 5/20260402/trial126_20260402_143800",
+"recording_timestamp": "2026-04-02T14:38:00.250012",
+"config_file": null,
+"comment": "Zo\u00eb \ud83d\ude00",
+"timestamp_spread": 12.0,
+"duration": 3
+},
+{
+"op": "reopen"
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2025-12-31",
+"session_path": "data/x'y\"z/20251231",
+"filename": "data/x'y\"z/20251231/trial128_20260402_150224",
+"recording_timestamp": "2026-04-02T15:02:24.250011",
+"config_file": null,
+"comment": "q\"uote",
+"timestamp_spread": 1,
+"duration": 0.30000000000000004
+},
+{
+"op": "add_photo",
+"participant_name": "p 5",
+"session_date": "2025-12-31",
+"session_path": "data/p 5/20251231",
+"filename": "129_photo.jpg",
+"original_filename": "IMG 129.JPG",
+"saved_path": "data/p 5/20251231/images/129_photo.jpg",
+"file_size_mb": 0.001,
+"upload_timestamp": "2026-04-02T15:04:33.250011",
+"description": null
+},
+{
+"op": "reopen"
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-08",
+"session_path": "data/p101/20260408",
+"filename": "data/p101/20260408/trial131_20260402_152712",
+"recording_timestamp": "2026-04-02T15:27:12.500011",
+"config_file": null,
+"comment": "charuco",
+"timestamp_spread": NaN,
+"duration": 0.30000000000000004,
+"should_process": true
+},
+{
+"op": "reopen"
+},
+{
+"op": "add_photo",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-02",
+"session_path": "data/Zo\u00eb/20260402",
+"filename": "133_photo.jpg",
+"original_filename": "IMG 133.JPG",
+"saved_path": "data/Zo\u00eb/20260402/images/133_photo.jpg",
+"file_size_mb": 0.001,
+"upload_timestamp": "2026-04-02T15:29:25.500011",
+"description": ""
+},
+{
+"op": "add_photo",
+"participant_name": "t7",
+"session_date": "2025-12-31",
+"session_path": "data/t7/20251231",
+"filename": "134_photo.jpg",
+"original_filename": "IMG 134.JPG",
+"saved_path": "data/t7/20251231/images/134_photo.jpg",
+"file_size_mb": 9.999,
+"upload_timestamp": "2026-04-02T15:29:26.500011",
+"description": "wristband"
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2025-12-31",
+"session_path": "data/t7/20251231",
+"filename": "data/t7/20251231/trial135_20260402_162954",
+"recording_timestamp": "2026-04-02T16:29:54.500012",
+"config_file": null,
+"comment": null,
+"timestamp_spread": 12.0,
+"duration": 0.30000000000000004,
+"should_process": false
+},
+{
+"op": "sql",
+"script": "INSERT INTO imported (session_id) VALUES (3);"
+},
+{
+"op": "modify_recording_entry",
+"participant": "p 5",
+"filename": "data/p 5/20260402/trial126_20260402_143800",
+"metadata": {
+"comment": "edited"
+},
+"should_process": false
+},
+{
+"op": "sql",
+"script": "INSERT INTO imported (session_id) VALUES (7);"
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2025-12-31",
+"session_path": "data/p 5/20251231",
+"filename": "data/p 5/20251231/trial139_20260402_171847",
+"recording_timestamp": "2026-04-02T17:18:47.500012",
+"config_file": "",
+"comment": "10MWT: 12.34s",
+"timestamp_spread": 3.25,
+"duration": 3
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-08",
+"session_path": "data/x'y\"z/20260408",
+"filename": "data/x'y\"z/20260408/trial140_20260402_181817",
+"recording_timestamp": "2026-04-02T18:18:17.750012",
+"config_file": "",
+"comment": "calibration aruco",
+"timestamp_spread": 1e+19,
+"duration": 3
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-08",
+"session_path": "data/p 5/20260408",
+"filename": "data/p 5/20260408/trial141_20260402_190502",
+"recording_timestamp": "2026-04-02T19:05:02.750012",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "  padded  ",
+"timestamp_spread": -1.0,
+"duration": null,
+"should_process": false
+},
+{
+"op": "rename_recording_entry",
+"participant": "p101",
+"filename": "data/p101/20260401/trial90_20260402_063715",
+"new_filename": "data/p101/20260401/renamed142"
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-02",
+"session_path": "data/Zo\u00eb/20260402",
+"filename": "data/Zo\u00eb/20260402/trial143_20260402_193604",
+"recording_timestamp": "2026-04-02T19:36:04.750012",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "line\nbreak",
+"timestamp_spread": -1,
+"duration": null
+},
+{
+"op": "modify_recording_entry",
+"participant": "p 5",
+"filename": "data/p 5/20260401/renamed53",
+"metadata": {
+"comment": "",
+"10mwt_time": null,
+"10mwt_time_unit": "s"
+},
+"should_process": true
+},
+{
+"op": "get_participant_by_fin",
+"fin": "12345678901234567890"
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2026-04-01",
+"session_path": "data/TF47/20260401",
+"filename": "data/TF47/20260401/trial146_20260402_195404",
+"recording_timestamp": "2026-04-02T19:54:04.750012",
+"config_file": null,
+"comment": "calibration aruco",
+"timestamp_spread": 12.0,
+"duration": 1e-07
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2026-04-02",
+"session_path": "data/t7/20260402",
+"filename": "data/t7/20260402/trial147_20260402_202144",
+"recording_timestamp": "2026-04-02T20:21:44.750013",
+"config_file": "configs/a b.yaml",
+"comment": "walk",
+"timestamp_spread": 1099511627776,
+"duration": 14.2
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-01",
+"session_path": "data/p101/20260401",
+"filename": "data/p101/20260401/trial148_20260402_211504",
+"recording_timestamp": "2026-04-02T21:15:04.750014",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "line\nbreak",
+"timestamp_spread": 1e+19,
+"duration": 14.2
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2025-12-31",
+"session_path": "data/p101/20251231",
+"filename": "data/p101/20251231/trial149_20260402_220452",
+"recording_timestamp": "2026-04-02T22:04:52.750013",
+"config_file": "",
+"comment": "q\"uote",
+"timestamp_spread": -1.0,
+"duration": 0.0
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2026-04-02",
+"session_path": "data/t7/20260402",
+"filename": "data/t7/20260402/trial151_20260402_223056",
+"recording_timestamp": "2026-04-02T22:30:56.000013",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "q\"uote",
+"timestamp_spread": -1.0,
+"duration": 3600.5
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-08",
+"session_path": "data/p101/20260408",
+"filename": "data/p101/20260408/trial153_20260402_224950",
+"recording_timestamp": "2026-04-02T22:49:50.000013",
+"config_file": "",
+"comment": "charuco",
+"timestamp_spread": null,
+"duration": 1e-07,
+"should_process": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20251231/renamed117",
+"metadata": {
+"comment": "Zo\u00eb",
+"\u00e9": 1.5,
+"big": 18446744073709551616
+},
+"should_process": true
+},
+{
+"op": "rename_recording_entry",
+"participant": "p101",
+"filename": "data/p101/20260401/trial148_20260402_211504",
+"new_filename": "data/p101/20260401/renamed155"
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "rename_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20251231/trial46_20260401_203140",
+"new_filename": "data/TF47/20251231/renamed157"
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2026-04-02",
+"session_path": "data/t7/20260402",
+"filename": "data/t7/20260402/trial158_20260402_233240",
+"recording_timestamp": "2026-04-02T23:32:40.000012",
+"config_file": "",
+"comment": "Zo\u00eb \ud83d\ude00",
+"timestamp_spread": NaN,
+"duration": 0
+},
+{
+"op": "add_photo",
+"participant_name": "p 5",
+"session_date": "2026-04-08",
+"session_path": "data/p 5/20260408",
+"filename": "159_photo.jpg",
+"original_filename": "IMG 159.JPG",
+"saved_path": "data/p 5/20260408/images/159_photo.jpg",
+"file_size_mb": 5,
+"upload_timestamp": "2026-04-02T23:35:19.000012",
+"description": null
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-01",
+"session_path": "data/Zo\u00eb/20260401",
+"filename": "data/Zo\u00eb/20260401/trial160_20260402_234104",
+"recording_timestamp": "2026-04-02T23:41:04.000011",
+"config_file": null,
+"comment": "  padded  ",
+"timestamp_spread": 1e+19,
+"duration": 0.0,
+"should_process": true
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2026-04-01",
+"session_path": "data/t7/20260401",
+"filename": "data/t7/20260401/trial161_20260403_001911",
+"recording_timestamp": "2026-04-03T00:19:11.000012",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "walk",
+"timestamp_spread": 0.0,
+"duration": 0.0
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-02",
+"session_path": "data/p 5/20260402",
+"filename": "data/p 5/20260402/trial162_20260403_012353",
+"recording_timestamp": "2026-04-03T01:23:53.000011",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "back\\slash",
+"timestamp_spread": 1,
+"duration": 3,
+"should_process": true
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2026-04-02",
+"session_path": "data/t7/20260402",
+"filename": "data/t7/20260402/trial163_20260403_013138",
+"recording_timestamp": "2026-04-03T01:31:38.000010",
+"config_file": null,
+"comment": "line\nbreak",
+"timestamp_spread": null,
+"duration": 0.30000000000000004,
+"should_process": true
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2025-12-31",
+"session_path": "data/p101/20251231",
+"filename": "data/p101/20251231/trial165_20260403_013725",
+"recording_timestamp": "2026-04-03T01:37:25.000010",
+"config_file": "configs/a b.yaml",
+"comment": "line\nbreak",
+"timestamp_spread": 0.0,
+"duration": 0.30000000000000004
+},
+{
+"op": "reopen"
+},
+{
+"op": "sql",
+"script": "INSERT INTO imported (session_id) VALUES (2);"
+},
+{
+"op": "modify_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20260401/trial80_20260402_040051",
+"metadata": {
+"10mwt_time": "slow"
+},
+"should_process": true
+},
+{
+"op": "get_recordings",
+"participant_name": null,
+"filter_by_session_date": "2026-04-02"
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2026-04-08",
+"session_path": "data/TF47/20260408",
+"filename": "data/TF47/20260408/trial170_20260403_022509",
+"recording_timestamp": "2026-04-03T02:25:09.000009",
+"config_file": "",
+"comment": "10MWT: 12.34s",
+"timestamp_spread": 1e-09,
+"duration": null,
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2025-12-31",
+"session_path": "data/p101/20251231",
+"filename": "data/p101/20251231/trial171_20260403_031215",
+"recording_timestamp": "2026-04-03T03:12:15.000009",
+"config_file": "configs/a b.yaml",
+"comment": "  padded  ",
+"timestamp_spread": 3.25,
+"duration": 1e-07
+},
+{
+"op": "modify_recording_entry",
+"participant": "p101",
+"filename": "data/p101/20260408/trial131_20260402_152712",
+"metadata": {
+"comment": 1
+},
+"should_process": true
+},
+{
+"op": "add_photo",
+"participant_name": "p101",
+"session_date": "2026-04-02",
+"session_path": "data/p101/20260402",
+"filename": "173_photo.jpg",
+"original_filename": "IMG 173.JPG",
+"saved_path": "data/p101/20260402/images/173_photo.jpg",
+"file_size_mb": 0.0,
+"upload_timestamp": "2026-04-03T03:15:08.000009",
+"description": "wristband"
+},
+{
+"op": "rename_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20260408/trial0_20260401_080040",
+"new_filename": "data/TF47/20260408/renamed174"
+},
+{
+"op": "store_fin",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-01",
+"session_path": "data/x'y\"z/20260401",
+"fin": "F1"
+},
+{
+"op": "get_fin",
+"participant_name": "p101",
+"session_date": "2026-04-08"
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2025-12-31",
+"session_path": "data/x'y\"z/20251231",
+"filename": "data/x'y\"z/20251231/trial177_20260403_034650",
+"recording_timestamp": "2026-04-03T03:46:50.000009",
+"config_file": null,
+"comment": "  padded  ",
+"timestamp_spread": NaN,
+"duration": 0
+},
+{
+"op": "rename_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20260402/trial96_20260402_070139",
+"new_filename": "data/TF47/20260402/renamed178"
+},
+{
+"op": "add_recording",
+"participant_name": "x'y\"z",
+"session_date": "2026-04-01",
+"session_path": "data/x'y\"z/20260401",
+"filename": "data/x'y\"z/20260401/trial179_20260403_043922",
+"recording_timestamp": "2026-04-03T04:39:22.250009",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "  padded  ",
+"timestamp_spread": null,
+"duration": 59.999999
+},
+{
+"op": "modify_recording_entry",
+"participant": "p 5",
+"filename": "data/p 5/20260402/trial126_20260402_143800",
+"metadata": {
+"comment": "c",
+"10mwt_time": 12.34
+},
+"should_process": false
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "add_photo",
+"participant_name": "t7",
+"session_date": "2026-04-08",
+"session_path": "data/t7/20260408",
+"filename": "182_photo.jpg",
+"original_filename": "IMG 182.JPG",
+"saved_path": "data/t7/20260408/images/182_photo.jpg",
+"file_size_mb": 0.001,
+"upload_timestamp": "2026-04-03T04:42:24.250009",
+"description": "wristband"
+},
+{
+"op": "modify_recording_entry",
+"participant": "p101",
+"filename": "data/x'y\"z/20251231/trial177_20260403_034650",
+"metadata": {
+"comment": "",
+"10mwt_time": null,
+"10mwt_time_unit": "s"
+},
+"should_process": false
+},
+{
+"op": "store_fin",
+"participant_name": "TF47",
+"session_date": "2026-04-02",
+"session_path": "data/TF47/20260402",
+"fin": "F1"
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2025-12-31",
+"session_path": "data/t7/20251231",
+"filename": "data/t7/20251231/trial185_20260403_053053",
+"recording_timestamp": "2026-04-03T05:30:53.500009",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "walk",
+"timestamp_spread": null,
+"duration": 3600.5
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-08",
+"session_path": "data/p101/20260408",
+"filename": "data/p101/20260408/trial186_20260403_061401",
+"recording_timestamp": "2026-04-03T06:14:01.500009",
+"config_file": "configs/a b.yaml",
+"comment": "line\nbreak",
+"timestamp_spread": null,
+"duration": 1e-07
+},
+{
+"op": "get_participant_by_fin",
+"fin": "F1"
+},
+{
+"op": "get_recordings",
+"participant_name": "TF47"
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-08",
+"session_path": "data/p 5/20260408",
+"filename": "data/p 5/20260408/trial189_20260403_062237",
+"recording_timestamp": "2026-04-03T06:22:37.500009",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": null,
+"timestamp_spread": -1.0,
+"duration": 3,
+"should_process": true
+},
+{
+"op": "store_fin",
+"participant_name": "t7",
+"session_date": "2026-04-08",
+"session_path": "data/t7/20260408",
+"fin": "F2"
+},
+{
+"op": "add_photo",
+"participant_name": "TF47",
+"session_date": "2025-12-31",
+"session_path": "data/TF47/20251231",
+"filename": "191_photo.jpg",
+"original_filename": "IMG 191.JPG",
+"saved_path": "data/TF47/20251231/images/191_photo.jpg",
+"file_size_mb": 9.999,
+"upload_timestamp": "2026-04-03T06:25:48.500009",
+"description": ""
+},
+{
+"op": "sql",
+"script": "INSERT INTO imported (session_id) VALUES (5);"
+},
+{
+"op": "get_participant_by_fin",
+"fin": "F1"
+},
+{
+"op": "get_participant_by_fin",
+"fin": ""
+},
+{
+"op": "add_recording",
+"participant_name": "TF47",
+"session_date": "2025-12-31",
+"session_path": "data/TF47/20251231",
+"filename": "data/TF47/20251231/trial195_20260403_064836",
+"recording_timestamp": "2026-04-03T06:48:36.750009",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "10MWT: 12.34s",
+"timestamp_spread": -1.0,
+"duration": 59.999999,
+"should_process": false
+},
+{
+"op": "sql",
+"script": "INSERT INTO imported (session_id) VALUES (6);"
+},
+{
+"op": "sql",
+"script": "INSERT INTO imported (session_id) VALUES (3);"
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-08",
+"session_path": "data/Zo\u00eb/20260408",
+"filename": "data/Zo\u00eb/20260408/trial198_20260403_065120",
+"recording_timestamp": "2026-04-03T06:51:20.750010",
+"config_file": "cotton_lab_config_12_cam.yaml",
+"comment": "q\"uote",
+"timestamp_spread": 0,
+"duration": 0
+},
+{
+"op": "reopen"
+},
+{
+"op": "add_recording",
+"participant_name": "t7",
+"session_date": "2025-12-31",
+"session_path": "data/t7/20251231",
+"filename": "data/t7/20251231/trial200_20260403_075311",
+"recording_timestamp": "2026-04-03T07:53:11.000010",
+"config_file": "configs/a b.yaml",
+"comment": "charuco",
+"timestamp_spread": -1,
+"duration": null,
+"should_process": false
+},
+{
+"op": "rename_recording_entry",
+"participant": "Zo\u00eb",
+"filename": "data/Zo\u00eb/20260402/trial107_20260402_105516",
+"new_filename": "data/Zo\u00eb/20260402/renamed201"
+},
+{
+"op": "add_photo",
+"participant_name": "t7",
+"session_date": "2025-12-31",
+"session_path": "data/t7/20251231",
+"filename": "202_photo.jpg",
+"original_filename": "IMG 202.JPG",
+"saved_path": "data/t7/20251231/images/202_photo.jpg",
+"file_size_mb": 5,
+"upload_timestamp": "2026-04-03T07:56:33.000010",
+"description": "wristband"
+},
+{
+"op": "add_photo",
+"participant_name": "Zo\u00eb",
+"session_date": "2025-12-31",
+"session_path": "data/Zo\u00eb/20251231",
+"filename": "203_photo.jpg",
+"original_filename": "IMG 203.JPG",
+"saved_path": "data/Zo\u00eb/20251231/images/203_photo.jpg",
+"file_size_mb": 9.999,
+"upload_timestamp": "2026-04-03T07:56:34.000010",
+"description": ""
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2026-04-02",
+"session_path": "data/Zo\u00eb/20260402",
+"filename": "data/Zo\u00eb/20260402/trial204_20260403_080149",
+"recording_timestamp": "2026-04-03T08:01:49.000010",
+"config_file": null,
+"comment": "charuco",
+"timestamp_spread": 1e-09,
+"duration": null
+},
+{
+"op": "store_fin",
+"participant_name": "p101",
+"session_date": "2026-04-08",
+"session_path": "data/p101/20260408",
+"fin": ""
+},
+{
+"op": "get_participant_by_fin",
+"fin": "F1"
+},
+{
+"op": "modify_recording_entry",
+"participant": "TF47",
+"filename": "data/TF47/20260402/trial64_20260401_232219",
+"metadata": {
+"comment": "k",
+"trial_type": "TUG",
+"extra": [
+1,
+{
+"a": null
+}
+]
+},
+"should_process": true
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2025-12-31",
+"session_path": "data/Zo\u00eb/20251231",
+"filename": "data/Zo\u00eb/20251231/trial208_20260403_084423",
+"recording_timestamp": "2026-04-03T08:44:23.000011",
+"config_file": null,
+"comment": "charuco",
+"timestamp_spread": 0,
+"duration": null
+},
+{
+"op": "get_participant_by_fin",
+"fin": "12345678901234567890"
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2025-12-31",
+"session_path": "data/p 5/20251231",
+"filename": "data/p 5/20251231/trial210_20260403_085918",
+"recording_timestamp": "2026-04-03T08:59:18.000011",
+"config_file": "",
+"comment": "line\nbreak",
+"timestamp_spread": -1,
+"duration": 0.30000000000000004
+},
+{
+"op": "modify_recording_entry",
+"participant": "t7",
+"filename": "data/t7/20260401/trial161_20260403_001911",
+"metadata": {
+"comment": "",
+"10mwt_time": null,
+"10mwt_time_unit": "s"
+},
+"should_process": false
+},
+{
+"op": "store_fin",
+"participant_name": "TF47",
+"session_date": "2026-04-08",
+"session_path": "data/TF47/20260408",
+"fin": ""
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-08",
+"session_path": "data/p 5/20260408",
+"filename": "data/p 5/20260408/trial213_20260403_092454",
+"recording_timestamp": "2026-04-03T09:24:54.000011",
+"config_file": "",
+"comment": "  padded  ",
+"timestamp_spread": 12.0,
+"duration": 59.999999,
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-01",
+"session_path": "data/p101/20260401",
+"filename": "data/p101/20260401/trial214_20260403_093215",
+"recording_timestamp": "2026-04-03T09:32:15.000011",
+"config_file": "configs/a b.yaml",
+"comment": "calibration aruco",
+"timestamp_spread": 1e-09,
+"duration": 0.30000000000000004,
+"should_process": false
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2026-04-08",
+"session_path": "data/p101/20260408",
+"filename": "data/p101/20260408/trial215_20260403_103103",
+"recording_timestamp": "2026-04-03T10:31:03.000011",
+"config_file": "",
+"comment": "q\"uote",
+"timestamp_spread": 1e-09,
+"duration": 3
+},
+{
+"op": "add_recording",
+"participant_name": "Zo\u00eb",
+"session_date": "2025-12-31",
+"session_path": "data/Zo\u00eb/20251231",
+"filename": "data/Zo\u00eb/20251231/trial216_20260403_103255",
+"recording_timestamp": "2026-04-03T10:32:55.000010",
+"config_file": "configs/a b.yaml",
+"comment": "",
+"timestamp_spread": 1e-09,
+"duration": null
+},
+{
+"op": "modify_recording_entry",
+"participant": "Zo\u00eb",
+"filename": "data/Zo\u00eb/20260402/renamed201",
+"metadata": {
+"comment": "c",
+"10mwt_time": 12.34
+},
+"should_process": true
+},
+{
+"op": "rename_recording_entry",
+"participant": "x'y\"z",
+"filename": "data/x'y\"z/20251231/trial97_20260402_071947",
+"new_filename": "data/x'y\"z/20251231/renamed218"
+},
+{
+"op": "add_recording",
+"participant_name": "p 5",
+"session_date": "2026-04-02",
+"session_path": "data/p 5/20260402",
+"filename": "data/p 5/20260402/trial219_20260403_113913",
+"recording_timestamp": "2026-04-03T11:39:13.000011",
+"config_file": "",
+"comment": "Zo\u00eb \ud83d\ude00",
+"timestamp_spread": 0.0,
+"duration": 3600.5
+},
+{
+"op": "get_recordings"
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+}
+]
+}

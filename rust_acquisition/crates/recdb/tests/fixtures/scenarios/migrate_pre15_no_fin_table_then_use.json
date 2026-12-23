@@ -1,0 +1,138 @@
+{
+"base": "legacy/pre15_no_fin_table.db",
+"ops": [
+{
+"op": "get_recordings"
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "get_participant_by_fin",
+"fin": "FIN0001"
+},
+{
+"op": "get_participant_by_fin",
+"fin": "FIN-TF47"
+},
+{
+"op": "get_fin",
+"participant_name": "p101",
+"session_date": "2025-11-03"
+},
+{
+"op": "get_recordings",
+"participant_name": "p101"
+},
+{
+"op": "get_recordings",
+"participant_name": "Zo\u00eb",
+"filter_by_session_date": "2025-11-10"
+},
+{
+"op": "add_recording",
+"participant_name": "p101",
+"session_date": "2025-11-03",
+"session_path": "data/p101/20251103",
+"filename": "data/p101/20251103/after_migration",
+"recording_timestamp": "2026-06-01T10:00:00",
+"comment": "new row",
+"timestamp_spread": 1.5,
+"duration": 2.5
+},
+{
+"op": "store_fin",
+"participant_name": "t7",
+"session_date": "2025-11-03",
+"session_path": "x",
+"fin": "NEWFIN"
+},
+{
+"op": "modify_recording_entry",
+"participant": "p101",
+"filename": "data/p101/20251103/trial0_20251103_090000",
+"metadata": {
+"comment": "edited after migration",
+"10mwt_time": 11.5
+},
+"should_process": false
+},
+{
+"op": "reopen"
+},
+{
+"op": "get_recordings"
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+},
+{
+"op": "get_participant_by_fin",
+"fin": "FIN0001"
+},
+{
+"op": "get_participant_by_fin",
+"fin": "FIN-TF47"
+},
+{
+"op": "get_fin",
+"participant_name": "p101",
+"session_date": "2025-11-03"
+},
+{
+"op": "get_recordings",
+"participant_name": "p101"
+},
+{
+"op": "get_recordings",
+"participant_name": "Zo\u00eb",
+"filter_by_session_date": "2025-11-10"
+},
+{
+"op": "sql",
+"script": "INSERT INTO participants (name) VALUES ('tie');\nINSERT INTO sessions (session_date, session_path, participant_id, fin) VALUES ('2026-05-02', 'tie/z', (SELECT MIN(id) FROM participants WHERE name = 'tie'), NULL);\nINSERT INTO sessions (session_date, session_path, participant_id, fin) VALUES ('2026-05-01', 'tie/main', (SELECT MIN(id) FROM participants WHERE name = 'tie'), 'B');\nINSERT INTO sessions (session_date, session_path, participant_id, fin) VALUES ('2026-05-01', 'tie/main', (SELECT MIN(id) FROM participants WHERE name = 'tie'), NULL);\nINSERT INTO sessions (session_date, session_path, participant_id, fin) VALUES ('2026-05-01', 'tie/a', (SELECT MIN(id) FROM participants WHERE name = 'tie'), 'Z');\nINSERT INTO sessions (session_date, session_path, participant_id, fin) VALUES ('2026-04-30', 'tie/zz', (SELECT MIN(id) FROM participants WHERE name = 'tie'), NULL);\nINSERT INTO sessions (session_date, session_path, participant_id, fin) VALUES ('2026-05-01', 'tie/main', (SELECT MIN(id) FROM participants WHERE name = 'tie'), 'A');\nINSERT INTO sessions (session_date, session_path, participant_id, fin) VALUES ('2026-05-01', 'tie/main', (SELECT MIN(id) FROM participants WHERE name = 'tie'), 'B');\nINSERT INTO sessions (session_date, session_path, participant_id, fin) VALUES ('2026-05-01', 'tie/Main', (SELECT MIN(id) FROM participants WHERE name = 'tie'), NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 1, NULL, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 1, NULL, '{\"comment\": \"m0\"}', 1.5);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 1, NULL, '{\"comment\": \"m2\"}', 0.5);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 1, 5.5, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 1, 5, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 2, NULL, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 0, NULL, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 0.5, NULL, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, 'b.yaml', 1, NULL, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, 'a.yaml', 1, NULL, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, '', 1, NULL, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', 'x', NULL, 1, NULL, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', '', NULL, 1, NULL, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 10:00:00.000000', 'zz', 'zz', 1, 9, '{\"comment\": \"zz\"}', 9);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01', NULL, NULL, 1, NULL, '{\"comment\": \"date only\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 1, NULL, '{\"comment\": \"m1\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie ', '2026-05-01 11:00:00.000000', NULL, NULL, 1, NULL, '{\"comment\": \"trailing space\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'TIE', '2026-05-01 11:00:00.000000', NULL, NULL, 1, NULL, '{\"comment\": \"upper\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'ti\u00e9', '2026-05-01 11:00:00.000000', NULL, NULL, 1, NULL, '{\"comment\": \"accent\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'ti', '2026-05-01 11:00:00.000000', NULL, NULL, 1, NULL, '{\"comment\": \"prefix\"}', NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 1, NULL, NULL, NULL);\nINSERT INTO recordings (session_id, filename, recording_timestamp, comment, config_file, should_process, timestamp_spread, recording_metadata, duration) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'tie', '2026-05-01 11:00:00.000000', NULL, NULL, 1, NULL, '{\"comment\": \"m1\"}', 0);\nINSERT INTO photos (session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'p.jpg', 'b', 's', NULL, 1.5, '2026-05-01 11:00:00.000000');\nINSERT INTO photos (session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'p.jpg', 'a', 's', 'd', 1.5, '2026-05-01 11:00:00.000000');\nINSERT INTO photos (session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'p.jpg', 'a', 's', NULL, 1.5, '2026-05-01 11:00:00.000000');\nINSERT INTO photos (session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'p.jpg', 'a', 's', NULL, 1, '2026-05-01 11:00:00.000000');\nINSERT INTO photos (session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'p.jpg', 'a', 'r', NULL, 2, '2026-05-01 11:00:00.000000');\nINSERT INTO photos (session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'p.jpg', 'a', 's', NULL, 1, '2026-05-01 10:00:00.000000');\nINSERT INTO photos (session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'a.jpg', 'z', 'z', 'z', 9, '2026-05-01 11:00:00.000000');\nINSERT INTO photos (session_id, filename, original_filename, saved_path, description, file_size_mb, upload_timestamp) VALUES ((SELECT MIN(id) FROM sessions WHERE session_path = 'tie/main'), 'p.jpg', 'a', 's', NULL, 1, '2026-05-01 11:00:00.000000');"
+},
+{
+"op": "get_recordings",
+"participant_name": "tie"
+},
+{
+"op": "get_recordings",
+"participant_name": "tie",
+"filter_by_session_date": "2026-05-01"
+},
+{
+"op": "get_recordings",
+"participant_name": "tie",
+"order_by_date": true
+},
+{
+"op": "modify_recording_entry",
+"participant": "tie",
+"filename": "tie",
+"metadata": {
+"comment": "modified"
+},
+"should_process": false
+},
+{
+"op": "rename_recording_entry",
+"participant": "tie",
+"filename": "tie",
+"new_filename": "tie_renamed"
+},
+{
+"op": "get_recordings",
+"participant_name": "tie"
+},
+{
+"op": "get_recordings"
+},
+{
+"op": "get_recordings",
+"order_by_date": true
+}
+]
+}

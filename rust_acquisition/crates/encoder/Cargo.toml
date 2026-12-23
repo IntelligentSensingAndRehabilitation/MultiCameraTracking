@@ -1,0 +1,31 @@
+[package]
+name = "encoder"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Demosaic, colour conversion, MKV segment writer, CPU and NVENC encoders, capacity check, MockEncoder."
+
+[lints]
+workspace = true
+
+[dependencies]
+crossbeam-channel.workspace = true
+parking_lot.workspace = true
+libc.workspace = true
+tracing.workspace = true
+ffmpeg-next = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+proptest.workspace = true
+tempfile.workspace = true
+stats_alloc.workspace = true
+
+[features]
+# The default build has no FFmpeg and no GPU requirement: MockEncoder only.
+default = []
+# In-process libavcodec/libavformat encoders (libx265, libx264, mpeg4, NVENC)
+# against the system FFmpeg 4.4. Needs libclang: source env.sh first.
+ffmpeg-nvenc = ["dep:ffmpeg-next"]

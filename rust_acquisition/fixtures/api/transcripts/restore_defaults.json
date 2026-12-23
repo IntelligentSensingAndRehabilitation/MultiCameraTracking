@@ -1,0 +1,419 @@
+{
+ "schema": 1,
+ "id": "restore_defaults",
+ "title": "POST /cameras/{serial}/restore_defaults - success, unknown serial 404, RuntimeError is a text 500 (K39)",
+ "refs": [
+  "B:/cameras/{serial}/restore_defaults",
+  "K39",
+  "C.4 restore_defaults_started/complete",
+  "fra:2288-2311"
+ ],
+ "scenario_file": "stub_scenarios/restore_defaults.yaml",
+ "scenario_sha256": "77123290128fef26441c4cc00c21ef7ab76138867d9005e6df54de3e53634caf",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "ws_open",
+   "name": "status",
+   "path": "/api/v1/ws",
+   "subprotocol": null
+  },
+  {
+   "step": 1,
+   "kind": "ws_open",
+   "name": "diag",
+   "path": "/api/v1/ws/diagnostics",
+   "subprotocol": null
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/restore_defaults",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": "restore_defaults:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "70"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status\":\"success\",\"serial\":\"20000001\",\"config\":\"/configs/rig2.yaml\"}"
+   }
+  },
+  {
+   "step": 3,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"warn\",\"code\":\"restore_defaults_started\",\"message\":\"Restoring factory defaults on camera 20000001…\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    },
+    {
+     "text": "{\"type\":\"health_report\",\"level\":\"ok\",\"code\":\"post_configure_refresh\",\"message\":\"Health report updated after camera reconfigure.\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    },
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"ok\",\"code\":\"restore_defaults_complete\",\"message\":\"Camera 20000001 restored to factory defaults and re-configured.\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "kind": "ws_collect",
+   "name": "status",
+   "messages": [
+    {
+     "text": "{\"status\":\"Configuring\"}"
+    },
+    {
+     "text": "{\"status\":\"Synchronized\"}"
+    },
+    {
+     "text": "{\"status\":\"Idle\"}"
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/99999999/restore_defaults",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": "restore_defaults:404",
+   "response": {
+    "status": 404,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "84"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Camera 99999999 not found in self.cams (have: ['20000001', '20000002'])\"}"
+   }
+  },
+  {
+   "step": 6,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"warn\",\"code\":\"restore_defaults_started\",\"message\":\"Restoring factory defaults on camera 99999999…\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ],
+   "note": "started, and nothing else"
+  },
+  {
+   "step": 7,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/cameras/20000001/restore_defaults",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "covers": "restore_defaults:500",
+   "response": {
+    "status": 500,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "21"
+     ],
+     [
+      "content-type",
+      "text/plain; charset=utf-8"
+     ]
+    ],
+    "body": "Internal Server Error"
+   }
+  },
+  {
+   "step": 8,
+   "kind": "ws_collect",
+   "name": "diag",
+   "messages": [
+    {
+     "text": "{\"type\":\"session_insight\",\"level\":\"warn\",\"code\":\"restore_defaults_started\",\"message\":\"Restoring factory defaults on camera 20000001…\",\"details\":{},\"ts\":\"2026-03-07T14:05:09.123456Z\"}"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "kind": "snapshot",
+   "id": "after_failed_restore",
+   "state": {
+    "recording_status": "Idle",
+    "current_session": null,
+    "selected_camera": null,
+    "last_session_insights": []
+   },
+   "recorder": {
+    "config_file": "/configs/rig2.yaml",
+    "cams": [
+     "20000001",
+     "20000002"
+    ],
+    "excluded_serials": [],
+    "salt": "",
+    "stop_latch": false
+   },
+   "recorder_calls": [
+    {
+     "method": "restore_camera_defaults",
+     "args": {
+      "serial": "20000001"
+     }
+    },
+    {
+     "method": "reset",
+     "args": {}
+    },
+    {
+     "method": "configure_cameras",
+     "args": {
+      "config_file": "/configs/rig2.yaml"
+     }
+    },
+    {
+     "method": "restore_camera_defaults",
+     "args": {
+      "serial": "99999999"
+     }
+    },
+    {
+     "method": "restore_camera_defaults",
+     "args": {
+      "serial": "20000001"
+     }
+    }
+   ],
+   "dj_calls": [],
+   "bridge_insight_calls": [],
+   "db": {
+    "exists": true,
+    "schema": [
+     "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+     "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+     "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+     "CREATE INDEX ix_imported_id ON imported (id)",
+     "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+     "CREATE INDEX ix_participants_id ON participants (id)",
+     "CREATE INDEX ix_photos_id ON photos (id)",
+     "CREATE INDEX ix_recordings_id ON recordings (id)",
+     "CREATE INDEX ix_sessions_id ON sessions (id)"
+    ],
+    "tables": {
+     "imported": [],
+     "participant_fin": [],
+     "participants": [],
+     "photos": [],
+     "recordings": [],
+     "sessions": []
+    }
+   },
+   "tree": [
+    {
+     "path": "data/recordings.db",
+     "type": "file",
+     "content": "sqlite (see db)"
+    }
+   ]
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Idle",
+   "current_session": null,
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": "/configs/rig2.yaml",
+   "cams": [
+    "20000001",
+    "20000002"
+   ],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [
+   {
+    "method": "restore_camera_defaults",
+    "args": {
+     "serial": "20000001"
+    }
+   },
+   {
+    "method": "reset",
+    "args": {}
+   },
+   {
+    "method": "configure_cameras",
+    "args": {
+     "config_file": "/configs/rig2.yaml"
+    }
+   },
+   {
+    "method": "restore_camera_defaults",
+    "args": {
+     "serial": "99999999"
+    }
+   },
+   {
+    "method": "restore_camera_defaults",
+    "args": {
+     "serial": "20000001"
+    }
+   }
+  ],
+  "dj_calls": [],
+  "bridge_insight_calls": [],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [],
+    "photos": [],
+    "recordings": [],
+    "sessions": []
+   }
+  },
+  "tree": [
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {
+   "diag": [],
+   "status": []
+  }
+ }
+}

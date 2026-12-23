@@ -1,0 +1,80 @@
+[
+ [
+  "table",
+  "participants",
+  "participants",
+  "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)"
+ ],
+ [
+  "index",
+  "ix_participants_id",
+  "participants",
+  "CREATE INDEX ix_participants_id ON participants (id)"
+ ],
+ [
+  "table",
+  "sessions",
+  "sessions",
+  "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)"
+ ],
+ [
+  "index",
+  "ix_sessions_id",
+  "sessions",
+  "CREATE INDEX ix_sessions_id ON sessions (id)"
+ ],
+ [
+  "table",
+  "participant_fin",
+  "participant_fin",
+  "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)"
+ ],
+ [
+  "index",
+  "sqlite_autoindex_participant_fin_1",
+  "participant_fin",
+  null
+ ],
+ [
+  "index",
+  "ix_participant_fin_id",
+  "participant_fin",
+  "CREATE INDEX ix_participant_fin_id ON participant_fin (id)"
+ ],
+ [
+  "table",
+  "recordings",
+  "recordings",
+  "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)"
+ ],
+ [
+  "index",
+  "ix_recordings_id",
+  "recordings",
+  "CREATE INDEX ix_recordings_id ON recordings (id)"
+ ],
+ [
+  "table",
+  "imported",
+  "imported",
+  "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)"
+ ],
+ [
+  "index",
+  "ix_imported_id",
+  "imported",
+  "CREATE INDEX ix_imported_id ON imported (id)"
+ ],
+ [
+  "table",
+  "photos",
+  "photos",
+  "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)"
+ ],
+ [
+  "index",
+  "ix_photos_id",
+  "photos",
+  "CREATE INDEX ix_photos_id ON photos (id)"
+ ]
+]

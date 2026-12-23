@@ -1,0 +1,38 @@
+schema: 1
+id: new_trial_happy
+title: Session, configure, one clean trial - response, silent Starting (K18), WS order, rows before insights
+refs: ["B:/new_trial", "B:/current_config", "B:/prior_recordings", "K18", "DV5", "7.10 /new_trial steps 1-7"]
+configs_dir: [rig2.yaml]
+recorder:
+  methods:
+    configure_cameras: [{use: configure_two}]
+    start_acquisition:
+      - {block: 0.5}
+      - {use: trial_one_record}
+bridge:
+  session_insights:
+    - {found: true, n_trials: 1, session: [], per_trial: []}
+    - {found: true, n_trials: 2, session: [], per_trial: []}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "GET /api/v1/recording_status", covers: "recording_status:200", note: "Uninitialized: set by the recorder constructor"}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig2.yaml}, covers: "current_config_post:200"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1, covers: "health_report:post_configure_refresh"}
+  - {http: "GET /api/v1/current_config"}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", covers: "new_trial:200"}
+  - {http: "GET /api/v1/recording_status", note: "K18: Starting is set but never broadcast"}
+  - {wait_status: Idle}
+  - {ws_collect: status, until: {status: Idle}, covers: ["ws_status:sequence", "done_callback:rows_then_insights"]}
+  - {snapshot: after_trial}
+  - {http: "GET /api/v1/prior_recordings", covers: "prior_recordings:200"}
+  - {http: "GET /api/v1/recording_db"}
+  - {control: {clock: "2026-03-07T14:10:00"}}
+  - {http: "POST /api/v1/new_trial", note: "defaults omitted; lax coercion of max_frames; extra key ignored",
+     json: {recording_dir: data/p1/20260307, recording_filename: "tug test", comment: "", max_frames: "450",
+            diagnostics_level: 0, frame_skip_recovery: false, unknown_key: 1}}
+  - {wait_status: Idle}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "GET /api/v1/prior_recordings", note: "order as the oracle returns it (fa:1257 reverses the joined-load order)"}

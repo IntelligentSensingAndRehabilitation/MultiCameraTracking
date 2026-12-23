@@ -1,0 +1,35 @@
+schema: 1
+id: dv10_second_configure_k21
+title: DV10 - a second POST /current_config (K21, unguarded) issued while the first one is configuring
+refs: ["DV10 unchanged: K21 routes queue", "4.2 rule 4", "K21", "L2 round-1 additions"]
+dv10: true
+configs_dir: [rig2.yaml, rig1.yaml]
+recorder:
+  methods:
+    configure_cameras:
+      calls:
+        - - {status: Configuring}
+          - {set: {config_file: "$config_file", camera_config: "@camera_configs.two"}}
+          - {block: 1.2}
+          - {status: Synchronized}
+          - {set: {cams: "@cams.two"}}
+          - {status: Idle}
+        - - {status: Configuring}
+          - {set: {config_file: "$config_file", camera_config: "@camera_configs.two"}}
+          - {block: 0.6}
+          - {status: Synchronized}
+          - {set: {cams: "@cams.one"}}
+          - {status: Idle}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/current_config", json: {config: rig2.yaml}, background: true, id: first}
+  - {sleep: 0.3}
+  - {http: "POST /api/v1/current_config", json: {config: rig1.yaml}, background: true, id: second}
+  - {sleep: 0.4}
+  - {expect_pending: [first, second], pending: true}
+  - {join: [first, second]}
+  - {ws_collect: status, count: 6, id: ws_status}
+  - {ws_collect: diag, count: 2, id: ws_diag}
+  - {http: "GET /api/v1/current_config"}
+  - {snapshot: end}

@@ -1,0 +1,4 @@
+Timestamps showed a maximum spread of 0.0034120000000081863 ms
+Timestamp standard deviation 0.0003998906594226935 ms
+  Frame skips detected (1):
+    Camera 21990118: frame 3, gap=1 (recovered)

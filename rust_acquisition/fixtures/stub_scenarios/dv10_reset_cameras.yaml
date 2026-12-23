@@ -1,0 +1,33 @@
+schema: 1
+id: dv10_reset_cameras
+title: DV10 - requests issued while reset_cameras blocks the loop (Resetting, then the Reset complete sleep)
+refs: ["DV10 (a)", "DV10 (b)", "4.2 rule 6 camera-status cache", "K25", "L2 round-1 additions"]
+dv10: true
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    configure_cameras: [{use: configure_two}]
+    reset_cameras:
+      - {status: Resetting}
+      - {yield: 0.1}
+      - {close: true}
+      - {block: 1.2}
+      - {status: "Reset complete. Waiting to reconfigure."}
+      - {yield: 1.0}
+      - {configure: "$saved_config"}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {http: "GET /api/v1/camera_status", id: before, note: "live read before the reset"}
+  - {http: "POST /api/v1/reset_cameras", background: true, id: reset}
+  - {sleep: 0.4}
+  - {http: "GET /api/v1/recording_status", background: true, id: r_status}
+  - {http: "GET /api/v1/camera_status", background: true, id: r_cameras}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body", background: true, id: g_new_trial}
+  - {http: "POST /api/v1/restart_acquisition", background: true, id: g_restart}
+  - {sleep: 0.4}
+  - {expect_pending: [reset, r_status, r_cameras, g_new_trial, g_restart], pending: true}
+  - {join: [r_status, r_cameras, g_new_trial, g_restart]}
+  - {expect_pending: [reset], pending: true}
+  - {join: [reset]}
+  - {ws_collect: status, until: {status: Idle}, id: ws_status}
+  - {http: "GET /api/v1/camera_status", id: after}

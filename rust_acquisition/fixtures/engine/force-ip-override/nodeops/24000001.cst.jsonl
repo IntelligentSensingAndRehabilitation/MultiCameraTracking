@@ -1,0 +1,11 @@
+{"scope":"cam:24000001","op":"GetByIndex","args":{"index":1},"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000001","map":"tl_device","op":"GetNode","node":"GevDeviceMACAddress","value":true,"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000001","map":"tl_device","op":"read","node":"GevDeviceMACAddress","value":73484206081,"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000001","map":"tl_device","op":"GetNode","node":"GevDeviceForceIPAddress","value":true,"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000001","map":"tl_device","op":"write","node":"GevDeviceForceIPAddress","value":3232235853,"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000001","map":"tl_device","op":"GetNode","node":"GevDeviceForceSubnetMask","value":true,"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000001","map":"tl_device","op":"write","node":"GevDeviceForceSubnetMask","value":4294967040,"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000001","map":"tl_device","op":"GetNode","node":"GevDeviceForceGateway","value":true,"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000001","map":"tl_device","op":"write","node":"GevDeviceForceGateway","value":0,"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000001","map":"tl_device","op":"GetNode","node":"GevDeviceForceIP","value":true,"phase":"force_ip#0","part":"setup"}
+{"scope":"cam:24000001","map":"tl_device","op":"exec","node":"GevDeviceForceIP","phase":"force_ip#0","part":"setup"}

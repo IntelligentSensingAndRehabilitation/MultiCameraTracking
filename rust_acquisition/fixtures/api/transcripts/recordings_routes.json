@@ -1,0 +1,1689 @@
+{
+ "schema": 1,
+ "id": "recordings_routes",
+ "title": "/prior_recordings, /update_recording, /rename_recording (K29) and /recording_db with every documented error",
+ "refs": [
+  "B:/prior_recordings",
+  "B:/update_recording",
+  "B:/rename_recording",
+  "B:/recording_db",
+  "K29",
+  "rdb:387-453",
+  "7.10 wire: datetime with and without microseconds"
+ ],
+ "scenario_file": "stub_scenarios/recordings_routes.yaml",
+ "scenario_sha256": "9e4a236d3859626518f130d41508928d95651e60a079f7aa40a121d6ebc169bd",
+ "server": {
+  "loop": "auto",
+  "http": "auto",
+  "ws": "auto",
+  "ws_ping_interval": 20.0,
+  "ws_ping_timeout": 20.0
+ },
+ "events": [
+  {
+   "step": 0,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/prior_recordings",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "covers": "prior_recordings:200_no_session",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[]"
+   }
+  },
+  {
+   "step": 1,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/session?subject_id=p1",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "89"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"participant_name\":\"p1\",\"session_date\":\"2026-03-07\",\"recording_path\":\"data/p1/20260307\"}"
+   }
+  },
+  {
+   "step": 2,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/prior_recordings",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "session without rows",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[]"
+   }
+  },
+  {
+   "step": 3,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"walk\",\"comment\":\"first trial\",\"max_frames\":300}"
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "188"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"recording_file_name\":\"data/p1/20260307/walk_20260307_140509\",\"disk_space_gb_remaining\":372.53,\"disk_space_percent_remaining\":40.0,\"disk_space_warning\":false,\"disk_space_total_gb\":931.32}"
+   }
+  },
+  {
+   "step": 4,
+   "kind": "wait_status",
+   "status": "Idle"
+  },
+  {
+   "step": 5,
+   "kind": "control",
+   "control": {
+    "clock": "2026-03-07T14:10:00"
+   }
+  },
+  {
+   "step": 6,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/new_trial",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "115"
+     ]
+    ],
+    "body": "{\"recording_dir\":\"data/p1/20260307\",\"recording_filename\":\"calib\",\"comment\":\"calibration — Zoë\",\"max_frames\":100}"
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "189"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"recording_file_name\":\"data/p1/20260307/calib_20260307_141000\",\"disk_space_gb_remaining\":372.53,\"disk_space_percent_remaining\":40.0,\"disk_space_warning\":false,\"disk_space_total_gb\":931.32}"
+   }
+  },
+  {
+   "step": 7,
+   "kind": "wait_status",
+   "status": "Idle"
+  },
+  {
+   "step": 8,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/prior_recordings",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "int timestamp_spread/duration from the engine; timestamp without microseconds",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "539"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/walk_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"first trial\",\"10mwt_time\":null},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":0.0481,\"duration\":3.4056},{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_141000\",\"recording_timestamp\":\"2026-03-07T14:10:00\",\"metadata\":{\"comment\":\"calibration — Zoë\",\"10mwt_time\":null},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":1.0,\"duration\":12.0}]"
+   }
+  },
+  {
+   "step": 9,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/update_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "307"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/walk_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"edited — ok\",\"10mwt_time\":7.25,\"trial_type\":{\"name\":\"TUG\",\"laps\":2}},\"config_file\":\"rig2.yaml\",\"should_process\":false,\"timestamp_spread\":99.5,\"duration\":1234.5}"
+   },
+   "covers": "update_recording:200",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 10,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/prior_recordings",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "note": "metadata round-trips unknown keys; spread and duration are not client-writable",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "579"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/walk_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"edited — ok\",\"10mwt_time\":7.25,\"trial_type\":{\"name\":\"TUG\",\"laps\":2}},\"config_file\":\"rig2.yaml\",\"should_process\":false,\"timestamp_spread\":0.0481,\"duration\":3.4056},{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_141000\",\"recording_timestamp\":\"2026-03-07T14:10:00\",\"metadata\":{\"comment\":\"calibration — Zoë\",\"10mwt_time\":null},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":1.0,\"duration\":12.0}]"
+   }
+  },
+  {
+   "step": 11,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/update_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "188"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_141000\",\"recording_timestamp\":\"2026-03-07T14:10:00\",\"config_file\":\"rig2.yaml\",\"should_process\":\"yes\",\"timestamp_spread\":\"1\"}"
+   },
+   "note": "metadata omitted: default container replaces the stored one",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 12,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/update_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "197"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/nope\",\"recording_timestamp\":\"2026-03-07T14:10:00\",\"metadata\":{\"comment\":\"x\"},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":0.0}"
+   },
+   "covers": "update_recording:404",
+   "response": {
+    "status": 404,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "80"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Recording not found: participant=p1, filename=data/p1/20260307/nope\"}"
+   }
+  },
+  {
+   "step": 13,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/update_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "190"
+     ]
+    ],
+    "body": "{\"participant\":\"nobody\",\"filename\":\"data/p1/20260307/walk_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:10:00\",\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":0.0}"
+   },
+   "note": "unknown participant",
+   "response": {
+    "status": 404,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "100"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Recording not found: participant=nobody, filename=data/p1/20260307/walk_20260307_140509\"}"
+   }
+  },
+  {
+   "step": 14,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/update_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "20"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\"}"
+   },
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "762"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"5 validation errors: {'type': 'missing', 'loc': ('body', 'filename'), 'msg': 'Field required', 'input': {'participant': 'p1'}} {'type': 'missing', 'loc': ('body', 'recording_timestamp'), 'msg': 'Field required', 'input': {'participant': 'p1'}} {'type': 'missing', 'loc': ('body', 'config_file'), 'msg': 'Field required', 'input': {'participant': 'p1'}} {'type': 'missing', 'loc': ('body', 'should_process'), 'msg': 'Field required', 'input': {'participant': 'p1'}} {'type': 'missing', 'loc': ('body', 'timestamp_spread'), 'msg': 'Field required', 'input': {'participant': 'p1'}}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1265, in update_recording   POST /api/v1/update_recording\",\"data\":null}"
+   }
+  },
+  {
+   "step": 15,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/rename_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "131"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/walk_20260307_140509\",\"new_filename\":\"data/p1/20260307/walk_fast_20260307_140509\"}"
+   },
+   "covers": "rename_recording:200",
+   "note": "no directory on disk: DB only",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 16,
+   "kind": "control",
+   "control": {
+    "files": [
+     {
+      "path": "data/p1/20260307/calib_20260307_141000",
+      "mkdir": true
+     },
+     {
+      "path": "data/p1/20260307/calib_20260307_141000/20000001.mp4",
+      "text": "video"
+     }
+    ]
+   }
+  },
+  {
+   "step": 17,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/rename_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "134"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calib_20260307_141000\",\"new_filename\":\"data/p1/20260307/calibration_20260307_141000\"}"
+   },
+   "note": "a directory with the old name exists: it is renamed too",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "2"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{}"
+   }
+  },
+  {
+   "step": 18,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/rename_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "138"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/walk_fast_20260307_140509\",\"new_filename\":\"data/p1/20260307/calibration_20260307_141000\"}"
+   },
+   "covers": "rename_recording:409_db",
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "116"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"A recording with filename 'data/p1/20260307/calibration_20260307_141000' already exists in the database\"}"
+   }
+  },
+  {
+   "step": 19,
+   "kind": "control",
+   "control": {
+    "files": [
+     {
+      "path": "data/p1/20260307/taken",
+      "mkdir": true
+     }
+    ]
+   }
+  },
+  {
+   "step": 20,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/rename_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "116"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/walk_fast_20260307_140509\",\"new_filename\":\"data/p1/20260307/taken\"}"
+   },
+   "covers": "rename_recording:409_disk",
+   "response": {
+    "status": 409,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "64"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Path already exists on disk: data/p1/20260307/taken\"}"
+   }
+  },
+  {
+   "step": 21,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/rename_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "95"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/nope\",\"new_filename\":\"data/p1/20260307/other\"}"
+   },
+   "covers": "rename_recording:404",
+   "note": "unknown recording",
+   "response": {
+    "status": 404,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "80"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"Recording not found: participant=p1, filename=data/p1/20260307/nope\"}"
+   }
+  },
+  {
+   "step": 22,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/rename_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "105"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/walk_fast_20260307_140509\",\"new_filename\":\"/etc/passwd\"}"
+   },
+   "note": "absolute path",
+   "response": {
+    "status": 404,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "54"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"new_filename must not be an absolute path\"}"
+   }
+  },
+  {
+   "step": 23,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/rename_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "115"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/walk_fast_20260307_140509\",\"new_filename\":\"data/p1/20260307/../x\"}"
+   },
+   "note": "'..' segment",
+   "response": {
+    "status": 404,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "61"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"new_filename must not contain '..' path segments\"}"
+   }
+  },
+  {
+   "step": 24,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/rename_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "112"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/walk_fast_20260307_140509\",\"new_filename\":\"data/p1/other/walk\"}"
+   },
+   "note": "different directory",
+   "response": {
+    "status": 404,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "81"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"detail\":\"new_filename must be in the same directory as the original recording\"}"
+   }
+  },
+  {
+   "step": 25,
+   "kind": "http",
+   "request": {
+    "method": "POST",
+    "target": "/api/v1/rename_recording",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Content-Length",
+      "35"
+     ]
+    ],
+    "body": "{\"participant\":\"p1\",\"filename\":\"a\"}"
+   },
+   "response": {
+    "status": 422,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "330"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "{\"status_code\":10422,\"message\":\"1 validation error: {'type': 'missing', 'loc': ('body', 'new_filename'), 'msg': 'Field required', 'input': {'participant': 'p1', 'filename': 'a'}}  File \\\"<repo>/multi_camera/backend/fastapi.py\\\", line 1295, in rename_recording   POST /api/v1/rename_recording\",\"data\":null}"
+   }
+  },
+  {
+   "step": 26,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/recording_db",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "667"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"name\":\"p1\",\"sessions\":[{\"session_date\":\"2026-03-07\",\"session_path\":\"data/p1/20260307\",\"recordings\":[{\"filename\":\"data/p1/20260307/calibration_20260307_141000\",\"recording_timestamp\":\"2026-03-07T14:10:00\",\"metadata\":{\"comment\":\"\",\"10mwt_time\":null},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":1.0,\"duration\":12.0},{\"filename\":\"data/p1/20260307/walk_fast_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"edited — ok\",\"10mwt_time\":7.25,\"trial_type\":{\"name\":\"TUG\",\"laps\":2}},\"config_file\":\"rig2.yaml\",\"should_process\":false,\"timestamp_spread\":0.0481,\"duration\":3.4056}],\"photos\":[],\"imported\":false}]}]"
+   }
+  },
+  {
+   "step": 27,
+   "kind": "http",
+   "request": {
+    "method": "GET",
+    "target": "/api/v1/prior_recordings",
+    "headers": [
+     [
+      "Host",
+      "testserver"
+     ],
+     [
+      "Origin",
+      "http://localhost:3000"
+     ]
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "<date>"
+     ],
+     [
+      "server",
+      "uvicorn"
+     ],
+     [
+      "content-length",
+      "570"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "access-control-allow-origin",
+      "http://localhost:3000"
+     ],
+     [
+      "access-control-allow-credentials",
+      "true"
+     ],
+     [
+      "vary",
+      "Origin"
+     ]
+    ],
+    "body": "[{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/walk_fast_20260307_140509\",\"recording_timestamp\":\"2026-03-07T14:05:10.250000\",\"metadata\":{\"comment\":\"edited — ok\",\"10mwt_time\":7.25,\"trial_type\":{\"name\":\"TUG\",\"laps\":2}},\"config_file\":\"rig2.yaml\",\"should_process\":false,\"timestamp_spread\":0.0481,\"duration\":3.4056},{\"participant\":\"p1\",\"filename\":\"data/p1/20260307/calibration_20260307_141000\",\"recording_timestamp\":\"2026-03-07T14:10:00\",\"metadata\":{\"comment\":\"\",\"10mwt_time\":null},\"config_file\":\"rig2.yaml\",\"should_process\":true,\"timestamp_spread\":1.0,\"duration\":12.0}]"
+   }
+  }
+ ],
+ "final": {
+  "state": {
+   "recording_status": "Idle",
+   "current_session": {
+    "participant_name": "p1",
+    "session_date": "2026-03-07",
+    "recording_path": "data/p1/20260307"
+   },
+   "selected_camera": null,
+   "last_session_insights": []
+  },
+  "recorder": {
+   "config_file": "/configs/rig2.yaml",
+   "cams": [
+    "20000001",
+    "20000002"
+   ],
+   "excluded_serials": [],
+   "salt": "",
+   "stop_latch": false
+  },
+  "recorder_calls": [
+   {
+    "method": "set_salt",
+    "args": {
+     "salt": ""
+    }
+   },
+   {
+    "method": "start_acquisition",
+    "args": {
+     "recording_path": "data/p1/20260307/walk_20260307_140509",
+     "max_frames": 300,
+     "diagnostics_level": 1,
+     "frame_skip_recovery": true,
+     "preview": true
+    }
+   },
+   {
+    "method": "start_acquisition",
+    "args": {
+     "recording_path": "data/p1/20260307/calib_20260307_141000",
+     "max_frames": 100,
+     "diagnostics_level": 1,
+     "frame_skip_recovery": true,
+     "preview": true
+    }
+   }
+  ],
+  "dj_calls": [],
+  "bridge_insight_calls": [
+   {
+    "via": "session_insights",
+    "session_dir": "data/p1/20260307",
+    "found": true,
+    "n_trials": 1,
+    "session": [],
+    "recommendations": [],
+    "per_trial": []
+   },
+   {
+    "via": "session_insights",
+    "session_dir": "data/p1/20260307",
+    "found": true,
+    "n_trials": 2,
+    "session": [],
+    "recommendations": [],
+    "per_trial": []
+   }
+  ],
+  "db": {
+   "exists": true,
+   "schema": [
+    "CREATE TABLE imported (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE participant_fin (\n\tid INTEGER NOT NULL, \n\tparticipant_id INTEGER NOT NULL, \n\tfin VARCHAR NOT NULL, \n\tcreated_at DATETIME, \n\tupdated_at DATETIME, \n\tPRIMARY KEY (id), \n\tUNIQUE (participant_id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE TABLE participants (\n\tid INTEGER NOT NULL, \n\tname VARCHAR, \n\tPRIMARY KEY (id)\n)",
+    "CREATE TABLE photos (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\toriginal_filename VARCHAR, \n\tsaved_path VARCHAR, \n\tdescription VARCHAR, \n\tfile_size_mb FLOAT, \n\tupload_timestamp DATETIME, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE recordings (\n\tid INTEGER NOT NULL, \n\tsession_id INTEGER, \n\tfilename VARCHAR, \n\trecording_timestamp DATETIME, \n\tcomment VARCHAR, \n\tconfig_file VARCHAR, \n\tshould_process BOOLEAN, \n\ttimestamp_spread INTEGER, \n\trecording_metadata JSON, \n\tduration FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(session_id) REFERENCES sessions (id)\n)",
+    "CREATE TABLE sessions (\n\tid INTEGER NOT NULL, \n\tsession_date DATE, \n\tsession_path VARCHAR, \n\tparticipant_id INTEGER, \n\tfin VARCHAR, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(participant_id) REFERENCES participants (id)\n)",
+    "CREATE INDEX ix_imported_id ON imported (id)",
+    "CREATE INDEX ix_participant_fin_id ON participant_fin (id)",
+    "CREATE INDEX ix_participants_id ON participants (id)",
+    "CREATE INDEX ix_photos_id ON photos (id)",
+    "CREATE INDEX ix_recordings_id ON recordings (id)",
+    "CREATE INDEX ix_sessions_id ON sessions (id)"
+   ],
+   "tables": {
+    "imported": [],
+    "participant_fin": [],
+    "participants": [
+     {
+      "id": [
+       "integer",
+       1
+      ],
+      "name": [
+       "text",
+       "p1"
+      ]
+     }
+    ],
+    "photos": [],
+    "recordings": [
+     {
+      "id": [
+       "integer",
+       1
+      ],
+      "session_id": [
+       "integer",
+       1
+      ],
+      "filename": [
+       "text",
+       "data/p1/20260307/walk_fast_20260307_140509"
+      ],
+      "recording_timestamp": [
+       "text",
+       "2026-03-07 14:05:10.250000"
+      ],
+      "comment": [
+       "null",
+       null
+      ],
+      "config_file": [
+       "text",
+       "rig2.yaml"
+      ],
+      "should_process": [
+       "integer",
+       0
+      ],
+      "timestamp_spread": [
+       "real",
+       0.0481
+      ],
+      "recording_metadata": [
+       "text",
+       "{\"comment\": \"edited \\u2014 ok\", \"10mwt_time\": 7.25, \"trial_type\": {\"name\": \"TUG\", \"laps\": 2}}"
+      ],
+      "duration": [
+       "real",
+       3.4056
+      ]
+     },
+     {
+      "id": [
+       "integer",
+       2
+      ],
+      "session_id": [
+       "integer",
+       1
+      ],
+      "filename": [
+       "text",
+       "data/p1/20260307/calibration_20260307_141000"
+      ],
+      "recording_timestamp": [
+       "text",
+       "2026-03-07 14:10:00.000000"
+      ],
+      "comment": [
+       "null",
+       null
+      ],
+      "config_file": [
+       "text",
+       "rig2.yaml"
+      ],
+      "should_process": [
+       "integer",
+       1
+      ],
+      "timestamp_spread": [
+       "integer",
+       1
+      ],
+      "recording_metadata": [
+       "text",
+       "{\"comment\": \"\", \"10mwt_time\": null}"
+      ],
+      "duration": [
+       "real",
+       12.0
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "id": [
+       "integer",
+       1
+      ],
+      "session_date": [
+       "text",
+       "2026-03-07"
+      ],
+      "session_path": [
+       "text",
+       "data/p1/20260307"
+      ],
+      "participant_id": [
+       "integer",
+       1
+      ],
+      "fin": [
+       "null",
+       null
+      ]
+     }
+    ]
+   }
+  },
+  "tree": [
+   {
+    "path": "data/p1/",
+    "type": "dir"
+   },
+   {
+    "path": "data/p1/20260307/",
+    "type": "dir"
+   },
+   {
+    "path": "data/p1/20260307/calib_20260307_141000.json",
+    "type": "file",
+    "size": 2044,
+    "sha256": "d84a1c5ff61c298d4445af644531472055056686cbb1f498fa995e1705c7cf0f"
+   },
+   {
+    "path": "data/p1/20260307/calibration_20260307_141000/",
+    "type": "dir"
+   },
+   {
+    "path": "data/p1/20260307/calibration_20260307_141000/20000001.mp4",
+    "type": "file",
+    "size": 5,
+    "sha256": "0cab1c9617404faf2b24e221e189ca5945813e14d3f766345b09ca13bbe28ffc"
+   },
+   {
+    "path": "data/p1/20260307/taken/",
+    "type": "dir"
+   },
+   {
+    "path": "data/p1/20260307/walk_20260307_140509.json",
+    "type": "file",
+    "size": 2044,
+    "sha256": "d84a1c5ff61c298d4445af644531472055056686cbb1f498fa995e1705c7cf0f"
+   },
+   {
+    "path": "data/recordings.db",
+    "type": "file",
+    "content": "sqlite (see db)"
+   }
+  ],
+  "ws_trailing": {}
+ }
+}

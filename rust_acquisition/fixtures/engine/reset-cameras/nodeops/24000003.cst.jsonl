@@ -1,0 +1,5 @@
+{"scope":"cam:24000003","op":"GetByIndex","args":{"index":1},"phase":"reset_cameras#1","part":"setup"}
+{"scope":"cam:24000003","map":"tl_device","op":"read","node":"DeviceSerialNumber","value":"24000003","phase":"reset_cameras#1","part":"setup"}
+{"scope":"cam:24000003","op":"Init","phase":"reset_cameras#1","part":"setup"}
+{"scope":"cam:24000003","map":"camera","op":"exec","node":"DeviceReset","phase":"reset_cameras#1","part":"setup"}
+{"scope":"cam:24000003","op":"DeInit","phase":"reset_cameras#1","part":"setup"}

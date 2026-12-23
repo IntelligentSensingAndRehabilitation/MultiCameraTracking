@@ -1,0 +1,99 @@
+{
+ "name": "camera-removed-between-enumerations",
+ "description": "Round 2: a camera removed after configure stays in a non-updating enumeration and is absent from the next updating GetCameras(); discover events carry the flags used (PySpin defaults: both true).",
+ "deadline_s": 60,
+ "rig": {
+  "pacing": {
+   "mode": "realtime",
+   "rate_hz": 100.0
+  },
+  "cameras": [
+   {
+    "serial": "24000002",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 1000,
+    "ptp_offsets_ns": [
+     11,
+     21
+    ],
+    "temperatures_c": [
+     41.0,
+     42.5
+    ]
+   },
+   {
+    "serial": "24000001",
+    "sensor": {
+     "width": 128,
+     "height": 96
+    },
+    "timestamp_offset_ns": 0,
+    "ptp_offsets_ns": [
+     10,
+     20
+    ],
+    "temperatures_c": [
+     40.0,
+     41.5
+    ]
+   }
+  ]
+ },
+ "config": {
+  "meta-info": {
+   "setup": "synthetic",
+   "note": "WP05 engine scenario"
+  },
+  "acquisition-type": "max_frames",
+  "acquisition-settings": {
+   "exposure_time": 15000,
+   "frame_rate": 30,
+   "chunk_data": [],
+   "video_segment_len": 0
+  },
+  "gpio-settings": {
+   "line0": "Off",
+   "line2": "Off",
+   "line3": "Off"
+  },
+  "camera-info": {
+   "24000001": {
+    "lens_info": "synthetic"
+   },
+   "24000002": {
+    "lens_info": "synthetic"
+   }
+  }
+ },
+ "steps": [
+  {
+   "op": "configure"
+  },
+  {
+   "op": "enumerate",
+   "update_interfaces": false,
+   "update_cameras": false
+  },
+  {
+   "op": "remove_camera",
+   "serial": "24000002"
+  },
+  {
+   "op": "enumerate",
+   "update_interfaces": false,
+   "update_cameras": false
+  },
+  {
+   "op": "enumerate"
+  },
+  {
+   "op": "camera_status"
+  },
+  {
+   "op": "close"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "status": "pass",
+ "model": "decoded = total_acquired + extra_after_put (plan §6.5, round 3)",
+ "cameras": {
+  "24000001": {
+   "lane_puts": 8,
+   "total_acquired": 8,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 0,
+   "files": 1,
+   "decoded": 8,
+   "expected_decoded": 8,
+   "decoded_per_file": [
+    8
+   ],
+   "status": "pass"
+  },
+  "24000002": {
+   "lane_puts": 0,
+   "total_acquired": 0,
+   "total_acquired_source": "live counters at the hang (no sidecar)",
+   "extra_after_put": 0,
+   "files": 0,
+   "decoded": 0,
+   "expected_decoded": 0,
+   "decoded_per_file": [],
+   "status": "pass"
+  }
+ }
+}

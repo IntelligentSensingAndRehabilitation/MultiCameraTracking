@@ -1,0 +1,8 @@
+error[E0515]: cannot return value referencing local variable `stream`
+  --> tests/ui/fail_image_outlives_grab_stream.rs:12:5
+   |
+12 |     stream.next_image(GrabTimeout::ENGINE).unwrap()
+   |     ------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     returns a value referencing data owned by the current function
+   |     `stream` is borrowed here

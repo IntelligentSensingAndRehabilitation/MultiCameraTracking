@@ -1,0 +1,17 @@
+schema: 1
+id: stale_stop
+title: K31 - POST /stop while idle, then a 1000-frame trial that is not cut short (1000 rows in both)
+refs: ["WP48: stale-stop", "K31", "2.1 patch 2", "B3 stale-stop"]
+engine_scenario: stale-stop
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "POST /api/v1/stop", note: "while Idle: the stale stop"}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: long, comment: after a stale stop, max_frames: 1000}}
+  - {wait_status: Idle, timeout: 120}
+  - {ws_collect: status, until: {status: Idle}, timeout: 60}
+  - {snapshot: after_trial}
+trials:
+  - {name: long, base: data/p1/20260307/long, video_sequences: true, python: {min_rows: 1000, decoded: {"24000001": 1000, "24000002": 1000}}, rust: {min_rows: 1000, decoded: {"24000001": 1000, "24000002": 1000}}}

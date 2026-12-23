@@ -1,0 +1,66 @@
+schema: 1
+id: recordings_routes
+title: /prior_recordings, /update_recording, /rename_recording (K29) and /recording_db with every documented error
+refs: ["B:/prior_recordings", "B:/update_recording", "B:/rename_recording", "B:/recording_db", "K29", "rdb:387-453", "7.10 wire: datetime with and without microseconds"]
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    start_acquisition:
+      calls:
+        - [{use: trial_one_record}]
+        - - {status: Recording}
+          - {write_sidecar: {path: "${recording_path}.json", serials: ["20000001", "20000002"], n_frames: 30}}
+          - {status: Idle}
+          - return:
+              - {filename: "$recording_path", timestamp_spread: 1, recording_timestamp: {$datetime: "2026-03-07T14:10:00"}, duration: 12, frame_skip_count: 0}
+bridge:
+  session_insights:
+    - {found: true, n_trials: 1, session: [], per_trial: []}
+    - {found: true, n_trials: 2, session: [], per_trial: []}
+steps:
+  - {http: "GET /api/v1/prior_recordings", covers: "prior_recordings:200_no_session"}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "GET /api/v1/prior_recordings", note: "session without rows"}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body"}
+  - {wait_status: Idle}
+  - {control: {clock: "2026-03-07T14:10:00"}}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: calib, comment: "calibration — Zoë", max_frames: 100}}
+  - {wait_status: Idle}
+  - {http: "GET /api/v1/prior_recordings", note: "int timestamp_spread/duration from the engine; timestamp without microseconds"}
+  - {http: "POST /api/v1/update_recording", covers: "update_recording:200",
+     json: {participant: p1, filename: data/p1/20260307/walk_20260307_140509, recording_timestamp: "2026-03-07T14:05:10.250000",
+            metadata: {comment: "edited — ok", "10mwt_time": 7.25, trial_type: {name: TUG, laps: 2}},
+            config_file: rig2.yaml, should_process: false, timestamp_spread: 99.5, duration: 1234.5}}
+  - {http: "GET /api/v1/prior_recordings", note: "metadata round-trips unknown keys; spread and duration are not client-writable"}
+  - {http: "POST /api/v1/update_recording", note: "metadata omitted: default container replaces the stored one",
+     json: {participant: p1, filename: data/p1/20260307/calib_20260307_141000, recording_timestamp: "2026-03-07T14:10:00",
+            config_file: rig2.yaml, should_process: "yes", timestamp_spread: "1"}}
+  - {http: "POST /api/v1/update_recording", covers: "update_recording:404",
+     json: {participant: p1, filename: data/p1/20260307/nope, recording_timestamp: "2026-03-07T14:10:00",
+            metadata: {comment: x}, config_file: rig2.yaml, should_process: true, timestamp_spread: 0.0}}
+  - {http: "POST /api/v1/update_recording", note: "unknown participant",
+     json: {participant: nobody, filename: data/p1/20260307/walk_20260307_140509, recording_timestamp: "2026-03-07T14:10:00",
+            config_file: rig2.yaml, should_process: true, timestamp_spread: 0.0}}
+  - {http: "POST /api/v1/update_recording", json: {participant: p1}}
+  - {http: "POST /api/v1/rename_recording", covers: "rename_recording:200", note: "no directory on disk: DB only",
+     json: {participant: p1, filename: data/p1/20260307/walk_20260307_140509, new_filename: data/p1/20260307/walk_fast_20260307_140509}}
+  - {control: {files: [{path: data/p1/20260307/calib_20260307_141000, mkdir: true},
+                       {path: data/p1/20260307/calib_20260307_141000/20000001.mp4, text: video}]}}
+  - {http: "POST /api/v1/rename_recording", note: "a directory with the old name exists: it is renamed too",
+     json: {participant: p1, filename: data/p1/20260307/calib_20260307_141000, new_filename: data/p1/20260307/calibration_20260307_141000}}
+  - {http: "POST /api/v1/rename_recording", covers: "rename_recording:409_db",
+     json: {participant: p1, filename: data/p1/20260307/walk_fast_20260307_140509, new_filename: data/p1/20260307/calibration_20260307_141000}}
+  - {control: {files: [{path: data/p1/20260307/taken, mkdir: true}]}}
+  - {http: "POST /api/v1/rename_recording", covers: "rename_recording:409_disk",
+     json: {participant: p1, filename: data/p1/20260307/walk_fast_20260307_140509, new_filename: data/p1/20260307/taken}}
+  - {http: "POST /api/v1/rename_recording", covers: "rename_recording:404", note: "unknown recording",
+     json: {participant: p1, filename: data/p1/20260307/nope, new_filename: data/p1/20260307/other}}
+  - {http: "POST /api/v1/rename_recording", note: "absolute path",
+     json: {participant: p1, filename: data/p1/20260307/walk_fast_20260307_140509, new_filename: /etc/passwd}}
+  - {http: "POST /api/v1/rename_recording", note: "'..' segment",
+     json: {participant: p1, filename: data/p1/20260307/walk_fast_20260307_140509, new_filename: data/p1/20260307/../x}}
+  - {http: "POST /api/v1/rename_recording", note: "different directory",
+     json: {participant: p1, filename: data/p1/20260307/walk_fast_20260307_140509, new_filename: data/p1/other/walk}}
+  - {http: "POST /api/v1/rename_recording", json: {participant: p1, filename: a}}
+  - {http: "GET /api/v1/recording_db"}
+  - {http: "GET /api/v1/prior_recordings"}

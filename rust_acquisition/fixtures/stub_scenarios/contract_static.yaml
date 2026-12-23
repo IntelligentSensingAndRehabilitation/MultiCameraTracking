@@ -1,0 +1,40 @@
+schema: 1
+id: contract_static
+title: Static documents, 404/405/307, HEAD, CORS preflight, malformed bodies, unknown WebSocket paths
+refs: ["B:/", "B:/openapi.json,/docs,/redoc", "7.10 Errors", "7.10 CORS", "K20", "DV8"]
+steps:
+  - {http: "GET /", covers: "root:200", body_as: sha256, golden: golden/index.html}
+  - {http: "GET /openapi.json", covers: "openapi:200", body_as: sha256, golden: golden/openapi.json}
+  - {http: "GET /docs", covers: "docs:200", body_as: sha256, golden: golden/docs.html}
+  - {http: "GET /docs/oauth2-redirect", covers: "docs_oauth2_redirect:200", body_as: sha256, golden: golden/docs_oauth2_redirect.html}
+  - {http: "GET /redoc", covers: "redoc:200", body_as: sha256, golden: golden/redoc.html}
+  - {http: "GET /api/v1/nope", covers: "unknown_path:404"}
+  - {http: "GET /nope"}
+  - {http: "POST /api/v1/nope", json: {a: 1}}
+  - {http: "GET /api/v1/stop", covers: "method_not_allowed:405"}
+  - {http: "DELETE /api/v1/session"}
+  - {http: "PUT /api/v1/current_config", json: {config: ""}}
+  - {http: "HEAD /api/v1/status", covers: "head:405"}
+  - {http: "HEAD /"}
+  - {http: "HEAD /docs", note: "FastAPI's own document routes are Starlette routes: HEAD is answered"}
+  - {http: "HEAD /openapi.json"}
+  - {http: "GET /api/v1/status/", covers: "trailing_slash:307"}
+  - {http: "POST /api/v1/stop/"}
+  - {http: "GET /api/v1/configs/?x=1"}
+  - {http: "GET /api/v1", note: "the router prefix itself is not a route"}
+  - {http: "OPTIONS /api/v1/new_trial", covers: "cors_preflight:200",
+     headers: {Access-Control-Request-Method: POST, Access-Control-Request-Headers: content-type}}
+  - {http: "OPTIONS /api/v1/nope",
+     headers: {Access-Control-Request-Method: DELETE, Access-Control-Request-Headers: "x-custom, authorization"}}
+  - {http: "OPTIONS /api/v1/status", note: "no Access-Control-Request-Method: not a preflight"}
+  - {http: "GET /api/v1/status", origin: null, note: "no Origin: no CORS headers"}
+  - {http: "GET /api/v1/status", origin: "https://tablet.example:8443"}
+  - {http: "POST /api/v1/select_camera", body: "{not json", content_type: application/json}
+  - {http: "POST /api/v1/select_camera", body: "camera_index=1", content_type: application/x-www-form-urlencoded}
+  - {http: "POST /api/v1/select_camera", body: '{"camera_index":1}', content_type: text/plain}
+  - {http: "POST /api/v1/select_camera", body: '{"camera_index":1}'}
+  - {http: "POST /api/v1/select_camera"}
+  - {http: "POST /api/v1/select_camera", body: "[1,2]", content_type: application/json}
+  - {http: "POST /api/v1/select_camera", body: '{"camera_index":1}', content_type: "application/json; charset=utf-8"}
+  - {ws_reject: /api/v1/mesh_ws, covers: "ws_unknown_path:403"}
+  - {ws_reject: /nope}

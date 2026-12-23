@@ -1,0 +1,2216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/IntelligentSensingAndRehabilitation/MultiCameraTracking/rust_acquisition/fixtures/trace_schema.json",
+  "title": "MCT acquisition interleaving trace",
+  "description": "Every interleaving-dependent observation of one trial of the acquisition engine, recorded by the Python oracle O (B3) or by the Rust engine (self-replay), and consumed through acquisition_core::sched::Sched. Frozen together with that trait: x-sched-version equals TRACE_SCHEMA_VERSION. Normative description: rust_acquisition/docs/TRACE.md. Only these JSON Schema keywords are used, so a small validator suffices: type, const, enum, properties, required, additionalProperties, items, maxItems, minimum, anyOf, oneOf, $ref (to #/$defs/...).",
+  "x-sched-version": 1,
+  "x-oracle": {
+    "description": "Line numbers under 'o' are lines of flir_recording_api.py in the oracle tree O = 4e91529 + fix/first-segment-dropped-frame + fix/stale-stop-latch (plan 2.1); 'fra' is the same line at 4e91529. 'sm' sites are lines of diagnostics/system_monitor.py at 4e91529.",
+    "base_commit": "4e91529",
+    "o_sha256": "ca25d4e36b4fc2aff3c063f011dd9409f684837430c27c5afe57de4a2293e96b"
+  },
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "mct-acq-trace"
+    },
+    "version": {
+      "const": 1
+    },
+    "producer": {
+      "enum": [
+        "python-oracle",
+        "rust-live"
+      ]
+    },
+    "scenario": {
+      "type": "string"
+    },
+    "cam_serials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/serial"
+      },
+      "description": "self.cam_serials: the aligner's column order. Every per-camera array in an event uses this order."
+    },
+    "recording": {
+      "type": "boolean",
+      "description": "video_base_file is not None."
+    },
+    "chunk_data": {
+      "type": "boolean",
+      "description": "bool(self.chunk_data): items carry frame_id_abs."
+    },
+    "serial_enabled": {
+      "type": "boolean",
+      "description": "self.serial_enabled: items carry frame_count and serial_msg."
+    },
+    "buffer_mode": {
+      "enum": [
+        "parity",
+        "production"
+      ]
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Free-form provenance strings."
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "version",
+    "producer",
+    "cam_serials",
+    "recording",
+    "chunk_data",
+    "serial_enabled",
+    "buffer_mode",
+    "events"
+  ],
+  "additionalProperties": false,
+  "x-observation-kinds": {
+    "stop_clear": {
+      "method": "Sched::stop_clear",
+      "class": "marker",
+      "role": "control",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1493,
+          "fra": 1524,
+          "what": "self.stop_frame_set.clear() (start; added by the K31 fix, no 4e91529 line)"
+        },
+        {
+          "file": "fra",
+          "o": 1494,
+          "fra": 1525,
+          "what": "self.stop_recording.clear() (start; added by the K31 fix, no 4e91529 line)"
+        },
+        {
+          "file": "fra",
+          "o": 2145,
+          "fra": 2170,
+          "what": "self.stop_frame_set.clear() (teardown)"
+        },
+        {
+          "file": "fra",
+          "o": 2146,
+          "fra": 2171,
+          "what": "self.stop_recording.clear() (teardown)"
+        }
+      ],
+      "feeds": "Context only: which trial a stop belongs to (K31)."
+    },
+    "stop_request": {
+      "method": "Sched::stop_request",
+      "class": "marker",
+      "role": "control",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 2252,
+          "fra": 2277,
+          "what": "self.stop_recording.set()"
+        }
+      ],
+      "feeds": "Context only: the aligner's stop_recording observations carry the timing."
+    },
+    "aligner_stop_recording": {
+      "method": "Sched::aligner_stop_recording",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1974,
+          "fra": 1999,
+          "what": "if self.stop_recording.is_set():"
+        }
+      ],
+      "feeds": "Stop row; row count under a stop."
+    },
+    "aligner_stop_frame_set": {
+      "method": "Sched::aligner_stop_frame_set",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1975,
+          "fra": 2000,
+          "what": "if not self.stop_frame_set.is_set():"
+        }
+      ],
+      "feeds": "Stop row."
+    },
+    "set_stop_frame": {
+      "method": "Sched::set_stop_frame",
+      "class": "check",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1977,
+          "fra": 2002,
+          "what": "self.set_stop_frame(cleanup_frames)"
+        },
+        {
+          "file": "fra",
+          "o": 1474,
+          "fra": 1505,
+          "what": "self.stop_frame = self.get_frame_count() + cleanup_frames"
+        },
+        {
+          "file": "fra",
+          "o": 1475,
+          "fra": 1506,
+          "what": "self.stop_frame_set.set()"
+        }
+      ],
+      "feeds": "stop_frame; the frame_counter read at set_stop_frame."
+    },
+    "aligner_stop_frame": {
+      "method": "Sched::aligner_stop_frame",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1979,
+          "fra": 2004,
+          "what": "print(\"cleaning_up\", frame_idx, self.stop_frame, max_frames) (console; same value)"
+        },
+        {
+          "file": "fra",
+          "o": 1981,
+          "fra": 2006,
+          "what": "if frame_idx == self.stop_frame:"
+        }
+      ],
+      "feeds": "Stop row (K6)."
+    },
+    "empty_scan_first": {
+      "method": "Sched::empty_scan_first",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1986,
+          "fra": 2011,
+          "what": "self.acquisition_queue[c].empty() for c in self.cam_serials"
+        }
+      ],
+      "feeds": "Whether the iteration waits: sync_wait_cycles."
+    },
+    "empty_scan_second": {
+      "method": "Sched::empty_scan_second",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1990,
+          "fra": 2015,
+          "what": "c for c in self.cam_serials if self.acquisition_queue[c].empty()"
+        }
+      ],
+      "feeds": "sync_bottleneck_cameras; sync_timeout_events[].empty_cameras."
+    },
+    "aligner_monotonic": {
+      "method": "Sched::aligner_monotonic",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1995,
+          "fra": 2020,
+          "what": "wait_start = time.monotonic()  [site wait_start]"
+        },
+        {
+          "file": "fra",
+          "o": 1997,
+          "fra": 2022,
+          "what": "elapsed = time.monotonic() - wait_start  [site wait_elapsed]"
+        },
+        {
+          "file": "fra",
+          "o": 2013,
+          "fra": 2038,
+          "what": "wait_start = time.monotonic()  [site wait_reset]"
+        }
+      ],
+      "feeds": "sync_timeout_events: whether one fires, and elapsed_s."
+    },
+    "timeout_queue_depths": {
+      "method": "Sched::timeout_queue_depths",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 2004,
+          "fra": 2029,
+          "what": "c: self.acquisition_queue[c].qsize()"
+        }
+      ],
+      "feeds": "sync_timeout_events[].queue_depths."
+    },
+    "latest_snapshot": {
+      "method": "Sched::latest_snapshot",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 2009,
+          "fra": 2034,
+          "what": "latest = self._system_monitor.get_latest_snapshot()"
+        },
+        {
+          "file": "sm",
+          "line": 236,
+          "what": "return self._snapshots[-1] if self._snapshots else None"
+        }
+      ],
+      "feeds": "sync_timeout_events[].system_snapshot."
+    },
+    "row_queue_depths": {
+      "method": "Sched::row_queue_depths",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 2021,
+          "fra": 2046,
+          "what": "c: self.acquisition_queue[c].qsize() for c in self.cam_serials"
+        }
+      ],
+      "feeds": "queue_depths."
+    },
+    "aligner_get": {
+      "method": "Sched::aligner_get",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 2026,
+          "fra": 2051,
+          "what": "acquisition_frames.append(self.acquisition_queue[c].get())"
+        }
+      ],
+      "feeds": "Every row: timestamps, frame_id, frame_id_abs, serial data, frame_id_cross_delta, K6."
+    },
+    "row_times": {
+      "method": "Sched::row_times",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 2040,
+          "fra": 2065,
+          "what": "self.frame_metadata = self.initialize_frame_metadata()"
+        },
+        {
+          "file": "fra",
+          "o": 1380,
+          "fra": 1411,
+          "what": "real_time = datetime.datetime.utcnow().strftime(\"%Y-%m-%d %H:%M:%S.%f\")[:-3]"
+        },
+        {
+          "file": "fra",
+          "o": 1381,
+          "fra": 1412,
+          "what": "local_time = datetime.datetime.now()"
+        }
+      ],
+      "feeds": "real_times; records' recording_timestamp and duration."
+    },
+    "json_put": {
+      "method": "Sched::json_put",
+      "class": "check",
+      "role": "aligner",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 2120,
+          "fra": 2145,
+          "what": "self.json_queue.put(self.frame_metadata)"
+        },
+        {
+          "file": "fra",
+          "o": 2204,
+          "fra": 2229,
+          "what": "self.json_queue.put(None) (teardown, main thread)"
+        }
+      ],
+      "feeds": "The JSON writer's item sequence (producer side)."
+    },
+    "stop_liveness": {
+      "method": "Sched::stop_liveness",
+      "class": "input",
+      "role": "aligner",
+      "producers": [
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [],
+      "feeds": "DV25: which silent cameras are aborted, and when the aligner gives up."
+    },
+    "aligner_exit": {
+      "method": "Sched::aligner_exit",
+      "class": "check",
+      "role": "aligner",
+      "producers": [
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [],
+      "feeds": "K6/K46/DV25: when the metadata receivers are dropped."
+    },
+    "thread_map": {
+      "method": "Sched::thread_map",
+      "class": "marker",
+      "role": "grab",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1750,
+          "fra": 1775,
+          "what": "im_ref = camera.get_image() (first call on each grab thread)"
+        }
+      ],
+      "feeds": "Attribution of grab-thread events to a camera."
+    },
+    "grab_stop_frame_set": {
+      "method": "Sched::grab_stop_frame_set",
+      "class": "input",
+      "role": "grab",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1731,
+          "fra": 1756,
+          "what": "if self.stop_frame_set.is_set():"
+        }
+      ],
+      "feeds": "K5 per-camera extra frames; grab-loop node-op counts."
+    },
+    "grab_stop_frame": {
+      "method": "Sched::grab_stop_frame",
+      "class": "input",
+      "role": "grab",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1732,
+          "fra": 1757,
+          "what": "if frame_idx >= self.stop_frame:"
+        },
+        {
+          "file": "fra",
+          "o": 1734,
+          "fra": 1759,
+          "what": "f\"Stopping {camera_serial} recording: {frame_idx},{self.stop_frame}\" (console; same value)"
+        }
+      ],
+      "feeds": "K5 per-camera extra frames."
+    },
+    "grab_cam_abort": {
+      "method": "Sched::grab_cam_abort",
+      "class": "input",
+      "role": "grab",
+      "producers": [
+        "rust-live"
+      ],
+      "sparse": true,
+      "sites": [],
+      "feeds": "DV25: a silent camera's grab thread exits without an end marker."
+    },
+    "grab_timeout": {
+      "method": "Sched::grab_timeout",
+      "class": "input",
+      "role": "grab",
+      "producers": [
+        "rust-live"
+      ],
+      "sparse": true,
+      "sites": [],
+      "feeds": "DV3: extra stop checks between timed image waits."
+    },
+    "admission": {
+      "method": "Sched::admission",
+      "class": "input",
+      "role": "grab",
+      "producers": [
+        "rust-live"
+      ],
+      "sparse": true,
+      "sites": [],
+      "feeds": "DV22 (production): which frames become gaps."
+    },
+    "throttle_monotonic": {
+      "method": "Sched::throttle_monotonic",
+      "class": "input",
+      "role": "grab",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1721,
+          "fra": 1746,
+          "what": "now = time.monotonic() (throttled_print; called from 1755, 1850, 1912, 1951)"
+        }
+      ],
+      "feeds": "Console lines only (throttled prints)."
+    },
+    "skip_event": {
+      "method": "Sched::skip_event",
+      "class": "input",
+      "role": "grab",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1774,
+          "fra": 1799,
+          "what": "self._frame_skip_events.append("
+        }
+      ],
+      "feeds": "Cross-camera order of frame_skip_events."
+    },
+    "lane_put": {
+      "method": "Sched::lane_put",
+      "class": "check",
+      "role": "grab",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1806,
+          "fra": 1831,
+          "what": "self.image_queue_dict[camera_serial].put( (placeholder)"
+        },
+        {
+          "file": "fra",
+          "o": 1923,
+          "fra": 1948,
+          "what": "self.image_queue_dict[camera_serial].put( (frame)"
+        }
+      ],
+      "feeds": "Trace item 6: image-queue put before acquisition-queue put."
+    },
+    "meta_put": {
+      "method": "Sched::meta_put",
+      "class": "check",
+      "role": "grab",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1736,
+          "fra": 1761,
+          "what": "self.acquisition_queue[camera_serial].put(None) (stop)"
+        },
+        {
+          "file": "fra",
+          "o": 1830,
+          "fra": 1855,
+          "what": "self.acquisition_queue[camera_serial].put(placeholder)"
+        },
+        {
+          "file": "fra",
+          "o": 1871,
+          "fra": 1896,
+          "what": "self.acquisition_queue[camera_serial].put(None) (-1002)"
+        },
+        {
+          "file": "fra",
+          "o": 1884,
+          "fra": 1909,
+          "what": "self.acquisition_queue[camera_serial].put(None) (-1012)"
+        },
+        {
+          "file": "fra",
+          "o": 1947,
+          "fra": 1972,
+          "what": "self.acquisition_queue[camera_serial].put(frame_data)"
+        }
+      ],
+      "feeds": "Trace item 6; the item sequence the aligner pops."
+    },
+    "diagnostic_fired": {
+      "method": "Sched::diagnostic_fired",
+      "class": "input",
+      "role": "control",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 1027,
+          "fra": 1058,
+          "what": "self._diagnostics_fired.add(key)"
+        }
+      ],
+      "feeds": "Order of diagnostic envelopes."
+    },
+    "json_get": {
+      "method": "Sched::json_get",
+      "class": "input",
+      "role": "writer",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 740,
+          "fra": 771,
+          "what": "for frame_num, frame in enumerate(iter(json_queue.get, None)):"
+        }
+      ],
+      "feeds": "The JSON writer's item sequence (consumer side)."
+    },
+    "live_config": {
+      "method": "Sched::live_config",
+      "class": "input",
+      "role": "writer",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 762,
+          "fra": 793,
+          "what": "_add_diagnostic_metadata(json_data, config_metadata) (rollover)"
+        },
+        {
+          "file": "fra",
+          "o": 766,
+          "fra": 797,
+          "what": "json.dump(json_data, f) (rollover)"
+        },
+        {
+          "file": "fra",
+          "o": 837,
+          "fra": 868,
+          "what": "_add_diagnostic_metadata(json_data, config_metadata) (final)"
+        },
+        {
+          "file": "fra",
+          "o": 841,
+          "fra": 872,
+          "what": "json.dump(json_data, f) (final)"
+        }
+      ],
+      "feeds": "K8: live keys of rollover files (camera_error_summary, frame_skip_events, ptp_jump_events, late teardown keys)."
+    },
+    "record_counts": {
+      "method": "Sched::record_counts",
+      "class": "input",
+      "role": "writer",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 772,
+          "fra": 803,
+          "what": "_print_ptp_jump_summary(config_metadata) (rollover)"
+        },
+        {
+          "file": "fra",
+          "o": 773,
+          "fra": 804,
+          "what": "trial_skips = _print_trial_skips(config_metadata) (rollover)"
+        },
+        {
+          "file": "fra",
+          "o": 848,
+          "fra": 879,
+          "what": "_print_ptp_jump_summary(config_metadata) (final)"
+        },
+        {
+          "file": "fra",
+          "o": 849,
+          "fra": 880,
+          "what": "trial_skips = _print_trial_skips(config_metadata) (final)"
+        }
+      ],
+      "feeds": "Records' frame_skip_count; console summaries."
+    },
+    "monitor_snapshots": {
+      "method": "Sched::monitor_snapshots",
+      "class": "input",
+      "role": "control",
+      "producers": [
+        "python-oracle",
+        "rust-live"
+      ],
+      "sparse": false,
+      "sites": [
+        {
+          "file": "fra",
+          "o": 2167,
+          "fra": 2192,
+          "what": "self._system_monitor.get_snapshots()"
+        },
+        {
+          "file": "sm",
+          "line": 186,
+          "what": "snapshot: dict = {\"wall_clock\": time.monotonic()}"
+        }
+      ],
+      "feeds": "system_snapshots: contents and times."
+    }
+  },
+  "$defs": {
+    "serial": {
+      "type": "string",
+      "description": "A camera serial; must be one of cam_serials (checked by the loader, not by this schema)."
+    },
+    "datetime": {
+      "type": "string",
+      "description": "Naive datetime, always with six fractional digits: YYYY-MM-DDTHH:MM:SS.ffffff (Python: dt.strftime('%Y-%m-%dT%H:%M:%S.%f'))."
+    },
+    "row_ref": {
+      "type": "object",
+      "description": "A row on the JSON channel, identified by its ordinal: the number of rows the aligner put before it.",
+      "properties": {
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "row"
+      ],
+      "additionalProperties": false
+    },
+    "frame": {
+      "type": "object",
+      "description": "One acquisition-queue item without its image (Python's frame_data or placeholder dict). null stands for Python's None.",
+      "properties": {
+        "timestamp": {
+          "type": "integer"
+        },
+        "frame_id": {
+          "type": "integer"
+        },
+        "frame_id_abs": {
+          "type": "integer"
+        },
+        "frame_count": {
+          "type": "integer"
+        },
+        "serial_msg": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "skipped": {
+          "type": "boolean"
+        },
+        "seg": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "base_filename": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "timestamp",
+        "frame_id",
+        "skipped",
+        "seg"
+      ],
+      "additionalProperties": false
+    },
+    "error_counters": {
+      "type": "object",
+      "properties": {
+        "incomplete_frames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exceptions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "image_none": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bad_frames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_acquired": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frame_id_gaps": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "incomplete_frames",
+        "exceptions",
+        "image_none",
+        "bad_frames",
+        "total_acquired",
+        "frame_id_gaps"
+      ],
+      "additionalProperties": false
+    },
+    "f64": {
+      "type": "object",
+      "description": "A float, as the 16 lowercase hex digits of its IEEE-754 bits (Python: struct.pack('>d', x).hex()). 'repr' is for human readers and ignored.",
+      "properties": {
+        "$f64": {
+          "type": "string"
+        },
+        "repr": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "$f64"
+      ],
+      "additionalProperties": false
+    },
+    "value": {
+      "description": "An opaque value tree (SystemMonitor snapshots). Plain JSON numbers must be integers; floats use the f64 form. Dict key order is the Python dict's insertion order.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        {
+          "$ref": "#/$defs/f64"
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      ]
+    },
+    "ev_stop_clear": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "stop_clear"
+        },
+        "site": {
+          "enum": [
+            "start",
+            "teardown"
+          ]
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "site"
+      ],
+      "additionalProperties": false
+    },
+    "ev_stop_request": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "stop_request"
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "ev_aligner_stop_recording": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "aligner_stop_recording"
+        },
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "ev_aligner_stop_frame_set": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "aligner_stop_frame_set"
+        },
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "ev_set_stop_frame": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "set_stop_frame"
+        },
+        "frame_counter": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stop_frame": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "frame_counter",
+        "stop_frame"
+      ],
+      "additionalProperties": false
+    },
+    "ev_aligner_stop_frame": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "aligner_stop_frame"
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "ev_empty_scan_first": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "empty_scan_first"
+        },
+        "empty": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "empty"
+      ],
+      "additionalProperties": false
+    },
+    "ev_empty_scan_second": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "empty_scan_second"
+        },
+        "empty": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "empty"
+      ],
+      "additionalProperties": false
+    },
+    "ev_aligner_monotonic": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "aligner_monotonic"
+        },
+        "site": {
+          "enum": [
+            "wait_start",
+            "wait_elapsed",
+            "wait_reset"
+          ]
+        },
+        "t_ns": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "site",
+        "t_ns"
+      ],
+      "additionalProperties": false
+    },
+    "ev_timeout_queue_depths": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "timeout_queue_depths"
+        },
+        "depths": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "depths"
+      ],
+      "additionalProperties": false
+    },
+    "ev_latest_snapshot": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "latest_snapshot"
+        },
+        "snapshot": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "ev_row_queue_depths": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "row_queue_depths"
+        },
+        "depths": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "depths"
+      ],
+      "additionalProperties": false
+    },
+    "ev_aligner_get": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "aligner_get"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/frame"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial",
+        "item"
+      ],
+      "additionalProperties": false
+    },
+    "ev_row_times": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "row_times"
+        },
+        "utc": {
+          "$ref": "#/$defs/datetime"
+        },
+        "local": {
+          "$ref": "#/$defs/datetime"
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "utc",
+        "local"
+      ],
+      "additionalProperties": false
+    },
+    "ev_json_put": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "json_put"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/row_ref"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "item"
+      ],
+      "additionalProperties": false
+    },
+    "ev_stop_liveness": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "stop_liveness"
+        },
+        "now_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_grab_ns": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "now_ns",
+        "last_grab_ns"
+      ],
+      "additionalProperties": false
+    },
+    "ev_aligner_exit": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "aligner_exit"
+        },
+        "reason": {
+          "enum": [
+            "max_frames",
+            "stop_frame",
+            "end_item",
+            "stop_liveness",
+            "panic"
+          ]
+        },
+        "aborted": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/serial"
+          }
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "reason",
+        "aborted"
+      ],
+      "additionalProperties": false
+    },
+    "ev_thread_map": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "thread_map"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial"
+      ],
+      "additionalProperties": false
+    },
+    "ev_grab_stop_frame_set": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "grab_stop_frame_set"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        },
+        "value": {
+          "type": "boolean"
+        },
+        "frame_idx": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "ev_grab_stop_frame": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "grab_stop_frame"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "ev_grab_cam_abort": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "grab_cam_abort"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial"
+      ],
+      "additionalProperties": false
+    },
+    "ev_grab_timeout": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "grab_timeout"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial"
+      ],
+      "additionalProperties": false
+    },
+    "ev_admission": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "admission"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        },
+        "outcome": {
+          "enum": [
+            "refused",
+            "bypass"
+          ]
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "ev_throttle_monotonic": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "throttle_monotonic"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        },
+        "t_ns": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial",
+        "t_ns"
+      ],
+      "additionalProperties": false
+    },
+    "ev_skip_event": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "skip_event"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial",
+        "slot"
+      ],
+      "additionalProperties": false
+    },
+    "ev_lane_put": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "lane_put"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        },
+        "placeholder": {
+          "type": "boolean"
+        },
+        "seg": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial",
+        "placeholder",
+        "seg"
+      ],
+      "additionalProperties": false
+    },
+    "ev_meta_put": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "meta_put"
+        },
+        "serial": {
+          "$ref": "#/$defs/serial"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/frame"
+            }
+          ]
+        },
+        "closed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial",
+        "item"
+      ],
+      "additionalProperties": false
+    },
+    "ev_diagnostic_fired": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "diagnostic_fired"
+        },
+        "serial": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "serial",
+        "code",
+        "slot"
+      ],
+      "additionalProperties": false
+    },
+    "ev_json_get": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "json_get"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/row_ref"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "item"
+      ],
+      "additionalProperties": false
+    },
+    "ev_live_config": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "live_config"
+        },
+        "file_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "present": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "camera_stream_stats",
+              "system_snapshots",
+              "ptp_offset_end",
+              "camera_temperature_end",
+              "timespread_alerts",
+              "sync_timeout_events"
+            ]
+          }
+        },
+        "frame_skip_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ptp_jump_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "camera_error_counters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/error_counters"
+          }
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "file_index",
+        "present",
+        "frame_skip_events",
+        "ptp_jump_events",
+        "camera_error_counters"
+      ],
+      "additionalProperties": false
+    },
+    "ev_record_counts": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "record_counts"
+        },
+        "file_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frame_skip_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ptp_jump_events": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "file_index",
+        "frame_skip_events",
+        "ptp_jump_events"
+      ],
+      "additionalProperties": false
+    },
+    "ev_monitor_snapshots": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "monitor_snapshots"
+        },
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      },
+      "required": [
+        "seq",
+        "thread",
+        "kind",
+        "snapshots"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ev_stop_clear"
+        },
+        {
+          "$ref": "#/$defs/ev_stop_request"
+        },
+        {
+          "$ref": "#/$defs/ev_aligner_stop_recording"
+        },
+        {
+          "$ref": "#/$defs/ev_aligner_stop_frame_set"
+        },
+        {
+          "$ref": "#/$defs/ev_set_stop_frame"
+        },
+        {
+          "$ref": "#/$defs/ev_aligner_stop_frame"
+        },
+        {
+          "$ref": "#/$defs/ev_empty_scan_first"
+        },
+        {
+          "$ref": "#/$defs/ev_empty_scan_second"
+        },
+        {
+          "$ref": "#/$defs/ev_aligner_monotonic"
+        },
+        {
+          "$ref": "#/$defs/ev_timeout_queue_depths"
+        },
+        {
+          "$ref": "#/$defs/ev_latest_snapshot"
+        },
+        {
+          "$ref": "#/$defs/ev_row_queue_depths"
+        },
+        {
+          "$ref": "#/$defs/ev_aligner_get"
+        },
+        {
+          "$ref": "#/$defs/ev_row_times"
+        },
+        {
+          "$ref": "#/$defs/ev_json_put"
+        },
+        {
+          "$ref": "#/$defs/ev_stop_liveness"
+        },
+        {
+          "$ref": "#/$defs/ev_aligner_exit"
+        },
+        {
+          "$ref": "#/$defs/ev_thread_map"
+        },
+        {
+          "$ref": "#/$defs/ev_grab_stop_frame_set"
+        },
+        {
+          "$ref": "#/$defs/ev_grab_stop_frame"
+        },
+        {
+          "$ref": "#/$defs/ev_grab_cam_abort"
+        },
+        {
+          "$ref": "#/$defs/ev_grab_timeout"
+        },
+        {
+          "$ref": "#/$defs/ev_admission"
+        },
+        {
+          "$ref": "#/$defs/ev_throttle_monotonic"
+        },
+        {
+          "$ref": "#/$defs/ev_skip_event"
+        },
+        {
+          "$ref": "#/$defs/ev_lane_put"
+        },
+        {
+          "$ref": "#/$defs/ev_meta_put"
+        },
+        {
+          "$ref": "#/$defs/ev_diagnostic_fired"
+        },
+        {
+          "$ref": "#/$defs/ev_json_get"
+        },
+        {
+          "$ref": "#/$defs/ev_live_config"
+        },
+        {
+          "$ref": "#/$defs/ev_record_counts"
+        },
+        {
+          "$ref": "#/$defs/ev_monitor_snapshots"
+        }
+      ]
+    }
+  }
+}

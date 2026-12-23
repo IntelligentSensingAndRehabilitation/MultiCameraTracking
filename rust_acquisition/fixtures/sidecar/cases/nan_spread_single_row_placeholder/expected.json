@@ -1,0 +1,17 @@
+{
+ "schema": "mct-sidecar-expected",
+ "version": 1,
+ "name": "nan_spread_single_row_placeholder",
+ "outcome": "ok",
+ "exception": null,
+ "json_queue_unfinished_tasks": 0,
+ "files": [
+  {"filename": "fixture_trial_20260716_143000", "path": "files/fixture_trial_20260716_143000.json", "sha256": "b25f4385ad6a0034a11f8bf2ab58922a247cf9b0912b828124e1f73bb9f714c3", "size": 3531, "rows": 15, "keys": ["real_times", "timestamps", "frame_id", "queue_depths", "serials", "camera_config_hash", "camera_info", "meta_info", "system_info", "exposure_times", "frame_rates_requested", "frame_rates_binning", "diagnostics_version", "camera_error_summary", "ptp_offset_start", "camera_temperature_start", "frame_skip_events", "ptp_jump_events"], "live_config": {"file_index": 0, "present": [], "frame_skip_events": 1, "ptp_jump_events": 0, "camera_error_counters": {"21990101": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 17, "frame_id_gaps": 1}, "21990118": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 17, "frame_id_gaps": 0}, "21990135": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 18, "frame_id_gaps": 0}}}},
+  {"filename": "fixture_trial_20260716_143001", "path": "files/fixture_trial_20260716_143001.json", "sha256": "84edbf7380a3dc9b23610c1b1ee1d30fdcccd89469449694b4b46a170b3c6434", "size": 2340, "rows": 1, "keys": ["real_times", "timestamps", "frame_id", "queue_depths", "serials", "camera_config_hash", "camera_info", "meta_info", "system_info", "exposure_times", "frame_rates_requested", "frame_rates_binning", "diagnostics_version", "camera_error_summary", "camera_stream_stats", "system_snapshots", "ptp_offset_start", "ptp_offset_end", "camera_temperature_start", "camera_temperature_end", "frame_skip_events", "ptp_jump_events"], "live_config": {"file_index": 1, "present": ["camera_stream_stats", "system_snapshots", "ptp_offset_end", "camera_temperature_end"], "frame_skip_events": 1, "ptp_jump_events": 0, "camera_error_counters": {"21990101": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 17, "frame_id_gaps": 1}, "21990118": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 17, "frame_id_gaps": 0}, "21990135": {"incomplete_frames": 0, "exceptions": 0, "image_none": 0, "bad_frames": 0, "total_acquired": 18, "frame_id_gaps": 0}}}}
+ ],
+ "records": [
+  {"filename": "fixture_trial_20260716_143000", "timestamp_spread": {"$f64": "3f6d495182aac000", "repr": "0.0035750000000334126"}, "timestamp_spread_type": "float", "recording_timestamp": {"$datetime": "2026-07-16T14:30:00.284536"}, "duration": {"$f64": "3fdf2b3461309c80", "repr": "0.487012"}, "frame_skip_count": 1},
+  {"filename": "fixture_trial_20260716_143001", "timestamp_spread": -1, "timestamp_spread_type": "int", "recording_timestamp": {"$datetime": "2026-07-16T14:30:00.840818"}, "duration": {"$f64": "0000000000000000", "repr": "0.0"}, "frame_skip_count": 1}
+ ],
+ "stdout_sha256": "515b30e7dbb9994d329ea1caec6c69a20163e9f32bebd5be5ea86f8138f9ba35"
+}

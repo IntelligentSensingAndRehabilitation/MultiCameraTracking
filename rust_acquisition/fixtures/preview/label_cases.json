@@ -1,0 +1,387 @@
+{
+ "what": "O's draw_serial_label(img, serial) on label_background(width, height); packed 3-channel uint8",
+ "background": "img[y][x] = [(5x + 3y) & 255, (x ^ y) & 255, 96]",
+ "touched": "bounding box [x0, y0, x1, y1) of the pixels the label changed",
+ "crop": "box [x0, y0, x1, y1) stored in crop_file / hashed in crop_sha256; image_sha256 covers the whole image",
+ "non_ascii": "Python passes str; cv2's binding encodes it as UTF-8 and putText draws '?' for every byte >= 0x80",
+ "cases": [
+  {
+   "id": "l00_w120",
+   "width": 120,
+   "height": 60,
+   "serial": "1",
+   "touched": [
+    11,
+    13,
+    21,
+    31
+   ],
+   "crop": [
+    7,
+    9,
+    25,
+    35
+   ],
+   "crop_sha256": "b9de8fa4071915d2e4ed2b61f9a5c472c6a7c76bc51e43acc8b4092ea38785cf",
+   "image_sha256": "e33dcdd5af34c5939f7a89e636109ff6a52712ad618fbb50084fdd4504fa7ac2",
+   "crop_file": "label/l00_w120.bin"
+  },
+  {
+   "id": "l01_w180",
+   "width": 180,
+   "height": 135,
+   "serial": "23336091",
+   "touched": [
+    9,
+    12,
+    105,
+    32
+   ],
+   "crop": [
+    5,
+    8,
+    109,
+    36
+   ],
+   "crop_sha256": "11c5065861f8edcdb0d6dca5fb653e4cc6b49f614cebd9dbd5e344d375380f31",
+   "image_sha256": "57912d15c73e9268826a94e218dbbd2d9586131d92e15db29468b846e7484d27",
+   "crop_file": "label/l01_w180.bin"
+  },
+  {
+   "id": "l02_w341",
+   "width": 341,
+   "height": 256,
+   "serial": "23336091",
+   "touched": [
+    9,
+    12,
+    105,
+    32
+   ],
+   "crop": [
+    5,
+    8,
+    109,
+    36
+   ],
+   "crop_sha256": "11c5065861f8edcdb0d6dca5fb653e4cc6b49f614cebd9dbd5e344d375380f31",
+   "image_sha256": "f96d054ec08ebc47135679685b02fe533dc420c66840d1cedb7a4249541ae343",
+   "crop_file": "label/l02_w341.bin"
+  },
+  {
+   "id": "l03_w512",
+   "width": 512,
+   "height": 512,
+   "serial": "24253445",
+   "touched": [
+    10,
+    14,
+    148,
+    39
+   ],
+   "crop": [
+    6,
+    10,
+    152,
+    43
+   ],
+   "crop_sha256": "389447cdfd7d77a9c8e24e6b99b99993de856b2f62c432c2e40acef2c6175bd7",
+   "image_sha256": "6386ecddc46ce1ac8d0c7c6f5c0787de6e675dfc7f89c6c5e62990eb5bd59b50",
+   "crop_file": "label/l03_w512.bin"
+  },
+  {
+   "id": "l04_w512",
+   "width": 512,
+   "height": 512,
+   "serial": "0123456789",
+   "touched": [
+    9,
+    14,
+    181,
+    39
+   ],
+   "crop": [
+    5,
+    10,
+    185,
+    43
+   ],
+   "crop_sha256": "cacab4ef550ed0995273ecbacfbadea5b345e66eaadb0cba7a678cf6ab131c01",
+   "image_sha256": "0bc9b533de1aea82100ac506cde5c710b68b94997e622b578b0f2949c2cc1341",
+   "crop_file": "label/l04_w512.bin"
+  },
+  {
+   "id": "l05_w599",
+   "width": 599,
+   "height": 200,
+   "serial": "ABCxyz-_/.:",
+   "touched": [
+    8,
+    12,
+    206,
+    50
+   ],
+   "crop": [
+    4,
+    8,
+    210,
+    54
+   ],
+   "crop_sha256": "b2d945daba8667c06bdfbb1fc72575e52d0eeb19e5d4218ae3aafbbfdc27570f",
+   "image_sha256": "ff172cf44fdfb59e92012d9a748f73b64e6739ac23bcaaf058b5c31d5889ea2c",
+   "crop_file": "label/l05_w599.bin"
+  },
+  {
+   "id": "l06_w600",
+   "width": 600,
+   "height": 200,
+   "serial": "22486193",
+   "touched": [
+    10,
+    16,
+    171,
+    44
+   ],
+   "crop": [
+    6,
+    12,
+    175,
+    48
+   ],
+   "crop_sha256": "a823184e99f9a498343cc677d7eeda9085e57afb664aa2724bba9ce8069b6f33",
+   "image_sha256": "e390d310bf3c77e551acc0fb9815d31bbba0bb1a73dd27ff266aa2309af4d715",
+   "crop_file": "label/l06_w600.bin"
+  },
+  {
+   "id": "l07_w682",
+   "width": 682,
+   "height": 512,
+   "serial": "23336250",
+   "touched": [
+    10,
+    17,
+    193,
+    48
+   ],
+   "crop": [
+    6,
+    13,
+    197,
+    52
+   ],
+   "crop_sha256": "935c44244ff68996d2cac84f47b6d4ea5900e9ad539b8fb30ee37ca5e13cf06e",
+   "image_sha256": "06af4732a04fdc9142aa10797954f51c494e68973c6ff6d6f0c6a12717a205c1",
+   "crop_file": "label/l07_w682.bin"
+  },
+  {
+   "id": "l08_w899",
+   "width": 899,
+   "height": 300,
+   "serial": "gjpqy|(){}[]",
+   "touched": [
+    11,
+    14,
+    271,
+    68
+   ],
+   "crop": [
+    7,
+    10,
+    275,
+    72
+   ],
+   "crop_sha256": "1a562aa0cb4d5a51940eff27fcc707c3285a34fed58fb64333dd8521c062997a",
+   "image_sha256": "73bf0de2f6ddd359f7089cdda0d7f435005491dacae1c13af42f8d8f86d6961e",
+   "crop_file": "label/l08_w899.bin"
+  },
+  {
+   "id": "l09_w900",
+   "width": 900,
+   "height": 300,
+   "serial": "25073870",
+   "touched": [
+    11,
+    20,
+    251,
+    60
+   ],
+   "crop": [
+    7,
+    16,
+    255,
+    64
+   ],
+   "crop_sha256": "e8f97cc9b3b305c2a20e325742ad7614f3327858a62c7a1cc6a0a0c1c1811060",
+   "image_sha256": "83e36d5074c35368ed19bbee00b4d4f8108e74959e877c7f4a03344c7f13cc54",
+   "crop_file": "label/l09_w900.bin"
+  },
+  {
+   "id": "l10_w1024",
+   "width": 1024,
+   "height": 768,
+   "serial": "24122301",
+   "touched": [
+    11,
+    21,
+    273,
+    66
+   ],
+   "crop": [
+    7,
+    17,
+    277,
+    70
+   ],
+   "crop_sha256": "fbf8b4358bd0311cfb4f2272b042e7168ae5d5ee0c60548322c1bda53e46c18c",
+   "image_sha256": "b8c37637a1f786f68bd3b5b763bad6a190e2ef382340fead08d21ba158204ae6",
+   "crop_file": "label/l10_w1024.bin"
+  },
+  {
+   "id": "l11_w1080",
+   "width": 1080,
+   "height": 810,
+   "serial": "23336091",
+   "touched": [
+    12,
+    22,
+    287,
+    69
+   ],
+   "crop": [
+    8,
+    18,
+    291,
+    73
+   ],
+   "crop_sha256": "688e43452c1641b7e168453a895ad2fd6763eab9f8d5a7931a4a6f875943c7c0",
+   "image_sha256": "c1f8dc47d1a5041aa2f7263a7f0d2a92d0f19d92d7f33e7d0ead6dbe9c6db7f3",
+   "crop_file": "label/l11_w1080.bin"
+  },
+  {
+   "id": "l12_w1080",
+   "width": 1080,
+   "height": 810,
+   "serial": "!\"#$%&'*+,<=>?@\\^`~",
+   "touched": [
+    14,
+    16,
+    692,
+    81
+   ],
+   "crop": [
+    10,
+    12,
+    696,
+    85
+   ],
+   "crop_sha256": "6f13f440e62cd818d974adc3ca07b673de19a7833ed5a919f657a136636a7cc3",
+   "image_sha256": "5767b3780fa471e75c74f641b5e4d8fcf8558d0b563622bb180a293a57732aa0",
+   "crop_file": "label/l12_w1080.bin"
+  },
+  {
+   "id": "l13_w1224",
+   "width": 1224,
+   "height": 1024,
+   "serial": "Cam 07",
+   "touched": [
+    12,
+    24,
+    266,
+    76
+   ],
+   "crop": [
+    8,
+    20,
+    270,
+    80
+   ],
+   "crop_sha256": "4feea774f656ab44fc0404cff6094119f94e291f964e35ba30f563d1a90dd252",
+   "image_sha256": "2b0180e5cf9b944462121192216fca7ede7420ec4f7b4cca0eb0e088bcbdb34b",
+   "crop_file": "label/l13_w1224.bin"
+  },
+  {
+   "id": "l14_w2048",
+   "width": 2048,
+   "height": 1536,
+   "serial": "24253445",
+   "touched": [
+    15,
+    35,
+    552,
+    118
+   ],
+   "crop": [
+    11,
+    31,
+    556,
+    122
+   ],
+   "crop_sha256": "4d7bff2a19835d5cdf209cb9e96139256a98554f79449a008cb646cf33889fb9",
+   "image_sha256": "5bbfe00c68810300a7365f21ba4f5dfbbcec0dab0367291a6fde4c5b0b7e002a",
+   "crop_file": "label/l14_w2048.bin"
+  },
+  {
+   "id": "l15_w300",
+   "width": 300,
+   "height": 30,
+   "serial": "clipped at the bottom and right 0123456789",
+   "touched": [
+    9,
+    13,
+    300,
+    30
+   ],
+   "crop": [
+    5,
+    9,
+    300,
+    30
+   ],
+   "crop_sha256": "59c58874d742eeaf6976be1a6dd89873990b9684cfc34a00a99af4213fd2a67f",
+   "image_sha256": "7f5f5a36f0e60e0eb85fc2cbb9b26a2ed8970ef61481e636b8978bf75630c431",
+   "crop_file": "label/l15_w300.bin"
+  },
+  {
+   "id": "l16_w40",
+   "width": 40,
+   "height": 200,
+   "serial": "narrow",
+   "touched": [
+    9,
+    17,
+    40,
+    32
+   ],
+   "crop": [
+    5,
+    13,
+    40,
+    36
+   ],
+   "crop_sha256": "73cbb031c1432f82ec7381abd9343cc3c2a92d538d346f7d51877a0ad5f7a58c",
+   "image_sha256": "0c43527b92736379fdfd9ba21d85dd859355bd1a4f9ffedd3113a6f9938f4d65",
+   "crop_file": "label/l16_w40.bin"
+  },
+  {
+   "id": "l17_w512",
+   "width": 512,
+   "height": 512,
+   "serial": "caf\u00e9",
+   "touched": [
+    9,
+    14,
+    84,
+    39
+   ],
+   "crop": [
+    5,
+    10,
+    88,
+    43
+   ],
+   "crop_sha256": "31afd38623c888b713fce2ed689d4fac4589a19b260c9e284d39d72b2e5c0bb8",
+   "image_sha256": "605f42f3675f4c2eb943a7cfd338b48bed697979cf19cc23e5281922b56e3de8",
+   "crop_file": "label/l17_w512.bin"
+  }
+ ]
+}

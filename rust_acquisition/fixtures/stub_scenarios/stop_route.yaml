@@ -1,0 +1,31 @@
+schema: 1
+id: stop_route
+title: POST /stop sets the latch only (first registration wins, K17); stale stop does not end the next trial (K31 fixed in O)
+refs: ["B:/stop", "K17", "K31", "2.1 patch 2", "B3 stale-stop"]
+recorder:
+  initial: "@recorders.configured_two"
+  methods:
+    start_acquisition:
+      - {status: Recording}
+      - {progress: 0.0}
+      - {wait_stop: 10}
+      - {write_sidecar: {path: "${recording_path}.json", serials: ["20000001", "20000002"], n_frames: 30}}
+      - {status: Idle}
+      - return:
+          - {filename: "$recording_path", timestamp_spread: 0.05, recording_timestamp: {$datetime: "2026-03-07T14:05:10"}, duration: 1.0, frame_skip_count: 0}
+bridge:
+  session_insights: [{found: true, n_trials: 1, session: [], per_trial: []}]
+steps:
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/select_camera", json: {camera_index: 1}}
+  - {http: "POST /api/v1/stop", covers: "stop:200", note: "while Idle"}
+  - {snapshot: after_idle_stop}
+  - {ws_open: status, path: /api/v1/ws}
+  - {http: "POST /api/v1/new_trial", json: "@values.new_trial_body"}
+  - {wait_status: Recording}
+  - {sleep: 0.4}
+  - {http: "GET /api/v1/recording_status", note: "still Recording: the stale stop was cleared at start"}
+  - {http: "POST /api/v1/stop"}
+  - {wait_status: Idle}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_stopped_trial}

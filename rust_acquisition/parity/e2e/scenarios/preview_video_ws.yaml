@@ -1,0 +1,27 @@
+schema: 1
+id: preview_video_ws
+title: POST /preview with /video_ws - grid frames while previewing, nothing written, then a recorded trial
+refs: ["WP48: preview with /video_ws", "B:/preview", "B:/video_ws", "B:/select_camera", "K22"]
+engine_scenario: paced-2cam
+ws:
+  video: {frames: {min: 1}}
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: video, path: /api/v1/video_ws}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {http: "POST /api/v1/preview", json: {max_frames: 20}, note: "the response comes after the preview ended (K22)"}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: video, count: 1, note: "2x1 grid"}
+  - {snapshot: after_grid_preview}
+  - {http: "POST /api/v1/select_camera", json: {camera_index: 1}}
+  - {http: "POST /api/v1/preview", json: {max_frames: 20}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: video, count: 1, note: "single camera"}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: walk, comment: after preview, max_frames: 10}}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_trial}
+trials:
+  - {name: walk, base: data/p1/20260307/walk, video_sequences: true}

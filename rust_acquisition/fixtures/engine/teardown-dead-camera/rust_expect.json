@@ -1,0 +1,79 @@
+{
+ "schema": "mct-rust-expect",
+ "version": 1,
+ "scenario": "teardown-dead-camera",
+ "python_oracle": {
+  "outcome_kind": "hang",
+  "hang_site": "process-exit",
+  "hang_function": null,
+  "blocked_threads": {
+   "write_image_24000001": {
+    "function": "write_image_queue",
+    "site": "O:532"
+   },
+   "write_image_24000002": {
+    "function": "write_image_queue",
+    "site": "O:532"
+   },
+   "write_metadata": {
+    "function": "write_metadata_queue",
+    "site": "fra:771"
+   }
+  },
+  "statuses": [
+   "Uninitialized",
+   "Configuring",
+   "Synchronized",
+   "Idle",
+   "Recording"
+  ],
+  "before_hang": {
+   "kind": "raise",
+   "step": 1,
+   "op": "start",
+   "exception": {
+    "type": "CameraError",
+    "message": "Camera property 'ExposureTime' is not readable"
+   }
+  }
+ },
+ "deviation": "DV14b",
+ "quirks": [
+  "K32"
+ ],
+ "decision": "D12",
+ "decision_status": "provisional: council recommendation applied, owner sign-off pending",
+ "rust": {
+  "outcome": "return",
+  "hang": false,
+  "teardown": "per-camera guarded reads; the dead camera's stop() is skipped",
+  "sidecars": "written (5 rows: the rows aligned before the disconnect)",
+  "records": "one record, as for a normal trial",
+  "final_status": "Idle",
+  "videos": {
+   "24000001": "finalized, 20 frames",
+   "24000002": "finalized, 5 frames"
+  },
+  "trial_failed": null
+ },
+ "alternative": {
+  "deviation": "DV14a",
+  "rust": {
+   "outcome": "raise",
+   "hang": false,
+   "sidecars": "none",
+   "records": "none",
+   "trial_failed": {
+    "exception_type": "CameraError"
+   },
+   "final_status": "Idle",
+   "videos": "every MKV finalized (writers receive end-of-stream); no thread left blocked"
+  }
+ },
+ "notes": [
+  "D12 is pending; the council recommends DV14b and this file encodes it.",
+  "DISCREPANCY to resolve with D12: the plan's WP24 and WP32 rows name DV14a, which is the `alternative` below.",
+  "v1 first pass (plan §14.5): nothing here requires the deferred DV24, DV25b or DV27 mechanisms."
+ ],
+ "check": "A Rust test for this scenario asserts `rust`; the oracle half (`python_oracle`, incl. the hang site) is asserted by `gen_engine.py verify` and `check`, so a change in where O hangs is caught."
+}

@@ -1,0 +1,233 @@
+{
+ "scenario": "teardown-dead-camera",
+ "outcome": {
+  "kind": "hang",
+  "site": "process-exit",
+  "step": 4,
+  "reason": "all steps finished but non-daemon threads are still blocked",
+  "before_hang": {
+   "kind": "raise",
+   "step": 1,
+   "op": "start",
+   "exception": {
+    "type": "CameraError",
+    "message": "Camera property 'ExposureTime' is not readable"
+   }
+  },
+  "function": null
+ },
+ "statuses": [
+  "Uninitialized",
+  "Configuring",
+  "Synchronized",
+  "Idle",
+  "Recording"
+ ],
+ "diag": [
+  "camera_disconnected",
+  "camera_status_unreadable"
+ ],
+ "steps": [
+  {
+   "step": 0,
+   "op": "configure",
+   "waits_requested_s": [],
+   "returned": null
+  },
+  {
+   "step": 1,
+   "op": "start",
+   "trial": 0,
+   "raised": {
+    "type": "CameraError",
+    "message": "Camera property 'ExposureTime' is not readable"
+   }
+  },
+  {
+   "step": 2,
+   "op": "camera_status",
+   "returned": [
+    {
+     "SerialNumber": "24000001",
+     "Status": "Initialized",
+     "PixelFormat": "BayerRG8",
+     "BinningHorizontal": 1,
+     "BinningVertical": 1,
+     "Width": 128,
+     "Height": 96,
+     "SyncOffset": 20
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "op": "close",
+   "returned": null
+  }
+ ],
+ "thread_names": [
+  "MainThread",
+  "write_image_24000001",
+  "write_image_24000002",
+  "write_metadata"
+ ],
+ "thread_functions": {
+  "MainThread": null,
+  "write_image_24000001": "write_image_queue",
+  "write_image_24000002": "write_image_queue",
+  "write_metadata": "write_metadata_queue"
+ },
+ "thread_sites": {
+  "MainThread": "scenario_runner.py:712 thread_report",
+  "write_image_24000001": "O:532",
+  "write_image_24000002": "O:532",
+  "write_metadata": "fra:771"
+ },
+ "ops": {
+  "BeginAcquisition": 2,
+  "Clear": 4,
+  "DeInit": 2,
+  "EndAcquisition": 2,
+  "GetBySerial": 4,
+  "GetInstance": 1,
+  "GetInterfaces": 1,
+  "GetNextImage": 26,
+  "GetNodeMap": 2,
+  "GetNodes": 2,
+  "Init": 2,
+  "IsCameraInUse": 1,
+  "IsValid": 2,
+  "Release": 25,
+  "ReleaseInstance": 1,
+  "UpdateCameras": 1,
+  "discover": 4,
+  "exec": 7,
+  "is_readable": 97,
+  "is_writable": 40,
+  "read": 91,
+  "write": 47
+ },
+ "reset_serials": [],
+ "guard_violations": 0,
+ "trials": [
+  {
+   "trial": 0,
+   "op": "start",
+   "recording": true,
+   "stop_raced": false,
+   "ended_by": "return",
+   "stop_fired": false,
+   "during": [],
+   "during_results": [],
+   "cam_serials": [
+    "24000001",
+    "24000002"
+   ],
+   "rows": 5,
+   "n_sidecars": 0,
+   "sidecar_rows": [],
+   "records": null,
+   "n_records": 0,
+   "record_names": [],
+   "final_keys": [],
+   "rollover_keys": [],
+   "all_keys": [],
+   "config_hash": null,
+   "exposure_times": null,
+   "frame_rates_requested": null,
+   "counters": {
+    "24000001": {
+     "incomplete_frames": 0,
+     "exceptions": 0,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 20,
+     "frame_id_gaps": 0
+    },
+    "24000002": {
+     "incomplete_frames": 0,
+     "exceptions": 1,
+     "image_none": 0,
+     "bad_frames": 0,
+     "total_acquired": 5,
+     "frame_id_gaps": 0
+    }
+   },
+   "total_acquired": {
+    "24000001": 20,
+    "24000002": 5
+   },
+   "extra_after_put": {
+    "24000001": 0,
+    "24000002": 0
+   },
+   "skip_events": [],
+   "ptp_jump_events": [],
+   "timespread_alerts": {
+    "count": 0,
+    "first_frame": -1,
+    "last_frame": -1,
+    "max_spread_ms": 0.0
+   },
+   "n_sync_timeouts": 0,
+   "stream_stats": {},
+   "stream_stats_keys": {},
+   "max_sync_wait_cycles": 0,
+   "max_queue_depth": {},
+   "cross_delta_max": {},
+   "bottleneck_cameras": [],
+   "orphan_video_bases": [],
+   "image_queue": {
+    "24000001": 20,
+    "24000002": 5
+   },
+   "placeholders": {
+    "24000001": 0,
+    "24000002": 0
+   },
+   "meta_placeholders": {},
+   "lane_puts": {
+    "24000001": 20,
+    "24000002": 5
+   },
+   "n_skip_events_trace": 0,
+   "n_videos": 2,
+   "files_per_serial": {
+    "24000001": 1,
+    "24000002": 1
+   },
+   "frames_per_file": {
+    "24000001": [
+     0
+    ],
+    "24000002": [
+     0
+    ]
+   },
+   "decoded": {
+    "24000001": 0,
+    "24000002": 0
+   },
+   "video_first_ids": {
+    "24000001": [],
+    "24000002": []
+   },
+   "video_bases": {
+    "24000001": [
+     "trial0_20260101_120000"
+    ],
+    "24000002": [
+     "trial0_20260101_120000"
+    ]
+   },
+   "preview_calls": 0,
+   "preview_empty": 0,
+   "preview_last_is_none": false,
+   "discover_ops": 0,
+   "model": "not_applicable",
+   "trace_ok": true,
+   "trace_absent_before_start": false,
+   "trace_events": 135
+  }
+ ]
+}

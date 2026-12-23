@@ -1,0 +1,3 @@
+{"seq":0,"scope":"system","op":"GetInstance","value":1,"phase":"construct","part":"setup","thread":0}
+{"seq":1,"scope":"system","op":"discover","args":{"kind":"system","update_ifaces":1,"update_cams":1},"phase":"construct","part":"setup","thread":0}
+{"seq":2,"scope":"system","op":"ReleaseInstance","value":0,"phase":"close#1","part":"setup","thread":0}

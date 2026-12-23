@@ -1,0 +1,23 @@
+schema: 1
+id: rig_recalibrate
+title: POST /rig/recalibrate rotates the hash salt, persists it per session; POST /session restores it
+refs: ["B:/rig/recalibrate", "B:/session salt restore", "K24", "E0 .config_hash_salt", "fa:108-141", "F.2 test_session_salt_persistence"]
+recorder:
+  initial: "@recorders.configured_two"
+  bump_salts: ["0123456789abcdef", "fedcba9876543210"]
+steps:
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "POST /api/v1/rig/recalibrate", note: "no session: the salt is not persisted"}
+  - {ws_collect: diag, count: 1}
+  - {http: "POST /api/v1/session?subject_id=p1", note: "no sidecar: the salt is cleared again"}
+  - {snapshot: after_session}
+  - {http: "POST /api/v1/rig/recalibrate", covers: "rig_recalibrate:200"}
+  - {ws_collect: diag, count: 1}
+  - {snapshot: after_recalibrate}
+  - {http: "POST /api/v1/session?subject_id=p2"}
+  - {snapshot: after_other_session}
+  - {http: "POST /api/v1/session?subject_id=p1", note: "the sidecar restores the salt"}
+  - {snapshot: after_restore}
+  - {control: {files: [{path: data/p3/20260307/.config_hash_salt, text: "  feedface00112233\n"}]}}
+  - {http: "POST /api/v1/session?subject_id=p3", note: "sidecar content is stripped"}
+  - {snapshot: after_p3}

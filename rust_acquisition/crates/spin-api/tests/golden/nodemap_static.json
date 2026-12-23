@@ -1,0 +1,1303 @@
+{
+ "schema": "mct-nodemap",
+ "version": 1,
+ "provenance": "synthetic",
+ "model": "synthetic-bfs-pge-31s4c",
+ "notes": [
+  "Hand-written for milestone M0 (plan section 8). NOT a dump of a real camera: node set, types, access modes, enum entries, entry values, limits, defaults and error texts are assumptions.",
+  "WP54 (hardware, decision D7) replaces this file with a real dump (provenance 'hw:<model>:<serial-hash>'); goldens built on it are provisional and fall under the plan's rework protocol.",
+  "Only nodes the acquisition code touches are listed, plus a few neighbours. StreamDroppedFrameCount is deliberately absent from the camera map (it is a TL-stream node): reading it through simple_pyspin raises AttributeError, which is quirk K14.",
+  "Derived by crates/spin-api/tests/gen_simple_cam_golden.py: 'dynamic' and 'effect' keys removed, nothing else changed. Do not edit; regenerate."
+ ],
+ "format": {
+  "maps": "camera = GetNodeMap(); tl_device = GetTLDeviceNodeMap(); tl_stream = GetTLStreamNodeMap(); tl_interface = interface GetTLNodeMap()/TLInterface; tl_system = system GetTLNodeMap().",
+  "type": "integer | float | boolean | string | enumeration | command | category (GenApi principal interface type).",
+  "access": "NI | NA | WO | RO | RW, or an object giving the mode per acquisition state: 'idle' (initialised, not streaming) and 'streaming' (between BeginAcquisition and EndAcquisition).",
+  "value": "Power-on default. Enumerations hold the symbolic name of an entry.",
+  "entries": "Enumeration entries in GetEntries() order; 'value' is the entry's integer value.",
+  "min/max/max_node": "Integer and float limits; max_node names a node whose current value is the maximum.",
+  "selected_by": "The node holds one value per entry of the named selector node.",
+  "dynamic": "The value is produced by a device behaviour (see 'behaviours'), not stored.",
+  "effect": "A write or Execute triggers the named device behaviour.",
+  "persistent": "The value survives UserSetLoad and DeviceReset."
+ },
+ "behaviours": {
+  "serial": "The camera's serial number.",
+  "ip / mac": "The camera's scripted IPv4 address and MAC address as integers.",
+  "interface_id": "The identifier of the interface.",
+  "temperature": "Scripted DeviceTemperature values, one per read; the last value repeats.",
+  "width_max / height_max": "SensorWidth // BinningHorizontal and SensorHeight // BinningVertical.",
+  "binning": "After a write to either binning node, Width and Height are clamped to the new WidthMax and HeightMax.",
+  "timestamp_latch / timestamp_latched": "TimestampLatch stores the device clock; TimestampLatchValue returns the stored value.",
+  "ptp_latch / ptp_offset_latched": "GevIEEE1588DataSetLatch stores the next scripted PTP offset (the last one repeats); GevIEEE1588OffsetFromMasterLatched returns it.",
+  "transfer_queue_overflow / stream_dropped": "Scripted counters, read at the start and the end of a trial.",
+  "chunk_frame_id / chunk_serial_length / chunk_serial_data": "Chunk values of the image most recently returned by GetNextImage.",
+  "action_command": "Starts the frame clock of every streaming camera on the interface that waits for Action0 with matching ActionDeviceKey, ActionGroupKey and ActionGroupMask, at GevActionTime.",
+  "user_set_load": "Restores every non-persistent camera node to its default.",
+  "device_reset": "Restores every non-persistent camera node to its default.",
+  "force_ip": "Sets the camera's IP address to GevDeviceForceIPAddress."
+ },
+ "errors": {
+  "_comment": "Synthetic. str(SpinnakerException) is 'Spinnaker: {message} [{code}]'. Texts are confirmed against PySpin at hardware milestone H2.",
+  "camera_dead": {
+   "code": -1002,
+   "message": "Camera is no longer valid."
+  },
+  "stream_aborted": {
+   "code": -1012,
+   "message": "Stream has been aborted."
+  },
+  "grab_timeout": {
+   "code": -1011,
+   "message": "Failed waiting for EventData on NEW_BUFFER_DATA event."
+  },
+  "not_streaming": {
+   "code": -1010,
+   "message": "Camera is not started."
+  },
+  "not_initialized": {
+   "code": -1002,
+   "message": "Camera is not initialized."
+  },
+  "invalid_handle": {
+   "code": -1006,
+   "message": "Invalid handle."
+  },
+  "access_denied": {
+   "code": -2006,
+   "message": "Node is not writable. : AccessException thrown in node '{node}'."
+  },
+  "not_readable": {
+   "code": -2006,
+   "message": "Node is not readable. : AccessException thrown in node '{node}'."
+  },
+  "invalid_enum_entry": {
+   "code": -2001,
+   "message": "Feature '{node}' : cannot convert value '{value}', the value is invalid. : InvalidArgumentException thrown in node '{node}'."
+  },
+  "out_of_range": {
+   "code": -2002,
+   "message": "Value {value} must be between {min} and {max}. : OutOfRangeException thrown in node '{node}'."
+  },
+  "invalid_value": {
+   "code": -2001,
+   "message": "Feature '{node}' : cannot convert value '{value}'. : InvalidArgumentException thrown in node '{node}'."
+  },
+  "generic": {
+   "code": -1001,
+   "message": "Unknown error."
+  }
+ },
+ "image_status": {
+  "_comment": "Synthetic. GetImageStatus() values and Image.GetImageStatusDescription() texts.",
+  "0": "Image has no error.",
+  "9": "Image data is incomplete."
+ },
+ "pixel_formats": {
+  "Mono8": {
+   "channels": 1,
+   "dtype": "uint8"
+  },
+  "BayerRG8": {
+   "channels": 1,
+   "dtype": "uint8"
+  },
+  "BayerBG8": {
+   "channels": 1,
+   "dtype": "uint8"
+  },
+  "BayerRG16": {
+   "channels": 1,
+   "dtype": "uint16"
+  },
+  "RGB8Packed": {
+   "channels": 3,
+   "dtype": "uint8"
+  }
+ },
+ "maps": {
+  "camera": {
+   "nodes": [
+    {
+     "name": "Root",
+     "type": "category",
+     "access": "RO"
+    },
+    {
+     "name": "DeviceVendorName",
+     "type": "string",
+     "access": "RO",
+     "value": "FLIR"
+    },
+    {
+     "name": "DeviceModelName",
+     "type": "string",
+     "access": "RO",
+     "value": "Blackfly S BFS-PGE-31S4C"
+    },
+    {
+     "name": "DeviceSerialNumber",
+     "type": "string",
+     "access": "RO",
+     "value": ""
+    },
+    {
+     "name": "DeviceTemperature",
+     "type": "float",
+     "access": "RO",
+     "value": 45.0
+    },
+    {
+     "name": "DeviceLinkThroughputLimit",
+     "type": "integer",
+     "access": "RW",
+     "value": 125000000,
+     "min": 1000000,
+     "max": 125000000
+    },
+    {
+     "name": "DeviceReset",
+     "type": "command",
+     "access": "WO"
+    },
+    {
+     "name": "GevCurrentIPAddress",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "GevLinkSpeed",
+     "type": "integer",
+     "access": "RO",
+     "value": 1000
+    },
+    {
+     "name": "SensorWidth",
+     "type": "integer",
+     "access": "RO",
+     "value": 2048
+    },
+    {
+     "name": "SensorHeight",
+     "type": "integer",
+     "access": "RO",
+     "value": 1536
+    },
+    {
+     "name": "WidthMax",
+     "type": "integer",
+     "access": "RO",
+     "value": 2048
+    },
+    {
+     "name": "HeightMax",
+     "type": "integer",
+     "access": "RO",
+     "value": 1536
+    },
+    {
+     "name": "Width",
+     "type": "integer",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": 2048,
+     "min": 8,
+     "max_node": "WidthMax"
+    },
+    {
+     "name": "Height",
+     "type": "integer",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": 1536,
+     "min": 6,
+     "max_node": "HeightMax"
+    },
+    {
+     "name": "OffsetX",
+     "type": "integer",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": 0,
+     "min": 0
+    },
+    {
+     "name": "OffsetY",
+     "type": "integer",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": 0,
+     "min": 0
+    },
+    {
+     "name": "BinningHorizontal",
+     "type": "integer",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": 1,
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "BinningVertical",
+     "type": "integer",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": 1,
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "ReverseX",
+     "type": "boolean",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": false
+    },
+    {
+     "name": "ReverseY",
+     "type": "boolean",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": false
+    },
+    {
+     "name": "PixelFormat",
+     "type": "enumeration",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": "BayerRG8",
+     "entries": [
+      {
+       "name": "Mono8",
+       "value": 0
+      },
+      {
+       "name": "BayerRG8",
+       "value": 1
+      },
+      {
+       "name": "BayerRG16",
+       "value": 2
+      },
+      {
+       "name": "RGB8Packed",
+       "value": 3
+      },
+      {
+       "name": "BayerBG8",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "name": "AcquisitionMode",
+     "type": "enumeration",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": "Continuous",
+     "entries": [
+      {
+       "name": "Continuous",
+       "value": 0
+      },
+      {
+       "name": "SingleFrame",
+       "value": 1
+      },
+      {
+       "name": "MultiFrame",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "name": "AcquisitionFrameRate",
+     "type": "float",
+     "access": "RO",
+     "value": 29.08
+    },
+    {
+     "name": "AcquisitionResultingFrameRate",
+     "type": "float",
+     "access": "RO",
+     "value": 29.08
+    },
+    {
+     "name": "ExposureAuto",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Continuous",
+     "entries": [
+      {
+       "name": "Off",
+       "value": 0
+      },
+      {
+       "name": "Once",
+       "value": 1
+      },
+      {
+       "name": "Continuous",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "name": "ExposureTime",
+     "type": "float",
+     "access": "RW",
+     "value": 10000.0,
+     "min": 4.0,
+     "max": 30000000.0
+    },
+    {
+     "name": "GainAuto",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Off",
+     "entries": [
+      {
+       "name": "Off",
+       "value": 0
+      },
+      {
+       "name": "Once",
+       "value": 1
+      },
+      {
+       "name": "Continuous",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "name": "Gain",
+     "type": "float",
+     "access": "RW",
+     "value": 0.0,
+     "min": 0.0,
+     "max": 47.99
+    },
+    {
+     "name": "GevSCPSPacketSize",
+     "type": "integer",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": 1400,
+     "min": 576,
+     "max": 9000
+    },
+    {
+     "name": "GevSCPD",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0
+    },
+    {
+     "name": "LineSelector",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Line0",
+     "entries": [
+      {
+       "name": "Line0",
+       "value": 0
+      },
+      {
+       "name": "Line1",
+       "value": 1
+      },
+      {
+       "name": "Line2",
+       "value": 2
+      },
+      {
+       "name": "Line3",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "name": "LineMode",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Input",
+     "entries": [
+      {
+       "name": "Input",
+       "value": 0
+      },
+      {
+       "name": "Output",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "name": "V3_3Enable",
+     "type": "boolean",
+     "access": "RW",
+     "value": false
+    },
+    {
+     "name": "ChunkModeActive",
+     "type": "boolean",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": false
+    },
+    {
+     "name": "ChunkSelector",
+     "type": "enumeration",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": "FrameID",
+     "entries": [
+      {
+       "name": "Image",
+       "value": 0
+      },
+      {
+       "name": "CRC",
+       "value": 1
+      },
+      {
+       "name": "FrameID",
+       "value": 2
+      },
+      {
+       "name": "OffsetX",
+       "value": 3
+      },
+      {
+       "name": "OffsetY",
+       "value": 4
+      },
+      {
+       "name": "Width",
+       "value": 5
+      },
+      {
+       "name": "Height",
+       "value": 6
+      },
+      {
+       "name": "ExposureTime",
+       "value": 7
+      },
+      {
+       "name": "Gain",
+       "value": 8
+      },
+      {
+       "name": "BlackLevel",
+       "value": 9
+      },
+      {
+       "name": "PixelFormat",
+       "value": 10
+      },
+      {
+       "name": "Timestamp",
+       "value": 11
+      },
+      {
+       "name": "SequencerSetActive",
+       "value": 12
+      },
+      {
+       "name": "SerialData",
+       "value": 13
+      },
+      {
+       "name": "ExposureEndLineStatusAll",
+       "value": 14
+      }
+     ]
+    },
+    {
+     "name": "ChunkEnable",
+     "type": "boolean",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": false,
+     "selected_by": "ChunkSelector"
+    },
+    {
+     "name": "ChunkFrameID",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "ChunkSerialDataLength",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "ChunkSerialData",
+     "type": "string",
+     "access": "RO",
+     "value": ""
+    },
+    {
+     "name": "ActionDeviceKey",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0,
+     "max": 4294967295
+    },
+    {
+     "name": "ActionGroupKey",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0,
+     "max": 4294967295
+    },
+    {
+     "name": "ActionGroupMask",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0,
+     "max": 4294967295
+    },
+    {
+     "name": "TriggerMode",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Off",
+     "entries": [
+      {
+       "name": "Off",
+       "value": 0
+      },
+      {
+       "name": "On",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "name": "TriggerSelector",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "FrameStart",
+     "entries": [
+      {
+       "name": "AcquisitionStart",
+       "value": 0
+      },
+      {
+       "name": "FrameStart",
+       "value": 1
+      },
+      {
+       "name": "FrameBurstStart",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "name": "TriggerSource",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Software",
+     "entries": [
+      {
+       "name": "Software",
+       "value": 0
+      },
+      {
+       "name": "Line0",
+       "value": 1
+      },
+      {
+       "name": "Line1",
+       "value": 2
+      },
+      {
+       "name": "Line2",
+       "value": 3
+      },
+      {
+       "name": "Line3",
+       "value": 4
+      },
+      {
+       "name": "Action0",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "name": "TriggerActivation",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "RisingEdge",
+     "entries": [
+      {
+       "name": "LevelLow",
+       "value": 0
+      },
+      {
+       "name": "LevelHigh",
+       "value": 1
+      },
+      {
+       "name": "FallingEdge",
+       "value": 2
+      },
+      {
+       "name": "RisingEdge",
+       "value": 3
+      },
+      {
+       "name": "AnyEdge",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "name": "TriggerOverlap",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Off",
+     "entries": [
+      {
+       "name": "Off",
+       "value": 0
+      },
+      {
+       "name": "ReadOut",
+       "value": 1
+      },
+      {
+       "name": "PreviousFrame",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "name": "SerialPortSelector",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "SerialPort0",
+     "entries": [
+      {
+       "name": "SerialPort0",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "SerialPortSource",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Off",
+     "entries": [
+      {
+       "name": "Line0",
+       "value": 0
+      },
+      {
+       "name": "Line1",
+       "value": 1
+      },
+      {
+       "name": "Line2",
+       "value": 2
+      },
+      {
+       "name": "Line3",
+       "value": 3
+      },
+      {
+       "name": "Off",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "name": "SerialPortBaudRate",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Baud57600",
+     "entries": [
+      {
+       "name": "Baud300",
+       "value": 0
+      },
+      {
+       "name": "Baud600",
+       "value": 1
+      },
+      {
+       "name": "Baud1200",
+       "value": 2
+      },
+      {
+       "name": "Baud2400",
+       "value": 3
+      },
+      {
+       "name": "Baud4800",
+       "value": 4
+      },
+      {
+       "name": "Baud9600",
+       "value": 5
+      },
+      {
+       "name": "Baud14400",
+       "value": 6
+      },
+      {
+       "name": "Baud19200",
+       "value": 7
+      },
+      {
+       "name": "Baud38400",
+       "value": 8
+      },
+      {
+       "name": "Baud57600",
+       "value": 9
+      },
+      {
+       "name": "Baud115200",
+       "value": 10
+      },
+      {
+       "name": "Baud230400",
+       "value": 11
+      },
+      {
+       "name": "Baud460800",
+       "value": 12
+      },
+      {
+       "name": "Baud921600",
+       "value": 13
+      }
+     ]
+    },
+    {
+     "name": "SerialPortDataBits",
+     "type": "integer",
+     "access": "RW",
+     "value": 8,
+     "min": 5,
+     "max": 9
+    },
+    {
+     "name": "SerialPortStopBits",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Bits1",
+     "entries": [
+      {
+       "name": "Bits1",
+       "value": 0
+      },
+      {
+       "name": "Bits1AndAHalf",
+       "value": 1
+      },
+      {
+       "name": "Bits2",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "name": "SerialPortParity",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "None",
+     "entries": [
+      {
+       "name": "None",
+       "value": 0
+      },
+      {
+       "name": "Odd",
+       "value": 1
+      },
+      {
+       "name": "Even",
+       "value": 2
+      },
+      {
+       "name": "Mark",
+       "value": 3
+      },
+      {
+       "name": "Space",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "name": "SerialReceiveQueueCurrentCharacterCount",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "SerialReceiveQueueMaxCharacterCount",
+     "type": "integer",
+     "access": "RW",
+     "value": 4095,
+     "min": 1,
+     "max": 4095
+    },
+    {
+     "name": "SerialReceiveQueueClear",
+     "type": "command",
+     "access": "WO"
+    },
+    {
+     "name": "GevIEEE1588",
+     "type": "boolean",
+     "access": "RW",
+     "value": true
+    },
+    {
+     "name": "GevIEEE1588Status",
+     "type": "enumeration",
+     "access": "RO",
+     "value": "Slave",
+     "entries": [
+      {
+       "name": "Disabled",
+       "value": 0
+      },
+      {
+       "name": "Initializing",
+       "value": 1
+      },
+      {
+       "name": "Faulty",
+       "value": 2
+      },
+      {
+       "name": "Listening",
+       "value": 3
+      },
+      {
+       "name": "PreMaster",
+       "value": 4
+      },
+      {
+       "name": "Master",
+       "value": 5
+      },
+      {
+       "name": "Passive",
+       "value": 6
+      },
+      {
+       "name": "Uncalibrated",
+       "value": 7
+      },
+      {
+       "name": "Slave",
+       "value": 8
+      }
+     ]
+    },
+    {
+     "name": "GevIEEE1588DataSetLatch",
+     "type": "command",
+     "access": "WO"
+    },
+    {
+     "name": "GevIEEE1588OffsetFromMasterLatched",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "TimestampLatch",
+     "type": "command",
+     "access": "WO"
+    },
+    {
+     "name": "TimestampLatchValue",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "TransferQueueOverflowCount",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "UserSetSelector",
+     "type": "enumeration",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": "Default",
+     "entries": [
+      {
+       "name": "Default",
+       "value": 0
+      },
+      {
+       "name": "UserSet0",
+       "value": 1
+      },
+      {
+       "name": "UserSet1",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "name": "UserSetLoad",
+     "type": "command",
+     "access": {
+      "idle": "WO",
+      "streaming": "NA"
+     }
+    },
+    {
+     "name": "UserSetDefault",
+     "type": "enumeration",
+     "access": "RW",
+     "value": "Default",
+     "entries": [
+      {
+       "name": "Default",
+       "value": 0
+      },
+      {
+       "name": "UserSet0",
+       "value": 1
+      },
+      {
+       "name": "UserSet1",
+       "value": 2
+      }
+     ],
+     "persistent": true
+    }
+   ]
+  },
+  "tl_device": {
+   "nodes": [
+    {
+     "name": "DeviceSerialNumber",
+     "type": "string",
+     "access": "RO",
+     "value": ""
+    },
+    {
+     "name": "DeviceVendorName",
+     "type": "string",
+     "access": "RO",
+     "value": "FLIR"
+    },
+    {
+     "name": "DeviceModelName",
+     "type": "string",
+     "access": "RO",
+     "value": "Blackfly S BFS-PGE-31S4C"
+    },
+    {
+     "name": "DeviceID",
+     "type": "string",
+     "access": "RO",
+     "value": ""
+    },
+    {
+     "name": "GevDeviceIPAddress",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "GevDeviceSubnetMask",
+     "type": "integer",
+     "access": "RO",
+     "value": 4294967040
+    },
+    {
+     "name": "GevDeviceGateway",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "GevDeviceMACAddress",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "GevDeviceLinkSpeed",
+     "type": "integer",
+     "access": "RO",
+     "value": 1000
+    },
+    {
+     "name": "GevDeviceForceIPAddress",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0,
+     "max": 4294967295
+    },
+    {
+     "name": "GevDeviceForceSubnetMask",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0,
+     "max": 4294967295
+    },
+    {
+     "name": "GevDeviceForceGateway",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0,
+     "max": 4294967295
+    },
+    {
+     "name": "GevDeviceForceIP",
+     "type": "command",
+     "access": "WO"
+    }
+   ]
+  },
+  "tl_stream": {
+   "nodes": [
+    {
+     "name": "StreamID",
+     "type": "string",
+     "access": "RO",
+     "value": "0"
+    },
+    {
+     "name": "StreamBufferHandlingMode",
+     "type": "enumeration",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": "OldestFirst",
+     "entries": [
+      {
+       "name": "OldestFirst",
+       "value": 0
+      },
+      {
+       "name": "OldestFirstOverwrite",
+       "value": 1
+      },
+      {
+       "name": "NewestOnly",
+       "value": 2
+      },
+      {
+       "name": "NewestFirst",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "name": "StreamBufferCountMode",
+     "type": "enumeration",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": "Manual",
+     "entries": [
+      {
+       "name": "Manual",
+       "value": 0
+      },
+      {
+       "name": "Auto",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "name": "StreamBufferCountManual",
+     "type": "integer",
+     "access": {
+      "idle": "RW",
+      "streaming": "RO"
+     },
+     "value": 10,
+     "min": 1
+    },
+    {
+     "name": "StreamDroppedFrameCount",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "StreamLostFrameCount",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    }
+   ]
+  },
+  "tl_interface": {
+   "nodes": [
+    {
+     "name": "InterfaceID",
+     "type": "string",
+     "access": "RO",
+     "value": ""
+    },
+    {
+     "name": "InterfaceDisplayName",
+     "type": "string",
+     "access": "RO",
+     "value": ""
+    },
+    {
+     "name": "GevInterfaceSubnetIPAddress",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "GevActionDeviceKey",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0,
+     "max": 4294967295
+    },
+    {
+     "name": "GevActionGroupKey",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0,
+     "max": 4294967295
+    },
+    {
+     "name": "GevActionGroupMask",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0,
+     "max": 4294967295
+    },
+    {
+     "name": "GevActionTime",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0
+    },
+    {
+     "name": "ActionCommand",
+     "type": "command",
+     "access": "WO"
+    },
+    {
+     "name": "IncompatibleDeviceCount",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "IncompatibleDeviceSelector",
+     "type": "integer",
+     "access": "RW",
+     "value": 0,
+     "min": 0
+    },
+    {
+     "name": "IncompatibleGevDeviceMACAddress",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "IncompatibleGevDeviceIPAddress",
+     "type": "integer",
+     "access": "RO",
+     "value": 0
+    },
+    {
+     "name": "IncompatibleDeviceModelName",
+     "type": "string",
+     "access": "RO",
+     "value": ""
+    }
+   ]
+  },
+  "tl_system": {
+   "nodes": [
+    {
+     "name": "TLVendorName",
+     "type": "string",
+     "access": "RO",
+     "value": "FLIR"
+    },
+    {
+     "name": "TLModelName",
+     "type": "string",
+     "access": "RO",
+     "value": "Spinnaker"
+    },
+    {
+     "name": "TLVersion",
+     "type": "string",
+     "access": "RO",
+     "value": "4.2.0.46"
+    }
+   ]
+  }
+ }
+}

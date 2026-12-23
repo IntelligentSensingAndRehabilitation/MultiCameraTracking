@@ -1,0 +1,35 @@
+schema: 1
+id: upload_image
+title: POST /upload_image - no session, bad type, size limit boundary, filename sanitising, DB row
+refs: ["B:/upload_image", "fa:929-1027"]
+steps:
+  - {http: "POST /api/v1/upload_image", covers: "upload_image:404_no_session",
+     multipart: [{name: file, filename: front.png, content_type: image/png, bytes_b64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}]}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/upload_image", covers: "upload_image:400_type",
+     multipart: [{name: file, filename: notes.txt, content_type: text/plain, value: hello}]}
+  - {http: "POST /api/v1/upload_image", note: "no content type on the part",
+     multipart: [{name: file, filename: front.png, bytes_b64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}]}
+  - {http: "POST /api/v1/upload_image", covers: "upload_image:400_too_large",
+     multipart: [{name: file, filename: big.png, content_type: image/png, zeros: 27262976}]}
+  - {http: "POST /api/v1/upload_image", note: "25 MiB + 1 byte: rejected, message rounds to 25.0MB",
+     multipart: [{name: file, filename: edge.png, content_type: image/png, zeros: 26214401}]}
+  - {http: "POST /api/v1/upload_image", note: "exactly 25 MiB: accepted",
+     multipart: [{name: file, filename: limit.bmp, content_type: image/bmp, zeros: 26214400}]}
+  - {http: "POST /api/v1/upload_image", covers: "upload_image:200",
+     multipart: [{name: file, filename: "front view (1).png", content_type: image/png, bytes_b64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="},
+                 {name: description, value: "front view — Zoë"}]}
+  - {control: {clock: "2026-03-07T14:06:00"}}
+  - {http: "POST /api/v1/upload_image", note: "timestamp without microseconds; no description",
+     multipart: [{name: file, filename: ".hidden", content_type: image/jpg, bytes_b64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}]}
+  - {http: "POST /api/v1/upload_image", note: "path components are dropped",
+     multipart: [{name: file, filename: "../../etc/passwd.webp", content_type: image/webp, bytes_b64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}]}
+  - {http: "POST /api/v1/upload_image", note: "non-ASCII filename",
+     multipart: [{name: file, filename: "phöto.gif", content_type: image/gif, bytes_b64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}]}
+  - {control: {disk: {total: 500107862016, free: 10737418240}}}
+  - {http: "POST /api/v1/upload_image", note: "low disk: warning true in the response",
+     multipart: [{name: file, filename: side.jpeg, content_type: image/jpeg, bytes_b64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="},
+                 {name: description, value: ""}]}
+  - {http: "POST /api/v1/upload_image", note: "no file part",
+     multipart: [{name: description, value: only a description}]}
+  - {http: "GET /api/v1/recording_db"}

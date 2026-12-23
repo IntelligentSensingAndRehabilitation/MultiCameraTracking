@@ -1,0 +1,15 @@
+[
+ {
+  "step": 0,
+  "op": "configure",
+  "raised": {
+   "type": "TypeError",
+   "message": "'NoneType' object is not iterable"
+  }
+ },
+ {
+  "step": 1,
+  "op": "close",
+  "returned": null
+ }
+]

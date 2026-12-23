@@ -1,0 +1,23 @@
+schema: 1
+id: clean_trial
+title: Session, configure, one clean max-frame trial of 12 frames on two cameras, close
+refs: ["WP48: clean trial", "B:/new_trial", "7.10 /new_trial steps 1-7", "DV5", "6.5"]
+engine_scenario: clean-2cam
+steps:
+  - {ws_open: status, path: /api/v1/ws}
+  - {ws_open: diag, path: /api/v1/ws/diagnostics}
+  - {http: "GET /api/v1/recording_status"}
+  - {http: "POST /api/v1/session?subject_id=p1"}
+  - {http: "POST /api/v1/current_config", json: {config: rig.yaml}}
+  - {ws_collect: status, until: {status: Idle}}
+  - {ws_collect: diag, count: 1}
+  - {http: "GET /api/v1/current_config"}
+  - {http: "GET /api/v1/camera_status"}
+  - {http: "POST /api/v1/new_trial", json: {recording_dir: data/p1/20260307, recording_filename: walk, comment: first trial, max_frames: 12}}
+  - {wait_status: Idle, timeout: 60}
+  - {ws_collect: status, until: {status: Idle}}
+  - {snapshot: after_trial}
+  - {http: "GET /api/v1/prior_recordings"}
+  - {http: "GET /api/v1/recording_status"}
+trials:
+  - {name: walk, base: data/p1/20260307/walk, video_sequences: true}

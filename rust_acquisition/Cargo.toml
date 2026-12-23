@@ -1,0 +1,137 @@
+# Rust acquisition backend workspace (plan §4.1). Owned by WP00; after WP00 only
+# the integrator (WP99) edits any Cargo.toml or Cargo.lock (plan §11 Conventions).
+[workspace]
+resolver = "2"
+members = [
+    "crates/spin-api",
+    "crates/spinnaker-sys",
+    "crates/spinnaker",
+    "crates/pycompat",
+    "crates/acquisition-core",
+    "crates/acquisition-hw",
+    "crates/sysmon",
+    "crates/encoder",
+    "crates/preview",
+    "crates/health",
+    "crates/recdb",
+    "crates/api-server",
+    "crates/hwprobe",
+]
+
+# One lockfile and one target dir for the whole workspace.
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+# The full shared dependency set (plan §11 Conventions). Every crate refers to
+# these with `workspace = true`, so one release of each is used everywhere.
+[workspace.dependencies]
+# --- workspace crates ---
+spin-api = { path = "crates/spin-api" }
+spinnaker-sys = { path = "crates/spinnaker-sys" }
+spinnaker = { path = "crates/spinnaker" }
+pycompat = { path = "crates/pycompat" }
+acquisition-core = { path = "crates/acquisition-core" }
+acquisition-hw = { path = "crates/acquisition-hw" }
+sysmon = { path = "crates/sysmon" }
+encoder = { path = "crates/encoder" }
+preview = { path = "crates/preview" }
+health = { path = "crates/health" }
+recdb = { path = "crates/recdb" }
+
+# --- concurrency and memory ---
+crossbeam-channel = "0.5"
+crossbeam-queue = "0.3"
+crossbeam-utils = "0.8"
+parking_lot = "0.12"
+arc-swap = "1"
+memmap2 = "0.9"
+# The lane ring is an own ring over `acquisition-core::sync_shim` (QA §4.3);
+# `rtrb` is deliberately not a dependency.
+loom = "0.7"
+
+# --- data formats and hashing ---
+# serde/serde_json are for fixtures, traces and test tooling only. Output bytes
+# (sidecar JSON, REST and WS bodies) are produced by `pycompat::pyjson`, never by
+# serde_json, and no float is ever formatted through ryu on an output path.
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = "0.8"
+sha2 = "0.10"
+hex = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+rand = "0.8"
+bytes = "1"
+
+# --- storage ---
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# --- imaging ---
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+jpeg-encoder = "0.6"
+# Optional libjpeg-turbo backend for the preview (D24). Needs cmake and nasm to
+# build; WP42 falls back to `jpeg-encoder` where it cannot build.
+turbojpeg = { version = "1", default-features = false, features = ["cmake"] }
+
+# --- video ---
+# Pinned with `=`. The plan's first choice, the 4.4 line (`=4.4.0`), builds
+# against the system FFmpeg 4.4.2 on its own but cannot live in this workspace:
+# its `ffmpeg-sys-next` needs bindgen 0.54 (`clang-sys` 0.29), which conflicts
+# with the bindgen of `spinnaker-sys` (`links = "clang"` allows one `clang-sys`).
+# 7.1.0 supports FFmpeg 3.4 to 7.1 by version detection, uses bindgen 0.70 like
+# the rest of the workspace, and was verified here against libavcodec
+# 58.134.100. See README.md "FFmpeg binding".
+ffmpeg-next = { version = "=7.1.0", default-features = false, features = ["codec", "format", "software-scaling"] }
+
+# --- async, HTTP and WebSocket ---
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "signal", "io-util", "fs"] }
+tokio-util = { version = "0.7", features = ["io"] }
+axum = { version = "0.7", features = ["ws", "multipart", "macros"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+http = "1"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
+futures-util = { version = "0.3", default-features = false, features = ["std", "sink"] }
+tokio-tungstenite = "0.24"
+
+# --- logging and errors ---
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "1"
+anyhow = "1"
+
+# --- OS ---
+libc = "0.2"
+nix = { version = "0.29", features = ["fs", "process", "resource", "sched", "signal", "mman"] }
+
+# --- build and test tooling ---
+bindgen = "0.70"
+proptest = "1"
+trybuild = "1"
+tempfile = "3"
+# Counting global allocator for the "zero heap allocations on the grab path"
+# tests (QA R1, T2).
+stats_alloc = "0.1"
+
+[workspace.lints.rust]
+# `--cfg loom` selects the loom model-checking build of the sync shim.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.cargo]
+# WP00 pre-declares every crate's dependencies so that later packages never edit
+# a Cargo.toml (plan §11 Conventions); many are unused until their package lands.
+unused_dependencies = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[profile.dev]
+# Line tables are enough for backtraces and keep the shared target dirs small
+# (plan §11 "Disk and build caches").
+debug = "line-tables-only"

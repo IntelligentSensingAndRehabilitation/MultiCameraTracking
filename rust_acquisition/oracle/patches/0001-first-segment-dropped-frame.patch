@@ -1,0 +1,192 @@
+diff --git a/multi_camera/acquisition/flir_recording_api.py b/multi_camera/acquisition/flir_recording_api.py
+index e8eaca813c38f00b39bb086570748b3ba3ed9e66..5d718167094bac31b27159266643edbc012ee9bc 100644
+--- a/multi_camera/acquisition/flir_recording_api.py
++++ b/multi_camera/acquisition/flir_recording_api.py
+@@ -485,6 +485,19 @@ def init_camera(
+                 print(f"{line3} is not valid for line3. Setting to 'Off'")
+ 
+ 
++def _open_video_writer(vid_file: str, pixel_format: str, acquisition_fps: float, shape):
++    """Open an mp4v writer sized to a frame of the given shape."""
++    tqdm.write(f"Writing FPS: {acquisition_fps}")
++    fourcc = cv2.VideoWriter_fourcc(*"mp4v")
++    return cv2.VideoWriter(
++        vid_file,
++        fourcc,
++        acquisition_fps,
++        (shape[1], shape[0]),
++        isColor=pixel_format != "Mono8",
++    )
++
++
+ def write_image_queue(
+     vid_file: str,
+     image_queue: Queue,
+@@ -530,70 +543,26 @@ def write_image_queue(
+         elif pixel_format == "BayerBG8":
+             im = cv2.cvtColor(im, cv2.COLOR_BAYER_BG2RGB)
+ 
+-        # need to collect two frames to track the FPS
+-        if out_video is None and len(real_times) == 1:
+-            last_im = im
+-
+-        elif out_video is None and len(real_times) > 1:
+-            # Get the video file for the current frame
+-            base_filename = frame["base_filename"]
+-            vid_file = base_filename + f".{serial}.mp4"
+-
+-            tqdm.write(f"Writing FPS: {acquisition_fps}")
+-
+-            fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+-
+-            if pixel_format == "Mono8":
+-                out_video = cv2.VideoWriter(
+-                    vid_file,
+-                    fourcc,
+-                    acquisition_fps,
+-                    (im.shape[1], im.shape[0]),
+-                    isColor=False,
+-                )
+-            else:
+-                out_video = cv2.VideoWriter(
+-                    vid_file, fourcc, acquisition_fps, (im.shape[1], im.shape[0])
+-                )
+-            out_video.write(last_im)
+-
+-        else:
+-            # Check if the base_filename passed is the same as the previous one
+-            # This means we are still writing to the same video file
+-            if frame["base_filename"] != base_filename:
+-                # This means a new file should be started
+-                # release the previous video file
++        # Open a writer for the first frame, and a new one whenever the
++        # segment's base_filename changes (continuous-mode rollover). Every
++        # frame is written, so each video has one frame per JSON row.
++        if out_video is None or frame["base_filename"] != base_filename:
++            if out_video is not None:
+                 out_video.release()
+-
+                 timestamps = [frame["timestamps"]]
+                 real_times = [frame["real_times"]]
+ 
+-                base_filename = frame["base_filename"]
+-                # Get the video file for the current frame
+-                vid_file = base_filename + f".{serial}.mp4"
+-
+-                tqdm.write(f"Writing FPS: {acquisition_fps}")
+-
+-                fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+-
+-                if pixel_format == "Mono8":
+-                    out_video = cv2.VideoWriter(
+-                        vid_file,
+-                        fourcc,
+-                        acquisition_fps,
+-                        (im.shape[1], im.shape[0]),
+-                        isColor=False,
+-                    )
+-                else:
+-                    out_video = cv2.VideoWriter(
+-                        vid_file, fourcc, acquisition_fps, (im.shape[1], im.shape[0])
+-                    )
++            base_filename = frame["base_filename"]
++            out_video = _open_video_writer(
++                base_filename + f".{serial}.mp4", pixel_format, acquisition_fps, im.shape
++            )
+ 
+-            out_video.write(im)
++        out_video.write(im)
+ 
+         image_queue.task_done()
+ 
+-    out_video.release()
++    if out_video is not None:
++        out_video.release()
+ 
+     # average frame time from ns to s
+     ts = np.asarray(timestamps)
+diff --git a/tests/acquisition/test_write_image_queue.py b/tests/acquisition/test_write_image_queue.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..80bae5fd257a380a66743f0ac067a969faa30af0
+--- /dev/null
++++ b/tests/acquisition/test_write_image_queue.py
+@@ -0,0 +1,79 @@
++"""write_image_queue must write every frame it receives (no hardware needed).
++
++Regression test: the writer used to hold the first frame and, when the second
++arrived, open the file and write only the held frame, so every camera's first
++video was one frame short and video frame k matched JSON row k+1.
++"""
++
++from __future__ import annotations
++
++from queue import Queue
++
++import cv2
++import numpy as np
++import pytest
++
++from multi_camera.acquisition.flir_recording_api import write_image_queue
++
++W, H = 64, 48
++SERIAL = "12345678"
++
++
++def _frame(i: int, base: str, pixel_format: str) -> dict:
++    # Each frame has a distinct uniform brightness so it can be identified
++    # after lossy mp4v compression.
++    im = np.full((H, W), 20 * (i + 1), dtype=np.uint8)
++    return {"im": im, "timestamps": i * 33_333_333, "real_times": f"t{i}", "base_filename": base}
++
++
++def _run(frames: list[dict], pixel_format: str) -> None:
++    q: Queue = Queue()
++    for f in frames:
++        q.put(f)
++    q.put(None)
++    write_image_queue("unused", q, SERIAL, pixel_format, 30.0, "max-frame", len(frames))
++
++
++def _brightness(path: str) -> list[float]:
++    cap = cv2.VideoCapture(path)
++    means = []
++    while True:
++        ok, im = cap.read()
++        if not ok:
++            break
++        means.append(float(im.mean()))
++    cap.release()
++    return means
++
++
++def _assert_frames(path: str, indices: list[int]) -> None:
++    means = _brightness(path)
++    assert len(means) == len(indices), f"{path}: {len(means)} frames, expected {len(indices)}"
++    for got, i in zip(means, indices):
++        assert abs(got - 20 * (i + 1)) < 6, f"{path}: expected frame {i}, brightness {got}"
++
++
++@pytest.mark.parametrize("pixel_format", ["Mono8", "BayerRG8"])
++def test_every_frame_written_in_order(tmp_path, pixel_format):
++    base = str(tmp_path / "trial")
++    _run([_frame(i, base, pixel_format) for i in range(6)], pixel_format)
++    _assert_frames(f"{base}.{SERIAL}.mp4", list(range(6)))
++
++
++def test_single_frame_trial_writes_one_frame(tmp_path):
++    base = str(tmp_path / "trial")
++    _run([_frame(0, base, "Mono8")], "Mono8")
++    _assert_frames(f"{base}.{SERIAL}.mp4", [0])
++
++
++def test_continuous_rollover_keeps_every_frame(tmp_path):
++    seg_a, seg_b = str(tmp_path / "seg_a"), str(tmp_path / "seg_b")
++    frames = [_frame(i, seg_a, "Mono8") for i in range(3)]
++    frames += [_frame(i, seg_b, "Mono8") for i in range(3, 7)]
++    _run(frames, "Mono8")
++    _assert_frames(f"{seg_a}.{SERIAL}.mp4", [0, 1, 2])
++    _assert_frames(f"{seg_b}.{SERIAL}.mp4", [3, 4, 5, 6])
++
++
++def test_no_frames_does_not_crash(tmp_path):
++    _run([], "Mono8")
