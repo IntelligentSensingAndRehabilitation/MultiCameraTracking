@@ -95,7 +95,7 @@ Defaults: top-down method `"Bridging_bml_movi_87"`, reconstruction method `"Robu
 
 ### Module Responsibilities
 
-- **`multi_camera/analysis/`**: Core algorithms. `camera.py` (JAX-based camera math using jaxlie SO3/SE3), `reconstruction.py` (3D triangulation via aniposelib with einops), `calibration.py` (camera calibration with ChArUco/checkerboard boards, Dash/Plotly visualization), `optimize_reconstruction.py` (implicit function optimization with Flax `KeypointTrajectory` module + Optax).
+- **`multi_camera/analysis/`**: Core algorithms. `camera.py` (JAX-based camera math; rotation vectors via `so3.py`), `reconstruction.py` (3D triangulation via aniposelib with einops), `calibration.py` (camera calibration with ChArUco/checkerboard boards, Dash/Plotly visualization), `optimize_reconstruction.py` (implicit function optimization with Flax `KeypointTrajectory` module + Optax).
 - **`multi_camera/analysis/biomechanics/`**: OpenSim fitting (`opensim_fitting.py` is the largest module at 34KB), bilevel optimization, OpenCap augmenter.
 - **`multi_camera/datajoint/`**: All DataJoint table definitions and populate logic. Depends on `pose_pipeline` package for upstream tables (`Video`, `VideoInfo`, `TopDownPerson`, `BottomUpPeople`).
 - **`multi_camera/acquisition/`**: FLIR camera recording (`flir_recording_api.py` — `FlirRecorder` class), sync diagnostics (`diagnostics/json_parser.py` for post-hoc analysis, `diagnostics/system_monitor.py` for live NIC/CPU/disk sampling). Each camera gets its own writer thread with a Queue; outputs `{serial}.mp4` files with `mp4v` codec plus a `.json` metadata sidecar.
@@ -108,7 +108,7 @@ Defaults: top-down method `"Bridging_bml_movi_87"`, reconstruction method `"Robu
 Camera parameters are stored as a dict with keys `mtx`, `dist`, `rvec`, `tvec` (all arrays indexed by camera):
 - **`mtx`**: Each row is `[fx, fy, cx, cy]` in **normalized** coordinates (divide pixel values by 1000). `get_intrinsic()` multiplies by 1000 to reconstruct the standard K matrix.
 - **`tvec`**: In **meters**. `get_extrinsic()` multiplies by 1000 to get mm.
-- **`rvec`**: Axis-angle (Rodrigues) representation, used with jaxlie SO3.
+- **`rvec`**: Axis-angle (Rodrigues) representation, converted by `multi_camera.analysis.so3`.
 - **`dist`**: Distortion coefficients (OpenCV convention).
 
 `robust_triangulate_points()` returns shape `(T, J, 4)` where the 4th channel is a confidence weight. Output is in meters.
@@ -140,7 +140,7 @@ Key data flow: `FlirRecorder.start_acquisition()` → per-frame metadata dicts �
 - **PosePipeline**: 2D pose detection upstream — provides `Video`, `VideoInfo`, `TopDownPerson`, `BottomUpPeople` tables
 - **EasyMocap**: SMPL body model fitting — imported conditionally to avoid hard dependency for data access
 - **DataJoint** (pinned < 2.0): Pipeline orchestration and data persistence
-- **JAX/jaxlie/jaxopt/optax**: All numerical optimization and camera math
+- **JAX/jaxopt/optax**: All numerical optimization and camera math
 - **aniposelib**: Camera calibration and triangulation primitives
 - **OpenCV** (>= 4.11.0.86): Required for calibration. Three optional install variants: `opencv`, `opencv-headless`, `opencv-contrib`
 

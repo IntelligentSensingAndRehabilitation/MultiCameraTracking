@@ -7,7 +7,7 @@ import jax
 from jax import numpy as jnp
 from jax import vmap, jit
 from jax.tree_util import tree_map
-from jaxlie import SO3, SE3
+from multi_camera.analysis import so3
 from functools import partial
 
 
@@ -19,8 +19,7 @@ def get_intrinsic(camera_params, i):
 def get_extrinsic(camera_params, i):
     rvec = jnp.take(camera_params["rvec"], i, axis=0)
     tvec = jnp.take(camera_params["tvec"], i, axis=0) * 1000.0
-    rot = SO3.exp(rvec)
-    return SE3.from_rotation_and_translation(rot, tvec).as_matrix()
+    return so3.rigid_matrix(rvec, tvec)
 
 
 def get_projection(camera_params, i):
@@ -575,5 +574,4 @@ def reconstruction_error(camera_params, points2d, points3d, stop_grad=False):
 
 
 def get_checkboard_3d(rvec, tvec, objp):
-    transform = SE3.from_rotation_and_translation(SO3.exp(rvec), tvec * 1000.0)
-    return vmap(transform.apply)(objp)
+    return vmap(partial(so3.rigid_apply, rvec, tvec * 1000.0))(objp)

@@ -12,15 +12,15 @@ import time
 
 
 def shift_calibration(camera_params, offset, rotation=np.eye(3), zoffset=None):
-    from jaxlie import SO3
-    from jax import vmap
+    from jax import numpy as jnp, vmap
+    from multi_camera.analysis import so3
 
     camera_params = camera_params.copy()
     offset = offset / 1000.0
 
-    camera_rotations = vmap(lambda x: SO3.exp(x).as_matrix())(camera_params["rvec"])
+    camera_rotations = vmap(so3.exp)(jnp.asarray(camera_params["rvec"]))
     tvec = camera_params["tvec"] + camera_rotations @ offset.reshape((3,))
-    rvec = vmap(lambda x: (SO3.exp(x) @ SO3.from_matrix(rotation.T)).log())(camera_params["rvec"])
+    rvec = vmap(lambda x: so3.log(so3.compose(so3.exp(x), jnp.asarray(rotation.T, x.dtype))))(jnp.asarray(camera_params["rvec"]))
 
     camera_params["rvec"] = rvec
     camera_params["tvec"] = tvec

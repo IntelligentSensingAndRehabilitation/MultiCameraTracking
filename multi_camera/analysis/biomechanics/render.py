@@ -186,9 +186,9 @@ def get_skeleton_mesh_overlay(key, cam_idx=0):
     all the GPU memory
     """
 
-    from jaxlie import SO3
     from jax import vmap, numpy as jnp
 
+    from multi_camera.analysis import so3
     from multi_camera.analysis.camera import get_intrinsic, get_extrinsic, distort_3d
     from multi_camera.analysis.biomechanics import bilevel_optimization
 
@@ -230,8 +230,7 @@ def get_skeleton_mesh_overlay(key, cam_idx=0):
 
     def rotation_matrix(camera_params, i):
         rvec = jnp.take(camera_params["rvec"], i, axis=0)
-        rot = SO3.exp(rvec)
-        return rot.as_matrix()
+        return so3.exp(rvec)
 
     R = conv(vmap(rotation_matrix, (None, 0), 0)(camera_params, np.arange(N)))
 

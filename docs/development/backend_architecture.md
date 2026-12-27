@@ -66,7 +66,7 @@ multi_camera/
 | Module | What lives there | Key entry points |
 |---|---|---|
 | `acquisition` | FLIR capture + sync diagnostics | `flir_recording_api.py` (`FlirRecorder`), `diagnostics/json_parser.py`, `diagnostics/system_monitor.py`, `cameras_reset.py`, `health.py` |
-| `analysis` | Camera math, calibration, reconstruction | `camera.py` (JAX/jaxlie), `reconstruction.py` (aniposelib triangulation), `calibration.py` (ChArUco), `optimize_reconstruction.py` (Flax + Optax), `biomechanics/opensim_fitting.py` |
+| `analysis` | Camera math, calibration, reconstruction | `camera.py` (JAX), `so3.py` (rotation vectors), `reconstruction.py` (aniposelib triangulation), `calibration.py` (ChArUco), `optimize_reconstruction.py` (Flax + Optax), `biomechanics/opensim_fitting.py` |
 | `backend` | Web layer + local DB | `fastapi.py`, `fastapi_annotation.py`, `recording_db.py` |
 | `datajoint` | All DJ tables and pipelines | `multi_camera_dj.py`, `sessions.py`, `annotation.py`, `easymocap.py`, `calibrate_cameras.py`, `smpl.py`, `quality_metrics.py`, `session_calibrations.py`, `utils/recording_delete.py` |
 | `utils` | Reusable helpers | `standard_pipelines.py` |
@@ -131,7 +131,7 @@ Camera parameters are dicts keyed by camera with arrays `mtx`, `dist`, `rvec`, `
 
 - `mtx` — each row is `[fx, fy, cx, cy]` in **normalized** coordinates (pixel values divided by 1000). `get_intrinsic()` multiplies by 1000 to reconstruct the standard K matrix.
 - `tvec` — in **meters**. `get_extrinsic()` multiplies by 1000 to produce mm.
-- `rvec` — axis-angle (Rodrigues), used with jaxlie SO3.
+- `rvec` — axis-angle (Rodrigues), converted by `multi_camera.analysis.so3`.
 - `dist` — OpenCV-convention distortion coefficients.
 
 `robust_triangulate_points()` returns shape `(T, J, 4)` where the 4th channel is a confidence weight. Output is in meters.
