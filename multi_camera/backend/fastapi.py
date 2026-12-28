@@ -190,6 +190,12 @@ class ConnectionManager:
         self.active_connections.append(websocket)
         self._locks[websocket] = asyncio.Lock()
         logger.debug("Websocket connected")
+        # A (re)connecting client learns the current state at once instead of
+        # waiting for the next transition, so a phone that reconnects
+        # mid-recording sees "Recording" (issue #148, S5).
+        status = get_global_state().recording_status
+        if status and not await self._send_one(websocket, {"status": status}):
+            self.disconnect(websocket)
 
     def disconnect(self, websocket: WebSocket):
         if websocket in self.active_connections:
@@ -810,13 +816,6 @@ async def get_session_summary() -> SessionSummaryReport:
     )
 
 
-@api_router.post("/stop")
-async def stop_recording():
-    state: GlobalState = get_global_state()
-    state.acquisition.stop_acquisition()
-    return {}
-
-
 @api_router.post("/session", response_model=Session)
 async def set_session(
     subject_id: str, fin: Optional[str] = None, db=Depends(db_dependency)
@@ -1047,17 +1046,15 @@ async def get_status() -> Dict:
 async def new_trial(data: NewTrialData, db: Session = Depends(db_dependency)):
     state: GlobalState = get_global_state()
     if state.recording_status in _BUSY_PYSPIN_STATES:
-        raise HTTPException(
-            status_code=409,
-            detail=(
-                f"Cannot start a trial while the system is busy "
-                f"(state: {state.recording_status})."
-            ),
+        raise _conflict(
+            "new_trial",
+            f"Cannot start a trial while the system is busy "
+            f"(state: {state.recording_status}).",
         )
     if not getattr(state.acquisition, "cams", None):
-        raise HTTPException(
-            status_code=409,
-            detail="No cameras configured — select a config before starting a trial.",
+        raise _conflict(
+            "new_trial",
+            "No cameras configured — select a config before starting a trial.",
         )
 
     recording_dir = data.recording_dir
@@ -1105,30 +1102,19 @@ async def new_trial(data: NewTrialData, db: Session = Depends(db_dependency)):
                 details={"missing": preflight.missing},
             )
 
+    # Everything that awaits happens before the trial is counted as an
+    # operation: a request cancelled at an await cannot leave "Starting" set
+    # or _ops_active raised (issue #148).
+    config = await get_current_config()
+    begin = getattr(state.acquisition, "begin_operation", None)
+    end = getattr(state.acquisition, "end_operation", None)
+
     def receive_frames_wrapper(frames):
         loop.create_task(receive_frames(frames))
 
-    # Flip status synchronously before scheduling the acquisition thread, so
-    # recovery endpoints (restart/restore/exclude) immediately see the system
-    # as busy. Otherwise this handler returns 200 before start_acquisition's
-    # set_status("Recording") runs on the worker, leaving a window where a
-    # follow-up Restart click would tear down PySpin mid-BeginAcquisition.
-    state.recording_status = "Starting"
-
-    # run acquisition in a separate thread
-    acquisition_coroutine = run_in_threadpool(
-        state.acquisition.start_acquisition,
-        recording_path=recording_path,
-        preview_callback=receive_frames_wrapper,
-        max_frames=max_frames,
-        diagnostics_level=data.diagnostics_level,
-        frame_skip_recovery=data.frame_skip_recovery,
-    )
-    task = asyncio.create_task(acquisition_coroutine)
-
-    config = await get_current_config()
-
     def task_done_callback(task):
+        if callable(end):
+            end()
         try:
             result = task.result()
 
@@ -1173,7 +1159,40 @@ async def new_trial(data: NewTrialData, db: Session = Depends(db_dependency)):
                 },
             )
 
-    task.add_done_callback(task_done_callback)
+    # Flip status synchronously before scheduling the acquisition thread, so
+    # recovery endpoints (restart/restore/exclude) immediately see the system
+    # as busy. Otherwise this handler returns 200 before start_acquisition's
+    # set_status("Recording") runs on the worker, leaving a window where a
+    # follow-up Restart click would tear down PySpin mid-BeginAcquisition.
+    previous_status = state.recording_status
+    state.recording_status = "Starting"
+    # Count the trial as a running operation from "Starting" on, so POST /stop
+    # never mistakes it for an orphaned state before the worker starts. The
+    # done callback ends it; until that callback is attached, a failure here
+    # ends it and restores the status (issue #148).
+    if callable(begin):
+        begin()
+    task = None
+    try:
+        # run acquisition in a separate thread
+        acquisition_coroutine = run_in_threadpool(
+            state.acquisition.start_acquisition,
+            recording_path=recording_path,
+            preview_callback=receive_frames_wrapper,
+            max_frames=max_frames,
+            diagnostics_level=data.diagnostics_level,
+            frame_skip_recovery=data.frame_skip_recovery,
+        )
+        task = asyncio.create_task(acquisition_coroutine)
+        task.add_done_callback(task_done_callback)
+    except BaseException:
+        if task is not None:
+            task.cancel()
+        if callable(end):
+            end()
+        if state.recording_status == "Starting":
+            state.recording_status = previous_status
+        raise
 
     return {"recording_file_name": recording_path, **disk_info}
 
@@ -1182,17 +1201,14 @@ async def new_trial(data: NewTrialData, db: Session = Depends(db_dependency)):
 async def preview(data: PreviewData):
     state: GlobalState = get_global_state()
     if state.recording_status in _BUSY_PYSPIN_STATES:
-        raise HTTPException(
-            status_code=409,
-            detail=(
-                f"Cannot start a trial while the system is busy "
-                f"(state: {state.recording_status})."
-            ),
+        raise _conflict(
+            "preview",
+            f"Cannot start a preview while the system is busy "
+            f"(state: {state.recording_status}).",
         )
     if not getattr(state.acquisition, "cams", None):
-        raise HTTPException(
-            status_code=409,
-            detail="No cameras configured — select a config before previewing.",
+        raise _conflict(
+            "preview", "No cameras configured — select a config before previewing."
         )
 
     max_frames = data.max_frames
@@ -1201,21 +1217,32 @@ async def preview(data: PreviewData):
         loop.create_task(receive_frames(frames))
 
     state.selected_camera = None
-    await run_in_threadpool(
-        state.acquisition.start_acquisition,
-        preview_callback=receive_frames_wrapper,
-        max_frames=max_frames,
-    )
+    try:
+        await run_in_threadpool(
+            state.acquisition.start_acquisition,
+            preview_callback=receive_frames_wrapper,
+            max_frames=max_frames,
+        )
+    except Exception as e:
+        acquisition_logger.error(f"Preview failed: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Preview failed: {e}") from e
+    finally:
+        # The recorder rolls itself back; this catches a recorder that did not.
+        _clear_orphaned_busy_state("preview ended")
 
     return {}
 
 
 @api_router.post("/stop")
 async def stop():
+    """Stop the running preview or recording. With nothing running, also clear
+    a busy recording_status that no operation owns (left by a crash), so the
+    operator always has a way back to Idle (issue #148)."""
     state: GlobalState = get_global_state()
     state.selected_camera = None
     state.acquisition.stop_acquisition()
-    return {}
+    cleared = _clear_orphaned_busy_state("POST /stop")
+    return {"cleared_orphaned_state": cleared} if cleared else {}
 
 
 @api_router.post("/validate_sync")
@@ -1398,6 +1425,63 @@ _BUSY_PYSPIN_STATES = frozenset(
 )
 
 
+def _n_cams(state: "GlobalState") -> int:
+    return len(getattr(state.acquisition, "cams", None) or [])
+
+
+def _conflict(endpoint: str, detail: str) -> HTTPException:
+    """Log a 409 with the state that caused it, and build the exception."""
+    state = get_global_state()
+    acquisition_logger.warning(
+        "409 Conflict endpoint=%s recording_status=%r n_cams=%d "
+        "operation_in_progress=%s config=%r detail=%r",
+        endpoint,
+        state.recording_status,
+        _n_cams(state),
+        _operation_in_progress(state),
+        getattr(state.acquisition, "config_file", None),
+        detail,
+    )
+    return HTTPException(status_code=409, detail=detail)
+
+
+def _operation_in_progress(state: "GlobalState") -> bool:
+    """Whether the recorder reports a running configure/reset/acquisition.
+    A recorder that cannot say is assumed busy, so nothing is cleared."""
+    check = getattr(state.acquisition, "operation_in_progress", None)
+    if not callable(check):
+        return True
+    try:
+        return bool(check())
+    except Exception:  # noqa: BLE001
+        return True
+
+
+def _clear_orphaned_busy_state(reason: str) -> bool:
+    """Reset a busy recording_status that no running operation owns (left by a
+    crash) to Idle, or Uninitialized when no cameras are open. Returns True
+    when it cleared something (issue #148)."""
+    state = get_global_state()
+    if state.recording_status not in _BUSY_PYSPIN_STATES:
+        return False
+    if state.acquisition is None or _operation_in_progress(state):
+        return False
+    new_status = "Idle" if _n_cams(state) else "Uninitialized"
+    acquisition_logger.warning(
+        "Clearing orphaned busy state %r -> %r (%s, n_cams=%d)",
+        state.recording_status,
+        new_status,
+        reason,
+        _n_cams(state),
+    )
+    set_status = getattr(state.acquisition, "set_status", None)
+    if callable(set_status):
+        set_status(new_status)
+    else:
+        receive_status(new_status)
+    return True
+
+
 def _should_skip_camera_enumeration(recording_status: str | None) -> bool:
     return recording_status in _BUSY_PYSPIN_STATES
 
@@ -1467,9 +1551,23 @@ async def update_config(config: ConfigFileData):
     if config.config == "":
         state.acquisition.reset()
     else:
-        await state.acquisition.configure_cameras(
-            os.path.join(CONFIG_PATH, config.config)
-        )
+        try:
+            await state.acquisition.configure_cameras(
+                os.path.join(CONFIG_PATH, config.config)
+            )
+        except FileNotFoundError as e:
+            # Rejected before any status change: the previous config stays live.
+            acquisition_logger.warning(
+                "current_config rejected: %s (recording_status=%r, n_cams=%d)",
+                e, state.recording_status, _n_cams(state),
+            )
+            raise HTTPException(status_code=404, detail=str(e)) from e
+        except ValueError as e:
+            acquisition_logger.warning(
+                "current_config rejected: %s (recording_status=%r, n_cams=%d)",
+                e, state.recording_status, _n_cams(state),
+            )
+            raise HTTPException(status_code=422, detail=str(e)) from e
         # Start the idle health poller on first successful configure.
         # Lifespan only constructs it; selecting a config is the operator
         # action that gives PySpin enumeration something useful to do.

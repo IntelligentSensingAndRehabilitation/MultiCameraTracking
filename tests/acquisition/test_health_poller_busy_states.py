@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import sys
+import threading
 import types
 import unittest.mock as mock
 
@@ -97,6 +98,8 @@ class TestFlirRecorderConfigureCameras:
             raise RuntimeError("__aborted_by_test__")
 
         recorder = FlirRecorder.__new__(FlirRecorder)
+        recorder._ops_lock = threading.Lock()
+        recorder._ops_active = 0
         recorder.set_status = flip_then_abort
         recorder.config_file = None
         recorder.excluded_serials = set()
@@ -126,6 +129,8 @@ class TestFlirRecorderConfigureCameras:
                 raise CameraError(f"Camera property '{name}' is not readable")
 
         recorder = FlirRecorder.__new__(FlirRecorder)
+        recorder._ops_lock = threading.Lock()
+        recorder._ops_active = 0
         recorder.cams = [DeadCam(), DeadCam()]
         recorder.config_file = ""
         recorder.set_status = lambda s: None

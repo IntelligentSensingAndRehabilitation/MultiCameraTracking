@@ -72,6 +72,15 @@ class FakeWebSocket:
         self.sent.append(message)
 
 
+
+@pytest.fixture(autouse=True)
+def _no_initial_status():
+    """ConnectionManager.connect pushes the current status (issue #148 S5);
+    these tests count messages, so start from "no status yet"."""
+    backend_fastapi.get_global_state().recording_status = ""
+    yield
+    backend_fastapi.get_global_state().recording_status = ""
+
 def _run(coro):
     return asyncio.run(coro)
 
